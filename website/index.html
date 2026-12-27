@@ -242,6 +242,23 @@
   .skill .kind { display: inline-block; font-family: var(--mono); font-size: 11.5px; color: var(--text-3); margin-bottom: 8px; }
   .skill h3 { font-family: var(--mono); font-size: 14.5px; overflow-wrap: anywhere; margin-bottom: 8px; }
   .skill p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+
+  /* Entry blocks (skills/prompts/scripts per platform) */
+  .platform-group { margin-top: 28px; }
+  .platform-group h3 { font-size: 18px; margin: 0 0 12px; }
+  .entries { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+  .entry { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+  .entry-name { font-family: var(--mono); font-size: 14px; margin: 0; word-break: break-word; line-height: 1.4; }
+  .entry-when, .entry-benefit { font-size: 14px; color: var(--text-2); margin: 4px 0; }
+  .entry-when strong, .entry-benefit strong { color: var(--text); }
+  .badge.platform { border-radius: 999px; font-size: 12px; font-weight: 600; padding: 2px 10px; white-space: nowrap; border: 1px solid transparent; flex: none; }
+  .badge.platform.grok { color: #A78BFA; background: rgba(167,139,250,0.12); border-color: rgba(167,139,250,0.28); }
+  .badge.platform.openbot { color: #5EEAD4; background: rgba(94,234,212,0.10); border-color: rgba(94,234,212,0.28); }
+  .badge.platform.common { color: #B4BDC8; background: rgba(180,189,200,0.10); border-color: rgba(180,189,200,0.28); }
+  @media (min-width: 720px) { .entries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .entries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
   .table-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
   table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   caption { text-align: left; padding: 16px 18px; font-weight: 600; font-size: 16px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
@@ -472,24 +489,10 @@ export GROQ_API_KEY=...</code></pre>
 
   <section class="block" id="skills" aria-labelledby="skillsTitle">
     <div class="wrap">
-      <p class="eyebrow">03 / optimization/grok/skills/</p>
+      <p class="eyebrow">03 / skill, prompt e script</p>
       <h2 id="skillsTitle" data-i18n="skillsTitle">Skill e istruzioni per agenti</h2>
-      <p class="section-lead" data-i18n="skillsLead">La cartella optimization/grok/skills/ contiene skill e template di istruzioni generici, pensati per risparmiare token garantendo comunque un'alta qualità dell'output. Si possono importare in Grok Bot e adattare a Cursor, Claude Code o OpenBot.</p>
-      <div class="skills" id="skillCards"></div>
-
-      <div class="table-wrap">
-        <table>
-          <caption><span data-i18n="tableTitle">Guadagno atteso per skill e template</span><small data-i18n="tableNote">Fonte: optimization/grok/skills/README.md. Il repository descrive il guadagno in modo qualitativo, senza percentuali.</small></caption>
-          <thead>
-            <tr>
-              <th scope="col" data-i18n="thEl">Elemento</th>
-              <th scope="col" data-i18n="thWhen">Quando usarla</th>
-              <th scope="col" data-i18n="thGain">Guadagno atteso</th>
-            </tr>
-          </thead>
-          <tbody id="gainRows"></tbody>
-        </table>
-      </div>
+      <p class="section-lead" data-i18n="skillsLead">Le skill e i template qui sotto sono raggruppati per piattaforma. Ogni voce indica quando usarla e il beneficio atteso.</p>
+      <div id="skillGroups"></div>
       <p class="note"><a href="https://github.com/imerioSp/openbot-scripts/tree/main/optimization/grok/skills" data-i18n="skillsLink">Guida alle skill su GitHub →</a></p>
     </div>
   </section>
@@ -600,26 +603,26 @@ const SCRIPTS = [
 ];
 
 const SKILLS = [
-  { id: "governance-autonoma-e-proattiva", kind: "skill", desc: {"en":"Autonomy, anti-sprawl and routine gates toward the coordinator. Fewer confirmations and interruptions.","it":"Autonomia, anti-sprawl e gate delle routine verso il coordinatore. Riduce conferme e interruzioni.","es":"Autonomía, anti-sprawl y control de las rutinas hacia el coordinador. Reduce confirmaciones e interrupciones.","fr":"Autonomie, anti-sprawl et validation des routines auprès du coordinateur. Réduit les confirmations et les interruptions.","de":"Autonomie, Anti-Sprawl und Freigabe von Routinen über den Koordinator. Weniger Bestätigungen und Unterbrechungen.","pt":"Autonomia, anti-sprawl e validação das rotinas junto do coordenador. Reduz confirmações e interrupções."} },
-  { id: "script-python-condivisi", kind: "skill", desc: {"en":"Reuse the CLI scripts before redoing work inside the prompt.","it":"Riusa gli script CLI prima di rifare un lavoro nel prompt.","es":"Reutiliza los scripts CLI antes de rehacer un trabajo dentro del prompt.","fr":"Réutilise les scripts CLI avant de refaire un travail dans le prompt.","de":"Nutzt die CLI-Skripte wieder, bevor eine Arbeit im Prompt neu erledigt wird.","pt":"Reutiliza os scripts CLI antes de refazer um trabalho dentro do prompt."} },
-  { id: "produzione-brano-ai", kind: "skill", desc: {"en":"Takes an AI song from request to delivery, without publishing.","it":"Porta un brano AI dalla richiesta alla consegna, senza pubblicare.","es":"Lleva una canción con IA desde la petición hasta la entrega, sin publicar.","fr":"Mène un morceau IA de la demande à la livraison, sans publication.","de":"Führt einen KI-Song von der Anfrage bis zur Übergabe, ohne zu veröffentlichen.","pt":"Leva uma música com IA do pedido até à entrega, sem publicar."} },
-  { id: "checklist-uscita-distrokid", kind: "skill", desc: {"en":"Checklist to prepare a music release in a single session.","it":"Checklist per preparare un'uscita musicale in una sola sessione.","es":"Checklist para preparar un lanzamiento musical en una sola sesión.","fr":"Checklist pour préparer une sortie musicale en une seule session.","de":"Checkliste, um eine Musikveröffentlichung in einer einzigen Sitzung vorzubereiten.","pt":"Checklist para preparar um lançamento musical numa única sessão."} },
-  { id: "ultra-human-mode", kind: "skill", desc: {"en":"Rewrites human-facing text removing artificial signals, without changing the facts.","it":"Riscrive testi per persone togliendo i segnali artificiali, senza cambiare i fatti.","es":"Reescribe textos dirigidos a personas eliminando las señales artificiales, sin cambiar los hechos.","fr":"Réécrit les textes destinés aux personnes en retirant les marques artificielles, sans changer les faits.","de":"Schreibt Texte für Menschen um und entfernt künstliche Signale, ohne die Fakten zu ändern.","pt":"Reescreve textos dirigidos a pessoas removendo os sinais artificiais, sem alterar os factos."} },
+  { id: "governance-autonoma-e-proattiva", platform: "grok", kind: "skill", desc: {"en":"Autonomy, anti-sprawl and routine gates toward the coordinator. Fewer confirmations and interruptions.","it":"Autonomia, anti-sprawl e gate delle routine verso il coordinatore. Riduce conferme e interruzioni.","es":"Autonomía, anti-sprawl y control de las rutinas hacia el coordinador. Reduce confirmaciones e interrupciones.","fr":"Autonomie, anti-sprawl et validation des routines auprès du coordinateur. Réduit les confirmations et les interruptions.","de":"Autonomie, Anti-Sprawl und Freigabe von Routinen über den Koordinator. Weniger Bestätigungen und Unterbrechungen.","pt":"Autonomia, anti-sprawl e validação das rotinas junto do coordenador. Reduz confirmações e interrupções."} },
+  { id: "script-python-condivisi", platform: "grok", kind: "skill", desc: {"en":"Reuse the CLI scripts before redoing work inside the prompt.","it":"Riusa gli script CLI prima di rifare un lavoro nel prompt.","es":"Reutiliza los scripts CLI antes de rehacer un trabajo dentro del prompt.","fr":"Réutilise les scripts CLI avant de refaire un travail dans le prompt.","de":"Nutzt die CLI-Skripte wieder, bevor eine Arbeit im Prompt neu erledigt wird.","pt":"Reutiliza os scripts CLI antes de refazer um trabalho dentro do prompt."} },
+  { id: "produzione-brano-ai", platform: "grok", kind: "skill", desc: {"en":"Takes an AI song from request to delivery, without publishing.","it":"Porta un brano AI dalla richiesta alla consegna, senza pubblicare.","es":"Lleva una canción con IA desde la petición hasta la entrega, sin publicar.","fr":"Mène un morceau IA de la demande à la livraison, sans publication.","de":"Führt einen KI-Song von der Anfrage bis zur Übergabe, ohne zu veröffentlichen.","pt":"Leva uma música com IA do pedido até à entrega, sem publicar."} },
+  { id: "checklist-uscita-distrokid", platform: "grok", kind: "skill", desc: {"en":"Checklist to prepare a music release in a single session.","it":"Checklist per preparare un'uscita musicale in una sola sessione.","es":"Checklist para preparar un lanzamiento musical en una sola sesión.","fr":"Checklist pour préparer une sortie musicale en une seule session.","de":"Checkliste, um eine Musikveröffentlichung in einer einzigen Sitzung vorzubereiten.","pt":"Checklist para preparar um lançamento musical numa única sessão."} },
+  { id: "ultra-human-mode", platform: "grok", kind: "skill", desc: {"en":"Rewrites human-facing text removing artificial signals, without changing the facts.","it":"Riscrive testi per persone togliendo i segnali artificiali, senza cambiare i fatti.","es":"Reescribe textos dirigidos a personas eliminando las señales artificiales, sin cambiar los hechos.","fr":"Réécrit les textes destinés aux personnes en retirant les marques artificielles, sans changer les faits.","de":"Schreibt Texte für Menschen um und entfernt künstliche Signale, ohne die Fakten zu ändern.","pt":"Reescreve textos dirigidos a pessoas removendo os sinais artificiais, sem alterar os factos."} },
   { id: "agent-instructions/", kind: "template", desc: {"en":"Templates for coordinator, specialists, free models, usage threshold, handoffs and script reuse.","it":"Template per coordinatore, specialisti, modelli gratuiti, soglia di consumo, handoff e riuso degli script.","es":"Plantillas para coordinador, especialistas, modelos gratuitos, umbral de consumo, handoff y reutilización de scripts.","fr":"Modèles pour coordinateur, spécialistes, modèles gratuits, seuil de consommation, handoff et réutilisation des scripts.","de":"Vorlagen für Koordinator, Spezialisten, kostenlose Modelle, Verbrauchsschwelle, Handoffs und Wiederverwendung der Skripte.","pt":"Modelos para coordenador, especialistas, modelos gratuitos, limite de consumo, handoff e reutilização dos scripts."} },
 ];
 
 const GAINS = [
-  { id: "governance-autonoma-e-proattiva", when: {"en":"When an agent or routine must decide whether to proceed, ask or stop.","it":"Quando un agente o una routine deve decidere se procedere, chiedere o fermarsi.","es":"Cuando un agente o una rutina debe decidir si seguir, preguntar o detenerse.","fr":"Quand un agent ou une routine doit décider s'il faut continuer, demander ou s'arrêter.","de":"Wenn ein Agent oder eine Routine entscheiden muss, ob sie fortfährt, nachfragt oder stoppt.","pt":"Quando um agente ou uma rotina tem de decidir se avança, pergunta ou para."}, gain: {"en":"Fewer interruptions and confirmation turns; reversible decisions do not go up to the owner.","it":"Meno interruzioni e meno turni di conferma; le decisioni reversibili non risalgono al proprietario.","es":"Menos interrupciones y menos turnos de confirmación; las decisiones reversibles no llegan al propietario.","fr":"Moins d'interruptions et moins de tours de confirmation ; les décisions réversibles ne remontent pas au propriétaire.","de":"Weniger Unterbrechungen und weniger Bestätigungsrunden; umkehrbare Entscheidungen gehen nicht an den Eigentümer.","pt":"Menos interrupções e menos turnos de confirmação; as decisões reversíveis não chegam ao proprietário."} },
+  { id: "governance-autonoma-e-proattiva", platform: "grok", when: {"en":"When an agent or routine must decide whether to proceed, ask or stop.","it":"Quando un agente o una routine deve decidere se procedere, chiedere o fermarsi.","es":"Cuando un agente o una rutina debe decidir si seguir, preguntar o detenerse.","fr":"Quand un agent ou une routine doit décider s'il faut continuer, demander ou s'arrêter.","de":"Wenn ein Agent oder eine Routine entscheiden muss, ob sie fortfährt, nachfragt oder stoppt.","pt":"Quando um agente ou uma rotina tem de decidir se avança, pergunta ou para."}, gain: {"en":"Fewer interruptions and confirmation turns; reversible decisions do not go up to the owner.","it":"Meno interruzioni e meno turni di conferma; le decisioni reversibili non risalgono al proprietario.","es":"Menos interrupciones y menos turnos de confirmación; las decisiones reversibles no llegan al propietario.","fr":"Moins d'interruptions et moins de tours de confirmation ; les décisions réversibles ne remontent pas au propriétaire.","de":"Weniger Unterbrechungen und weniger Bestätigungsrunden; umkehrbare Entscheidungen gehen nicht an den Eigentümer.","pt":"Menos interrupções e menos turnos de confirmação; as decisões reversíveis não chegam ao proprietário."} },
   { id: "script-python-condivisi", when: {"en":"Before a repetitive task or when creating a Python script.","it":"Prima di un'attività ripetitiva o quando si crea uno script Python.","es":"Antes de una tarea repetitiva o al crear un script Python.","fr":"Avant une tâche répétitive ou lors de la création d'un script Python.","de":"Vor einer wiederkehrenden Aufgabe oder beim Erstellen eines Python-Skripts.","pt":"Antes de uma tarefa repetitiva ou ao criar um script Python."}, gain: {"en":"Fewer tokens: deterministic work leaves the prompt and the agent reads a short output.","it":"Meno token: il lavoro deterministico esce dal prompt e l'agente legge un output breve.","es":"Menos tokens: el trabajo determinista sale del prompt y el agente lee una salida breve.","fr":"Moins de tokens : le travail déterministe sort du prompt et l'agent lit une sortie courte.","de":"Weniger Tokens: deterministische Arbeit verlässt den Prompt, und der Agent liest eine kurze Ausgabe.","pt":"Menos tokens: o trabalho determinístico sai do prompt e o agente lê uma saída curta."} },
   { id: "produzione-brano-ai", when: {"en":"For every new AI song, translation or instrumental, without publishing.","it":"Per ogni nuova canzone AI, traduzione o strumentale, senza pubblicare.","es":"Para cada nueva canción con IA, traducción o instrumental, sin publicar.","fr":"Pour chaque nouveau morceau IA, traduction ou instrumental, sans publication.","de":"Für jeden neuen KI-Song, jede Übersetzung oder jedes Instrumental, ohne Veröffentlichung.","pt":"Para cada nova música com IA, tradução ou instrumental, sem publicar."}, gain: {"en":"Less replanning and fewer rewritten scripts; delivery in a single message.","it":"Meno ripianificazioni e meno script riscritti; consegna in un solo messaggio.","es":"Menos replanificaciones y menos scripts reescritos; entrega en un solo mensaje.","fr":"Moins de replanifications et moins de scripts réécrits ; livraison en un seul message.","de":"Weniger Neuplanungen und weniger neu geschriebene Skripte; Übergabe in einer einzigen Nachricht.","pt":"Menos replaneamentos e menos scripts reescritos; entrega numa única mensagem."} },
   { id: "checklist-uscita-distrokid", when: {"en":"When preparing or submitting a single or album from the browser.","it":"Quando si prepara o si invia un singolo o un album dal browser.","es":"Al preparar o enviar un sencillo o un álbum desde el navegador.","fr":"Lors de la préparation ou de l'envoi d'un single ou d'un album depuis le navigateur.","de":"Beim Vorbereiten oder Einreichen einer Single oder eines Albums im Browser.","pt":"Ao preparar ou enviar um single ou um álbum a partir do browser."}, gain: {"en":"A single browser session and fewer submissions to fix; no unapproved paid extras.","it":"Una sola sessione browser e meno invii da correggere; nessun extra a pagamento non approvato.","es":"Una sola sesión de navegador y menos envíos que corregir; ningún extra de pago sin aprobar.","fr":"Une seule session de navigateur et moins d'envois à corriger ; aucune option payante non approuvée.","de":"Eine einzige Browser-Sitzung und weniger zu korrigierende Einreichungen; keine nicht freigegebenen kostenpflichtigen Extras.","pt":"Uma única sessão de browser e menos envios a corrigir; nenhum extra pago não aprovado."} },
   { id: "ultra-human-mode", when: {"en":"Posts, emails, replies and multilingual drafts that must sound natural.","it":"Post, email, risposte e bozze multilingue che devono suonare naturali.","es":"Posts, emails, respuestas y borradores multilingües que deben sonar naturales.","fr":"Posts, e-mails, réponses et brouillons multilingues qui doivent sonner naturels.","de":"Posts, E-Mails, Antworten und mehrsprachige Entwürfe, die natürlich klingen sollen.","pt":"Posts, emails, respostas e rascunhos multilingues que têm de soar naturais."}, gain: {"en":"Higher text quality, without adding invented information.","it":"Qualità del testo più alta, senza aggiungere informazioni inventate.","es":"Mayor calidad del texto, sin añadir información inventada.","fr":"Meilleure qualité du texte, sans ajouter d'informations inventées.","de":"Höhere Textqualität, ohne erfundene Informationen hinzuzufügen.","pt":"Maior qualidade do texto, sem acrescentar informação inventada."} },
-  { id: "agent-instructions/coordinatore.md", when: {"en":"When configuring the agent that coordinates the others.","it":"Quando configuri l'agente che coordina gli altri.","es":"Cuando configuras el agente que coordina a los demás.","fr":"Quand vous configurez l'agent qui coordonne les autres.","de":"Beim Einrichten des Agenten, der die anderen koordiniert.","pt":"Quando configura o agente que coordena os outros."}, gain: {"en":"One message per delivery and fewer handoffs between agents.","it":"Un solo messaggio per consegna e meno passaggi tra agenti.","es":"Un solo mensaje por entrega y menos pasos entre agentes.","fr":"Un seul message par livraison et moins de passages entre agents.","de":"Eine Nachricht pro Übergabe und weniger Übergaben zwischen Agenten.","pt":"Uma única mensagem por entrega e menos passagens entre agentes."} },
-  { id: "agent-instructions/agente-specialistico.md", when: {"en":"When configuring an analysis, content, test or development agent.","it":"Quando configuri un agente di analisi, contenuti, test o sviluppo.","es":"Cuando configuras un agente de análisis, contenidos, pruebas o desarrollo.","fr":"Quand vous configurez un agent d'analyse, de contenu, de test ou de développement.","de":"Beim Einrichten eines Agenten für Analyse, Inhalte, Tests oder Entwicklung.","pt":"Quando configura um agente de análise, conteúdos, testes ou desenvolvimento."}, gain: {"en":"Less out-of-scope work and fewer confirmation-only messages.","it":"Meno lavoro fuori perimetro e meno messaggi di sola conferma.","es":"Menos trabajo fuera de su ámbito y menos mensajes de sola confirmación.","fr":"Moins de travail hors périmètre et moins de messages de simple confirmation.","de":"Weniger Arbeit außerhalb des Zuständigkeitsbereichs und weniger reine Bestätigungsnachrichten.","pt":"Menos trabalho fora do âmbito e menos mensagens apenas de confirmação."} },
-  { id: "agent-instructions/routing-modelli-free.md", when: {"en":"When the agent must choose how to run a task.","it":"Quando l'agente deve scegliere come eseguire un compito.","es":"Cuando el agente debe elegir cómo ejecutar una tarea.","fr":"Quand l'agent doit choisir comment exécuter une tâche.","de":"Wenn der Agent wählen muss, wie eine Aufgabe ausgeführt wird.","pt":"Quando o agente tem de escolher como executar uma tarefa."}, gain: {"en":"Credit savings, with quality checks and care for private data.","it":"Risparmio di crediti, con controllo di qualità e attenzione ai dati privati.","es":"Ahorro de créditos, con control de calidad y cuidado de los datos privados.","fr":"Économie de crédits, avec contrôle qualité et attention aux données privées.","de":"Spart Credits, mit Qualitätskontrolle und Rücksicht auf private Daten.","pt":"Poupança de créditos, com controlo de qualidade e cuidado com os dados privados."} },
-  { id: "agent-instructions/soglia-consumo-settimanale.md", when: {"en":"Before starting long jobs, or when the weekly limit is close.","it":"Prima di avviare lavori lunghi, o quando il limite settimanale è vicino.","es":"Antes de iniciar trabajos largos, o cuando el límite semanal está cerca.","fr":"Avant de lancer des travaux longs, ou quand la limite hebdomadaire approche.","de":"Vor dem Start langer Aufgaben oder wenn das Wochenlimit nah ist.","pt":"Antes de iniciar trabalhos longos, ou quando o limite semanal está próximo."}, gain: {"en":"Avoids exhausting the quota before the reset.","it":"Evita di esaurire la quota prima del reset.","es":"Evita agotar la cuota antes del reinicio.","fr":"Évite d'épuiser le quota avant la réinitialisation.","de":"Verhindert, dass das Kontingent vor dem Reset aufgebraucht wird.","pt":"Evita esgotar a quota antes do reinício."} },
-  { id: "agent-instructions/handoff-e-anti-sprawl.md", when: {"en":"When several agents hand work to each other.","it":"Quando più agenti si passano un lavoro.","es":"Cuando varios agentes se pasan un trabajo.","fr":"Quand plusieurs agents se transmettent un travail.","de":"Wenn mehrere Agenten sich eine Arbeit übergeben.","pt":"Quando vários agentes passam um trabalho entre si."}, gain: {"en":"Fewer tokens spent rereading conversations and fewer duplicate agents.","it":"Meno token spesi a rileggere conversazioni e meno agenti duplicati.","es":"Menos tokens gastados en releer conversaciones y menos agentes duplicados.","fr":"Moins de tokens dépensés à relire des conversations et moins d'agents en double.","de":"Weniger Tokens für das erneute Lesen von Unterhaltungen und weniger doppelte Agenten.","pt":"Menos tokens gastos a reler conversas e menos agentes duplicados."} },
-  { id: "agent-instructions/riuso-script-cli.md", when: {"en":"As a short instruction next to the repository scripts.","it":"Come istruzione corta accanto agli script del repository.","es":"Como instrucción corta junto a los scripts del repositorio.","fr":"Comme instruction courte à côté des scripts du dépôt.","de":"Als kurze Anweisung neben den Skripten des Repositorys.","pt":"Como instrução curta junto dos scripts do repositório."}, gain: {"en":"Shorter output and fewer execution errors.","it":"Output più corto e meno errori di esecuzione.","es":"Salida más corta y menos errores de ejecución.","fr":"Sortie plus courte et moins d'erreurs d'exécution.","de":"Kürzere Ausgabe und weniger Ausführungsfehler.","pt":"Saída mais curta e menos erros de execução."} },
+  { id: "agent-instructions/coordinatore.md", platform: "grok", when: {"en":"When configuring the agent that coordinates the others.","it":"Quando configuri l'agente che coordina gli altri.","es":"Cuando configuras el agente que coordina a los demás.","fr":"Quand vous configurez l'agent qui coordonne les autres.","de":"Beim Einrichten des Agenten, der die anderen koordiniert.","pt":"Quando configura o agente que coordena os outros."}, gain: {"en":"One message per delivery and fewer handoffs between agents.","it":"Un solo messaggio per consegna e meno passaggi tra agenti.","es":"Un solo mensaje por entrega y menos pasos entre agentes.","fr":"Un seul message par livraison et moins de passages entre agents.","de":"Eine Nachricht pro Übergabe und weniger Übergaben zwischen Agenten.","pt":"Uma única mensagem por entrega e menos passagens entre agentes."} },
+  { id: "agent-instructions/agente-specialistico.md", platform: "grok", when: {"en":"When configuring an analysis, content, test or development agent.","it":"Quando configuri un agente di analisi, contenuti, test o sviluppo.","es":"Cuando configuras un agente de análisis, contenidos, pruebas o desarrollo.","fr":"Quand vous configurez un agent d'analyse, de contenu, de test ou de développement.","de":"Beim Einrichten eines Agenten für Analyse, Inhalte, Tests oder Entwicklung.","pt":"Quando configura um agente de análise, conteúdos, testes ou desenvolvimento."}, gain: {"en":"Less out-of-scope work and fewer confirmation-only messages.","it":"Meno lavoro fuori perimetro e meno messaggi di sola conferma.","es":"Menos trabajo fuera de su ámbito y menos mensajes de sola confirmación.","fr":"Moins de travail hors périmètre et moins de messages de simple confirmation.","de":"Weniger Arbeit außerhalb des Zuständigkeitsbereichs und weniger reine Bestätigungsnachrichten.","pt":"Menos trabalho fora do âmbito e menos mensagens apenas de confirmação."} },
+  { id: "agent-instructions/routing-modelli-free.md", platform: "grok", when: {"en":"When the agent must choose how to run a task.","it":"Quando l'agente deve scegliere come eseguire un compito.","es":"Cuando el agente debe elegir cómo ejecutar una tarea.","fr":"Quand l'agent doit choisir comment exécuter une tâche.","de":"Wenn der Agent wählen muss, wie eine Aufgabe ausgeführt wird.","pt":"Quando o agente tem de escolher como executar uma tarefa."}, gain: {"en":"Credit savings, with quality checks and care for private data.","it":"Risparmio di crediti, con controllo di qualità e attenzione ai dati privati.","es":"Ahorro de créditos, con control de calidad y cuidado de los datos privados.","fr":"Économie de crédits, avec contrôle qualité et attention aux données privées.","de":"Spart Credits, mit Qualitätskontrolle und Rücksicht auf private Daten.","pt":"Poupança de créditos, com controlo de qualidade e cuidado com os dados privados."} },
+  { id: "agent-instructions/soglia-consumo-settimanale.md", platform: "grok", when: {"en":"Before starting long jobs, or when the weekly limit is close.","it":"Prima di avviare lavori lunghi, o quando il limite settimanale è vicino.","es":"Antes de iniciar trabajos largos, o cuando el límite semanal está cerca.","fr":"Avant de lancer des travaux longs, ou quand la limite hebdomadaire approche.","de":"Vor dem Start langer Aufgaben oder wenn das Wochenlimit nah ist.","pt":"Antes de iniciar trabalhos longos, ou quando o limite semanal está próximo."}, gain: {"en":"Avoids exhausting the quota before the reset.","it":"Evita di esaurire la quota prima del reset.","es":"Evita agotar la cuota antes del reinicio.","fr":"Évite d'épuiser le quota avant la réinitialisation.","de":"Verhindert, dass das Kontingent vor dem Reset aufgebraucht wird.","pt":"Evita esgotar a quota antes do reinício."} },
+  { id: "agent-instructions/handoff-e-anti-sprawl.md", platform: "grok", when: {"en":"When several agents hand work to each other.","it":"Quando più agenti si passano un lavoro.","es":"Cuando varios agentes se pasan un trabajo.","fr":"Quand plusieurs agents se transmettent un travail.","de":"Wenn mehrere Agenten sich eine Arbeit übergeben.","pt":"Quando vários agentes passam um trabalho entre si."}, gain: {"en":"Fewer tokens spent rereading conversations and fewer duplicate agents.","it":"Meno token spesi a rileggere conversazioni e meno agenti duplicati.","es":"Menos tokens gastados en releer conversaciones y menos agentes duplicados.","fr":"Moins de tokens dépensés à relire des conversations et moins d'agents en double.","de":"Weniger Tokens für das erneute Lesen von Unterhaltungen und weniger doppelte Agenten.","pt":"Menos tokens gastos a reler conversas e menos agentes duplicados."} },
+  { id: "agent-instructions/riuso-script-cli.md", platform: "grok", when: {"en":"As a short instruction next to the repository scripts.","it":"Come istruzione corta accanto agli script del repository.","es":"Como instrucción corta junto a los scripts del repositorio.","fr":"Comme instruction courte à côté des scripts du dépôt.","de":"Als kurze Anweisung neben den Skripten des Repositorys.","pt":"Como instrução curta junto dos scripts do repositório."}, gain: {"en":"Shorter output and fewer execution errors.","it":"Output più corto e meno errori di esecuzione.","es":"Salida más corta y menos errores de ejecución.","fr":"Sortie plus courte et moins d'erreurs d'exécution.","de":"Kürzere Ausgabe und weniger Ausführungsfehler.","pt":"Saída mais curta e menos erros de execução."} },
 ];
 
 const SKILL = {
@@ -641,7 +644,7 @@ const I18N = {
     step2t: "Prefer JSON on stdout", step2: "Many scripts support --json or --format json. The output is short and structured, so it costs fewer tokens than a full page or log.",
     step3t: "Keys only from environment variables", step3: "API keys are read from the environment or from a local .env file excluded from git. They must not be written into the repository, the chat, or the prompt.",
     skillTitle: "Copyable instruction for the agent", skillLead: "Paste this into the instructions or a skill for Cursor, Claude Code, Codex, Grok Bot, or a custom agent.",
-    copy: "Copy", copied: "Copied", skillsTitle: "Skills and agent instructions", skillsLead: "The optimization/grok/skills/ folder contains generic skills and instruction templates, designed to save tokens while keeping output quality high. They can be imported into Grok Bot and adapted to Cursor, Claude Code or OpenBot.",
+    copy: "Copy", copied: "Copied", skillsTitle: "Skills and agent instructions", skillsLead: "Skills and instruction templates grouped by platform. Each item shows when to use it and the expected benefit.", groupGrok: "Optimized for Grok", groupOpenbot: "Optimized for OpenBot", groupCommon: "Common", whenLabel: "When to use it:", benefitLabel: "Expected benefit:",
     kindSkill: "Skill", kindTpl: "Instruction templates", tableTitle: "Expected gain per skill and template", tableNote: "Source: optimization/grok/skills/README.md. The repository describes the gain qualitatively, without percentages.",
     thEl: "Item", thWhen: "When to use it", thGain: "Expected gain", skillsLink: "Skills guide on GitHub →", startLead: "Python 3.10 or later. The base package installs requests. Extras are optional.",
     reqTitle: "Requirements", req1: "Python 3.10 or later.", req2: "ffmpeg/ffprobe (with libass) for", req3: "and for compressed audio formats.", req4: "Without installing:",
@@ -662,7 +665,7 @@ const I18N = {
     step2t: "Preferisci JSON su stdout", step2: "Molti script hanno --json o --format json. L'output è breve e strutturato, quindi costa meno token di una pagina o di un log intero.",
     step3t: "Chiavi solo da variabili d'ambiente", step3: "Le API key si leggono dall'ambiente o da un file .env locale escluso da git. Non vanno scritte nel repository, nella chat o nel prompt.",
     skillTitle: "Istruzione copiabile per l'agente", skillLead: "Da incollare nelle istruzioni o in una skill di Cursor, Claude Code, Codex, Grok Bot o di un agente custom.",
-    copy: "Copia", copied: "Copiato", skillsTitle: "Skill e istruzioni per agenti", skillsLead: "La cartella optimization/grok/skills/ contiene skill e template di istruzioni generici, pensati per risparmiare token garantendo comunque un'alta qualità dell'output. Si possono importare in Grok Bot e adattare a Cursor, Claude Code o OpenBot.",
+    copy: "Copia", copied: "Copiato", skillsTitle: "Skill e istruzioni per agenti", skillsLead: "Skill e template di istruzioni raggruppati per piattaforma. Ogni voce indica quando usarla e il beneficio atteso.", groupGrok: "Ottimizzate per Grok", groupOpenbot: "Ottimizzate per OpenBot", groupCommon: "Comuni", whenLabel: "Quando usarla:", benefitLabel: "Beneficio atteso:",
     kindSkill: "Skill", kindTpl: "Template di istruzioni", tableTitle: "Guadagno atteso per skill e template", tableNote: "Fonte: optimization/grok/skills/README.md. Il repository descrive il guadagno in modo qualitativo, senza percentuali.",
     thEl: "Elemento", thWhen: "Quando usarla", thGain: "Guadagno atteso", skillsLink: "Guida alle skill su GitHub →", startLead: "Python 3.10 o successivo. Il pacchetto base installa requests. Gli extra sono facoltativi.",
     reqTitle: "Requisiti", req1: "Python 3.10 o successivo.", req2: "ffmpeg/ffprobe (con libass) per", req3: "e per i formati audio compressi.", req4: "Senza installazione:",
@@ -683,7 +686,7 @@ const I18N = {
     step2t: "Prefiere JSON en stdout", step2: "Muchos scripts admiten --json o --format json. La salida es breve y estructurada, así que cuesta menos tokens que una página o un log completo.",
     step3t: "Claves solo desde variables de entorno", step3: "Las claves API se leen del entorno o de un archivo .env local excluido de git. No deben escribirse en el repositorio, en el chat ni en el prompt.",
     skillTitle: "Instrucción copiable para el agente", skillLead: "Para pegar en las instrucciones o en una skill de Cursor, Claude Code, Codex, Grok Bot o de un agente propio.",
-    copy: "Copiar", copied: "Copiado", skillsTitle: "Skills e instrucciones para agentes", skillsLead: "La carpeta optimization/grok/skills/ contiene skills y plantillas de instrucciones genéricas, pensadas para ahorrar tokens manteniendo una alta calidad del resultado. Se pueden importar en Grok Bot y adaptar a Cursor, Claude Code u OpenBot.",
+    copy: "Copiar", copied: "Copiado", skillsTitle: "Skills e instrucciones para agentes", skillsLead: "Skills y plantillas de instrucciones agrupadas por plataforma. Cada elemento indica cuándo usarlo y el beneficio esperado.", groupGrok: "Optimizadas para Grok", groupOpenbot: "Optimizadas para OpenBot", groupCommon: "Comunes", whenLabel: "Cuándo usarla:", benefitLabel: "Beneficio esperado:",
     kindSkill: "Skill", kindTpl: "Plantillas de instrucciones", tableTitle: "Beneficio esperado por skill y plantilla", tableNote: "Fuente: optimization/grok/skills/README.md. El repositorio describe el beneficio de forma cualitativa, sin porcentajes.",
     thEl: "Elemento", thWhen: "Cuándo usarla", thGain: "Beneficio esperado", skillsLink: "Guía de skills en GitHub →", startLead: "Python 3.10 o posterior. El paquete base instala requests. Los extras son opcionales.",
     reqTitle: "Requisitos", req1: "Python 3.10 o posterior.", req2: "ffmpeg/ffprobe (con libass) para", req3: "y para los formatos de audio comprimidos.", req4: "Sin instalación:",
@@ -705,7 +708,7 @@ const I18N = {
     step2t: "Préférez le JSON sur stdout", step2: "Beaucoup de scripts proposent --json ou --format json. La sortie est courte et structurée, elle coûte donc moins de tokens qu'une page ou un journal complet.",
     step3t: "Clés uniquement via les variables d'environnement", step3: "Les clés API sont lues dans l'environnement ou dans un fichier .env local exclu de git. Elles ne doivent être écrites ni dans le dépôt, ni dans le chat, ni dans le prompt.",
     skillTitle: "Instruction copiable pour l'agent", skillLead: "À coller dans les instructions ou dans une skill de Cursor, Claude Code, Codex, Grok Bot ou d'un agent personnalisé.",
-    copy: "Copier", copied: "Copié", skillsTitle: "Skills et instructions pour agents", skillsLead: "Le dossier optimization/grok/skills/ contient des skills et des modèles d'instructions génériques, conçus pour économiser des tokens tout en gardant une haute qualité de sortie. Ils peuvent être importés dans Grok Bot et adaptés à Cursor, Claude Code ou OpenBot.",
+    copy: "Copier", copied: "Copié", skillsTitle: "Skills et instructions pour agents", skillsLead: "Skills et modèles d'instructions regroupés par plateforme. Chaque élément indique quand l'utiliser et le bénéfice attendu.", groupGrok: "Optimisées pour Grok", groupOpenbot: "Optimisées pour OpenBot", groupCommon: "Communes", whenLabel: "Quand l'utiliser :", benefitLabel: "Bénéfice attendu :",
     kindSkill: "Skill", kindTpl: "Modèles d'instructions", tableTitle: "Gain attendu par skill et modèle", tableNote: "Source : optimization/grok/skills/README.md. Le dépôt décrit le gain de façon qualitative, sans pourcentages.",
     thEl: "Élément", thWhen: "Quand l'utiliser", thGain: "Gain attendu", skillsLink: "Guide des skills sur GitHub →", startLead: "Python 3.10 ou plus récent. Le paquet de base installe requests. Les extras sont facultatifs.",
     reqTitle: "Prérequis", req1: "Python 3.10 ou plus récent.", req2: "ffmpeg/ffprobe (avec libass) pour", req3: "et pour les formats audio compressés.", req4: "Sans installation :",
@@ -726,7 +729,7 @@ const I18N = {
     step2t: "JSON auf stdout bevorzugen", step2: "Viele Skripte unterstützen --json oder --format json. Die Ausgabe ist kurz und strukturiert und kostet daher weniger Tokens als eine ganze Seite oder ein vollständiges Log.",
     step3t: "Schlüssel nur aus Umgebungsvariablen", step3: "API-Schlüssel werden aus der Umgebung oder aus einer lokalen, von git ausgeschlossenen .env-Datei gelesen. Sie gehören weder ins Repository noch in den Chat oder den Prompt.",
     skillTitle: "Kopierbare Anweisung für den Agenten", skillLead: "Zum Einfügen in die Anweisungen oder in einen Skill von Cursor, Claude Code, Codex, Grok Bot oder einem eigenen Agenten.",
-    copy: "Kopieren", copied: "Kopiert", skillsTitle: "Skills und Anweisungen für Agenten", skillsLead: "Der Ordner optimization/grok/skills/ enthält allgemeine Skills und Anweisungsvorlagen, die Tokens sparen und dabei eine hohe Ausgabequalität bewahren. Sie lassen sich in Grok Bot importieren und an Cursor, Claude Code oder OpenBot anpassen.",
+    copy: "Kopieren", copied: "Kopiert", skillsTitle: "Skills und Anweisungen für Agenten", skillsLead: "Skills und Anweisungsvorlagen nach Plattform gruppiert. Jeder Eintrag zeigt, wann er eingesetzt wird und welchen Nutzen er bringt.", groupGrok: "Optimiert für Grok", groupOpenbot: "Optimiert für OpenBot", groupCommon: "Gemeinsam", whenLabel: "Wann einsetzen:", benefitLabel: "Erwarteter Nutzen:",
     kindSkill: "Skill", kindTpl: "Anweisungsvorlagen", tableTitle: "Erwarteter Nutzen pro Skill und Vorlage", tableNote: "Quelle: optimization/grok/skills/README.md. Das Repository beschreibt den Nutzen qualitativ, ohne Prozentangaben.",
     thEl: "Element", thWhen: "Wann verwenden", thGain: "Erwarteter Nutzen", skillsLink: "Skill-Anleitung auf GitHub →", startLead: "Python 3.10 oder neuer. Das Basispaket installiert requests. Die Extras sind optional.",
     reqTitle: "Voraussetzungen", req1: "Python 3.10 oder neuer.", req2: "ffmpeg/ffprobe (mit libass) für", req3: "und für komprimierte Audioformate.", req4: "Ohne Installation:",
@@ -747,7 +750,7 @@ const I18N = {
     step2t: "Prefira JSON no stdout", step2: "Muitos scripts suportam --json ou --format json. A saída é curta e estruturada, por isso custa menos tokens do que uma página ou um log inteiro.",
     step3t: "Chaves apenas a partir de variáveis de ambiente", step3: "As chaves de API são lidas do ambiente ou de um ficheiro .env local excluído do git. Não devem ser escritas no repositório, no chat nem no prompt.",
     skillTitle: "Instrução copiável para o agente", skillLead: "Para colar nas instruções ou numa skill do Cursor, Claude Code, Codex, Grok Bot ou de um agente personalizado.",
-    copy: "Copiar", copied: "Copiado", skillsTitle: "Skills e instruções para agentes", skillsLead: "A pasta optimization/grok/skills/ contém skills e modelos de instruções genéricos, pensados para poupar tokens mantendo uma alta qualidade do resultado. Podem ser importados no Grok Bot e adaptados ao Cursor, Claude Code ou OpenBot.",
+    copy: "Copiar", copied: "Copiado", skillsTitle: "Skills e instruções para agentes", skillsLead: "Skills e modelos de instruções agrupados por plataforma. Cada item indica quando usar e o benefício esperado.", groupGrok: "Otimizadas para Grok", groupOpenbot: "Otimizadas para OpenBot", groupCommon: "Comuns", whenLabel: "Quando usar:", benefitLabel: "Benefício esperado:",
     kindSkill: "Skill", kindTpl: "Modelos de instruções", tableTitle: "Ganho esperado por skill e modelo", tableNote: "Fonte: optimization/grok/skills/README.md. O repositório descreve o ganho de forma qualitativa, sem percentagens.",
     thEl: "Elemento", thWhen: "Quando usar", thGain: "Ganho esperado", skillsLink: "Guia das skills no GitHub →", startLead: "Python 3.10 ou posterior. O pacote base instala requests. Os extras são opcionais.",
     reqTitle: "Requisitos", req1: "Python 3.10 ou posterior.", req2: "ffmpeg/ffprobe (com libass) para", req3: "e para os formatos de áudio comprimidos.", req4: "Sem instalação:",
@@ -799,9 +802,20 @@ function renderGrid() {
   items.forEach((s) => {
     const card = document.createElement("article");
     card.className = "card";
+    const head = document.createElement("div");
+    head.style.display = "flex";
+    head.style.gap = "8px";
+    head.style.flexWrap = "wrap";
+    head.style.alignItems = "center";
+    head.style.marginBottom = "10px";
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = CATS[s.cat][lang];
+    const platform = s.platform || "common";
+    const pbadge = document.createElement("span");
+    pbadge.className = "badge platform " + (platform === "grok" ? "grok" : platform === "openbot" ? "openbot" : "common");
+    pbadge.textContent = platform === "grok" ? "Grok" : platform === "openbot" ? "OpenBot" : (lang === "it" ? "Comune" : lang === "es" ? "Común" : lang === "fr" ? "Commun" : lang === "de" ? "Gemeinsam" : lang === "pt" ? "Comum" : "Common");
+    head.append(tag, pbadge);
     const h = document.createElement("h3");
     h.textContent = s.id;
     const p = document.createElement("p");
@@ -817,7 +831,7 @@ function renderGrid() {
     a.href = GH + s.doc;
     a.textContent = t("doc") + " →";
     a.setAttribute("aria-label", t("docAria")(s.id));
-    card.append(tag, h, p, pre, a);
+    card.append(head, h, p, pre, a);
     grid.appendChild(card);
   });
   document.getElementById("empty").hidden = items.length !== 0;
@@ -825,38 +839,51 @@ function renderGrid() {
 }
 
 function renderSkills() {
-  const box = document.getElementById("skillCards");
+  const box = document.getElementById("skillGroups");
+  if (!box) return;
   box.innerHTML = "";
-  SKILLS.forEach((s) => {
-    const el = document.createElement("article");
-    el.className = "skill";
-    const k = document.createElement("span");
-    k.className = "kind";
-    k.textContent = s.kind === "skill" ? t("kindSkill") : t("kindTpl");
+  const groups = [
+    { key: "grok", label: t("groupGrok"), cls: "grok" },
+    { key: "openbot", label: t("groupOpenbot"), cls: "openbot" },
+    { key: "common", label: t("groupCommon"), cls: "common" }
+  ];
+  groups.forEach((group) => {
+    const items = GAINS.filter((g) => (g.platform || "common") === group.key);
+    if (!items.length) return;
+    const section = document.createElement("section");
+    section.className = "platform-group";
     const h = document.createElement("h3");
-    h.textContent = s.id;
-    const p = document.createElement("p");
-    p.textContent = s.desc[lang];
-    el.append(k, h, p);
-    box.appendChild(el);
-  });
-  const tb = document.getElementById("gainRows");
-  tb.innerHTML = "";
-  GAINS.forEach((g) => {
-    const tr = document.createElement("tr");
-    const td1 = document.createElement("th");
-    td1.scope = "row";
-    td1.className = "el";
-    td1.textContent = g[0];
-    const td2 = document.createElement("td");
-    td2.dataset.label = t("thWhen");
-    td2.textContent = g.when[lang];
-    const td3 = document.createElement("td");
-    td3.className = "gain";
-    td3.dataset.label = t("thGain");
-    td3.textContent = g.gain[lang];
-    tr.append(td1, td2, td3);
-    tb.appendChild(tr);
+    h.textContent = group.label;
+    section.appendChild(h);
+    const list = document.createElement("div");
+    list.className = "entries";
+    items.forEach((g) => {
+      const card = document.createElement("article");
+      card.className = "entry";
+      const head = document.createElement("header");
+      head.className = "entry-head";
+      const name = document.createElement("h4");
+      name.className = "entry-name";
+      name.textContent = g.id;
+      const badge = document.createElement("span");
+      badge.className = "badge platform " + group.cls;
+      badge.textContent = group.key === "grok" ? "Grok" : group.key === "openbot" ? "OpenBot" : (lang === "it" ? "Comune" : lang === "es" ? "Común" : lang === "fr" ? "Commun" : lang === "de" ? "Gemeinsam" : lang === "pt" ? "Comum" : "Common");
+      head.append(name, badge);
+      const when = document.createElement("p");
+      when.className = "entry-when";
+      const whenStrong = document.createElement("strong");
+      whenStrong.textContent = t("whenLabel") + " ";
+      when.append(whenStrong, document.createTextNode(g.when[lang]));
+      const benefit = document.createElement("p");
+      benefit.className = "entry-benefit";
+      const benefitStrong = document.createElement("strong");
+      benefitStrong.textContent = t("benefitLabel") + " ";
+      benefit.append(benefitStrong, document.createTextNode(g.gain[lang]));
+      card.append(head, when, benefit);
+      list.appendChild(card);
+    });
+    section.appendChild(list);
+    box.appendChild(section);
   });
 }
 

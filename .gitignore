@@ -19,3 +19,4 @@ social_queue.*.json
 .last-reviewed-sha
 
 .last-*
+perf-log.txt

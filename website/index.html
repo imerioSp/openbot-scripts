@@ -91,7 +91,8 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; transition: min-height 150ms ease; }
+  .top.is-scrolled .bar { min-height: 56px; }
   .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 16px; min-height: 44px; }
   .brand:hover { text-decoration: none; }
   .logo {
@@ -100,9 +101,19 @@
     color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 600;
   }
   .brand .mono { letter-spacing: -0.01em; }
+  .bar-right { display: flex; align-items: center; gap: 4px; }
   nav.nav { display: flex; align-items: center; gap: 4px; }
   nav.nav a.lnk { color: var(--text-2); font-size: 14px; padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 8px; }
   nav.nav a.lnk:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+  nav.nav a.lnk[aria-current="true"] { color: var(--text); background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); }
+  .burger { display: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; align-items: center; justify-content: center; flex: none; }
+  .burger:hover { background: var(--surface-2); }
+  .burger svg { width: 20px; height: 20px; stroke: var(--border-strong); stroke-width: 1.8; fill: none; stroke-linecap: round; }
+  .burger .line-top, .burger .line-bot { transition: transform 150ms ease; transform-box: fill-box; transform-origin: center; }
+  .burger .line-mid { transition: opacity 150ms ease; }
+  .burger[aria-expanded="true"] .line-top { transform: translateY(5px) rotate(45deg); }
+  .burger[aria-expanded="true"] .line-mid { opacity: 0; }
+  .burger[aria-expanded="true"] .line-bot { transform: translateY(-5px) rotate(-45deg); }
   .lang { display: inline-flex; align-items: center; margin-left: 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); }
   .lang select {
     appearance: none; -webkit-appearance: none;
@@ -266,8 +277,15 @@
   }
   @media (max-width: 720px) {
     .wrap { width: calc(100% - 32px); }
-    nav.nav a.lnk { display: none; }
-    .bar { min-height: 60px; }
+    .bar { min-height: 60px; flex-wrap: wrap; gap: 0 12px; }
+    .top.is-scrolled .bar { min-height: 56px; }
+    .burger { display: inline-flex; margin-left: auto; }
+    .bar-right { display: contents; }
+    nav.nav { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 12px; border-top: 1px solid var(--border-strong); background: var(--bg-elev); }
+    nav.nav.is-open { display: flex; }
+    nav.nav a.lnk { display: flex; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 8px; font-size: 15px; }
+    nav.nav a.lnk + a.lnk { border-top: 1px solid var(--border); }
+    .lang { margin-left: 8px; }
     .hero { padding: 36px 0 40px; }
     h1 { font-size: 38px; }
     .lead { font-size: 16.5px; margin-bottom: 22px; }
@@ -297,7 +315,7 @@
     td.el { white-space: normal; overflow-wrap: anywhere; margin-bottom: 6px; }
     td[data-label]::before { content: attr(data-label); display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-top: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .burger .line-top, .burger .line-mid, .burger .line-bot { transition: none; } }
 </style>
 </head>
 <body>
@@ -305,11 +323,17 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top"><span class="logo" aria-hidden="true">&gt;_</span><span class="mono">openbot-scripts</span></a>
-    <nav class="nav" aria-label="Sezioni" data-i18n-aria="navLabel">
-      <a class="lnk" href="#catalogo" data-i18n="navCatalog">Catalogo</a>
-      <a class="lnk" href="#agenti" data-i18n="navAgents">Agenti</a>
-      <a class="lnk" href="#skills" data-i18n="navSkills">Skill</a>
-      <a class="lnk" href="#start" data-i18n="navStart">Quick start</a>
+    <div class="bar-right">
+      <button class="burger" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Apri il menù" data-i18n-aria="navToggle">
+        <span class="sr" data-i18n="navToggle">Apri il menù</span>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="line-top" d="M4 7h16"/><path class="line-mid" d="M4 12h16"/><path class="line-bot" d="M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="navPanel" aria-label="Sezioni" data-i18n-aria="navLabel">
+        <a class="lnk" href="#catalogo" data-i18n="navCatalog">Catalogo</a>
+        <a class="lnk" href="#agenti" data-i18n="navAgents">Agenti</a>
+        <a class="lnk" href="#skills" data-i18n="navSkills">Skill</a>
+        <a class="lnk" href="#start" data-i18n="navStart">Quick start</a>
+      </nav>
       <div class="lang">
         <label class="sr" for="langSel" data-i18n="langLabel">Lingua</label>
         <select id="langSel" aria-label="Lingua" data-i18n-aria="langLabel">
@@ -321,7 +345,7 @@
           <option value="pt" lang="pt">PT</option>
         </select>
       </div>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -600,7 +624,7 @@ const SKILL = {
 
 const I18N = {
   en: {
-    skip: "Skip to content", navCatalog: "Catalog", navAgents: "Agents", navSkills: "Skills", navStart: "Quick start", navLabel: "Sections", heroLead: "Open-source collection of reusable Python CLI scripts and skills, born from the OpenBot and Grok Bot projects to save tokens while keeping output quality high.",
+    skip: "Skip to content", navCatalog: "Catalog", navAgents: "Agents", navSkills: "Skills", navStart: "Quick start", navLabel: "Sections", navToggle: "Open menu", navClose: "Close menu", heroLead: "Open-source collection of reusable Python CLI scripts and skills, born from the OpenBot and Grok Bot projects to save tokens while keeping output quality high.",
     repoBtn: "View on GitHub", meta1: "No ads", meta2: "Official APIs only", meta3: "Compact JSON output", catalogTitle: "Script catalog", catalogLead: "Every script is standalone, runs from the command line in any folder, and contains no fixed paths, personal data or secrets. Filter by category or search by name.",
     searchLabel: "Search a script", searchPh: "Search a script…", filtersLabel: "Categories", all: "All", empty: "No script matches this filter.", doc: "Docs",
     agentsTitle: "How to use them in AI agents", agentsLead: "The pattern is always the same: the agent runs the script, reads stdout (often JSON), and never pastes API keys into the prompt.",
@@ -621,7 +645,7 @@ const I18N = {
     count: (n, tot) => n + " of " + tot + " scripts", docAria: (id) => "Docs for " + id
   },
   it: {
-    skip: "Vai al contenuto", navCatalog: "Catalogo", navAgents: "Agenti", navSkills: "Skill", navStart: "Quick start", navLabel: "Sezioni", heroLead: "Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
+    skip: "Vai al contenuto", navCatalog: "Catalogo", navAgents: "Agenti", navSkills: "Skill", navStart: "Quick start", navLabel: "Sezioni", navToggle: "Apri il menù", navClose: "Chiudi il menù", heroLead: "Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
     repoBtn: "Vedi su GitHub", meta1: "Zero pubblicità", meta2: "Solo API ufficiali", meta3: "Output JSON compatto", catalogTitle: "Catalogo degli script", catalogLead: "Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.",
     searchLabel: "Cerca uno script", searchPh: "Cerca uno script…", filtersLabel: "Categorie", all: "Tutti", empty: "Nessuno script corrisponde al filtro.",
     doc: "Guida", agentsTitle: "Come usarli negli agenti AI", agentsLead: "Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.",
@@ -642,7 +666,7 @@ const I18N = {
     count: (n, tot) => n + " di " + tot + " script", docAria: (id) => "Guida di " + id
   },
   es: {
-    skip: "Ir al contenido", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "Inicio rápido", navLabel: "Secciones", heroLead: "Colección open source de scripts CLI de Python y skills reutilizables, nacida de los proyectos OpenBot y Grok Bot para ahorrar tokens manteniendo una alta calidad del resultado.",
+    skip: "Ir al contenido", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "Inicio rápido", navLabel: "Secciones", navToggle: "Abrir menú", navClose: "Cerrar menú", heroLead: "Colección open source de scripts CLI de Python y skills reutilizables, nacida de los proyectos OpenBot y Grok Bot para ahorrar tokens manteniendo una alta calidad del resultado.",
     repoBtn: "Ver en GitHub", meta1: "Sin publicidad", meta2: "Solo API oficiales", meta3: "Salida JSON compacta", catalogTitle: "Catálogo de scripts", catalogLead: "Cada script es autónomo, se ejecuta desde la línea de comandos en cualquier carpeta y no contiene rutas fijas, datos personales ni secretos. Filtra por categoría o busca por nombre.",
     searchLabel: "Buscar un script", searchPh: "Buscar un script…", filtersLabel: "Categorías", all: "Todos", empty: "Ningún script coincide con el filtro.",
     doc: "Guía", agentsTitle: "Cómo usarlos en agentes de IA", agentsLead: "El patrón es siempre el mismo: el agente ejecuta el script, lee stdout (a menudo JSON) y nunca pega claves API en el prompt.",
@@ -663,7 +687,7 @@ const I18N = {
     count: (n, tot) => n + " de " + tot + " scripts", docAria: (id) => "Guía de " + id
   },
   fr: {
-    skip: "Aller au contenu", navCatalog: "Catalogue", navAgents: "Agents", navSkills: "Skills", navStart: "Démarrage rapide", navLabel: "Sections", heroLead: "Collection open source de scripts CLI Python et de skills réutilisables, née des projets OpenBot et Grok Bot pour économiser des tokens tout en gardant une haute qualité de sortie.",
+    skip: "Aller au contenu", navCatalog: "Catalogue", navAgents: "Agents", navSkills: "Skills", navStart: "Démarrage rapide", navLabel: "Sections", navToggle: "Ouvrir le menu", navClose: "Fermer le menu", heroLead: "Collection open source de scripts CLI Python et de skills réutilisables, née des projets OpenBot et Grok Bot pour économiser des tokens tout en gardant une haute qualité de sortie.",
     repoBtn: "Voir sur GitHub", meta1: "Aucune publicité", meta2: "API officielles uniquement", meta3: "Sortie JSON compacte", catalogTitle: "Catalogue des scripts",
     catalogLead: "Chaque script est autonome, se lance en ligne de commande depuis n'importe quel dossier et ne contient ni chemins fixes, ni données personnelles, ni secrets. Filtrez par catégorie ou cherchez par nom.",
     searchLabel: "Rechercher un script", searchPh: "Rechercher un script…", filtersLabel: "Catégories", all: "Tous", empty: "Aucun script ne correspond au filtre.",
@@ -685,7 +709,7 @@ const I18N = {
     count: (n, tot) => n + " sur " + tot + " scripts", docAria: (id) => "Guide de " + id
   },
   de: {
-    skip: "Zum Inhalt springen", navCatalog: "Katalog", navAgents: "Agenten", navSkills: "Skills", navStart: "Schnellstart", navLabel: "Abschnitte", heroLead: "Open-Source-Sammlung wiederverwendbarer Python-CLI-Skripte und Skills, entstanden aus den Projekten OpenBot und Grok Bot, um Tokens zu sparen und dabei eine hohe Ausgabequalität zu bewahren.",
+    skip: "Zum Inhalt springen", navCatalog: "Katalog", navAgents: "Agenten", navSkills: "Skills", navStart: "Schnellstart", navLabel: "Abschnitte", navToggle: "Menü öffnen", navClose: "Menü schließen", heroLead: "Open-Source-Sammlung wiederverwendbarer Python-CLI-Skripte und Skills, entstanden aus den Projekten OpenBot und Grok Bot, um Tokens zu sparen und dabei eine hohe Ausgabequalität zu bewahren.",
     repoBtn: "Auf GitHub ansehen", meta1: "Keine Werbung", meta2: "Nur offizielle APIs", meta3: "Kompakte JSON-Ausgabe", catalogTitle: "Skriptkatalog", catalogLead: "Jedes Skript ist eigenständig, läuft über die Kommandozeile aus jedem Ordner und enthält keine festen Pfade, personenbezogenen Daten oder Geheimnisse. Nach Kategorie filtern oder nach Namen suchen.",
     searchLabel: "Skript suchen", searchPh: "Skript suchen…", filtersLabel: "Kategorien", all: "Alle", empty: "Kein Skript entspricht dem Filter.", doc: "Anleitung",
     agentsTitle: "So nutzt du sie in KI-Agenten", agentsLead: "Das Muster ist immer gleich: Der Agent startet das Skript, liest stdout (oft JSON) und fügt niemals API-Schlüssel in den Prompt ein.",
@@ -706,7 +730,7 @@ const I18N = {
     count: (n, tot) => n + " von " + tot + " Skripten", docAria: (id) => "Anleitung für " + id
   },
   pt: {
-    skip: "Ir para o conteúdo", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "Início rápido", navLabel: "Secções", heroLead: "Coleção open source de scripts CLI em Python e skills reutilizáveis, nascida dos projetos OpenBot e Grok Bot para poupar tokens mantendo uma alta qualidade do resultado.",
+    skip: "Ir para o conteúdo", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "Início rápido", navLabel: "Secções", navToggle: "Abrir menu", navClose: "Fechar menu", heroLead: "Coleção open source de scripts CLI em Python e skills reutilizáveis, nascida dos projetos OpenBot e Grok Bot para poupar tokens mantendo uma alta qualidade do resultado.",
     repoBtn: "Ver no GitHub", meta1: "Sem publicidade", meta2: "Apenas API oficiais", meta3: "Saída JSON compacta", catalogTitle: "Catálogo de scripts", catalogLead: "Cada script é autónomo, executa-se na linha de comandos a partir de qualquer pasta e não contém caminhos fixos, dados pessoais nem segredos. Filtre por categoria ou pesquise por nome.",
     searchLabel: "Pesquisar um script", searchPh: "Pesquisar um script…", filtersLabel: "Categorias", all: "Todos", empty: "Nenhum script corresponde ao filtro.",
     doc: "Guia", agentsTitle: "Como usá-los em agentes de IA", agentsLead: "O padrão é sempre o mesmo: o agente executa o script, lê o stdout (muitas vezes JSON) e nunca cola chaves de API no prompt.",
@@ -858,6 +882,7 @@ function applyLang(next) {
   const sel = document.getElementById("langSel");
   if (sel) sel.value = lang;
   document.querySelector("#skill code").textContent = SKILL[lang];
+  if (typeof syncNavLabels === "function") syncNavLabels();
   renderFilters();
   renderGrid();
   renderSkills();
@@ -888,6 +913,69 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
 
 const params = new URLSearchParams(location.search);
 if (params.get("cat")) cat = params.get("cat");
+
+// --- navigation menu (hamburger + scroll spy) ---
+const topbar = document.querySelector("header.top");
+const burger = document.getElementById("navToggle");
+const navPanel = document.getElementById("navPanel");
+const navLinks = () => Array.from(navPanel.querySelectorAll("a.lnk"));
+const langSelEl = document.getElementById("langSel");
+function syncNavLabels() {
+  if (!burger) return;
+  const label = t(burger.getAttribute("aria-expanded") === "true" ? "navClose" : "navToggle");
+  burger.setAttribute("aria-label", label);
+  const sr = burger.querySelector(".sr");
+  if (sr) sr.textContent = label;
+}
+function openNav() {
+  if (!burger || !navPanel) return;
+  burger.setAttribute("aria-expanded", "true");
+  navPanel.classList.add("is-open");
+  syncNavLabels();
+  const links = navLinks();
+  if (links[0]) links[0].focus();
+}
+function closeNav(moveFocus) {
+  if (!burger || !navPanel || burger.getAttribute("aria-expanded") !== "true") return;
+  burger.setAttribute("aria-expanded", "false");
+  navPanel.classList.remove("is-open");
+  syncNavLabels();
+  if (moveFocus) burger.focus();
+}
+if (burger) burger.addEventListener("click", () => (burger.getAttribute("aria-expanded") === "true" ? closeNav(true) : openNav()));
+if (navPanel) navPanel.addEventListener("click", (e) => { if (e.target.closest("a.lnk")) closeNav(false); });
+document.addEventListener("click", (e) => { if (burger && burger.getAttribute("aria-expanded") === "true" && topbar && !topbar.contains(e.target)) closeNav(false); });
+document.addEventListener("keydown", (e) => {
+  if (!burger || burger.getAttribute("aria-expanded") !== "true") return;
+  if (e.key === "Escape") { e.preventDefault(); closeNav(true); return; }
+  if (e.key !== "Tab" || !window.matchMedia("(max-width: 720px)").matches) return;
+  const f = [burger, ...navLinks(), langSelEl].filter(Boolean);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+document.addEventListener("focusin", (e) => {
+  if (!burger || burger.getAttribute("aria-expanded") !== "true" || !window.matchMedia("(max-width: 720px)").matches) return;
+  if (topbar && topbar.contains(e.target)) return;
+  (navLinks()[0] || burger).focus();
+});
+window.addEventListener("resize", () => { if (!window.matchMedia("(max-width: 720px)").matches) closeNav(false); });
+const spyIds = ["catalogo", "agenti", "skills", "start"];
+const spySections = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
+function setActiveNav(id) { navLinks().forEach((a) => { const on = !!id && a.getAttribute("href") === "#" + id; if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
+if ("IntersectionObserver" in window && spySections.length) {
+  const visible = new Set();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) visible.add(entry.target.id); else visible.delete(entry.target.id); });
+    setActiveNav(spyIds.find((id) => visible.has(id)) || "");
+  }, { rootMargin: "-64px 0px -70% 0px", threshold: 0 });
+  spySections.forEach((sec) => io.observe(sec));
+}
+function onScroll() { if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 8); }
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
 applyLang(detectLang());
 </script>
 </body>

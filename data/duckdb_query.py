@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Esegue query SQL DuckDB su file CSV, JSON/NDJSON o Parquet da riga di comando.
+
+La query puo' leggere i file direttamente (es. `SELECT * FROM 'dati.csv'`, `read_csv_auto(...)`,
+`read_json_auto(...)`, `read_parquet(...)`) oppure usare le viste registrate con `--input`:
+
+  - `--input FILE` registra una vista chiamata `input` (ripetibile: anche `input1`, `input2`, ...);
+  - `--input NOME=FILE` registra una vista con il nome indicato.
+
+Il database e' in memoria: nessun file viene modificato. Percorsi e query arrivano solo dalla CLI.
+
+Dipendenza: pacchetto Python `duckdb` (`python3 -m pip install duckdb`).
+
+Exit code: 0 ok; 1 errore SQL/lettura file; 2 argomenti non validi o duckdb non installato.
+
+Esempi:
+  python3 data/duckdb_query.py --input stats.csv --query "SELECT * FROM input ORDER BY views DESC LIMIT 10"
+  python3 data/duckdb_query.py --input post=posts.csv --input stats=stats.parquet \
+      --query "SELECT p.id, s.views FROM post p JOIN stats s USING (id)" --format json
+  python3 data/duckdb_query.py --sql-file report.sql --format csv --output report.csv
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cli_wrap import EXIT_TOOL_ERROR, EXIT_USAGE, WrapperError, configure_stdio, emit, fail, require_file
+
+PROG = "duckdb_query.py"
+IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+READERS = {
+    ".csv": "read_csv_auto",
+    ".tsv": "read_csv_auto",
+    ".txt": "read_csv_auto",
+    ".json": "read_json_auto",
+    ".ndjson": "read_json_auto",
+    ".jsonl": "read_json_auto",
+    ".parquet": "read_parquet",
+}
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog=PROG,
+        description="Esegue una query SQL DuckDB su file CSV, JSON/NDJSON o Parquet (database in memoria).",
+        epilog="Exit code: 0 ok, 1 errore SQL/lettura, 2 argomenti non validi o duckdb mancante.",
+    )
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument("--query", "-q", help="query SQL da eseguire")
+    src.add_argument("--sql-file", help="file UTF-8 con la query SQL; '-' legge da stdin")
+    p.add_argument(
+        "--input",
+        "-i",
+        action="append",
+        default=[],
+        metavar="[NOME=]FILE",
+        help="registra FILE (CSV/JSON/Parquet) come vista; senza NOME usa 'input' (poi input1, input2...)",
+    )
+    p.add_argument(
+        "--format", "-f", choices=["table", "json", "csv"], default="table", help="formato output (default table)"
+    )
+    p.add_argument("--output", "-o", help="file di output (default stdout)")
+    p.add_argument("--dry-run", action="store_true", help="mostra query e viste che verrebbero create senza eseguirle")
+    return p
+
+
+def read_query(args: argparse.Namespace) -> str:
+    if args.query is not None:
+        query = args.query
+    elif args.sql_file == "-":
+        query = sys.stdin.read()
+    else:
+        query = require_file(args.sql_file, "file SQL").read_text(encoding="utf-8")
+    if not query.strip():
+        raise WrapperError("la query e' vuota")
+    return query
+
+
+def parse_inputs(items: list[str]) -> list[tuple[str, Path, str]]:
+    """Restituisce [(nome_vista, percorso, funzione_lettura)]."""
+    views: list[tuple[str, Path, str]] = []
+    used: set[str] = set()
+    auto = 0
+    for item in items:
+        name: str | None = None
+        path_text = item
+        if "=" in item and not Path(item).exists():
+            name, path_text = item.split("=", 1)
+        if name is None:
+            name = "input" if auto == 0 else f"input{auto}"
+            auto += 1
+        if not IDENT.match(name):
+            raise WrapperError(f"nome vista non valido: {name!r} (usa lettere, cifre e _)")
+        if name.lower() in used:
+            raise WrapperError(f"nome vista duplicato: {name}")
+        used.add(name.lower())
+        path = require_file(path_text).resolve()
+        reader = READERS.get(path.suffix.lower())
+        if reader is None:
+            raise WrapperError(f"formato non supportato per {path.name} (usa .csv, .tsv, .json, .ndjson, .parquet)")
+        views.append((name, path, reader))
+    return views
+
+
+def view_sql(name: str, path: Path, reader: str) -> str:
+    literal = "'" + str(path).replace("'", "''") + "'"
+    return f'CREATE OR REPLACE VIEW "{name}" AS SELECT * FROM {reader}({literal})'
+
+
+def to_jsonable(value: Any) -> Any:
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, (list, tuple)):
+        return [to_jsonable(v) for v in value]
+    if isinstance(value, dict):
+        return {str(k): to_jsonable(v) for k, v in value.items()}
+    return str(value)
+
+
+def format_table(columns: list[str], rows: list[tuple[Any, ...]]) -> str:
+    def cell(v: Any) -> str:
+        return "NULL" if v is None else str(v)
+
+    widths = [len(c) for c in columns]
+    text_rows = [[cell(v) for v in row] for row in rows]
+    for row in text_rows:
+        widths = [max(w, len(v)) for w, v in zip(widths, row)]
+    sep = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
+    lines = [sep, "| " + " | ".join(c.ljust(w) for c, w in zip(columns, widths)) + " |", sep]
+    lines += ["| " + " | ".join(v.ljust(w) for v, w in zip(row, widths)) + " |" for row in text_rows]
+    lines += [sep, f"{len(rows)} righe"]
+    return "\n".join(lines) + "\n"
+
+
+def format_result(columns: list[str], rows: list[tuple[Any, ...]], fmt: str) -> str:
+    if fmt == "json":
+        return json.dumps(
+            [dict(zip(columns, (to_jsonable(v) for v in row))) for row in rows], ensure_ascii=False, indent=2
+        )
+    if fmt == "csv":
+        buf = io.StringIO()
+        writer = csv.writer(buf, lineterminator="\n")
+        writer.writerow(columns)
+        for row in rows:
+            writer.writerow(["" if v is None else v for v in row])
+        return buf.getvalue()
+    return format_table(columns, rows)
+
+
+def main(argv: list[str] | None = None) -> int:
+    configure_stdio()
+    args = build_parser().parse_args(argv)
+    try:
+        query = read_query(args)
+        views = parse_inputs(args.input)
+        statements = [view_sql(n, p, r) for n, p, r in views]
+        if args.dry_run:
+            preview = {
+                "views": statements,
+                "query": query,
+                "format": args.format,
+                "output": args.output,
+            }
+            sys.stdout.write(json.dumps(preview, ensure_ascii=False, indent=2) + "\n")
+            return 0
+        try:
+            import duckdb
+        except ImportError:
+            raise WrapperError("pacchetto 'duckdb' non installato: python3 -m pip install duckdb")
+        con = duckdb.connect(database=":memory:")
+        try:
+            for stmt in statements:
+                con.execute(stmt)
+            cur = con.execute(query)
+            columns = [d[0] for d in (cur.description or [])]
+            rows = cur.fetchall() if cur.description else []
+        except duckdb.Error as exc:
+            return fail(PROG, str(exc).strip(), EXIT_TOOL_ERROR)
+        finally:
+            con.close()
+        emit(format_result(columns, rows, args.format), args.output)
+        return 0
+    except WrapperError as exc:
+        return fail(PROG, str(exc), exc.code if exc.code else EXIT_USAGE)
+    except OSError as exc:
+        return fail(PROG, f"errore di I/O: {exc.strerror or exc}", EXIT_TOOL_ERROR)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

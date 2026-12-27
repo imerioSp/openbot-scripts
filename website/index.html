@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openbot-scripts — script CLI e skill per agenti AI</title>
+<meta name="description" content="Raccolta open-source di script Python CLI e skill riutilizzabili nati dai progetti OpenBot e Grok Bot.">
+<style>
+  :root {
+    --bg: #0B0D10;
+    --bg-elev: #111418;
+    --surface: #151A20;
+    --surface-2: #1B2129;
+    --code-bg: #0E1115;
+    --border: #262D36;
+    --border-strong: #6B7684;
+    --text: #F2F5F8;
+    --text-2: #B4BDC8;
+    --text-3: #8E99A6;
+    --accent: #5EEAD4;
+    --accent-ink: #042F2E;
+    --accent-soft: rgba(94, 234, 212, 0.10);
+    --kofi: #FF5E5B;
+    --kofi-ink: #140404;
+    --focus: #FBBF24;
+    --sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Geist Mono", "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius: 14px;
+    --wrap: 1120px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 8px; z-index: 20; }
+  .skip:focus { top: 12px; }
+  .wrap { width: min(var(--wrap), calc(100% - 48px)); margin: 0 auto; }
+  code, pre, .mono { font-family: var(--mono); }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 13, 16, 0.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: 16px; min-height: 44px; }
+  .brand:hover { text-decoration: none; }
+  .logo {
+    width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+    background: var(--accent-soft); border: 1px solid rgba(94, 234, 212, 0.35);
+    color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 600;
+  }
+  .brand .mono { letter-spacing: -0.01em; }
+  nav.nav { display: flex; align-items: center; gap: 4px; }
+  nav.nav a.lnk { color: var(--text-2); font-size: 14px; padding: 0 12px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 8px; }
+  nav.nav a.lnk:hover { color: var(--text); background: var(--surface); text-decoration: none; }
+  .lang { display: inline-flex; margin-left: 8px; padding: 3px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); }
+  .lang button {
+    min-width: 44px; min-height: 44px; border: 0; border-radius: 7px; background: transparent;
+    color: var(--text-2); font: 600 13px/1 var(--mono); cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { background: #7FF0DE; }
+  .btn.kofi { background: var(--kofi); color: var(--kofi-ink); }
+  .btn.kofi:hover { background: #FF7673; }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--border-strong); }
+  .btn.ghost:hover { background: var(--surface); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn.sm { min-height: 44px; padding: 0 16px; font-size: 14px; }
+
+  /* Hero */
+  .hero { position: relative; padding: 72px 0 64px; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px; opacity: 0.35;
+    mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, #000 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 30% 20%, #000 20%, transparent 75%);
+  }
+  .hero::after {
+    content: ""; position: absolute; width: 620px; height: 420px; left: -160px; top: -200px; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(94, 234, 212, 0.16), transparent);
+  }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+  .badge { font-family: var(--mono); font-size: 12px; color: var(--text-2); border: 1px solid var(--border-strong); border-radius: 999px; padding: 4px 10px; background: var(--surface); }
+  .badge.accent { color: var(--accent); border-color: rgba(94, 234, 212, 0.4); background: var(--accent-soft); }
+  h1 { margin: 0 0 18px; font-family: var(--mono); font-size: 60px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; }
+  h1 .dot { color: var(--accent); }
+  .lead { margin: 0 0 28px; font-size: 19px; line-height: 1.55; color: var(--text-2); max-width: 36em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-meta { margin: 22px 0 0; font-size: 14px; color: var(--text-3); }
+  .hero-meta span + span::before { content: "·"; margin: 0 8px; }
+
+  .terminal { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--code-bg); box-shadow: 0 30px 80px rgba(0,0,0,0.45); overflow: hidden; }
+  .terminal .tbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+  .terminal .tbar i { width: 10px; height: 10px; border-radius: 50%; background: #3A4350; display: block; }
+  .terminal .tbar span { margin-left: 6px; font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+  .terminal pre { margin: 0; padding: 18px 18px 20px; font-size: 13.5px; line-height: 1.7; overflow-x: auto; color: var(--text); }
+  .terminal .p { color: var(--accent); user-select: none; }
+  .terminal .c { color: var(--text-3); }
+  .terminal .o { color: var(--text-2); }
+  .terminal .k { color: #FBBF24; }
+
+  /* Sections */
+  section.block { padding: 80px 0; border-bottom: 1px solid var(--border); }
+  .eyebrow { margin: 0 0 10px; font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.02em; }
+  h2 { margin: 0 0 12px; font-size: 36px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 600; }
+  .section-lead { margin: 0 0 28px; color: var(--text-2); font-size: 17px; max-width: 46em; }
+  h3 { margin: 0; font-size: 17px; font-weight: 600; }
+
+  /* Catalog */
+  .toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+  .search {
+    width: min(100%, 380px); min-height: 48px; padding: 0 14px 0 42px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238E99A6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px center no-repeat;
+    color: var(--text); font: 15px var(--sans);
+  }
+  .search::placeholder { color: var(--text-3); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+    border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface);
+    color: var(--text-2); font: 500 14px var(--sans); cursor: pointer;
+  }
+  .chip:hover { color: var(--text); background: var(--surface-2); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .chip .n { font-family: var(--mono); font-size: 12px; opacity: 0.85; }
+  .count { margin: 0 0 18px; font-size: 14px; color: var(--text-3); font-family: var(--mono); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+  .card:hover { border-color: var(--border-strong); }
+  .card .tag { align-self: flex-start; font-family: var(--mono); font-size: 11.5px; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(94, 234, 212, 0.25); border-radius: 6px; padding: 2px 8px; }
+  .card h3 { font-family: var(--mono); font-size: 14.5px; letter-spacing: -0.01em; overflow-wrap: anywhere; color: var(--text); }
+  .card p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 1.5; }
+  .card pre { margin: auto 0 0; padding: 10px 12px; min-height: 44px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border); font-size: 12.5px; line-height: 1.5; color: var(--text-2); overflow-x: auto; white-space: pre-wrap; overflow-wrap: break-word; }
+  .card .doc { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; align-self: flex-start; }
+  .empty { padding: 24px; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--text-2); }
+
+  /* Agents */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+  .step { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .step .num { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(94, 234, 212, 0.3); }
+  .step p { margin: 0; color: var(--text-2); font-size: 15px; }
+  .step pre { margin: auto 0 0; padding: 10px 12px; min-height: 44px; border-radius: 8px; background: var(--code-bg); border: 1px solid var(--border); font-size: 12.5px; overflow-x: auto; color: var(--text-2); }
+  .pattern { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; font-family: var(--mono); font-size: 13px; }
+  .pattern li { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2); }
+  .pattern li.arrow { border: 0; background: none; padding: 0 2px; color: var(--accent); }
+
+  .codeblock { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--code-bg); overflow: hidden; }
+  .codeblock .chead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+  .codeblock .chead span { font-family: var(--mono); font-size: 13px; color: var(--text-3); }
+  .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font: 500 14px var(--sans); cursor: pointer; }
+  .copy:hover { background: var(--surface-2); }
+  .copy[data-done="true"] { color: var(--accent); border-color: rgba(94, 234, 212, 0.5); }
+  .codeblock pre { margin: 0; padding: 18px 16px; font-size: 13.5px; line-height: 1.7; overflow-x: auto; white-space: pre-wrap; overflow-wrap: break-word; color: var(--text); }
+  .snippet-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 14px; }
+  .snippet-head h3 { font-size: 20px; }
+  .snippet-head p { margin: 4px 0 0; color: var(--text-2); font-size: 15px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+  .skill { padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+  .skill .kind { display: inline-block; font-family: var(--mono); font-size: 11.5px; color: var(--text-3); margin-bottom: 8px; }
+  .skill h3 { font-family: var(--mono); font-size: 14.5px; overflow-wrap: anywhere; margin-bottom: 8px; }
+  .skill p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+  .table-wrap { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  caption { text-align: left; padding: 16px 18px; font-weight: 600; font-size: 16px; border-bottom: 1px solid var(--border); background: var(--bg-elev); }
+  caption small { display: block; font-weight: 400; color: var(--text-3); font-size: 13px; margin-top: 2px; }
+  th, td { text-align: left; vertical-align: top; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); font-weight: 600; background: var(--bg-elev); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.el, th.el { font-family: var(--mono); font-size: 13px; color: var(--text); white-space: nowrap; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  td { color: var(--text-2); }
+  td.gain { color: var(--text); }
+  .note a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot .small a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .note { margin: 16px 0 0; color: var(--text-3); font-size: 14px; }
+
+  /* Quick start */
+  .start-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; align-items: start; }
+  .reqs { padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .reqs h3 { margin-bottom: 10px; }
+  .reqs ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 15px; }
+  .reqs li + li { margin-top: 6px; }
+  .reqs code { font-size: 13px; color: var(--text); }
+
+  /* Footer */
+  footer { padding: 48px 0 40px; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; }
+  .foot p { margin: 0 0 8px; color: var(--text-2); font-size: 14.5px; max-width: 60em; }
+  .foot .small { color: var(--text-3); font-size: 13px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+
+  /* Mobile */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .grid, .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps, .start-grid { grid-template-columns: minmax(0, 1fr); }
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    .foot-links { justify-content: flex-start; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: calc(100% - 32px); }
+    nav.nav a.lnk { display: none; }
+    .bar { min-height: 60px; }
+    .hero { padding: 36px 0 40px; }
+    h1 { font-size: 38px; }
+    .lead { font-size: 16.5px; margin-bottom: 22px; }
+    .actions .btn { flex: 1 1 100%; }
+    .hero-meta { font-size: 13px; }
+    .terminal pre { font-size: 12px; padding: 14px; }
+    section.block { padding: 52px 0; }
+    h2 { font-size: 27px; }
+    .section-lead { font-size: 16px; margin-bottom: 22px; }
+    .grid, .skills { grid-template-columns: minmax(0, 1fr); }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .search { width: 100%; }
+    .filters {
+      flex-wrap: nowrap; overflow-x: auto; margin-left: -16px; margin-right: -16px; padding: 2px 16px 8px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .chip { flex: none; }
+    .snippet-head { flex-direction: column; align-items: stretch; }
+    .codeblock pre { font-size: 12.5px; }
+    /* table -> cards */
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody tr { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: 0; }
+    td { padding: 0; border: 0; }
+    td.el { white-space: normal; overflow-wrap: anywhere; margin-bottom: 6px; }
+    td[data-label]::before { content: attr(data-label); display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">&gt;_</span><span class="mono">openbot-scripts</span></a>
+    <nav class="nav" aria-label="Sezioni" data-i18n-aria="navLabel">
+      <a class="lnk" href="#catalogo" data-i18n="navCatalog">Catalogo</a>
+      <a class="lnk" href="#agenti" data-i18n="navAgents">Agenti</a>
+      <a class="lnk" href="#skills" data-i18n="navSkills">Skill</a>
+      <a class="lnk" href="#start" data-i18n="navStart">Quick start</a>
+      <div class="lang" role="group" aria-label="Lingua / Language">
+        <button type="button" data-lang="it" aria-pressed="true" lang="it">IT</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <ul class="badges">
+          <li class="badge accent">Open source</li>
+          <li class="badge">Apache 2.0</li>
+          <li class="badge">Python 3.10+</li>
+        </ul>
+        <h1 id="heroTitle">openbot<span class="dot">-</span>scripts</h1>
+        <p class="lead" data-i18n="heroLead">Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/imerioSp/openbot-scripts">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.28 5.69.42.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span data-i18n="repoBtn">Vedi su GitHub</span>
+          </a>
+          <a class="btn kofi" href="https://ko-fi.com/imeriosp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2v2M12 2v2"/></svg>
+            Support on Ko-fi
+          </a>
+        </div>
+        <p class="hero-meta"><span data-i18n="meta1">Zero pubblicità</span><span data-i18n="meta2">Solo API ufficiali</span><span data-i18n="meta3">Output JSON compatto</span></p>
+      </div>
+      <div class="terminal" aria-hidden="true">
+        <div class="tbar"><i></i><i></i><i></i><span>agente → cli</span></div>
+        <pre><span class="c"># 1. l'agente chiede le opzioni</span>
+<span class="p">$</span> python3 data/duckdb_query.py <span class="k">--help</span>
+
+<span class="c"># 2. esegue e legge JSON breve</span>
+<span class="p">$</span> python3 data/duckdb_query.py \
+    --input dati.csv \
+    --query "SELECT * FROM input LIMIT 5" \
+    <span class="k">--format json</span>
+<span class="o">[{"…": "…"}]</span>
+
+<span class="c"># 3. chiavi solo dall'ambiente</span>
+<span class="p">$</span> python3 llm/free_llm.py --provider openrouter \
+    --prompt "Rispondi solo OK" <span class="k">--json</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="catalogo" aria-labelledby="catalogTitle">
+    <div class="wrap">
+      <p class="eyebrow">01 / catalog</p>
+      <h2 id="catalogTitle" data-i18n="catalogTitle">Catalogo degli script</h2>
+      <p class="section-lead" data-i18n="catalogLead">Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.</p>
+      <div class="toolbar">
+        <label class="sr" for="q" data-i18n="searchLabel">Cerca uno script</label>
+        <input class="search" id="q" type="search" autocomplete="off" placeholder="Cerca uno script…" data-i18n-ph="searchPh">
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Categorie" data-i18n-aria="filtersLabel"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="empty">Nessuno script corrisponde al filtro.</p>
+    </div>
+  </section>
+
+  <section class="block" id="agenti" aria-labelledby="agentsTitle">
+    <div class="wrap">
+      <p class="eyebrow">02 / agents</p>
+      <h2 id="agentsTitle" data-i18n="agentsTitle">Come usarli negli agenti AI</h2>
+      <p class="section-lead" data-i18n="agentsLead">Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.</p>
+      <ol class="pattern" aria-label="Pattern">
+        <li>CLI</li><li class="arrow" aria-hidden="true">→</li>
+        <li>stdout JSON</li><li class="arrow" aria-hidden="true">→</li>
+        <li data-i18n="patShort">output breve per l'agente</li>
+      </ol>
+      <div class="steps">
+        <article class="step">
+          <span class="num" aria-hidden="true">1</span>
+          <h3 data-i18n="step1t">Chiedi --help</h3>
+          <p data-i18n="step1">Ogni CLI espone i parametri con --help. L'agente può leggerli una volta e poi chiamare solo le opzioni necessarie.</p>
+          <pre tabindex="0" aria-label="help"><code>python3 llm/free_llm.py --help</code></pre>
+        </article>
+        <article class="step">
+          <span class="num" aria-hidden="true">2</span>
+          <h3 data-i18n="step2t">Preferisci JSON su stdout</h3>
+          <p data-i18n="step2">Molti script hanno --json o --format json. L'output è breve e strutturato, quindi costa meno token di una pagina o di un log intero.</p>
+          <pre tabindex="0" aria-label="duckdb"><code>python3 data/duckdb_query.py --input dati.csv \
+  --query "SELECT * FROM input LIMIT 5" \
+  --format json</code></pre>
+        </article>
+        <article class="step">
+          <span class="num" aria-hidden="true">3</span>
+          <h3 data-i18n="step3t">Chiavi solo da variabili d'ambiente</h3>
+          <p data-i18n="step3">Le API key si leggono dall'ambiente o da un file .env locale escluso da git. Non vanno scritte nel repository, nella chat o nel prompt.</p>
+          <pre><code>export OPENROUTER_API_KEY=...
+export GEMINI_API_KEY=...
+export GROQ_API_KEY=...</code></pre>
+        </article>
+      </div>
+      <div class="snippet-head">
+        <div>
+          <h3 data-i18n="skillTitle">Istruzione copiabile per l'agente</h3>
+          <p data-i18n="skillLead">Da incollare nelle istruzioni o in una skill di Cursor, Claude Code, Codex, Grok Bot o di un agente custom.</p>
+        </div>
+      </div>
+      <div class="codeblock">
+        <div class="chead">
+          <span>skill · riuso-script-cli</span>
+          <button type="button" class="copy" data-copy="skill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span data-i18n="copy">Copia</span>
+          </button>
+        </div>
+        <pre id="skill" tabindex="0" aria-label="skill"><code></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skillsTitle">
+    <div class="wrap">
+      <p class="eyebrow">03 / optimization/grok/skills/</p>
+      <h2 id="skillsTitle" data-i18n="skillsTitle">Skill e istruzioni per agenti</h2>
+      <p class="section-lead" data-i18n="skillsLead">La cartella optimization/grok/skills/ contiene skill e template di istruzioni generici, pensati per risparmiare token garantendo comunque un'alta qualità dell'output. Si possono importare in Grok Bot e adattare a Cursor, Claude Code o OpenBot.</p>
+      <div class="skills" id="skillCards"></div>
+
+      <div class="table-wrap">
+        <table>
+          <caption><span data-i18n="tableTitle">Guadagno atteso per skill e template</span><small data-i18n="tableNote">Fonte: optimization/grok/skills/README.md. Il repository descrive il guadagno in modo qualitativo, senza percentuali.</small></caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="thEl">Elemento</th>
+              <th scope="col" data-i18n="thWhen">Quando usarla</th>
+              <th scope="col" data-i18n="thGain">Guadagno atteso</th>
+            </tr>
+          </thead>
+          <tbody id="gainRows"></tbody>
+        </table>
+      </div>
+      <p class="note"><a href="https://github.com/imerioSp/openbot-scripts/tree/main/optimization/grok/skills" data-i18n="skillsLink">Guida alle skill su GitHub →</a></p>
+    </div>
+  </section>
+
+  <section class="block" id="start" aria-labelledby="startTitle">
+    <div class="wrap">
+      <p class="eyebrow">04 / quick start</p>
+      <h2 id="startTitle">Quick start</h2>
+      <p class="section-lead" data-i18n="startLead">Python 3.10 o successivo. Il pacchetto base installa requests. Gli extra sono facoltativi.</p>
+      <div class="start-grid">
+        <div class="codeblock">
+          <div class="chead">
+            <span>bash</span>
+            <button type="button" class="copy" data-copy="install">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="copy">Copia</span>
+            </button>
+          </div>
+          <pre id="install" tabindex="0" aria-label="bash"><code>git clone https://github.com/imerioSp/openbot-scripts.git
+cd openbot-scripts
+python3 -m pip install -e .
+python3 -m pip install -e ".[all]"   # extra: google, musica, transcribe, trends, dev</code></pre>
+        </div>
+        <div class="reqs">
+          <h3 data-i18n="reqTitle">Requisiti</h3>
+          <ul>
+            <li data-i18n="req1">Python 3.10 o successivo.</li>
+            <li><span data-i18n="req2">ffmpeg/ffprobe (con libass) per</span> <code>musica/render_lyric_video.py</code> <span data-i18n="req3">e per i formati audio compressi.</span></li>
+            <li><span data-i18n="req4">Senza installazione:</span> <code>python3 social_api.py --help</code> <span data-i18n="req5">(basta pip install requests).</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" data-i18n="envNote">Variabili opzionali per i provider gratuiti di llm/free_llm.py: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, AI_GATEWAY_API_KEY. OVHcloud può funzionare anche senza chiave, con limiti di frequenza.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p data-i18n="footerLicense">Licenza Apache License 2.0. Attribuzione: openbot-scripts di imerioSp. Chi ridistribuisce il codice o opere derivate deve conservare il file NOTICE, con i link al repository e a questa guida.</p>
+      <p class="small mono">NOTICE · openbot-scripts · Copyright 2026 imerioSp · <a href="https://github.com/imerioSp/openbot-scripts">github.com/imerioSp/openbot-scripts</a> · <a href="https://imeriosp.github.io/openbot-scripts/">imeriosp.github.io/openbot-scripts</a></p>
+    </div>
+    <div class="foot-links">
+      <a class="btn ghost sm" href="https://github.com/imerioSp/openbot-scripts">GitHub</a>
+      <a class="btn ghost sm" href="https://github.com/imerioSp/openbot-scripts/blob/main/LICENSE" data-i18n="licenseLink">Licenza</a>
+      <a class="btn ghost sm" href="https://github.com/imerioSp/openbot-scripts/blob/main/NOTICE">NOTICE</a>
+      <a class="btn kofi sm" href="https://ko-fi.com/imeriosp">Support on Ko-fi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const GH = "https://github.com/imerioSp/openbot-scripts/blob/main/";
+const CATS = {
+  llm:    { it: "LLM free", en: "LLM free" },
+  docs:   { it: "Docs/PDF/DuckDB", en: "Docs/PDF/DuckDB" },
+  seo:    { it: "SEO", en: "SEO" },
+  musica: { it: "Audio/Musica", en: "Audio/Music" },
+  trend:  { it: "Trend", en: "Trends" },
+  qa:     { it: "QA", en: "QA" },
+  social: { it: "Social", en: "Social" },
+  altri:  { it: "Altri", en: "Other" }
+};
+const S = (id, cat, it, en, cmd, doc) => ({ id, cat, it, en, cmd, doc });
+const SCRIPTS = [
+  S("llm/free_llm.py", "llm", "Chiama un modello LLM gratuito da riga di comando: OpenRouter, Gemini, OVHcloud, Groq, Cloudflare Workers AI, Vercel AI Gateway.", "Calls a free LLM from the command line: OpenRouter, Gemini, OVHcloud, Groq, Cloudflare Workers AI, Vercel AI Gateway.", "python3 llm/free_llm.py --provider openrouter --prompt \"Rispondi solo OK\" --json", "README.md"),
+  S("llm/headroom_compress.py", "llm", "Comprime log, JSON o testo per ridurre i token.", "Compresses logs, JSON or text to reduce tokens.", "python3 llm/headroom_compress.py --help", "README.md"),
+  S("docs/trafilatura_extract.py", "docs", "Estrae il testo principale di una pagina da URL, file HTML o stdin.", "Extracts the main text of a page from a URL, an HTML file or stdin.", "python3 docs/trafilatura_extract.py --help", "README.md"),
+  S("docs/normattiva_md.py", "docs", "Converte norme italiane (XML Akoma Ntoso o URL normattiva.it) in Markdown.", "Converts Italian laws (Akoma Ntoso XML or normattiva.it URLs) to Markdown.", "python3 docs/normattiva_md.py --help", "README.md"),
+  S("docs/markitdown_convert.py", "docs", "Converte documenti (PDF, DOCX, XLSX, HTML, CSV e altri) in Markdown.", "Converts documents (PDF, DOCX, XLSX, HTML, CSV and others) to Markdown.", "python3 docs/markitdown_convert.py --help", "README.md"),
+  S("docs/docling_convert.py", "docs", "Converte PDF con tabelle complesse, e altri documenti, in Markdown o JSON.", "Converts PDFs with complex tables, and other documents, to Markdown or JSON.", "python3 docs/docling_convert.py regolamento.pdf --output regolamento.md", "README.md"),
+  S("docs/context7_docs.py", "docs", "Cerca una libreria pubblica su Context7 e ne scarica la documentazione aggiornata.", "Finds a public library on Context7 and downloads its current documentation.", "python3 docs/context7_docs.py --library zod --topic schema", "README.md"),
+  S("data/duckdb_query.py", "docs", "Esegue query SQL DuckDB su file CSV, JSON/NDJSON o Parquet.", "Runs DuckDB SQL queries on CSV, JSON/NDJSON or Parquet files.", "python3 data/duckdb_query.py --input dati.csv --query \"SELECT * FROM input LIMIT 5\" --format json", "README.md"),
+  S("seo/seo_audit.py", "seo", "Audit SEO tecnico e GEO di un sito con seo-audit, riepilogo compatto.", "Technical SEO and GEO audit of a site with seo-audit, compact summary.", "python3 seo/seo_audit.py --help", "README.md"),
+  S("seo/siteone_crawler.py", "seo", "Crawl e analisi di un sito con siteone-crawler, riepilogo compatto.", "Crawls and analyses a site with siteone-crawler, compact summary.", "python3 seo/siteone_crawler.py --help", "README.md"),
+  S("seo/lighthouse_audit.py", "seo", "Audit Lighthouse di una pagina: punteggi, metriche e audit non superati.", "Lighthouse audit of a page: scores, metrics and failed audits.", "python3 seo/lighthouse_audit.py --help", "README.md"),
+  S("musica/master_audio.py", "musica", "Masterizza un brano a -12 LUFS / -1 dBTP in WAV PCM 24 bit.", "Masters a track to -12 LUFS / -1 dBTP as 24-bit PCM WAV.", "python3 musica/master_audio.py -i brano.wav -o master.wav", "docs/musica.md"),
+  S("musica/transcribe_audio.py", "musica", "Trascrive un brano con timestamp per parola (JSON, SRT, TXT). Backend locale faster-whisper o Groq.", "Transcribes a track with word timestamps (JSON, SRT, TXT). Local faster-whisper or Groq backend.", "python3 musica/transcribe_audio.py -i brano.wav -o trascrizione.json --srt brano.srt", "docs/musica.md"),
+  S("musica/render_lyric_video.py", "musica", "Crea un lyric video 16:9, 9:16 o 1:1 da audio, testo e immagine.", "Builds a 16:9, 9:16 or 1:1 lyric video from audio, lyrics and an image.", "python3 musica/render_lyric_video.py --audio master.wav --lyrics brano.srt --output video.mp4 --dry-run", "docs/musica.md"),
+  S("trend/youtube_trends.py", "trend", "Cerca video e suggerimenti di ricerca YouTube.", "Searches YouTube videos and search suggestions.", "python3 trend/youtube_trends.py suggest \"traduzione\" --language it", "docs/trend.md"),
+  S("trend/google_trends.py", "trend", "Confronta l'interesse di ricerca di più keyword.", "Compares search interest across keywords.", "python3 trend/google_trends.py --help", "docs/trend.md"),
+  S("trend/collect_public_feeds.py", "trend", "Raccoglie novità da Hacker News, GitHub, Reddit e feed RSS/Atom, con anti-duplicati.", "Collects updates from Hacker News, GitHub, Reddit and RSS/Atom feeds, with deduplication.", "python3 trend/collect_public_feeds.py --days 1 --query \"MCP server\" --format md", "docs/trend.md"),
+  S("trend/tavily_search.py", "trend", "Ricerca web con Tavily Search ed estrazione di testo da URL con Tavily Extract.", "Web search with Tavily Search and text extraction from URLs with Tavily Extract.", "python3 trend/tavily_search.py --mode search --query \"free tier LLM\" --max-results 5", "docs/trend.md"),
+  S("qa/axe_audit.py", "qa", "Audit di accessibilità WCAG con axe-core.", "WCAG accessibility audit with axe-core.", "python3 qa/axe_audit.py --help", "README.md"),
+  S("social_api.py", "social", "Consulta e gestisce post e video su YouTube, Instagram e TikTok tramite API ufficiali.", "Reads and manages posts and videos on YouTube, Instagram and TikTok through official APIs.", "python3 social_api.py youtube status VIDEO_ID", "docs/social_api.md"),
+  S("fisco/simulazione_royalty_2026.py", "altri", "Simula IRPEF e addizionali su redditi extra senza P.IVA (Italia, 2026).", "Estimates Italian IRPEF and surtaxes on extra income without a VAT number (2026).", "python3 fisco/simulazione_royalty_2026.py --help", "docs/fisco.md"),
+  S("fisco/simulazione_piva_ordinaria_2026.py", "altri", "Confronta il netto con e senza P.IVA ordinaria.", "Compares net income with and without the ordinary Italian VAT regime.", "python3 fisco/simulazione_piva_ordinaria_2026.py --help", "docs/fisco.md"),
+  S("config/audit_grokbot.py", "altri", "Audit in sola lettura di bot, skill, ambiente e repository git.", "Read-only audit of bots, skills, environment and git repositories.", "python3 config/audit_grokbot.py --json", "docs/config.md"),
+  S("prompt_audit_periodic.py", "altri", "Misura la dimensione di prompt e file Markdown e segnala quelli sopra soglia. Non modifica i file.", "Measures prompt and Markdown file size and flags files over a threshold. Does not modify files.", "python3 prompt_audit_periodic.py . --format json --output report.json", "docs/prompt_audit_periodic.md"),
+  S("monitoraggio_token/monitoraggio_token.py", "altri", "Riepiloga i consumi token del giorno precedente.", "Summarises token usage for the previous day.", "python3 monitoraggio_token/monitoraggio_token.py --help", "docs/monitoraggio_token.md"),
+  S("smolagents/smolagents.py", "altri", "Riduce un prompt togliendo ripetizioni e istruzioni non essenziali.", "Shortens a prompt by removing repetitions and non-essential instructions.", "python3 smolagents/smolagents.py --help", "docs/smolagents.md"),
+  S("agno/agno-memory.py", "altri", "Controlla la memoria persistente tra turni e stima duplicati e token.", "Checks persistent memory across turns and estimates duplicates and tokens.", "python3 agno/agno-memory.py --help", "docs/agno.md"),
+  S("activepieces/activepieces.py", "altri", "Elenca automazioni e sovrapposizioni tra servizi, come alternativa leggera a integrazioni più ampie.", "Lists automations and overlapping services, as a lighter alternative to broader integrations.", "python3 activepieces/activepieces.py --help", "docs/activepieces.md"),
+  S("hermes/skills-patterns.py", "altri", "Estrae pattern skills/trigger/output da skill e script esistenti.", "Extracts skills/trigger/output patterns from existing skills and scripts.", "python3 hermes/skills-patterns.py --help", "docs/hermes.md"),
+  S("langgraph/chain-redesign.py", "altri", "Ridisegna catene di agenti come grafi direzionali aciclici con retry limitati.", "Redesigns agent chains as directed acyclic graphs with limited retries.", "python3 langgraph/chain-redesign.py --help", "docs/langgraph.md"),
+  S("openclaw/openclaw.py", "altri", "Instrada messaggi chat verso un handler in base all'intento rilevato da parole chiave.", "Routes chat messages to a handler based on keyword intent.", "python3 openclaw/openclaw.py --help", "docs/openclaw.md"),
+  S("pydantic-ai/schemas.py", "altri", "Definisce schemi tipizzati per prompt e record di consumo token.", "Defines typed schemas for prompts and token-usage records.", "python3 pydantic-ai/schemas.py --help", "docs/pydantic-ai.md"),
+  S("triage_jira/triage_jira.py", "altri", "Triage rapido di issue Jira, con marcatore per non ripetere il run nello stesso giorno.", "Quick Jira issue triage, with a marker so the same day is not repeated.", "python3 triage_jira/triage_jira.py --help", "README.md"),
+  S("modal-embed-memories.py", "altri", "Calcola embedding delle memorie tramite MODAL_EMBEDDING_URL e li salva in un sidecar JSON.", "Computes memory embeddings through MODAL_EMBEDDING_URL and stores them in a JSON sidecar.", "python3 modal-embed-memories.py --help", "docs/modal-embed-memories.md"),
+  S("modal_embedding_integration.py", "altri", "Modulo per salvare embedding e cercare memorie per similarità coseno.", "Module to store embeddings and search memories by cosine similarity.", "python3 modal_embedding_integration.py --help", "docs/modal_embedding_integration.md"),
+  S("move-to-f.ps1", "altri", "Sposta una cartella su F:\\UserData e lascia una junction al posto originale.", "Moves a folder to F:\\UserData and leaves a junction in the original place.", "powershell -File .\\move-to-f.ps1", "docs/move-to-f.md"),
+  S("move-local-to-F.ps1", "altri", "Sposta la cartella .local del profilo utente su F:\\OpenBot\\.local e lascia una junction.", "Moves the user profile .local folder to F:\\OpenBot\\.local and leaves a junction.", "powershell -File .\\move-local-to-F.ps1", "docs/move-local-to-F.md")
+];
+
+const SKILLS = [
+  { id: "governance-autonoma-e-proattiva", kind: "skill", it: "Autonomia, anti-sprawl e gate delle routine verso il coordinatore. Riduce conferme e interruzioni.", en: "Autonomy, anti-sprawl and routine gates toward the coordinator. Fewer confirmations and interruptions." },
+  { id: "script-python-condivisi", kind: "skill", it: "Riusa gli script CLI prima di rifare un lavoro nel prompt.", en: "Reuse the CLI scripts before redoing work inside the prompt." },
+  { id: "produzione-brano-ai", kind: "skill", it: "Porta un brano AI dalla richiesta alla consegna, senza pubblicare.", en: "Takes an AI song from request to delivery, without publishing." },
+  { id: "checklist-uscita-distrokid", kind: "skill", it: "Checklist per preparare un'uscita musicale in una sola sessione.", en: "Checklist to prepare a music release in a single session." },
+  { id: "ultra-human-mode", kind: "skill", it: "Riscrive testi per persone togliendo i segnali artificiali, senza cambiare i fatti.", en: "Rewrites human-facing text removing artificial signals, without changing the facts." },
+  { id: "agent-instructions/", kind: "template", it: "Template per coordinatore, specialisti, modelli gratuiti, soglia di consumo, handoff e riuso degli script.", en: "Templates for coordinator, specialists, free models, usage threshold, handoffs and script reuse." }
+];
+
+const GAINS = [
+  ["governance-autonoma-e-proattiva", "Quando un agente o una routine deve decidere se procedere, chiedere o fermarsi.", "Meno interruzioni e meno turni di conferma; le decisioni reversibili non risalgono al proprietario.", "When an agent or routine must decide whether to proceed, ask or stop.", "Fewer interruptions and confirmation turns; reversible decisions do not go up to the owner."],
+  ["script-python-condivisi", "Prima di un'attività ripetitiva o quando si crea uno script Python.", "Meno token: il lavoro deterministico esce dal prompt e l'agente legge un output breve.", "Before a repetitive task or when creating a Python script.", "Fewer tokens: deterministic work leaves the prompt and the agent reads a short output."],
+  ["produzione-brano-ai", "Per ogni nuova canzone AI, traduzione o strumentale, senza pubblicare.", "Meno ripianificazioni e meno script riscritti; consegna in un solo messaggio.", "For every new AI song, translation or instrumental, without publishing.", "Less replanning and fewer rewritten scripts; delivery in a single message."],
+  ["checklist-uscita-distrokid", "Quando si prepara o si invia un singolo o un album dal browser.", "Una sola sessione browser e meno invii da correggere; nessun extra a pagamento non approvato.", "When preparing or submitting a single or album from the browser.", "A single browser session and fewer submissions to fix; no unapproved paid extras."],
+  ["ultra-human-mode", "Post, email, risposte e bozze multilingue che devono suonare naturali.", "Qualità del testo più alta, senza aggiungere informazioni inventate.", "Posts, emails, replies and multilingual drafts that must sound natural.", "Higher text quality, without adding invented information."],
+  ["agent-instructions/coordinatore.md", "Quando configuri l'agente che coordina gli altri.", "Un solo messaggio per consegna e meno passaggi tra agenti.", "When configuring the agent that coordinates the others.", "One message per delivery and fewer handoffs between agents."],
+  ["agent-instructions/agente-specialistico.md", "Quando configuri un agente di analisi, contenuti, test o sviluppo.", "Meno lavoro fuori perimetro e meno messaggi di sola conferma.", "When configuring an analysis, content, test or development agent.", "Less out-of-scope work and fewer confirmation-only messages."],
+  ["agent-instructions/routing-modelli-free.md", "Quando l'agente deve scegliere come eseguire un compito.", "Risparmio di crediti, con controllo di qualità e attenzione ai dati privati.", "When the agent must choose how to run a task.", "Credit savings, with quality checks and care for private data."],
+  ["agent-instructions/soglia-consumo-settimanale.md", "Prima di avviare lavori lunghi, o quando il limite settimanale è vicino.", "Evita di esaurire la quota prima del reset.", "Before starting long jobs, or when the weekly limit is close.", "Avoids exhausting the quota before the reset."],
+  ["agent-instructions/handoff-e-anti-sprawl.md", "Quando più agenti si passano un lavoro.", "Meno token spesi a rileggere conversazioni e meno agenti duplicati.", "When several agents hand work to each other.", "Fewer tokens spent rereading conversations and fewer duplicate agents."],
+  ["agent-instructions/riuso-script-cli.md", "Come istruzione corta accanto agli script del repository.", "Output più corto e meno errori di esecuzione.", "As a short instruction next to the repository scripts.", "Shorter output and fewer execution errors."]
+];
+
+const SKILL = {
+  it: "Prima di fare a mano un lavoro ripetitivo (conversione, audit, query, trascrizione, ricerca, chiamata a un modello gratuito), usa gli script in openbot-scripts.\n1. Lancia python3 \x3cscript> --help e usa solo le opzioni documentate.\n2. Preferisci output JSON (--json o --format json) e leggi solo stdout/stderr necessari.\n3. Le chiavi API stanno solo in variabili d'ambiente o in un .env locale. Non stamparle e non metterle nel prompt.\n4. Non inventare percorsi o nomi di script: usa quelli del repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nGuida: https://imeriosp.github.io/openbot-scripts/",
+  en: "Before doing repetitive work by hand (conversion, audit, query, transcription, search, a call to a free model), use the scripts in openbot-scripts.\n1. Run python3 \x3cscript> --help and use only documented options.\n2. Prefer JSON output (--json or --format json) and read only the stdout/stderr you need.\n3. API keys live only in environment variables or a local .env file. Do not print them or put them in the prompt.\n4. Do not invent paths or script names: use the ones in the repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nGuide: https://imeriosp.github.io/openbot-scripts/"
+};
+
+const I18N = {
+  it: {
+    skip: "Vai al contenuto", navCatalog: "Catalogo", navAgents: "Agenti", navSkills: "Skill", navStart: "Quick start", navLabel: "Sezioni",
+    heroLead: "Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
+    repoBtn: "Vedi su GitHub", meta1: "Zero pubblicità", meta2: "Solo API ufficiali", meta3: "Output JSON compatto",
+    catalogTitle: "Catalogo degli script", catalogLead: "Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.",
+    searchLabel: "Cerca uno script", searchPh: "Cerca uno script…", filtersLabel: "Categorie", all: "Tutti", empty: "Nessuno script corrisponde al filtro.",
+    count: (n, tot) => n + " di " + tot + " script", doc: "Guida", docAria: (id) => "Guida di " + id,
+    agentsTitle: "Come usarli negli agenti AI", agentsLead: "Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.",
+    patShort: "output breve per l'agente",
+    step1t: "Chiedi --help", step1: "Ogni CLI espone i parametri con --help. L'agente può leggerli una volta e poi chiamare solo le opzioni necessarie.",
+    step2t: "Preferisci JSON su stdout", step2: "Molti script hanno --json o --format json. L'output è breve e strutturato, quindi costa meno token di una pagina o di un log intero.",
+    step3t: "Chiavi solo da variabili d'ambiente", step3: "Le API key si leggono dall'ambiente o da un file .env locale escluso da git. Non vanno scritte nel repository, nella chat o nel prompt.",
+    skillTitle: "Istruzione copiabile per l'agente", skillLead: "Da incollare nelle istruzioni o in una skill di Cursor, Claude Code, Codex, Grok Bot o di un agente custom.",
+    copy: "Copia", copied: "Copiato",
+    skillsTitle: "Skill e istruzioni per agenti", skillsLead: "La cartella optimization/grok/skills/ contiene skill e template di istruzioni generici, pensati per risparmiare token garantendo comunque un'alta qualità dell'output. Si possono importare in Grok Bot e adattare a Cursor, Claude Code o OpenBot.",
+    kindSkill: "Skill", kindTpl: "Template di istruzioni",
+    tableTitle: "Guadagno atteso per skill e template", tableNote: "Fonte: optimization/grok/skills/README.md. Il repository descrive il guadagno in modo qualitativo, senza percentuali.",
+    thEl: "Elemento", thWhen: "Quando usarla", thGain: "Guadagno atteso", skillsLink: "Guida alle skill su GitHub →",
+    startLead: "Python 3.10 o successivo. Il pacchetto base installa requests. Gli extra sono facoltativi.",
+    reqTitle: "Requisiti", req1: "Python 3.10 o successivo.", req2: "ffmpeg/ffprobe (con libass) per", req3: "e per i formati audio compressi.", req4: "Senza installazione:", req5: "(basta pip install requests).",
+    envNote: "Variabili opzionali per i provider gratuiti di llm/free_llm.py: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, AI_GATEWAY_API_KEY. OVHcloud può funzionare anche senza chiave, con limiti di frequenza.",
+    footerLicense: "Licenza Apache License 2.0. Attribuzione: openbot-scripts di imerioSp. Chi ridistribuisce il codice o opere derivate deve conservare il file NOTICE, con i link al repository e a questa guida.",
+    licenseLink: "Licenza"
+  },
+  en: {
+    skip: "Skip to content", navCatalog: "Catalog", navAgents: "Agents", navSkills: "Skills", navStart: "Quick start", navLabel: "Sections",
+    heroLead: "Open-source collection of reusable Python CLI scripts and skills, born from the OpenBot and Grok Bot projects to save tokens while keeping output quality high.",
+    repoBtn: "View on GitHub", meta1: "No ads", meta2: "Official APIs only", meta3: "Compact JSON output",
+    catalogTitle: "Script catalog", catalogLead: "Every script is standalone, runs from the command line in any folder, and contains no fixed paths, personal data or secrets. Filter by category or search by name.",
+    searchLabel: "Search a script", searchPh: "Search a script…", filtersLabel: "Categories", all: "All", empty: "No script matches this filter.",
+    count: (n, tot) => n + " of " + tot + " scripts", doc: "Docs", docAria: (id) => "Docs for " + id,
+    agentsTitle: "How to use them in AI agents", agentsLead: "The pattern is always the same: the agent runs the script, reads stdout (often JSON), and never pastes API keys into the prompt.",
+    patShort: "short output for the agent",
+    step1t: "Ask for --help", step1: "Each CLI lists its options with --help. The agent can read that once, then call only the options it needs.",
+    step2t: "Prefer JSON on stdout", step2: "Many scripts support --json or --format json. The output is short and structured, so it costs fewer tokens than a full page or log.",
+    step3t: "Keys only from environment variables", step3: "API keys are read from the environment or from a local .env file excluded from git. They must not be written into the repository, the chat, or the prompt.",
+    skillTitle: "Copyable instruction for the agent", skillLead: "Paste this into the instructions or a skill for Cursor, Claude Code, Codex, Grok Bot, or a custom agent.",
+    copy: "Copy", copied: "Copied",
+    skillsTitle: "Skills and agent instructions", skillsLead: "The optimization/grok/skills/ folder contains generic skills and instruction templates, designed to save tokens while keeping output quality high. They can be imported into Grok Bot and adapted to Cursor, Claude Code or OpenBot.",
+    kindSkill: "Skill", kindTpl: "Instruction templates",
+    tableTitle: "Expected gain per skill and template", tableNote: "Source: optimization/grok/skills/README.md. The repository describes the gain qualitatively, without percentages.",
+    thEl: "Item", thWhen: "When to use it", thGain: "Expected gain", skillsLink: "Skills guide on GitHub →",
+    startLead: "Python 3.10 or later. The base package installs requests. Extras are optional.",
+    reqTitle: "Requirements", req1: "Python 3.10 or later.", req2: "ffmpeg/ffprobe (with libass) for", req3: "and for compressed audio formats.", req4: "Without installing:", req5: "(pip install requests is enough).",
+    envNote: "Optional variables for the free providers in llm/free_llm.py: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, AI_GATEWAY_API_KEY. OVHcloud can also run without a key, with rate limits.",
+    footerLicense: "Apache License 2.0. Attribution: openbot-scripts by imerioSp. Anyone redistributing the code or derivative works must keep the NOTICE file, with the links to the repository and to this guide.",
+    licenseLink: "License"
+  }
+};
+
+let lang = "it";
+let cat = "all";
+const t = (k) => I18N[lang][k];
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.innerHTML = "";
+  ["all", ...Object.keys(CATS)].forEach((key) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.cat = key;
+    b.setAttribute("aria-pressed", String(cat === key));
+    const label = document.createElement("span");
+    label.textContent = key === "all" ? t("all") : CATS[key][lang];
+    const n = document.createElement("span");
+    n.className = "n";
+    n.setAttribute("aria-hidden", "true");
+    n.textContent = key === "all" ? SCRIPTS.length : SCRIPTS.filter((s) => s.cat === key).length;
+    b.append(label, n);
+    b.addEventListener("click", () => { cat = key; renderFilters(); renderGrid(); });
+    box.appendChild(b);
+  });
+}
+
+function renderGrid() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  const items = SCRIPTS.filter((s) => {
+    const hay = (s.id + " " + s.it + " " + s.en).toLowerCase();
+    return (cat === "all" || s.cat === cat) && (!q || hay.includes(q));
+  });
+  items.forEach((s) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = CATS[s.cat][lang];
+    const h = document.createElement("h3");
+    h.textContent = s.id;
+    const p = document.createElement("p");
+    p.textContent = s[lang];
+    const pre = document.createElement("pre");
+    pre.tabIndex = 0;
+    pre.setAttribute("aria-label", s.id);
+    const code = document.createElement("code");
+    code.textContent = s.cmd;
+    pre.appendChild(code);
+    const a = document.createElement("a");
+    a.className = "doc";
+    a.href = GH + s.doc;
+    a.textContent = t("doc") + " →";
+    a.setAttribute("aria-label", t("docAria")(s.id));
+    card.append(tag, h, p, pre, a);
+    grid.appendChild(card);
+  });
+  document.getElementById("empty").hidden = items.length !== 0;
+  document.getElementById("count").textContent = t("count")(items.length, SCRIPTS.length);
+}
+
+function renderSkills() {
+  const box = document.getElementById("skillCards");
+  box.innerHTML = "";
+  SKILLS.forEach((s) => {
+    const el = document.createElement("article");
+    el.className = "skill";
+    const k = document.createElement("span");
+    k.className = "kind";
+    k.textContent = s.kind === "skill" ? t("kindSkill") : t("kindTpl");
+    const h = document.createElement("h3");
+    h.textContent = s.id;
+    const p = document.createElement("p");
+    p.textContent = s[lang];
+    el.append(k, h, p);
+    box.appendChild(el);
+  });
+  const tb = document.getElementById("gainRows");
+  tb.innerHTML = "";
+  GAINS.forEach((g) => {
+    const tr = document.createElement("tr");
+    const td1 = document.createElement("th");
+    td1.scope = "row";
+    td1.className = "el";
+    td1.textContent = g[0];
+    const td2 = document.createElement("td");
+    td2.dataset.label = t("thWhen");
+    td2.textContent = lang === "it" ? g[1] : g[3];
+    const td3 = document.createElement("td");
+    td3.className = "gain";
+    td3.dataset.label = t("thGain");
+    td3.textContent = lang === "it" ? g[2] : g[4];
+    tr.append(td1, td2, td3);
+    tb.appendChild(tr);
+  });
+}
+
+function applyLang(next) {
+  lang = next === "en" ? "en" : "it";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelector("#skill code").textContent = SKILL[lang];
+  renderFilters();
+  renderGrid();
+  renderSkills();
+}
+
+document.querySelectorAll(".lang button").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+document.getElementById("q").addEventListener("input", renderGrid);
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const text = document.getElementById(btn.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    const label = btn.querySelector("span");
+    label.textContent = t("copied");
+    btn.dataset.done = "true";
+    setTimeout(() => { label.textContent = t("copy"); btn.dataset.done = "false"; }, 1400);
+  });
+});
+
+const params = new URLSearchParams(location.search);
+if (params.get("cat")) cat = params.get("cat");
+applyLang(params.get("lang") === "en" ? "en" : "it");
+</script>
+</body>
+</html>

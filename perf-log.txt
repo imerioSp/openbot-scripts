@@ -1,0 +1,1 @@
+﻿2026-12-09 10:19 | RAM libera 0,69GB/3,91GB | C 11,68GB liberi | F 43,2GB liberi | Pulito: Temp utente 1208MB, Windows Temp 228MB, Adobe ARM 304MB, WU Download 1076MB, ms-playwright duplicato su C 742MB | Recuperati 3659MB su C | Non toccati: Chrome in uso, openbot-updater installer 242MB

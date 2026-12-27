@@ -13,8 +13,8 @@ Usage:
 import json
 import os
 import sys
-from datetime import datetime
 from collections import defaultdict
+from datetime import datetime
 
 AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED_DIR = "/data/OpenBot/Shared"
@@ -24,33 +24,29 @@ RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 # Intent categories and their keyword mappings
 INTENT_KEYWORDS = {
     "token_analysis": [
-        "token", "consumo", "costo", "spreco", "report", "monitoraggio",
-        "usage", "credito", "free", "modello"
+        "token",
+        "consumo",
+        "costo",
+        "spreco",
+        "report",
+        "monitoraggio",
+        "usage",
+        "credito",
+        "free",
+        "modello",
     ],
-    "triage_jira": [
-        "jira", "issue", "bug", "task", "assegnatario", "stato",
-        "workflow", "composio"
-    ],
-    "prompt_optimization": [
-        "prompt", "ottimizza", "token", "riduci", "compresso",
-        "smolagents", "pydantic"
-    ],
-    "qa_test": [
-        "test", "qa", "pass", "fail", "screenshot", "automazione",
-        "verifica"
-    ],
-    "social_post": [
-        "post", "social", "pubblica", "instagram", "facebook",
-        "linkedin", "twitter"
-    ],
-    "default": []
+    "triage_jira": ["jira", "issue", "bug", "task", "assegnatario", "stato", "workflow", "composio"],
+    "prompt_optimization": ["prompt", "ottimizza", "token", "riduci", "compresso", "smolagents", "pydantic"],
+    "qa_test": ["test", "qa", "pass", "fail", "screenshot", "automazione", "verifica"],
+    "social_post": ["post", "social", "pubblica", "instagram", "facebook", "linkedin", "twitter"],
+    "default": [],
 }
 
 
 def detect_intent(message: str) -> str:
     """Rileva l'intent di un messaggio in base alle parole chiave."""
     msg_lower = message.lower()
-    scores = defaultdict(int)
+    scores: dict[str, int] = defaultdict(int)
 
     for intent, keywords in INTENT_KEYWORDS.items():
         if intent == "default":
@@ -64,14 +60,15 @@ def detect_intent(message: str) -> str:
         return "default"
 
     # Altrimenti restituisci l'intent con punteggio più alto
-    best_intent = max(scores, key=scores.get)
+    best_intent = max(scores, key=lambda intent: scores[intent])
     return best_intent
 
 
-def route_message(message: str, handlers: dict = None) -> str:
+def route_message(message: str, handlers: dict | None = None) -> str:
     """Routizza un messaggio al handler appropriato."""
     intent = detect_intent(message)
-    handler_name = handlers.get(intent, handlers.get("default", "general_handler"))
+    table = handlers or {}
+    handler_name = table.get(intent, table.get("default", "general_handler"))
 
     # Simulated routing - in real implementation, this would call the actual handler
     result = {
@@ -79,7 +76,7 @@ def route_message(message: str, handlers: dict = None) -> str:
         "handler": handler_name,
         "message": message[:80] + "..." if len(message) > 80 else message,
         "action": f"Route to {handler_name} for {intent}",
-        "timestamp": RUN_DATE
+        "timestamp": RUN_DATE,
     }
 
     return json.dumps(result, ensure_ascii=False, indent=2)
@@ -98,7 +95,7 @@ def main():
         "Ottimizza questo prompt per risparmiare token",
         "Esegui test QA sul sito di login",
         "Pubblica un post su LinkedIn per il nuovo release",
-        "Qual è il costo stimato del modello Claude this month?"
+        "Qual è il costo stimato del modello Claude this month?",
     ]
 
     # Definisci handlers disponibili (nomi, non funzioni reali)
@@ -108,7 +105,7 @@ def main():
         "prompt_optimization": "OptimizerBot",
         "qa_test": "MobileQA",
         "social_post": "SocialBot",
-        "default": "GeneralHandler"
+        "default": "GeneralHandler",
     }
 
     triaged = 0
@@ -130,4 +127,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(__doc__.strip() if __doc__ else "usage: openclaw/openclaw.py [-h]")
+        print("usage: openclaw/openclaw.py [-h]")
+        raise SystemExit(0)
     main()

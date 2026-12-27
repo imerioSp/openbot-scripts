@@ -9,9 +9,7 @@ Usage:
     # or via routine: openbot.run_routine smolagents-ottimizza-prompt
 """
 
-import json
 import os
-import sys
 from datetime import datetime
 
 AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openbot-scripts — script CLI e skill per agenti AI</title>
 <meta name="description" content="Raccolta open-source di script Python CLI e skill riutilizzabili nati dai progetti OpenBot e Grok Bot.">
+<link rel="canonical" href="https://openbot-scripts.pages.dev/">
+<link rel="alternate" hreflang="en" href="https://openbot-scripts.pages.dev/?lang=en">
+<link rel="alternate" hreflang="it" href="https://openbot-scripts.pages.dev/?lang=it">
+<link rel="alternate" hreflang="es" href="https://openbot-scripts.pages.dev/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://openbot-scripts.pages.dev/?lang=fr">
+<link rel="alternate" hreflang="de" href="https://openbot-scripts.pages.dev/?lang=de">
+<link rel="alternate" hreflang="pt" href="https://openbot-scripts.pages.dev/?lang=pt">
+<link rel="alternate" hreflang="x-default" href="https://openbot-scripts.pages.dev/">
+<meta property="og:title" content="openbot-scripts — script CLI e skill per agenti AI">
+<meta property="og:description" content="Raccolta open-source di script Python CLI e skill riutilizzabili nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.">
+<meta property="og:url" content="https://openbot-scripts.pages.dev/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="openbot-scripts — script CLI e skill per agenti AI">
+<meta name="twitter:description" content="Raccolta open-source di script Python CLI e skill riutilizzabili nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "openbot-scripts",
+  "description": "Raccolta open-source di script Python CLI e skill riutilizzabili nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
+  "url": "https://openbot-scripts.pages.dev/",
+  "codeRepository": "https://github.com/imerioSp/openbot-scripts",
+  "programmingLanguage": "Python",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "author": {
+    "@type": "Person",
+    "name": "imerioSp",
+    "url": "https://github.com/imerioSp"
+  },
+  "inLanguage": ["en", "it", "es", "fr", "de", "pt"]
+}
+</script>
 <style>
   :root {
     --bg: #0B0D10;
@@ -464,7 +497,7 @@ python3 -m pip install -e ".[all]"   # extra: google, musica, transcribe, trends
   <div class="wrap foot">
     <div>
       <p data-i18n="footerLicense">Licenza Apache License 2.0. Attribuzione: openbot-scripts di imerioSp. Chi ridistribuisce il codice o opere derivate deve conservare il file NOTICE, con i link al repository e a questa guida.</p>
-      <p class="small mono">NOTICE · openbot-scripts · Copyright 2026 imerioSp · <a href="https://github.com/imerioSp/openbot-scripts">github.com/imerioSp/openbot-scripts</a> · <a href="https://imeriosp.github.io/openbot-scripts/">imeriosp.github.io/openbot-scripts</a></p>
+      <p class="small mono">NOTICE · openbot-scripts · Copyright 2026 imerioSp · <a href="https://github.com/imerioSp/openbot-scripts">github.com/imerioSp/openbot-scripts</a> · <a href="https://openbot-scripts.pages.dev/">openbot-scripts.pages.dev</a></p>
     </div>
     <div class="foot-links">
       <a class="btn ghost sm" href="https://github.com/imerioSp/openbot-scripts">GitHub</a>
@@ -552,12 +585,12 @@ const GAINS = [
 ];
 
 const SKILL = {
-  en: "Before doing repetitive work by hand (conversion, audit, query, transcription, search, a call to a free model), use the scripts in openbot-scripts.\n1. Run python3 <script> --help and use only documented options.\n2. Prefer JSON output (--json or --format json) and read only the stdout/stderr you need.\n3. API keys live only in environment variables or a local .env file. Do not print them or put them in the prompt.\n4. Do not invent paths or script names: use the ones in the repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nGuide: https://imeriosp.github.io/openbot-scripts/",
-  it: "Prima di fare a mano un lavoro ripetitivo (conversione, audit, query, trascrizione, ricerca, chiamata a un modello gratuito), usa gli script in openbot-scripts.\n1. Lancia python3 <script> --help e usa solo le opzioni documentate.\n2. Preferisci output JSON (--json o --format json) e leggi solo stdout/stderr necessari.\n3. Le chiavi API stanno solo in variabili d'ambiente o in un .env locale. Non stamparle e non metterle nel prompt.\n4. Non inventare percorsi o nomi di script: usa quelli del repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nGuida: https://imeriosp.github.io/openbot-scripts/",
-  es: "Antes de hacer a mano un trabajo repetitivo (conversión, auditoría, consulta, transcripción, búsqueda, llamada a un modelo gratuito), usa los scripts de openbot-scripts.\n1. Ejecuta python3 <script> --help y usa solo las opciones documentadas.\n2. Prefiere la salida JSON (--json o --format json) y lee solo el stdout/stderr necesario.\n3. Las claves API están solo en variables de entorno o en un .env local. No las imprimas ni las pongas en el prompt.\n4. No inventes rutas ni nombres de scripts: usa los del repositorio.\nRepositorio: https://github.com/imerioSp/openbot-scripts\nGuía: https://imeriosp.github.io/openbot-scripts/",
-  fr: "Avant de faire à la main un travail répétitif (conversion, audit, requête, transcription, recherche, appel à un modèle gratuit), utilise les scripts de openbot-scripts.\n1. Lance python3 <script> --help et n'utilise que les options documentées.\n2. Préfère une sortie JSON (--json ou --format json) et ne lis que le stdout/stderr nécessaire.\n3. Les clés API restent uniquement dans des variables d'environnement ou un fichier .env local. Ne les affiche pas et ne les mets pas dans le prompt.\n4. N'invente ni chemins ni noms de scripts : utilise ceux du dépôt.\nDépôt : https://github.com/imerioSp/openbot-scripts\nGuide : https://imeriosp.github.io/openbot-scripts/",
-  de: "Bevor du eine wiederkehrende Arbeit von Hand erledigst (Konvertierung, Audit, Abfrage, Transkription, Suche, Aufruf eines kostenlosen Modells), nutze die Skripte in openbot-scripts.\n1. Führe python3 <script> --help aus und verwende nur dokumentierte Optionen.\n2. Bevorzuge JSON-Ausgabe (--json oder --format json) und lies nur das benötigte stdout/stderr.\n3. API-Schlüssel stehen nur in Umgebungsvariablen oder einer lokalen .env-Datei. Gib sie nicht aus und schreibe sie nicht in den Prompt.\n4. Erfinde keine Pfade oder Skriptnamen: Verwende die aus dem Repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nAnleitung: https://imeriosp.github.io/openbot-scripts/",
-  pt: "Antes de fazer à mão um trabalho repetitivo (conversão, auditoria, consulta, transcrição, pesquisa, chamada a um modelo gratuito), usa os scripts do openbot-scripts.\n1. Executa python3 <script> --help e usa apenas as opções documentadas.\n2. Prefere a saída JSON (--json ou --format json) e lê apenas o stdout/stderr necessário.\n3. As chaves de API ficam apenas em variáveis de ambiente ou num .env local. Não as imprimas nem as coloques no prompt.\n4. Não inventes caminhos nem nomes de scripts: usa os do repositório.\nRepositório: https://github.com/imerioSp/openbot-scripts\nGuia: https://imeriosp.github.io/openbot-scripts/"
+  en: "Before doing repetitive work by hand (conversion, audit, query, transcription, search, a call to a free model), use the scripts in openbot-scripts.\n1. Run python3 <script> --help and use only documented options.\n2. Prefer JSON output (--json or --format json) and read only the stdout/stderr you need.\n3. API keys live only in environment variables or a local .env file. Do not print them or put them in the prompt.\n4. Do not invent paths or script names: use the ones in the repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nGuide: https://openbot-scripts.pages.dev/",
+  it: "Prima di fare a mano un lavoro ripetitivo (conversione, audit, query, trascrizione, ricerca, chiamata a un modello gratuito), usa gli script in openbot-scripts.\n1. Lancia python3 <script> --help e usa solo le opzioni documentate.\n2. Preferisci output JSON (--json o --format json) e leggi solo stdout/stderr necessari.\n3. Le chiavi API stanno solo in variabili d'ambiente o in un .env locale. Non stamparle e non metterle nel prompt.\n4. Non inventare percorsi o nomi di script: usa quelli del repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nGuida: https://openbot-scripts.pages.dev/",
+  es: "Antes de hacer a mano un trabajo repetitivo (conversión, auditoría, consulta, transcripción, búsqueda, llamada a un modelo gratuito), usa los scripts de openbot-scripts.\n1. Ejecuta python3 <script> --help y usa solo las opciones documentadas.\n2. Prefiere la salida JSON (--json o --format json) y lee solo el stdout/stderr necesario.\n3. Las claves API están solo en variables de entorno o en un .env local. No las imprimas ni las pongas en el prompt.\n4. No inventes rutas ni nombres de scripts: usa los del repositorio.\nRepositorio: https://github.com/imerioSp/openbot-scripts\nGuía: https://openbot-scripts.pages.dev/",
+  fr: "Avant de faire à la main un travail répétitif (conversion, audit, requête, transcription, recherche, appel à un modèle gratuit), utilise les scripts de openbot-scripts.\n1. Lance python3 <script> --help et n'utilise que les options documentées.\n2. Préfère une sortie JSON (--json ou --format json) et ne lis que le stdout/stderr nécessaire.\n3. Les clés API restent uniquement dans des variables d'environnement ou un fichier .env local. Ne les affiche pas et ne les mets pas dans le prompt.\n4. N'invente ni chemins ni noms de scripts : utilise ceux du dépôt.\nDépôt : https://github.com/imerioSp/openbot-scripts\nGuide : https://openbot-scripts.pages.dev/",
+  de: "Bevor du eine wiederkehrende Arbeit von Hand erledigst (Konvertierung, Audit, Abfrage, Transkription, Suche, Aufruf eines kostenlosen Modells), nutze die Skripte in openbot-scripts.\n1. Führe python3 <script> --help aus und verwende nur dokumentierte Optionen.\n2. Bevorzuge JSON-Ausgabe (--json oder --format json) und lies nur das benötigte stdout/stderr.\n3. API-Schlüssel stehen nur in Umgebungsvariablen oder einer lokalen .env-Datei. Gib sie nicht aus und schreibe sie nicht in den Prompt.\n4. Erfinde keine Pfade oder Skriptnamen: Verwende die aus dem Repository.\nRepository: https://github.com/imerioSp/openbot-scripts\nAnleitung: https://openbot-scripts.pages.dev/",
+  pt: "Antes de fazer à mão um trabalho repetitivo (conversão, auditoria, consulta, transcrição, pesquisa, chamada a um modelo gratuito), usa os scripts do openbot-scripts.\n1. Executa python3 <script> --help e usa apenas as opções documentadas.\n2. Prefere a saída JSON (--json ou --format json) e lê apenas o stdout/stderr necessário.\n3. As chaves de API ficam apenas em variáveis de ambiente ou num .env local. Não as imprimas nem as coloques no prompt.\n4. Não inventes caminhos nem nomes de scripts: usa os do repositório.\nRepositório: https://github.com/imerioSp/openbot-scripts\nGuia: https://openbot-scripts.pages.dev/"
 };
 
 const I18N = {

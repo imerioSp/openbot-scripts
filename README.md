@@ -1,11 +1,11 @@
 # openbot-scripts
 
-[Guida web](https://imeriosp.github.io/openbot-scripts/) · [Supporta su Ko-fi](https://ko-fi.com/imeriosp) · Licenza [Apache-2.0](LICENSE)
+[Guida web](https://openbot-scripts.pages.dev/) · [Supporta su Ko-fi](https://ko-fi.com/imeriosp) · Licenza [Apache-2.0](LICENSE)
 
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-imeriosp-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/imeriosp)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-Attribuzione: questo progetto e' **openbot-scripts** di **imerioSp**. Chi ridistribuisce il codice o opere derivate deve conservare l'attribuzione e i link riportati nel file [NOTICE](NOTICE) (Apache License 2.0, sezione 4(d)): <https://github.com/imerioSp/openbot-scripts> e <https://imeriosp.github.io/openbot-scripts/>.
+Attribuzione: questo progetto e' **openbot-scripts** di **imerioSp**. Chi ridistribuisce il codice o opere derivate deve conservare l'attribuzione e i link riportati nel file [NOTICE](NOTICE) (Apache License 2.0, sezione 4(d)): <https://github.com/imerioSp/openbot-scripts> e <https://openbot-scripts.pages.dev/>.
 
 Questa raccolta riunisce gli script usati dai progetti **OpenBot** e **Grok Bot**, con l'obiettivo di **risparmiare token garantendo comunque un'alta qualità dell'output**. Sono script CLI riutilizzabili da chiunque. Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella, non contiene percorsi fissi, dati personali o segreti e usa solo API ufficiali quando esistono (niente scraping).
 

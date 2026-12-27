@@ -2,6 +2,8 @@
 
 Simulazioni fiscali 2026 generiche, solo calcolo locale, solo libreria standard. Risultati indicativi, da verificare con un commercialista. Negli esempi, su Windows usa `py` al posto di `python3`.
 
+> **Avviso:** questi script fanno solo simulazioni indicative. Non sono consulenza fiscale né contabile e non sostituiscono il parere di un commercialista. Verifica sempre con un professionista prima di prendere decisioni tributarie.
+
 **Variabili d'ambiente:** nessuna per entrambi gli script.
 
 ## fisco/simulazione_royalty_2026.py

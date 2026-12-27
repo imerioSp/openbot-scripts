@@ -63,3 +63,10 @@ Requires Python 3.10 or later. Run `python3 <script> --help` and use only docume
 - [NOTICE](https://github.com/imerioSp/openbot-scripts/blob/main/NOTICE)
 - [LICENSE](https://github.com/imerioSp/openbot-scripts/blob/main/LICENSE)
 - [Sitemap](https://openbot-scripts.pages.dev/sitemap.xml)
+
+## Legal notes
+
+- openbot-scripts is an open-source project by imerioSp (contact: open an issue on the GitHub repository).
+- The site installs no cookies, uses no trackers or ads, and collects no personal data.
+- Voluntary donations go through the Ko-fi platform (ko-fi.com/imeriosp): Ko-fi's terms apply and the site does not handle payment data.
+- The scripts are distributed under the Apache License 2.0, "as is", without warranties, and do not replace professional advice. The scripts in the fisco/ folder are indicative simulations, not advice from a tax accountant.

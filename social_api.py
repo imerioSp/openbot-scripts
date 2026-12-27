@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """social_api.py - CLI per consultare e gestire post/video su YouTube, Instagram e TikTok.
 
 Usa solo API ufficiali: YouTube Data API v3 (googleapiclient),
@@ -11,9 +12,11 @@ Vedi README.md per le variabili, i comandi e i limiti delle API.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import mimetypes
 import os
+import re
 import sys
 import time
 import uuid
@@ -21,21 +24,26 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from openbot_io import atomic_write_text
+
 try:
     import requests
 except ImportError:  # pragma: no cover
-    print("Errore: manca la libreria 'requests'. Chiedi a Configuratore di installarla.", file=sys.stderr)
+    print("Errore: manca la libreria 'requests'. Installala con: pip install requests", file=sys.stderr)
     sys.exit(2)
 
-DEFAULT_QUEUE = Path(__file__).with_name("social_queue.json")
+# La coda predefinita sta nella directory di lavoro corrente (non accanto allo script,
+# che con pip/pipx finirebbe in site-packages). Sovrascrivibile con --queue-file o SOCIAL_QUEUE_FILE.
+DEFAULT_QUEUE_NAME = "social_queue.json"
 _SECRET_ENV = (
     "IG_ACCESS_TOKEN",
     "TIKTOK_ACCESS_TOKEN",
-    "YT_CLIENT_SECRET",
-    "YT_REFRESH_TOKEN",
-    "YT_REFRESH_TOKEN_SPIM",
-    "YT_REFRESH_TOKEN_ITPHONK",
     "YT_API_KEY",
+    "YOUTUBE_API_KEY",
+    "GITHUB_TOKEN",
+    "GH_TOKEN",
 )
 
 _YT_SERVICE: Any = None
@@ -45,18 +53,40 @@ _YT_SERVICE: Any = None
 # Utilità generali
 # --------------------------------------------------------------------------- #
 
+
+class CliExit(SystemExit):
+    """SystemExit che conserva il messaggio d'errore (gia' mascherato), cosi' `queue run`
+    puo' salvarlo nell'elemento della coda invece del solo codice di uscita."""
+
+    def __init__(self, code: int, message: str) -> None:
+        super().__init__(code)
+        self.message = message
+
+
 def fail(message: str, code: int = 2) -> None:
     """Stampa un errore JSON su stderr (senza segreti) ed esce."""
-    print(json.dumps({"error": _redact(message)}, ensure_ascii=False), file=sys.stderr)
-    sys.exit(code)
+    redacted = _redact(message)
+    print(json.dumps({"error": redacted}, ensure_ascii=False), file=sys.stderr)
+    raise CliExit(code, redacted)
+
+
+# Parametri di query e header che trasportano credenziali (es. ?key=... negli URL di googleapiclient).
+_SECRET_PARAM_RE = re.compile(
+    r"(?i)\b(key|api[_-]?key|access[_-]?token|refresh[_-]?token|client[_-]?secret|token)=([^&\s" + "'\"<>]+)",
+)
+_BEARER_RE = re.compile(r"(?i)\b(bearer\s+)([A-Za-z0-9._~+/=-]{6,})")
 
 
 def _redact(text: Any) -> str:
+    """Rimuove segreti da un messaggio: valori delle variabili d'ambiente sensibili e
+    credenziali inline (``key=...``, ``access_token=...``, ``Bearer ...``)."""
     s = str(text)
     for name in _SECRET_ENV:
         value = os.environ.get(name, "")
         if value and len(value) >= 6 and value in s:
             s = s.replace(value, "***")
+    s = _SECRET_PARAM_RE.sub(lambda m: f"{m.group(1)}=***", s)
+    s = _BEARER_RE.sub(lambda m: f"{m.group(1)}***", s)
     return s
 
 
@@ -95,16 +125,29 @@ def http_json(
     timeout: int = 60,
     retries: int = 2,
 ) -> Any:
-    """Chiamata HTTP con retry su 429/5xx. Non logga mai URL, header o token."""
+    """Chiamata HTTP con retry su 429/5xx e sugli errori di rete transitori.
+
+    Gli errori di rete (timeout, connessione) e le risposte 5xx vengono ritentati solo per i metodi
+    idempotenti (GET, HEAD): per POST/PUT la richiesta potrebbe essere gia' stata eseguita dal server
+    (es. doppia pubblicazione su media_publish). Il 429 (richiesta rifiutata, non eseguita) viene
+    ritentato per tutti i metodi.
+    Non logga mai URL, header o token.
+    """
     attempt = 0
+    idempotent = method.upper() in ("GET", "HEAD")
     while True:
         try:
             response = requests.request(
                 method, url, params=params, headers=headers, json=json_body, data=data, timeout=timeout
             )
         except requests.RequestException as exc:
+            if idempotent and attempt < retries:
+                time.sleep(min(3 * (attempt + 1), 30))
+                attempt += 1
+                continue
             fail(f"errore di rete: {exc}")
-        if response.status_code in (429, 500, 502, 503, 504) and attempt < retries:
+        retryable = response.status_code == 429 or (idempotent and response.status_code in (500, 502, 503, 504))
+        if retryable and attempt < retries:
             wait = response.headers.get("Retry-After")
             time.sleep(min(float(wait) if wait and wait.isdigit() else 3 * (attempt + 1), 30))
             attempt += 1
@@ -239,9 +282,62 @@ def output(records: Any, ns: argparse.Namespace) -> None:
 # Coda locale (per IG/TikTok, che non hanno scheduling nativo via API)
 # --------------------------------------------------------------------------- #
 
+
 def _queue_path(ns: argparse.Namespace) -> Path:
-    raw = getattr(ns, "queue_file", None) or os.environ.get("SOCIAL_QUEUE_FILE") or str(DEFAULT_QUEUE)
-    return Path(raw)
+    raw = getattr(ns, "queue_file", None) or os.environ.get("SOCIAL_QUEUE_FILE")
+    if raw:
+        return Path(raw)
+    return Path.cwd() / DEFAULT_QUEUE_NAME
+
+
+def _msvcrt() -> Any:  # pragma: no cover - solo Windows
+    import importlib
+
+    return importlib.import_module("msvcrt")
+
+
+@contextlib.contextmanager
+def _queue_lock(path: Path):
+    """Lock esclusivo sulla coda (file ``<coda>.lock``) per evitare scritture concorrenti.
+
+    Usa ``fcntl.flock`` su Unix e ``msvcrt.locking`` su Windows. Il lock viene rilasciato
+    automaticamente dal sistema operativo se il processo termina.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = path.with_name(path.name + ".lock")
+    fh = open(lock_path, "a+")  # noqa: SIM115 - chiuso nel finally
+    locked = False
+    try:
+        try:
+            import fcntl
+
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+            locked = True
+        except ImportError:  # Windows
+            try:
+                msvcrt = _msvcrt()
+
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)
+                locked = True
+            except (ImportError, OSError):  # pragma: no cover - piattaforma senza lock
+                locked = False
+        yield
+    finally:
+        if locked:
+            try:
+                if os.name == "nt":  # pragma: no cover
+                    msvcrt = _msvcrt()
+
+                    fh.seek(0)
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+                else:
+                    import fcntl
+
+                    fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+            except OSError:  # pragma: no cover
+                pass
+        fh.close()
 
 
 def _load_queue(path: Path) -> dict:
@@ -256,12 +352,19 @@ def _load_queue(path: Path) -> dict:
     if not isinstance(data, dict):
         fail(f"coda non valida ({path}): atteso un oggetto JSON o una lista")
     data.setdefault("items", [])
+    if not isinstance(data["items"], list):
+        fail(f"coda non valida ({path}): 'items' deve essere una lista")
+    for index, item in enumerate(data["items"]):
+        if not isinstance(item, dict):
+            fail(f"coda non valida ({path}): l'elemento #{index + 1} non e' un oggetto JSON")
+        if "payload" in item and item["payload"] is not None and not isinstance(item["payload"], dict):
+            fail(f"coda non valida ({path}): 'payload' dell'elemento #{index + 1} non e' un oggetto JSON")
     return data
 
 
 def _save_queue(path: Path, data: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    """Scrittura atomica: file temporaneo nella stessa cartella, fsync e os.replace."""
+    atomic_write_text(path, json.dumps(data, ensure_ascii=False, indent=2))
 
 
 def enqueue(ns: argparse.Namespace, platform: str, action: str) -> list[dict]:
@@ -270,9 +373,7 @@ def enqueue(ns: argparse.Namespace, platform: str, action: str) -> list[dict]:
         fail("--at deve essere nel futuro")
     skip = {"func", "platform", "action", "format", "env_file", "queue_file", "notion", "at"}
     payload = {
-        k: v
-        for k, v in vars(ns).items()
-        if k not in skip and isinstance(v, (str, int, float, bool, type(None), list))
+        k: v for k, v in vars(ns).items() if k not in skip and isinstance(v, (str, int, float, bool, type(None), list))
     }
     item = {
         "id": uuid.uuid4().hex[:8],
@@ -284,44 +385,90 @@ def enqueue(ns: argparse.Namespace, platform: str, action: str) -> list[dict]:
         "payload": payload,
     }
     path = _queue_path(ns)
-    data = _load_queue(path)
-    data["items"].append(item)
-    _save_queue(path, data)
-    return [record(platform, id=item["id"], status="queued", scheduled_at=item["due_at"],
-                   note="esegui `queue run` alla scadenza (o via cron)")]
+    if getattr(ns, "dry_run", False):
+        return [
+            record(
+                platform,
+                status="dry-run",
+                scheduled_at=item["due_at"],
+                title=payload.get("title") or payload.get("caption"),
+                note=json.dumps(
+                    {
+                        "anteprima": "la coda NON viene scritta",
+                        "queue_file": str(path),
+                        "item": {k: item[k] for k in ("platform", "action", "due_at", "payload")},
+                    },
+                    ensure_ascii=False,
+                ),
+            )
+        ]
+    with _queue_lock(path):
+        data = _load_queue(path)
+        data["items"].append(item)
+        _save_queue(path, data)
+    return [
+        record(
+            platform,
+            id=item["id"],
+            status="queued",
+            scheduled_at=item["due_at"],
+            note="esegui `queue run` alla scadenza (o via cron)",
+        )
+    ]
 
 
 def queue_run(ns: argparse.Namespace) -> list[dict]:
     path = _queue_path(ns)
+    with _queue_lock(path):
+        return _queue_run_locked(ns, path)
+
+
+def _queue_run_locked(ns: argparse.Namespace, path: Path) -> list[dict]:
     data = _load_queue(path)
     now = datetime.now(timezone.utc)
     due = [
-        it for it in data["items"]
-        if it.get("status") == "pending" and parse_iso(it.get("due_at", ""), "due_at") <= now
+        it for it in data["items"] if it.get("status") == "pending" and parse_iso(it.get("due_at", ""), "due_at") <= now
     ]
     if not due:
         return [record("queue", status="empty", note="nessun elemento pronto")]
     results = []
+    dry = bool(getattr(ns, "dry_run", False))
     for item in due:
         sub = argparse.Namespace(**(item.get("payload") or {}))
-        sub.dry_run = bool(getattr(ns, "dry_run", False))
+        sub.dry_run = dry
+        if not dry:
+            # marca e salva PRIMA della pubblicazione: se il processo viene interrotto durante la
+            # chiamata, l'elemento resta "in_progress" e non viene ripubblicato al giro successivo.
+            item["status"] = "in_progress"
+            item["started_at"] = now_iso()
+            _save_queue(path, data)
         try:
             if item["platform"] == "instagram":
                 res = ig_publish(sub)
             elif item["platform"] == "tiktok":
                 res = tt_publish(sub)
-            elif item["platform"] == "youtube":
-                res = yt_schedule(sub)
             else:
                 raise RuntimeError(f"piattaforma sconosciuta: {item['platform']}")
             first = (res or [{}])[0] if isinstance(res, list) else (res or {})
-            item["status"] = "pending" if sub.dry_run else "done"
+            item["status"] = "pending" if dry else "done"
             item["result"] = first
             item["done_at"] = now_iso()
         except SystemExit as exc:
             item["status"] = "error"
-            item["result"] = {"error": f"comando interrotto (exit {exc.code})"}
+            # messaggio reale dell'errore (fail() lo conserva gia' mascherato); fallback se manca
+            detail = getattr(exc, "message", None)
+            if detail:
+                error = f"{_redact(detail)} (exit {exc.code})"
+            else:
+                error = f"comando interrotto (exit {exc.code})"
+            item["result"] = {"error": error[:900]}
             first = item["result"]
+        except Exception as exc:  # noqa: BLE001 - un elemento fallito non deve bloccare la coda ne' stampare traceback
+            item["status"] = "error"
+            item["result"] = {"error": _redact(f"{type(exc).__name__}: {exc}")[:900]}
+            first = item["result"]
+        if not dry:
+            _save_queue(path, data)
         results.append({**first, "queue_id": item["id"], "queue_status": item["status"]})
     _save_queue(path, data)
     return results
@@ -341,39 +488,29 @@ def _yt_imports() -> tuple:
         from google_auth_oauthlib.flow import InstalledAppFlow
         from googleapiclient.discovery import build
     except ImportError:
-        fail("mancano le librerie Google (google-api-python-client, google-auth-oauthlib): chiedi a Configuratore di installarle")
+        fail(
+            'mancano le librerie Google (google-api-python-client, google-auth-oauthlib): installale con pip install "openbot-scripts[google]"'
+        )
     return Request, Credentials, InstalledAppFlow, build
+
+
+def _write_token_file(path: Path, text: str) -> None:
+    """Salva il token OAuth in modo atomico e, su POSIX, con permessi 0600 (solo il proprietario)."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(path, text)
+    if os.name != "nt":
+        os.chmod(path, 0o600)
 
 
 def yt_oauth_service() -> Any:
     Request, Credentials, InstalledAppFlow, build = _yt_imports()
-    # Modalita' 1 (MusicCreation): refresh token via env (nessun file token necessario).
-    client_id = os.environ.get("YT_CLIENT_ID", "").strip()
-    client_secret = os.environ.get("YT_CLIENT_SECRET", "").strip()
-    refresh_token = os.environ.get("YT_REFRESH_TOKEN", "").strip()
-    if not refresh_token:
-        # Selettore canale: YT_CHANNEL=spim|itphonk usa il refresh token dedicato.
-        channel = os.environ.get("YT_CHANNEL", "").strip().lower()
-        if channel in ("spim", "spimaiproject", "spim_ai_project"):
-            refresh_token = os.environ.get("YT_REFRESH_TOKEN_SPIM", "").strip()
-        elif channel in ("itphonk", "it_phonk"):
-            refresh_token = os.environ.get("YT_REFRESH_TOKEN_ITPHONK", "").strip()
-    if client_id and client_secret and refresh_token:
-        creds = Credentials(
-            token=None,
-            refresh_token=refresh_token,
-            token_uri="https://oauth2.googleapis.com/token",
-            client_id=client_id,
-            client_secret=client_secret,
-            scopes=YT_SCOPES,
-        )
-        creds.refresh(Request())
-        return build("youtube", "v3", credentials=creds, cache_discovery=False)
-
-    # Modalita' 2: file token OAuth + client secrets (flow browser al primo uso).
     token_file = Path(env("YT_TOKEN_FILE", required=True))
     creds = None
     if token_file.exists():
+        if os.name != "nt":
+            # restringe anche i token salvati in precedenza con permessi piu' larghi (es. 0644)
+            with contextlib.suppress(OSError):
+                os.chmod(token_file, 0o600)
         creds = Credentials.from_authorized_user_file(str(token_file), YT_SCOPES)
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
@@ -382,8 +519,7 @@ def yt_oauth_service() -> Any:
             secrets_file = env("YT_CLIENT_SECRETS_FILE", required=True)
             flow = InstalledAppFlow.from_client_secrets_file(secrets_file, YT_SCOPES)
             creds = flow.run_local_server(port=0)
-        token_file.parent.mkdir(parents=True, exist_ok=True)
-        token_file.write_text(creds.to_json(), encoding="utf-8")
+        _write_token_file(token_file, creds.to_json())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
@@ -409,29 +545,44 @@ def yt_list(ns: argparse.Namespace) -> list[dict]:
     limit = max(1, min(int(ns.limit), 50))
     if ns.mine:
         service = yt_oauth_service()
-        response = service.search().list(
-            part="snippet", forMine=True, type="video", maxResults=limit, order="date"
-        ).execute()
+        response = (
+            service.search().list(part="snippet", forMine=True, type="video", maxResults=limit, order="date").execute()
+        )
     else:
         if not ns.query and not ns.channel_id:
             fail("serve --query o --channel-id (oppure --mine con OAuth)")
         service = yt_read_service()
-        response = service.search().list(
-            part="snippet", q=ns.query, channelId=ns.channel_id, type="video",
-            maxResults=limit, order="date",
-        ).execute()
+        response = (
+            service.search()
+            .list(
+                part="snippet",
+                q=ns.query,
+                channelId=ns.channel_id,
+                type="video",
+                maxResults=limit,
+                order="date",
+            )
+            .execute()
+        )
     rows = []
     for item in response.get("items", []):
         snippet = item.get("snippet") or {}
         vid = (item.get("id") or {}).get("videoId")
         if not vid:
             continue
-        rows.append(record(
-            "youtube", id=vid, title=snippet.get("title"), description=snippet.get("description"),
-            status="published", published_at=snippet.get("publishedAt"), channel=snippet.get("channelTitle"),
-            url=f"https://youtu.be/{vid}",
-            thumbnail=((snippet.get("thumbnails") or {}).get("high") or {}).get("url"),
-        ))
+        rows.append(
+            record(
+                "youtube",
+                id=vid,
+                title=snippet.get("title"),
+                description=snippet.get("description"),
+                status="published",
+                published_at=snippet.get("publishedAt"),
+                channel=snippet.get("channelTitle"),
+                url=f"https://youtu.be/{vid}",
+                thumbnail=((snippet.get("thumbnails") or {}).get("high") or {}).get("url"),
+            )
+        )
     return rows
 
 
@@ -444,30 +595,88 @@ def yt_status(ns: argparse.Namespace) -> list[dict]:
     video = items[0]
     snippet = video.get("snippet") or {}
     status = video.get("status") or {}
-    return [record(
-        "youtube", id=video.get("id"), title=snippet.get("title"), description=snippet.get("description"),
-        status=status.get("privacyStatus"), scheduled_at=status.get("publishAt"),
-        published_at=snippet.get("publishedAt"), tags=snippet.get("tags"),
-        url=f"https://youtu.be/{video.get('id')}", channel=snippet.get("channelTitle"),
-        language=snippet.get("defaultLanguage"),
-        thumbnail=((snippet.get("thumbnails") or {}).get("high") or {}).get("url"),
-        stats=video.get("statistics"),
-    )]
+    return [
+        record(
+            "youtube",
+            id=video.get("id"),
+            title=snippet.get("title"),
+            description=snippet.get("description"),
+            status=status.get("privacyStatus"),
+            scheduled_at=status.get("publishAt"),
+            published_at=snippet.get("publishedAt"),
+            tags=snippet.get("tags"),
+            url=f"https://youtu.be/{video.get('id')}",
+            channel=snippet.get("channelTitle"),
+            language=snippet.get("defaultLanguage"),
+            thumbnail=((snippet.get("thumbnails") or {}).get("high") or {}).get("url"),
+            stats=video.get("statistics"),
+        )
+    ]
+
+
+# Campi di videos.status scrivibili con videos.update (gli altri sono in sola lettura).
+_YT_WRITABLE_STATUS = frozenset(
+    {
+        "privacyStatus",
+        "publishAt",
+        "license",
+        "embeddable",
+        "publicStatsViewable",
+        "selfDeclaredMadeForKids",
+        "containsSyntheticMedia",
+    }
+)
 
 
 def yt_schedule(ns: argparse.Namespace) -> list[dict]:
     at = to_rfc3339(parse_iso(ns.at, "--at"))
     if parse_iso(ns.at, "--at") <= datetime.now(timezone.utc):
         fail("--at deve essere nel futuro")
-    body = {"id": ns.video_id, "status": {"privacyStatus": "private", "publishAt": at}}
-    if getattr(ns, "dry_run", False):
-        return [record("youtube", id=ns.video_id, status="dry-run", scheduled_at=at,
-                       note="videos.update(part=status): il video deve essere privato")]
-    response = yt_write_service().videos().update(part="status", body=body).execute()
-    return [record(
-        "youtube", id=response.get("id"), title=(response.get("snippet") or {}).get("title"),
-        status="scheduled", scheduled_at=at, url=f"https://youtu.be/{ns.video_id}",
-    )]
+    dry = bool(getattr(ns, "dry_run", False))
+    if dry and not os.environ.get("YT_TOKEN_FILE", "").strip():
+        # senza credenziali il dry-run non puo' leggere lo stato attuale
+        return [
+            record(
+                "youtube",
+                id=ns.video_id,
+                status="dry-run",
+                scheduled_at=at,
+                note="videos.update(part=status): il video deve essere privato; "
+                "gli altri campi di status vengono preservati",
+            )
+        ]
+    service = yt_write_service()
+    items = service.videos().list(part="status", id=ns.video_id).execute().get("items") or []
+    if not items:
+        fail(f"video non trovato: {ns.video_id}")
+    current = items[0].get("status") or {}
+    # videos.update(part=status) sostituisce l'intero oggetto status: si ripartono dai campi
+    # scrivibili attuali (license, embeddable, publicStatsViewable, selfDeclaredMadeForKids, ...)
+    # e si aggiornano solo privacyStatus e publishAt. I campi in sola lettura vengono esclusi.
+    status = {k: v for k, v in current.items() if k in _YT_WRITABLE_STATUS}
+    status.update({"privacyStatus": "private", "publishAt": at})
+    body = {"id": ns.video_id, "status": status}
+    if dry:
+        return [
+            record(
+                "youtube",
+                id=ns.video_id,
+                status="dry-run",
+                scheduled_at=at,
+                note="videos.update(part=status): " + json.dumps(status, ensure_ascii=False),
+            )
+        ]
+    response = service.videos().update(part="status", body=body).execute()
+    return [
+        record(
+            "youtube",
+            id=response.get("id"),
+            title=(response.get("snippet") or {}).get("title"),
+            status="scheduled",
+            scheduled_at=at,
+            url=f"https://youtu.be/{ns.video_id}",
+        )
+    ]
 
 
 def yt_metadata(ns: argparse.Namespace) -> list[dict]:
@@ -489,25 +698,38 @@ def yt_metadata(ns: argparse.Namespace) -> list[dict]:
     if ns.language:
         snippet["defaultLanguage"] = ns.language
     if getattr(ns, "dry_run", False):
-        return [record("youtube", id=ns.video_id, status="dry-run", title=snippet.get("title"),
-                       description=snippet.get("description"), tags=snippet.get("tags"),
-                       language=snippet.get("defaultLanguage"))]
-    response = service.videos().update(
-        part="snippet", body={"id": ns.video_id, "snippet": snippet}
-    ).execute()
+        return [
+            record(
+                "youtube",
+                id=ns.video_id,
+                status="dry-run",
+                title=snippet.get("title"),
+                description=snippet.get("description"),
+                tags=snippet.get("tags"),
+                language=snippet.get("defaultLanguage"),
+            )
+        ]
+    response = service.videos().update(part="snippet", body={"id": ns.video_id, "snippet": snippet}).execute()
     updated = response.get("snippet") or {}
-    return [record(
-        "youtube", id=response.get("id"), title=updated.get("title"), description=updated.get("description"),
-        status="updated", tags=updated.get("tags"), language=updated.get("defaultLanguage"),
-        url=f"https://youtu.be/{ns.video_id}",
-    )]
+    return [
+        record(
+            "youtube",
+            id=response.get("id"),
+            title=updated.get("title"),
+            description=updated.get("description"),
+            status="updated",
+            tags=updated.get("tags"),
+            language=updated.get("defaultLanguage"),
+            url=f"https://youtu.be/{ns.video_id}",
+        )
+    ]
 
 
 def yt_upload(ns: argparse.Namespace) -> list[dict]:
     try:
         from googleapiclient.http import MediaFileUpload
     except ImportError:
-        fail("manca google-api-python-client: chiedi a Configuratore di installarla")
+        fail('manca google-api-python-client: installalo con pip install "openbot-scripts[google]"')
 
     path = Path(ns.file)
     if not path.is_file():
@@ -526,36 +748,62 @@ def yt_upload(ns: argparse.Namespace) -> list[dict]:
             fail("--publish-at deve essere nel futuro")
         status = {"privacyStatus": "private", "publishAt": at}
     if getattr(ns, "dry_run", False):
-        return [record("youtube", status="dry-run", title=ns.title, description=description,
-                       tags=tags, scheduled_at=status.get("publishAt"),
-                       note=f"upload di {path.name} ({path.stat().st_size} byte)")]
+        return [
+            record(
+                "youtube",
+                status="dry-run",
+                title=ns.title,
+                description=description,
+                tags=tags,
+                scheduled_at=status.get("publishAt"),
+                note=f"upload di {path.name} ({path.stat().st_size} byte)",
+            )
+        ]
     mime = ns.mime_type or mimetypes.guess_type(str(path))[0] or "video/*"
     media = MediaFileUpload(str(path), mimetype=mime, resumable=True)
-    request = yt_write_service().videos().insert(part="snippet,status", body={
-        "snippet": snippet, "status": status,
-    }, media_body=media, notifySubscribers=not ns.no_notify)
+    request = (
+        yt_write_service()
+        .videos()
+        .insert(
+            part="snippet,status",
+            body={
+                "snippet": snippet,
+                "status": status,
+            },
+            media_body=media,
+            notifySubscribers=not ns.no_notify,
+        )
+    )
     response = None
     while response is None:
         _, response = request.next_chunk()
     vid = response.get("id")
     thumb = None
     if ns.thumbnail and vid:
-        thumb = yt_write_service().thumbnails().set(
-            videoId=vid, media_body=MediaFileUpload(ns.thumbnail, mimetype="image/*")
-        ).execute()
-    return [record(
-        "youtube", id=vid, title=(response.get("snippet") or {}).get("title"),
-        status=(response.get("status") or {}).get("privacyStatus"),
-        scheduled_at=(response.get("status") or {}).get("publishAt"),
-        published_at=(response.get("snippet") or {}).get("publishedAt"),
-        url=f"https://youtu.be/{vid}",
-        thumbnail=f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if thumb else None,
-    )]
+        thumb = (
+            yt_write_service()
+            .thumbnails()
+            .set(videoId=vid, media_body=MediaFileUpload(ns.thumbnail, mimetype="image/*"))
+            .execute()
+        )
+    return [
+        record(
+            "youtube",
+            id=vid,
+            title=(response.get("snippet") or {}).get("title"),
+            status=(response.get("status") or {}).get("privacyStatus"),
+            scheduled_at=(response.get("status") or {}).get("publishAt"),
+            published_at=(response.get("snippet") or {}).get("publishedAt"),
+            url=f"https://youtu.be/{vid}",
+            thumbnail=f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg" if thumb else None,
+        )
+    ]
 
 
 # --------------------------------------------------------------------------- #
 # Instagram Graph API (Meta)
 # --------------------------------------------------------------------------- #
+
 
 def ig_creds() -> tuple[str, str, str]:
     token = env("IG_ACCESS_TOKEN", required=True)
@@ -572,27 +820,44 @@ def ig_request(method: str, url: str, *, params: dict | None = None) -> Any:
 
 def ig_list(ns: argparse.Namespace) -> list[dict]:
     _, user_id, base = ig_creds()
-    response = ig_request("GET", f"{base}/{user_id}/media", params={
-        "fields": "id,caption,media_type,media_url,permalink,thumbnail_url,timestamp",
-        "limit": max(1, min(int(ns.limit), 100)),
-    })
+    response = ig_request(
+        "GET",
+        f"{base}/{user_id}/media",
+        params={
+            "fields": "id,caption,media_type,media_url,permalink,thumbnail_url,timestamp",
+            "limit": max(1, min(int(ns.limit), 100)),
+        },
+    )
     rows = []
     for item in response.get("data") or []:
         caption = item.get("caption") or ""
-        rows.append(record(
-            "instagram", id=item.get("id"), title=caption.splitlines()[0][:90] if caption else None,
-            description=caption, status="published", published_at=item.get("timestamp"),
-            url=item.get("permalink"), thumbnail=item.get("thumbnail_url") or item.get("media_url"),
-            note=item.get("media_type"),
-        ))
+        rows.append(
+            record(
+                "instagram",
+                id=item.get("id"),
+                title=caption.splitlines()[0][:90] if caption else None,
+                description=caption,
+                status="published",
+                published_at=item.get("timestamp"),
+                url=item.get("permalink"),
+                thumbnail=item.get("thumbnail_url") or item.get("media_url"),
+                note=item.get("media_type"),
+            )
+        )
     return rows
 
 
 def ig_status(ns: argparse.Namespace) -> list[dict]:
     _, _, base = ig_creds()
     response = ig_request("GET", f"{base}/{ns.container_id}", params={"fields": "status_code,status,id"})
-    return [record("instagram", id=response.get("id") or ns.container_id,
-                   status=response.get("status_code"), note=response.get("status"))]
+    return [
+        record(
+            "instagram",
+            id=response.get("id") or ns.container_id,
+            status=response.get("status_code"),
+            note=response.get("status"),
+        )
+    ]
 
 
 def ig_publish(ns: argparse.Namespace) -> list[dict]:
@@ -607,8 +872,15 @@ def ig_publish(ns: argparse.Namespace) -> list[dict]:
         fail("serve --image-url o --video-url")
     title = caption.splitlines()[0][:90] if caption else None
     if getattr(ns, "dry_run", False):
-        return [record("instagram", status="dry-run", title=title, description=caption,
-                       note=json.dumps({"create_container": params, "then": "media_publish"}, ensure_ascii=False))]
+        return [
+            record(
+                "instagram",
+                status="dry-run",
+                title=title,
+                description=caption,
+                note=json.dumps({"create_container": params, "then": "media_publish"}, ensure_ascii=False),
+            )
+        ]
     _, user_id, base = ig_creds()
     created = ig_request("POST", f"{base}/{user_id}/media", params=params)
     container_id = created.get("id")
@@ -624,7 +896,9 @@ def ig_publish(ns: argparse.Namespace) -> list[dict]:
             if code in ("ERROR", "EXPIRED", "PUBLISHED"):
                 fail(f"container {container_id}: {code} - {state.get('status', '')}")
             if time.time() > deadline:
-                fail(f"container {container_id} ancora in elaborazione dopo {ns.wait_timeout}s: riprova `instagram status {container_id}`")
+                fail(
+                    f"container {container_id} ancora in elaborazione dopo {ns.wait_timeout}s: riprova `instagram status {container_id}`"
+                )
             time.sleep(10)
     published = ig_request("POST", f"{base}/{user_id}/media_publish", params={"creation_id": container_id})
     media_id = published.get("id")
@@ -634,8 +908,17 @@ def ig_publish(ns: argparse.Namespace) -> list[dict]:
             permalink = ig_request("GET", f"{base}/{media_id}", params={"fields": "permalink"}).get("permalink")
         except SystemExit:
             permalink = None
-    return [record("instagram", id=media_id, title=title, description=caption,
-                   status="published", published_at=now_iso(), url=permalink)]
+    return [
+        record(
+            "instagram",
+            id=media_id,
+            title=title,
+            description=caption,
+            status="published",
+            published_at=now_iso(),
+            url=permalink,
+        )
+    ]
 
 
 # --------------------------------------------------------------------------- #
@@ -655,7 +938,9 @@ def tt_base() -> str:
 def tt_request(method: str, path: str, *, params: dict | None = None, body: Any = None) -> Any:
     token = env("TIKTOK_ACCESS_TOKEN", required=True)
     response = http_json(
-        method, f"{tt_base()}{path}", params=params or {},
+        method,
+        f"{tt_base()}{path}",
+        params=params or {},
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
         json_body=body,
     )
@@ -680,13 +965,21 @@ def tt_list(ns: argparse.Namespace) -> list[dict]:
     data = response.get("data") or {}
     rows = []
     for item in data.get("videos") or []:
-        rows.append(record(
-            "tiktok", id=item.get("id"), title=item.get("title"),
-            description=item.get("video_description"), status="published",
-            published_at=_tt_time(item.get("create_time")), url=item.get("share_url"),
-            thumbnail=item.get("cover_image_url"),
-            stats={k: item.get(k) for k in ("duration", "view_count", "like_count", "comment_count", "share_count")},
-        ))
+        rows.append(
+            record(
+                "tiktok",
+                id=item.get("id"),
+                title=item.get("title"),
+                description=item.get("video_description"),
+                status="published",
+                published_at=_tt_time(item.get("create_time")),
+                url=item.get("share_url"),
+                thumbnail=item.get("cover_image_url"),
+                stats={
+                    k: item.get(k) for k in ("duration", "view_count", "like_count", "comment_count", "share_count")
+                },
+            )
+        )
     if data.get("cursor"):
         rows.append(record("tiktok", status="page-info", note=f"cursor successivo: {data.get('cursor')}"))
     return rows
@@ -696,33 +989,56 @@ def tt_info(ns: argparse.Namespace) -> list[dict]:
     response = tt_request("POST", "/v2/user/info/", params={"fields": "open_id,display_name,avatar_url"}, body={})
     data = response.get("data") or {}
     user = data.get("user") or {}
-    return [record("tiktok", id=user.get("open_id"), title=user.get("display_name"),
-                   thumbnail=user.get("avatar_url"), status="ok")]
+    return [
+        record(
+            "tiktok",
+            id=user.get("open_id"),
+            title=user.get("display_name"),
+            thumbnail=user.get("avatar_url"),
+            status="ok",
+        )
+    ]
 
 
 def tt_creator_info(ns: argparse.Namespace) -> list[dict]:
     response = tt_request("POST", "/v2/post/publish/creator_info/query/", body={})
     data = response.get("data") or {}
-    return [record(
-        "tiktok", status="ok", note="privacy consentite: " + ", ".join(data.get("privacy_level_options") or []),
-        stats={"max_video_post_duration_sec": data.get("max_video_post_duration_sec"),
-               "comment_disabled": data.get("comment_disabled"),
-               "duet_disabled": data.get("duet_disabled"),
-               "stitch_disabled": data.get("stitch_disabled"),
-               "privacy_level_options": data.get("privacy_level_options")},
-    )]
+    return [
+        record(
+            "tiktok",
+            status="ok",
+            note="privacy consentite: " + ", ".join(data.get("privacy_level_options") or []),
+            stats={
+                "max_video_post_duration_sec": data.get("max_video_post_duration_sec"),
+                "comment_disabled": data.get("comment_disabled"),
+                "duet_disabled": data.get("duet_disabled"),
+                "stitch_disabled": data.get("stitch_disabled"),
+                "privacy_level_options": data.get("privacy_level_options"),
+            },
+        )
+    ]
 
 
 def tt_status(ns: argparse.Namespace) -> list[dict]:
     response = tt_request("POST", "/v2/post/publish/status/fetch/", body={"publish_id": ns.publish_id})
     data = response.get("data") or {}
-    return [record("tiktok", id=ns.publish_id, status=data.get("status"),
-                   note=data.get("fail_reason") or json.dumps(
-                       {"uploaded_bytes": data.get("uploaded_bytes"),
-                        "post_id": data.get("publicaly_available_post_id")},
-                       ensure_ascii=False),
-                   url=(f"https://www.tiktok.com/video/{data['publicaly_available_post_id']}"
-                        if data.get("publicaly_available_post_id") else None))]
+    return [
+        record(
+            "tiktok",
+            id=ns.publish_id,
+            status=data.get("status"),
+            note=data.get("fail_reason")
+            or json.dumps(
+                {"uploaded_bytes": data.get("uploaded_bytes"), "post_id": data.get("publicaly_available_post_id")},
+                ensure_ascii=False,
+            ),
+            url=(
+                f"https://www.tiktok.com/video/{data['publicaly_available_post_id']}"
+                if data.get("publicaly_available_post_id")
+                else None
+            ),
+        )
+    ]
 
 
 def _tt_post_info(ns: argparse.Namespace) -> dict:
@@ -750,30 +1066,37 @@ def tt_publish(ns: argparse.Namespace) -> list[dict]:
         if not path.is_file():
             fail(f"file video non trovato: {path}")
         size = path.stat().st_size
-        if size < 5_000_000:
-            chunk = size
-        elif size <= 64_000_000:
-            chunk = size
-        else:
-            chunk = 10_000_000
+        # file fino a 64 MB in un unico chunk, oltre a blocchi da 10 MB
+        chunk = size if size <= 64_000_000 else 10_000_000
         count = max(1, size // chunk)
-        source = {"source": "FILE_UPLOAD", "video_size": size,
-                  "chunk_size": chunk, "total_chunk_count": count}
+        source = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk, "total_chunk_count": count}
         upload_file = path
     if getattr(ns, "dry_run", False):
-        return [record("tiktok", status="dry-run", title=ns.title,
-                       note=json.dumps({"post_info": post_info, "source_info": source}, ensure_ascii=False))]
-    response = tt_request("POST", "/v2/post/publish/video/init/",
-                          body={"post_info": post_info, "source_info": source})
+        return [
+            record(
+                "tiktok",
+                status="dry-run",
+                title=ns.title,
+                note=json.dumps({"post_info": post_info, "source_info": source}, ensure_ascii=False),
+            )
+        ]
+    response = tt_request("POST", "/v2/post/publish/video/init/", body={"post_info": post_info, "source_info": source})
     data = response.get("data") or {}
     publish_id = data.get("publish_id")
     if upload_file is not None:
         upload_url = data.get("upload_url")
         if not upload_url:
             fail("upload_url assente nella risposta di init")
-        _tt_upload_chunks(upload_url, upload_file, source)
-    return [record("tiktok", id=publish_id, title=ns.title, status="processing",
-                   note="usa `tiktok status <publish_id>` per l'esito")]
+        _tt_upload_chunks(str(upload_url), upload_file, source)
+    return [
+        record(
+            "tiktok",
+            id=publish_id,
+            title=ns.title,
+            status="processing",
+            note="usa `tiktok status <publish_id>` per l'esito",
+        )
+    ]
 
 
 def _tt_upload_chunks(upload_url: str, path: Path, source: dict) -> None:
@@ -788,7 +1111,8 @@ def _tt_upload_chunks(upload_url: str, path: Path, source: dict) -> None:
             end = start + len(blob) - 1
             try:
                 response = requests.put(
-                    upload_url, data=blob,
+                    upload_url,
+                    data=blob,
                     headers={"Content-Range": f"bytes {start}-{end}/{total}", "Content-Type": "video/mp4"},
                     timeout=300,
                 )
@@ -802,6 +1126,7 @@ def _tt_upload_chunks(upload_url: str, path: Path, source: dict) -> None:
 # Wrapper CLI
 # --------------------------------------------------------------------------- #
 
+
 def cmd(ns: argparse.Namespace) -> None:
     output(ns.func(ns), ns)
 
@@ -811,26 +1136,35 @@ def queue_list(ns: argparse.Namespace) -> list[dict]:
     if not data["items"]:
         return [record("queue", status="empty")]
     return [
-        record("queue", id=it.get("id"), status=it.get("status"), scheduled_at=it.get("due_at"),
-               note=f"{it.get('platform')}:{it.get('action')}",
-               title=((it.get("payload") or {}).get("title")
-                      or (it.get("payload") or {}).get("caption")
-                      or (it.get("payload") or {}).get("video_id")))
+        record(
+            "queue",
+            id=it.get("id"),
+            status=it.get("status"),
+            scheduled_at=it.get("due_at"),
+            note=f"{it.get('platform')}:{it.get('action')}",
+            title=(
+                (it.get("payload") or {}).get("title")
+                or (it.get("payload") or {}).get("caption")
+                or (it.get("payload") or {}).get("video_id")
+            ),
+        )
         for it in data["items"]
     ]
 
 
 def queue_cancel(ns: argparse.Namespace) -> list[dict]:
     path = _queue_path(ns)
-    data = _load_queue(path)
-    for item in data["items"]:
-        if item.get("id") == ns.queue_id:
-            if item.get("status") != "pending":
-                fail(f"l'elemento {ns.queue_id} è già {item.get('status')}")
-            item["status"] = "cancelled"
-            _save_queue(path, data)
-            return [record("queue", id=ns.queue_id, status="cancelled")]
+    with _queue_lock(path):
+        data = _load_queue(path)
+        for item in data["items"]:
+            if item.get("id") == ns.queue_id:
+                if item.get("status") != "pending":
+                    fail(f"l'elemento {ns.queue_id} è già {item.get('status')}")
+                item["status"] = "cancelled"
+                _save_queue(path, data)
+                return [record("queue", id=ns.queue_id, status="cancelled")]
     fail(f"elemento non trovato in coda: {ns.queue_id}")
+    return []  # pragma: no cover - fail() esce sempre
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -840,9 +1174,15 @@ def build_parser() -> argparse.ArgumentParser:
         epilog="Credenziali solo da variabili d'ambiente: vedi README.md.",
     )
     parser.add_argument("--format", choices=["json", "table"], default="json", help="formato output (default json)")
-    parser.add_argument("--notion", action="store_true", help="aggiunge i campi mappati sul data source Notion Metadati Video")
+    parser.add_argument(
+        "--notion", action="store_true", help="aggiunge i campi mappati sul data source Notion Metadati Video"
+    )
     parser.add_argument("--env-file", help="file locale KEY=VALUE con le credenziali (non versionare)")
-    parser.add_argument("--queue-file", help="percorso della coda locale (default social_queue.json accanto allo script)")
+    parser.add_argument(
+        "--queue-file",
+        help="percorso della coda locale (default: social_queue.json nella cartella corrente, "
+        "oppure SOCIAL_QUEUE_FILE)",
+    )
     platforms = parser.add_subparsers(dest="platform", required=True)
 
     # ------------------------------ YouTube ------------------------------ #
@@ -951,9 +1291,12 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--video-url", help="URL pubblico verificato del video")
         p.add_argument("--file", help="file video locale")
         p.add_argument("--title")
-        p.add_argument("--privacy", default=None,
-                       choices=["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY"],
-                       help="default: TIKTOK_PRIVACY_LEVEL o SELF_ONLY")
+        p.add_argument(
+            "--privacy",
+            default=None,
+            choices=["PUBLIC_TO_EVERYONE", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "SELF_ONLY"],
+            help="default: TIKTOK_PRIVACY_LEVEL o SELF_ONLY",
+        )
         p.add_argument("--disable-comment", action="store_true")
         p.add_argument("--disable-duet", action="store_true")
         p.add_argument("--disable-stitch", action="store_true")
@@ -989,6 +1332,9 @@ def main(argv: list[str] | None = None) -> None:
         cmd(ns)
     except KeyboardInterrupt:
         sys.exit(130)
+    except Exception as exc:  # noqa: BLE001 - niente traceback: il messaggio passa da _redact (key=..., token, ...)
+        # es. googleapiclient.errors.HttpError (URL con key=<YT_API_KEY>), google.auth RefreshError/GoogleAuthError
+        fail(f"{type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":

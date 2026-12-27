@@ -10,16 +10,17 @@ Usage:
     # or via routine: openbot.run_routine triage-jira-myp-veloce
 """
 
-import json
+import importlib.util
 import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 LAST_RUN_MARKER = os.path.join(AGENT_DIR, ".last-jira-run")
+
 
 def main():
     # Check idempotenza
@@ -31,14 +32,10 @@ def main():
             return
 
     # Check if Jira tool available (Composio)
-    try:
-        import composio_jira  # hypothetical import
-        has_jira = True
-    except ImportError:
-        has_jira = False
+    has_jira = importlib.util.find_spec("composio_jira") is not None
 
     if not has_jira:
-        print("⚠️ Tool Jira non configurato (Composio ISP91): salta triage.")
+        print("⚠️ Tool Jira non configurato (Composio Jira): salta triage.")
         print("   Per abilitare: aggiungere chiave Jira nel Vault o configurare Composio.")
         # Mark as run
         with open(LAST_RUN_MARKER, "w") as f:
@@ -65,11 +62,11 @@ def main():
         new_assignee = assignee
 
         if status == "To Do" and not assignee:
-            new_assignee = "OptimizerBot"  # assegnamento automatico
+            new_assignee = os.environ.get("OPENBOT_TRIAGE_ASSIGNEE", "triage-bot")  # assegnamento automatico
             comment = f"🤖 Automated triage: assegnato a bot corrente per revisione. Data: {RUN_DATE}"
         elif status == "In Progress" and assignee:
             # Simula check 48h (semplificato: se assignee unchanged da old data)
-            comment = f"⚠️ Blocco segnalato: issue in corso da oltre 48h senza aggiornamenti. Riassegna manualmente se necessario."
+            comment = "⚠️ Blocco segnalato: issue in corso da oltre 48h senza aggiornamenti. Riassegna manualmente se necessario."
             new_status = "Blocked"
 
         if comment:
@@ -86,5 +83,10 @@ def main():
 
     print(f"\n--- Fine triage: {triageate} issue processate ---")
 
+
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(__doc__.strip() if __doc__ else "usage: triage_jira/triage_jira.py [-h]")
+        print("usage: triage_jira/triage_jira.py [-h]")
+        raise SystemExit(0)
     main()

@@ -1,6 +1,8 @@
 # modal-embed-memories.py
 
-Batch job che riesegue embeddings su tutte le memorie OpenBot chiamando l'endpoint Modal embedding condiviso (POST JSON `{"texts": [...]}`), salvando i vettori in un sidecar JSON keyed per memory ID. Usa il modello `sentence-transformers/all-MiniLM-L6-v2` (vettori 384 dimensioni).
+**Scopo:** rigenerare gli embedding di tutte le memorie OpenBot tramite l'endpoint Modal condiviso e salvarli in un sidecar JSON locale, per abilitare la ricerca per similarità.
+
+Batch job che chiama l'endpoint Modal embedding condiviso (POST JSON `{"texts": [...]}`), salvando i vettori in un sidecar JSON keyed per memory ID. Usa il modello `sentence-transformers/all-MiniLM-L6-v2` (vettori 384 dimensioni).
 
 ## Dipendenze
 
@@ -11,7 +13,7 @@ Batch job che riesegue embeddings su tutte le memorie OpenBot chiamando l'endpoi
 ## Uso
 
 ```bash
-MODAL_EMBEDDING_URL=https://<workspace>--<app>-embed.us-east.modal.run python3 modal-embed-memories.py memorie.json
+MODAL_EMBEDDING_URL=https://imerio91--openbot-embedding-embed.us-east.modal.run python3 modal-embed-memories.py memorie.json
 ```
 
 ### Passi

@@ -1,6 +1,8 @@
 # modal_embedding_integration.py
 
-Modulo Python per integrare l'endpoint Modal Embedding con il flusso OpenBot `search_memories`. Fornisce `MemoryEmbeddingStore` per calcolare e salvare l'embedding di una memoria al salvataggio (`add_memory`) e cercare memorie per similarità cosinusa alla ricerca (`search_memories`).
+**Scopo:** integrare l'endpoint Modal Embedding con il flusso OpenBot `search_memories` (salvataggio embedding e ricerca per similarità).
+
+Modulo Python che fornisce `MemoryEmbeddingStore` per calcolare e salvare l'embedding di una memoria al salvataggio (`add_memory`) e cercare memorie per similarità coseno alla ricerca (`search_memories`).
 
 ## Dipendenze
 

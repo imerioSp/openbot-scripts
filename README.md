@@ -1,13 +1,6 @@
 # openbot-scripts
 
-[Guida web](https://openbot-scripts.pages.dev/) · [Supporta su Ko-fi](https://ko-fi.com/imeriosp) · Licenza [Apache-2.0](LICENSE)
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-imeriosp-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/imeriosp)
-[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-
-Attribuzione: questo progetto e' **openbot-scripts** di **imerioSp**. Chi ridistribuisce il codice o opere derivate deve conservare l'attribuzione e i link riportati nel file [NOTICE](NOTICE) (Apache License 2.0, sezione 4(d)): <https://github.com/imerioSp/openbot-scripts> e <https://openbot-scripts.pages.dev/>.
-
-Questa raccolta riunisce gli script usati dai progetti **OpenBot** e **Grok Bot**, con l'obiettivo di **risparmiare token garantendo comunque un'alta qualità dell'output**. Sono script CLI riutilizzabili da chiunque. Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella, non contiene percorsi fissi, dati personali o segreti e usa solo API ufficiali quando esistono (niente scraping).
+Raccolta di script CLI riutilizzabili da chiunque. Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella, non contiene percorsi fissi, dati personali o segreti e usa solo API ufficiali quando esistono (niente scraping).
 
 | Script | Cosa fa | Guida dettagliata |
 |---|---|---|
@@ -22,18 +15,35 @@ Questa raccolta riunisce gli script usati dai progetti **OpenBot** e **Grok Bot*
 | `fisco/simulazione_royalty_2026.py` | simula IRPEF e addizionali su redditi extra senza P.IVA | [docs/fisco.md](docs/fisco.md#fiscosimulazione_royalty_2026py) |
 | `fisco/simulazione_piva_ordinaria_2026.py` | confronta il netto con e senza P.IVA ordinaria | [docs/fisco.md](docs/fisco.md#fiscosimulazione_piva_ordinaria_2026py) |
 | `config/audit_grokbot.py` | audit in sola lettura di bot, skill, ambiente e repository git | [docs/config.md](docs/config.md) |
-| `llm/free_llm.py` | chiama un modello LLM gratuito da riga di comando (prompt da `--prompt`, file o stdin) | OpenRouter (`prime-intellect/intellect-4:free`, con fallback automatico), Gemini API (`gemini-helium`), OVHcloud AI Endpoints (anonimo UE), Groq, Cloudflare Workers AI, Vercel AI Gateway |
-| `seo/seo_audit.py` | audit SEO tecnico + GEO di un sito con `seo-audit`, riepilogo compatto | tool esterno `seo-audit` |
-| `seo/siteone_crawler.py` | crawl e analisi di un sito con `siteone-crawler`, riepilogo compatto | tool esterno `siteone-crawler` |
-| `seo/lighthouse_audit.py` | audit Lighthouse di una pagina (punteggi, metriche, audit non superati) | tool esterno `lighthouse` + Chrome |
-| `qa/axe_audit.py` | audit di accessibilita' WCAG con axe-core | tool esterno `axe` + Chrome/ChromeDriver |
-| `docs/trafilatura_extract.py` | estrae il testo principale di una pagina (URL, file HTML o stdin) | tool esterno `trafilatura` |
-| `docs/normattiva_md.py` | converte norme italiane (XML Akoma Ntoso o URL normattiva.it) in Markdown | tool esterno `normattiva2md` |
-| `docs/markitdown_convert.py` | converte documenti (PDF, DOCX, XLSX, HTML, CSV, ...) in Markdown | tool esterno `markitdown` |
-| `llm/headroom_compress.py` | comprime log, JSON o testo per ridurre i token | libreria `headroom` (ambiente del comando `headroom`) |
-| `docs/docling_convert.py` | converte PDF con tabelle complesse (e altri documenti) in Markdown o JSON | tool esterno `docling` (venv dedicato consigliato) |
-| `docs/context7_docs.py` | cerca una libreria pubblica su Context7 e ne scarica la documentazione aggiornata | API pubblica Context7 (chiave facoltativa) |
-| `data/duckdb_query.py` | esegue query SQL DuckDB su file CSV, JSON/NDJSON o Parquet | pacchetto Python `duckdb` |
+| `llm/free_llm.py` | chiama un modello LLM gratuito da riga di comando (prompt da `--prompt`, file o stdin) | [docs/free_llm.md](docs/free_llm.md) (dettagli anche sotto in README) |
+| `seo/seo_audit.py` | audit SEO tecnico + GEO di un sito con `seo-audit`, riepilogo compatto | [docs/seo_audit.md](docs/seo_audit.md) |
+| `seo/siteone_crawler.py` | crawl e analisi di un sito con `siteone-crawler`, riepilogo compatto | [docs/siteone_crawler.md](docs/siteone_crawler.md) |
+| `seo/lighthouse_audit.py` | audit Lighthouse di una pagina (punteggi, metriche, audit non superati) | [docs/lighthouse_audit.md](docs/lighthouse_audit.md) |
+| `qa/axe_audit.py` | audit di accessibilita' WCAG con axe-core | [docs/axe_audit.md](docs/axe_audit.md) |
+| `docs/trafilatura_extract.py` | estrae il testo principale di una pagina (URL, file HTML o stdin) | [docs/trafilatura_extract.md](docs/trafilatura_extract.md) |
+| `docs/normattiva_md.py` | converte norme italiane (XML Akoma Ntoso o URL normattiva.it) in Markdown | [docs/normattiva_md.md](docs/normattiva_md.md) |
+| `docs/markitdown_convert.py` | converte documenti (PDF, DOCX, XLSX, HTML, CSV, ...) in Markdown | [docs/markitdown_convert.md](docs/markitdown_convert.md) |
+| `llm/headroom_compress.py` | comprime log, JSON o testo per ridurre i token | [docs/headroom_compress.md](docs/headroom_compress.md) (dettagli anche sotto) |
+| `docs/docling_convert.py` | converte PDF con tabelle complesse (e altri documenti) in Markdown o JSON | [docs/docling_convert.md](docs/docling_convert.md) |
+| `docs/context7_docs.py` | cerca una libreria pubblica su Context7 e ne scarica la documentazione aggiornata | [docs/context7_docs.md](docs/context7_docs.md) |
+| `data/duckdb_query.py` | esegue query SQL DuckDB su file CSV, JSON/NDJSON o Parquet | [docs/duckdb_query.md](docs/duckdb_query.md) (dettagli anche sotto) |
+| `modal-embed-memories.py` | rigenera embedding delle memorie OpenBot e li salva in un sidecar JSON | [docs/modal-embed-memories.md](docs/modal-embed-memories.md) |
+| `modal_embedding_integration.py` | modulo Python per salvare/cercare embedding memorie (Modal + similarità coseno) | [docs/modal_embedding_integration.md](docs/modal_embedding_integration.md) |
+| `prompt_audit_periodic.py` | audit periodico dimensione prompt/AGENTS.md (caratteri, token stimati) | [docs/prompt_audit_periodic.md](docs/prompt_audit_periodic.md) |
+| `move-to-f.ps1` | sposta una cartella su `F:\UserData` e lascia una junction (Windows) | [docs/move-to-f.md](docs/move-to-f.md) |
+| `move-local-to-F.ps1` | sposta `C:\Users\ispag\.local` su `F:` con junction, via attività pianificata | [docs/move-local-to-F.md](docs/move-local-to-F.md) |
+| `monitoraggio_token/monitoraggio_token.py` | monitoraggio giornaliero consumi token (routine OpenBot) | [docs/monitoraggio_token.md](docs/monitoraggio_token.md) |
+| `activepieces/activepieces.py` | ottimizzazione flussi Activepieces / overlap automazioni (routine) | [docs/activepieces.md](docs/activepieces.md) |
+| `agno/agno-memory.py` | integrazione memoria persistente Mem0 e schema prompt (routine) | [docs/agno.md](docs/agno.md) |
+| `hermes/skills-patterns.py` | estrazione pattern ricorrenti da prompt/istruzioni (routine) | [docs/hermes.md](docs/hermes.md) |
+| `langgraph/chain-redesign.py` | ridisegno catene agenti in grafo DAG con fallback (routine) | [docs/langgraph.md](docs/langgraph.md) |
+| `n8n/` (workflow JSON) | ottimizzazione workflow n8n (nodi ridondanti/token) | [docs/n8n.md](docs/n8n.md) |
+| `openclaw/openclaw.py` | routing intenti messaggi chat verso l'handler giusto (routine) | [docs/openclaw.md](docs/openclaw.md) |
+| `pydantic-ai/schemas.py` | schemi typed per prompt/usage records (validazione) | [docs/pydantic-ai.md](docs/pydantic-ai.md) |
+| `smolagents/smolagents.py` | ottimizzazione/compattazione prompt con toolset essenziale (routine) | [docs/smolagents.md](docs/smolagents.md) |
+| `triage_jira/triage_jira.py` | triage rapido issue Jira MYP (routine) | [docs/triage_jira.md](docs/triage_jira.md) |
+| `cli_wrap.py` | modulo interno condiviso dai wrapper CLI (risoluzione binari, exit code, timeout) | [docs/cli_wrap.md](docs/cli_wrap.md) (modulo interno) |
+| `openbot_io.py` | modulo interno condiviso (CSV safe, scrittura atomica, output) | [docs/openbot_io.md](docs/openbot_io.md) (modulo interno) |
 
 Le guide in `docs/` riportano per ogni script: scopo, dipendenze, variabili d'ambiente, **tutti i parametri CLI** (allineati a `--help`), esempi, output di esempio ed exit code. Credenziali YouTube, Instagram e TikTok: [docs/credenziali.md](docs/credenziali.md).
 
@@ -190,7 +200,7 @@ Limiti e privacy:
 - **Limiti:** i modelli free hanno limiti giornalieri e di frequenza; in caso di HTTP 429 (rate limit) riprovare piu' tardi o usare un altro modello free. Un HTTP 402 su Gemini indica crediti/fatturazione del progetto Google esauriti.
 - **OVHcloud:** il tier anonimo consente 2 richieste al minuto per IP e per modello. Nel catalogo risultano a prezzo zero i modelli OVHcloud `Olala-v1.0-*`; altri modelli (es. `DeepSeek-V4.1-Flash-1017`) hanno un prezzo e in anonimo possono rispondere 429: scegli il modello con `--model` dopo aver controllato il catalogo.
 - **Cloudflare Workers AI** (quota gratuita giornaliera di Neurons) e **Vercel AI Gateway** (crediti del piano) sono riserve: controlla consumi e costi del tuo account.
-- **Antigravity Remote Agents:** per lavori di coding lunghi eseguiti manualmente (web, desktop, CLI o mobile) si possono usare gli Antigravity Remote Agents sull'account Google di chi li usa, spostando il lavoro fuori dai bot; non e' uno script e non va automatizzato dai bot.
+- **Antigravity Remote Agents:** per lavori di coding lunghi eseguiti manualmente da Imerio (web, desktop, CLI o mobile) si possono usare gli Antigravity Remote Agents sul suo account Google, spostando il lavoro fuori dai bot; non e' uno script e non va automatizzato dai bot.
 
 ## trend/tavily_search.py
 
@@ -301,21 +311,6 @@ python3 docs/context7_docs.py --library react --dry-run
 
 Parametri: `--library/-l` oppure `--library-id`, `--topic/-t`, `--tokens`, `--search-only`, `--json`, `--output/-o`, `--timeout` (default 30 s), `--dry-run`. Exit code: 0 ok; 1 errore di rete/API o libreria non trovata; 2 argomenti non validi.
 
-## Skill e istruzioni per agenti (`optimization/grok/skills/`)
-
-Oltre agli script, il repository include skill e template di istruzioni per agenti, anonimizzati e riusabili da chiunque. Servono a **risparmiare token garantendo comunque un'alta qualità dell'output**: meno turni di conferma, riuso degli script CLI, routing sui modelli gratuiti e handoff su file.
-
-La guida di installazione, valida per Grok Bot e adattabile a Cursor, Claude Code e OpenBot, è in [optimization/grok/skills/README.md](optimization/grok/skills/README.md).
-
-| Elemento | Cosa fa |
-|---|---|
-| [governance-autonoma-e-proattiva](optimization/grok/skills/governance-autonoma-e-proattiva/SKILL.md) | Autonomia, anti-sprawl e gate delle routine verso l'agente coordinatore |
-| [script-python-condivisi](optimization/grok/skills/script-python-condivisi/SKILL.md) | Riuso degli script CLI prima di rifare un lavoro a mano |
-| [produzione-brano-ai](optimization/grok/skills/produzione-brano-ai/SKILL.md) | Produzione di un brano AI fino alla consegna, senza pubblicare |
-| [checklist-uscita-distrokid](optimization/grok/skills/checklist-uscita-distrokid/SKILL.md) | Checklist per preparare un'uscita su DistroKid |
-| [ultra-human-mode](optimization/grok/skills/ultra-human-mode/SKILL.md) | Riscrittura di testi rivolti a persone senza segnali artificiali |
-| [agent-instructions](optimization/grok/skills/agent-instructions/) | Template per coordinatore, specialisti, modelli free, soglia di consumo, handoff e script CLI |
-
 ## Sviluppo e test
 
 ```bash
@@ -328,3 +323,11 @@ python3 -m pytest -v
 ```
 
 La CI (`.github/workflows/tests.yml`) esegue gli stessi controlli.
+
+Nota: i 13 file in `tests/*.py` sono test automatici per sviluppo/CI e non fanno parte della documentazione utente degli script.
+
+## Convenzione documentazione
+
+- Ogni script utente ha una riga nella tabella sopra e, quando utile, una guida dedicata in `docs/`.
+- Gli script in `docs/*.py` che sono tool CLI seguono la stessa convenzione (riga in README + file `docs/<nome>.md`).
+- `cli_wrap.py` e `openbot_io.py` sono moduli interni (non CLI): hanno una doc tecnica breve in `docs/` ma non richiedono esempi d'uso come comando.

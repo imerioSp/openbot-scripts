@@ -1,6 +1,8 @@
 # social_api.py
 
-CLI per consultare e gestire post e video su **YouTube**, **Instagram** e **TikTok** usando solo le API ufficiali (YouTube Data API v3, Instagram Graph API, TikTok Display/Content Posting API). Nessuno scraping.
+**Scopo:** consultare e gestire post e video su **YouTube**, **Instagram** e **TikTok** da riga di comando, usando solo le API ufficiali (niente scraping).
+
+CLI per YouTube Data API v3, Instagram Graph API e TikTok Display/Content Posting API.
 
 ## Dipendenze
 

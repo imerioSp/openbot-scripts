@@ -1,6 +1,8 @@
 # config/audit_grokbot.py
 
-**Cosa fa:** audit in sola lettura della configurazione di una box di agenti: profili e impostazioni dei bot, coerenza delle descrizioni, riferimenti della barra laterale verso bot inesistenti, skill utente, fuso orario, spazio disco e cache, CLI presenti e `gh auth status`, repository git con modifiche non salvate o commit non pubblicati. Non modifica nulla e non stampa descrizioni complete, email o segreti.
+**Scopo:** audit in sola lettura della configurazione di una box di agenti (profili, impostazioni, skill, disco/cache, CLI, repository git) senza modificare nulla e senza stampare segreti.
+
+**Cosa fa:** controlla profili e impostazioni dei bot, coerenza delle descrizioni, riferimenti della barra laterale verso bot inesistenti, skill utente, fuso orario, spazio disco e cache, CLI presenti e `gh auth status`, repository git con modifiche non salvate o commit non pubblicati. Non modifica nulla e non stampa descrizioni complete, email o segreti.
 
 **Dipendenze:** solo libreria standard.
 
@@ -43,5 +45,16 @@ python3 config/audit_grokbot.py --agents-dir ./agents --workflows-dir ./workflow
 ```
 
 Su Windows usa `py` al posto di `python3`.
+
+### Esempio output (testo)
+
+```text
+== GrokBot audit ==
+Agents: 12 (2 warning)
+- missing description: agent-foo
+Workflows: 8
+Disk: / 73% used (warning threshold 85%)
+Repos checked: 3 (1 dirty)
+```
 
 Exit code: `0` completato; `1` con `--strict` se ci sono avvisi o errori; `2` argomenti non validi.

@@ -13,46 +13,19 @@ import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
 # App essenziali con configurazione minimale
-ESSENTIAL_APPS = {
-    "telegram": {
-        "api_base": "https://api.telegram.org/bot{token}/sendMessage",
-        "minimal": True,
-        "purpose": "report token giornalieri",
-    },
-    "email": {
-        "smtp": "smtp.gmail.com:587",
-        "minimal": True,
-        "purpose": "notifiche errore routine",
-    },
-    "file": {
-        "base": "/data/OpenBot/Shared",
-        "minimal": True,
-        "purpose": "condivisione dati tra agenti",
-    },
-    "mem0": {
-        "local": True,
-        "minimal": True,
-        "purpose": "budget tracking token",
-    },
-}
+ESSENTIAL_APPS = [redacted-unscanned]
 
 
 def check_app_health(app_name: str) -> dict:
     """Verifica stato health di un'app essenziale."""
     app = ESSENTIAL_APPS.get(app_name, {})
-    return {
-        "app": app_name,
-        "status": "ok" if app.get("minimal") else "missing",
-        "minimal": app.get("minimal", False),
-        "purpose": app.get("purpose", "unknown"),
-        "timestamp": RUN_DATE,
-    }
+    return [redacted-unscanned]
 
 
 def main():
@@ -69,24 +42,7 @@ def main():
     print()
 
     # Simulated: ciò che servirebbe con Composio pieno
-    composio_apps = [
-        "jira",
-        "reddit",
-        "google-search-console",
-        "sentry",
-        "spotify",
-        "apple-music",
-        "gmail",
-        "outlook",
-        "teams",
-        "slack",
-        "google-sheets",
-        "notion",
-        "linear",
-        "stripe",
-        "hubspot",
-        "figma",
-    ]
+    composio_apps = [redacted-unscanned]
 
     print("App Composio (full - per confronto):")
     for app in composio_apps:

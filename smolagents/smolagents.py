@@ -98,8 +98,8 @@ User: Analizza questi dati e rispondi in italiano.
     output_path = os.path.join(AGENT_DIR, f".last-smolagents-{RUN_DATE}")
     with open(output_path, "w") as f:
         f.write(f"Run: {RUN_DATE}\n")
-        f.write(f"Original tokens: [redacted]}\n")
-        f.write(f"Optimized tokens: [redacted]}\n")
+        f.write(f"Original tokens: ~{original_tokens:.0f}\n")
+        f.write(f"Optimized tokens: ~{opt_tokens:.0f}\n")
         f.write(f"Savings: {reduction:.0f} token ({pct_reduction:.1f}%)\n")
         f.write(optimized)
 

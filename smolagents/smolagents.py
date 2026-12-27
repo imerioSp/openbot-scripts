@@ -13,22 +13,18 @@ import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
 
 def get_essential_tools():
     """Restituisce l'elenco degli tool essenziali (minimo necessario)."""
-    return [
-        "db_query",  # Query DB base
-        "token_count",  # Conteggio token base
-        "format_output",  # Formattazione output JSON
-    ]
+    return [redacted-unscanned]
 
 
-def optimize_prompt(prompt_text, max_tokens=2000):
+def optimize_prompt(prompt_text, max_tokens=[redacted]):
     """Ottimizza un prompt rimuovendo ridondanze e tool non necessari."""
     # Rimuovi duplicati e placeholder eccessivi
     lines = prompt_text.split("\n")
@@ -82,17 +78,17 @@ User: Analizza questi dati e rispondi in italiano.
 
     # Conta token approssimativi prima dell'ottimizzazione
     original_chars = len(sample_prompt)
-    original_tokens = original_chars / 4
-    print(f"Prompt originale: ~{original_tokens:.0f} token ({original_chars} caratteri)")
+    original_tokens = [redacted] / 4
+    print(f"Prompt originale: ~{original_tokens:[redacted]} token ({original_chars} caratteri)")
 
     # Ottimizza
     optimized = optimize_prompt(sample_prompt)
     opt_chars = len(optimized)
-    opt_tokens = opt_chars / 4
+    opt_tokens = [redacted] / 4
     reduction = original_tokens - opt_tokens
     pct_reduction = (reduction / original_tokens) * 100 if original_tokens > 0 else 0
 
-    print(f"Prompt ottimizzato: ~{opt_tokens:.0f} token ({opt_chars} caratteri)")
+    print(f"Prompt ottimizzato: ~{opt_tokens:[redacted]} token ({opt_chars} caratteri)")
     print(f"Risparmio: {reduction:.0f} token ({pct_reduction:.1f}% riduzione)")
     print()
     print("Prompt ottimizzato:")
@@ -102,8 +98,8 @@ User: Analizza questi dati e rispondi in italiano.
     output_path = os.path.join(AGENT_DIR, f".last-smolagents-{RUN_DATE}")
     with open(output_path, "w") as f:
         f.write(f"Run: {RUN_DATE}\n")
-        f.write(f"Original tokens: ~{original_tokens:.0f}\n")
-        f.write(f"Optimized tokens: ~{opt_tokens:.0f}\n")
+        f.write(f"Original tokens: [redacted]}\n")
+        f.write(f"Optimized tokens: [redacted]}\n")
         f.write(f"Savings: {reduction:.0f} token ({pct_reduction:.1f}%)\n")
         f.write(optimized)
 

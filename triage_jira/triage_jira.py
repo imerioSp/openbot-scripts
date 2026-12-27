@@ -15,8 +15,8 @@ import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 LAST_RUN_MARKER = os.path.join(AGENT_DIR, ".last-jira-run")
@@ -62,7 +62,7 @@ def main():
         new_assignee = assignee
 
         if status == "To Do" and not assignee:
-            new_assignee = "OptimizerBot"  # assegnamento automatico
+            new_assignee = os.environ.get("OPENBOT_TRIAGE_ASSIGNEE", "triage-bot")  # assegnamento automatico
             comment = f"🤖 Automated triage: assegnato a bot corrente per revisione. Data: {RUN_DATE}"
         elif status == "In Progress" and assignee:
             # Simula check 48h (semplificato: se assignee unchanged da old data)

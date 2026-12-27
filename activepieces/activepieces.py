@@ -13,8 +13,8 @@ import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
@@ -31,7 +31,7 @@ ESSENTIAL_APPS = {
         "purpose": "notifiche errore routine",
     },
     "file": {
-        "base": "/data/OpenBot/Shared",
+        "base": SHARED_DIR,
         "minimal": True,
         "purpose": "condivisione dati tra agenti",
     },

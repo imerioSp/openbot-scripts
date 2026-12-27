@@ -9,10 +9,11 @@ Usage:
     # or via routine: openbot.run_routine monitoraggio-consumi-token-giornaliero
 """
 
+import json
 import os
-import sqlite3
 import sys
 from datetime import datetime, timedelta
+import sqlite3
 
 # Paths (OpenBot local working dir)
 AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,6 @@ if now.hour >= 1:  # dopo le 01:00, ieri è completo
     RUN_DATE = (now - timedelta(days=1)).strftime("%Y-%m-%d")
 else:  # prima delle 01:00, oggi (dati non ancora scritti)
     RUN_DATE = now.strftime("%Y-%m-%d")
-
 
 def main():
     # Check if already run today
@@ -57,7 +57,7 @@ def main():
         )
         rows = cur.fetchall()
         conn.close()
-    except Exception as e:  # noqa: BLE001 - un DB assente o illeggibile non deve fermare il riepilogo
+    except Exception as e:
         rows = []
         print(f"⚠️ Errore lettura DB: {e}")
 
@@ -87,19 +87,12 @@ def main():
 
     # Save to Mem0 (simplified: just print, real implementation uses openbot.remember)
     print("\n--- Mem0 save (concetto) ---")
-    print(
-        f'add_memory({{"text": "Riassunto token {RUN_DATE}: {total_input + total_output} token, costo ${costo_usd:.2f}", "user_id": "utente", "agent_id": "OptimizerBot", "app_id": "openbot"}})'
-    )
+    print(f"add_memory({{\"text\": \"Riassunto token {RUN_DATE}: {total_input + total_output} token, costo ${costo_usd:.2f}\", \"user_id\": \"imerio\", \"agent_id\": \"OptimizerBot\", \"app_id\": \"openbot\"}})")
     print("--- Fine Mem0 save ---")
 
     # Mark run date
     with open(last_run_marker, "w") as f:
         f.write(RUN_DATE)
 
-
 if __name__ == "__main__":
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print(__doc__.strip() if __doc__ else "usage: monitoraggio_token/monitoraggio_token.py [-h]")
-        print("usage: monitoraggio_token/monitoraggio_token.py [-h]")
-        raise SystemExit(0)
     main()

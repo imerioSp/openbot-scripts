@@ -9,12 +9,13 @@ Usage:
     # or via routine: openbot.run_routine activepieces-app-integrazioni
 """
 
+import json
 import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
+AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = "/data/OpenBot/Shared"
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
@@ -31,7 +32,7 @@ ESSENTIAL_APPS = {
         "purpose": "notifiche errore routine",
     },
     "file": {
-        "base": SHARED_DIR,
+        "base": "/data/OpenBot/Shared",
         "minimal": True,
         "purpose": "condivisione dati tra agenti",
     },
@@ -70,22 +71,10 @@ def main():
 
     # Simulated: ciò che servirebbe con Composio pieno
     composio_apps = [
-        "jira",
-        "reddit",
-        "google-search-console",
-        "sentry",
-        "spotify",
-        "apple-music",
-        "gmail",
-        "outlook",
-        "teams",
-        "slack",
-        "google-sheets",
-        "notion",
-        "linear",
-        "stripe",
-        "hubspot",
-        "figma",
+        "jira", "reddit", "google-search-console", "sentry",
+        "spotify", "apple-music", "gmail", "outlook",
+        "teams", "slack", "google-sheets", "notion",
+        "linear", "stripe", "hubspot", "figma"
     ]
 
     print("App Composio (full - per confronto):")
@@ -115,8 +104,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print(__doc__.strip() if __doc__ else "usage: activepieces/activepieces.py [-h]")
-        print("usage: activepieces/activepieces.py [-h]")
-        raise SystemExit(0)
     main()

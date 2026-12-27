@@ -13,7 +13,7 @@ version: 1
    - Tag automatici in base al contenuto (italiano, conciso, wcag, etc.)
 4. **Salvataggio:** tutti gli schemi salvati in `shared/openbot-scripts/pydantic-ai/prompt_schema.json`.
 5. **Output:** stampare 1 riga con numero prompt processati e 1 riga con eventuali errori di validazione.
-6. **Integrazione Mem0:** i nuovi schema vengono registrati in Mem0 con `add_memory({text: "Schema prompt nuovo: ID X, Y token stimati, tag Z", user_id: "utente", agent_id: "OptimizerBot", app_id: "openbot"})`.
+6. **Integrazione Mem0:** i nuovi schema vengono registrati in Mem0 con `add_memory({text: "Schema prompt nuovo: ID X, Y token stimati, tag Z", user_id: "imerio", agent_id: "OptimizerBot", app_id: "openbot"})`.
 
 ## Vincoli
 - Orario fisco: 18:45 Europe/Rome (prima della routine modelli delle 19:00).

@@ -17,9 +17,9 @@ version: 1
 ## Vincoli
 - Orario fisco: 07:00 Europe/Rome (prima della routine modelli delle 07:40).
 - Output: massimo 1 riga per issue triageata.
-- Tool: Composio Jira o API key nel Vault.
+- Tool: Composio Jira (ISP91) o API key nel Vault.
 - Idempotenza: check data run corrente prima di modificare.
-- Nessuna modifica a issue chiuse/In Review senza approvazione del proprietario del progetto.
+- Nessuna modifica a issue chiuse/In Review senza approvazione Imerio.
 
 ## Verifica
 - Run manuale: `python triage_jira.py` deve stampare righe `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ`.

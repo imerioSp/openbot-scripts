@@ -13,7 +13,7 @@ version: 1
    - Tag automatici in base al contenuto (italiano, conciso, wcag, etc.)
 4. **Salvataggio:** tutti gli schema salvati in `shared/openbot-scripts/agno/prompt_schema.json`.
 5. **Output:** stampare 1 riga con numero memorie processate e 1 riga con eventuali errori di validazione.
-6. **Integrazione Mem0:** nuove memorie registrate con `add_memory({text: "Memoria agno ID X, Y token stimati, tag Z", user_id: "utente", agent_id: "OptimizerBot", app_id: "openbot"})`.
+6. **Integrazione Mem0:** nuove memorie registrate con `add_memory({text: "Memoria agno ID X, Y token stimati, tag Z", user_id: "imerio", agent_id: "OptimizerBot", app_id: "openbot"})`.
 
 ## Vincoli
 - Orario fisso: 18:30 Europe/Rome (prima della routine modelli delle 19:00).

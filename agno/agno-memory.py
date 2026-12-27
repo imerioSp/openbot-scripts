@@ -17,7 +17,9 @@ RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 def check_memory_consolidation() -> dict:
     """Verifica se ci sono memorie duplicate o ridondanti da consolidare."""
     # Path memory shared database
-    mem0_path = os.path.join(SHARED_DIR, "mem0.db") if os.path.exists(os.path.join(SHARED_DIR, "mem0.db")) else None
+    mem0_path = os.path.join(SHARED_DIR, "mem0.db") if os.path.exists(
+        os.path.join(SHARED_DIR, "mem0.db")
+    ) else None
 
     result = {
         "date": RUN_DATE,
@@ -34,11 +36,9 @@ def check_memory_consolidation() -> dict:
     # In real implementation, would use Mem0 tools
     try:
         # Placeholder: count memories and check for duplicates
-        memories_path = (
+        memories_path = os.path.join(SHARED_DIR, "memories.json") if os.path.exists(
             os.path.join(SHARED_DIR, "memories.json")
-            if os.path.exists(os.path.join(SHARED_DIR, "memories.json"))
-            else None
-        )
+        ) else None
 
         if memories_path:
             with open(memories_path, "r") as f:
@@ -49,8 +49,10 @@ def check_memory_consolidation() -> dict:
             result["duplicate_memories"] = len(texts) - len(unique_texts)
             if len(texts) > 0:
                 result["memory_consolidated"] = True
-                result["consolidation_savings_pct"] = round((1 - len(unique_texts) / len(texts)) * 100, 1)
-    except (OSError, ValueError, TypeError, AttributeError) as e:
+                result["consolidation_savings_pct"] = round(
+                    (1 - len(unique_texts) / len(texts)) * 100, 1
+                )
+    except Exception as e:
         result["note"] = f"Errore check memory: {e}"
 
     return result
@@ -83,8 +85,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print(__doc__.strip() if __doc__ else "usage: agno/agno-memory.py [-h]")
-        print("usage: agno/agno-memory.py [-h]")
-        raise SystemExit(0)
     main()

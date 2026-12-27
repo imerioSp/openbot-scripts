@@ -1,8 +1,8 @@
-# Sposta C:\Users\<utente>\.local su F:\OpenBot\.local e lascia una junction.
+# Sposta C:\Users\ispag\.local su F:\OpenBot\.local e lascia una junction.
 # Eseguito come SYSTEM all'avvio, prima del login, quando nessun processo usa i file.
 $ErrorActionPreference = 'Stop'
 
-$src = Join-Path $env:USERPROFILE '.local'
+$src = 'C:\Users\ispag\.local'
 $dst = 'F:\OpenBot\.local'
 $log = 'F:\OpenBot\Shared\openbot-scripts\move-local-log.txt'
 

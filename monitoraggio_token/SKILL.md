@@ -7,7 +7,7 @@ version: 1
 1. **Esegui la routine** alle 21:00 Europe/Rome (oppure manualmente: `openbot.run_routine monitoraggio-consumi-token-giornaliero`).
 2. **Interroga openbot.db** (tabella agent_usage_records) per il giorno precedente 00:00-24:00.
 3. **Calcola totali**: input, output, costo_usd, costo_eur per bot e modello.
-4. **Salva su Mem0** con `add_memory({text: "Riassunto token GiornoX: totale N token, M bot, costo $0.00 EUR 0.00", user_id: "utente", agent_id: "OptimizerBot", app_id: "openbot"})`.
+4. **Salva su Mem0** con `add_memory({text: "Riassunto token GiornoX: totale N token, M bot, costo $0.00 EUR 0.00", user_id: "imerio", agent_id: "OptimizerBot", app_id: "openbot"})`.
 5. **Output breve**: stampare solo 2-3 righe essenziali (totale token, costo, eventuali superamenti).
 6. **Non inventare dati**: se openbot.db è vuoto, segnala "Nessun dato disponibile per oggi".
 

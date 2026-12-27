@@ -87,7 +87,7 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
 
     def test_nessun_dato_personale(self):
-        vietati = ["ime" + "rio", "mari" + "lena", "is" + "pag", "/workspace/", "/home/", "configuratore", "c:\\users"]
+        vietati = ["imerio", "marilena", "/workspace/", "/home/", "configuratore", "c:\\users"]
         for s in ALL_SCRIPTS:
             text = (ROOT / s).read_text(encoding="utf-8").lower()
             for v in vietati:

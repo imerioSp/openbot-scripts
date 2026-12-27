@@ -31,7 +31,7 @@ IME-123 - Stato: Blocked - Assegnato a: BackendBot
 
 - Orario fisso: 07:00 Europe/Rome (prima della routine modelli delle 07:40).
 - Output: massimo 1 riga per issue triageata.
-- Tool: Composio Jira o API key nel Vault.
+- Tool: Composio Jira (ISP91) o API key nel Vault.
 - Idempotenza: check data run corrente prima di modificare.
 
 ## Note

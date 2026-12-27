@@ -18,5 +18,6 @@ social_queue.*.json
 .pytest_cache/
 .last-reviewed-sha
 
+# state/run files
 .last-*
 perf-log.txt

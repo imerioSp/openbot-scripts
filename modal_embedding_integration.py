@@ -24,16 +24,21 @@ import math
 import os
 import urllib.error
 import urllib.request
+from typing import Optional
 
-MODAL_URL = os.environ.get("MODAL_EMBEDDING_URL", "").strip()
-SIDECAR_PATH = os.environ.get("MEMORY_EMBEDDINGS_SIDECAR", "memory-embeddings.json")
+MODAL_URL = os.environ.get(
+    "MODAL_EMBEDDING_URL",
+    "https://imerio91--openbot-embedding-embed.us-east.modal.run",
+)
+SIDECAR_PATH = os.environ.get(
+    "MEMORY_EMBEDDINGS_SIDECAR",
+    "/data/OpenBot/Shared/openbot-scripts/memory-embeddings.json",
+)
 BATCH_SIZE = 20
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:
     """Chiama l'endpoint Modal embedding e restituisce la lista di vettori."""
-    if not MODAL_URL:
-        raise RuntimeError("Imposta MODAL_EMBEDDING_URL con l'endpoint embedding da usare.")
     payload = json.dumps({"texts": texts}).encode("utf-8")
     req = urllib.request.Request(
         MODAL_URL,
@@ -78,9 +83,9 @@ def save_sidecar(data: dict, path: str = SIDECAR_PATH) -> None:
 class MemoryEmbeddingStore:
     """Gestore vettori memoria: salvataggio, ricerca per similarità."""
 
-    def __init__(self, sidecar_path: str | None = None):
+    def __init__(self, sidecar_path: Optional[str] = None):
         self.sidecar_path = sidecar_path or SIDECAR_PATH
-        self._cache: dict | None = None
+        self._cache: Optional[dict] = None
 
     def _load(self) -> dict:
         if self._cache is None:
@@ -112,7 +117,9 @@ class MemoryEmbeddingStore:
                 data[mid] = {"vector": vec, "dimension": len(vec)}
             self._save(data)
 
-    def search_similar(self, query: str, top_k: int = 5, min_similarity: float = 0.0) -> list[dict]:
+    def search_similar(
+        self, query: str, top_k: int = 5, min_similarity: float = 0.0
+    ) -> list[dict]:
         """Cerca le memorie più simili alla query per similarità cosinusa.
 
         Restituisce una lista di dict con chiavi: memory_id, similarity, vector, dimension.
@@ -152,11 +159,6 @@ class MemoryEmbeddingStore:
 
 if __name__ == "__main__":
     import sys
-
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print(__doc__.strip())
-        print("usage: modal_embedding_integration.py [-h] [query]")
-        raise SystemExit(0)
 
     store = MemoryEmbeddingStore()
     print("Statistiche sidecar:", store.stats())

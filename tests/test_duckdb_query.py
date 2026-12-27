@@ -24,7 +24,7 @@ class DuckDBQueryTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.tmp = Path(self._tmp.name)
         self.csv = self.tmp / "stats.csv"
-        self.csv.write_text("canale,views\nchannel_a,120\nchannel_b,300\nchannel_a,80\n", encoding="utf-8")
+        self.csv.write_text("canale,views\nspim,120\nitphonk,300\nspim,80\n", encoding="utf-8")
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -56,17 +56,15 @@ class DuckDBQueryTests(unittest.TestCase):
             "SELECT canale, sum(views) AS tot FROM input GROUP BY canale ORDER BY tot DESC",
         )
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("channel_b", r.stdout)
-        self.assertLess(r.stdout.index("channel_b"), r.stdout.index("channel_a"))
+        self.assertIn("itphonk", r.stdout)
+        self.assertLess(r.stdout.index("itphonk"), r.stdout.index("spim"))
         self.assertIn("300", r.stdout)
 
     @unittest.skipUnless(HAS_DUCKDB, "duckdb non installato")
     def test_json_named_views_and_join(self):
         other = self.tmp / "nomi.json"
         other.write_text(
-            json.dumps(
-                [{"canale": "channel_a", "nome": "channel a team"}, {"canale": "channel_b", "nome": "Channel B"}]
-            ),
+            json.dumps([{"canale": "spim", "nome": "spim ai"}, {"canale": "itphonk", "nome": "ItPhonk"}]),
             encoding="utf-8",
         )
         r = run(
@@ -80,9 +78,7 @@ class DuckDBQueryTests(unittest.TestCase):
             "json",
         )
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(
-            json.loads(r.stdout), [{"nome": "Channel B", "tot": 300}, {"nome": "channel a team", "tot": 200}]
-        )
+        self.assertEqual(json.loads(r.stdout), [{"nome": "ItPhonk", "tot": 300}, {"nome": "spim ai", "tot": 200}])
 
     @unittest.skipUnless(HAS_DUCKDB, "duckdb non installato")
     def test_csv_output_file_and_sql_file(self):

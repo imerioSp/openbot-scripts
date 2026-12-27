@@ -9,18 +9,11 @@ Usage:
     # or via routine: openbot.run_routine pydantic-schema-prompt
 """
 
-import sys
-
-if __name__ == "__main__" and ("-h" in sys.argv[1:] or "--help" in sys.argv[1:]):
-    print(__doc__.strip() if __doc__ else "usage: pydantic-ai/schemas.py [-h]")
-    print("usage: pydantic-ai/schemas.py [-h]")
-    raise SystemExit(0)
-
+from pydantic import BaseModel, Field, validator
+from typing import List, Optional, Literal
+from datetime import datetime
 import json
 import os
-from datetime import datetime
-
-from pydantic import BaseModel, Field, validator
 
 AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHARED_DIR = "/data/OpenBot/Shared"
@@ -30,18 +23,20 @@ RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
 # --- Schemi per prompt degli agenti ---
 
-
 class PromptSchema(BaseModel):
     """Schema typed per un prompt agente."""
-
     id: str = Field(..., description="ID univoco del prompt")
     name: str = Field(..., description="Nome descrittivo del prompt")
     system: str = Field(..., description="Parte system del prompt")
     user_template: str = Field(..., description="Modello user con placeholder {{input}}")
     version: str = Field(default="1.0", description="Versione del prompt")
     created_at: datetime = Field(default_factory=datetime.now)
-    tokens_estimated: int | None = Field(default=None, description="Token stimati (usando tiktoken)")
-    tags: list[str] = Field(default_factory=list, description="Tag per categorizzazione")
+    tokens_estimated: Optional[int] = Field(
+        default=None, description="Token stimati (usando tiktoken)"
+    )
+    tags: List[str] = Field(
+        default_factory=list, description="Tag per categorizzazione"
+    )
 
     @validator("user_template")
     def must_have_placeholder(cls, v):
@@ -53,22 +48,21 @@ class PromptSchema(BaseModel):
 
 class PromptAudit(BaseModel):
     """Risultato audit di un prompt."""
-
     prompt_id: str
     original_tokens: int
     optimized_tokens: int
     savings_tokens: int
     savings_percent: float
-    quality_score: float | None = Field(default=None, description="Score qualità 0-1 (opzionale)")
+    quality_score: Optional[float] = Field(
+        default=None, description="Score qualità 0-1 (opzionale)"
+    )
     notes: str = Field(default="", description="Note dell'audit")
 
 
 # --- Schemi per usage records ---
 
-
 class UsageRecordSchema(BaseModel):
     """Schema typed per un record di consumo token."""
-
     bot_id: str = Field(..., description="ID del bot agente")
     modello: str = Field(..., description="Nome del modello usato")
     input_tokens: int = Field(..., description="Token input")
@@ -89,8 +83,7 @@ class UsageRecordSchema(BaseModel):
 
 # --- Funzioni di utilità ---
 
-
-def init_prompt_db(db_path: str | None = None) -> dict:
+def init_prompt_db(db_path: str = None) -> dict:
     """Inizializza o carica il database prompt JSON."""
     if db_path is None:
         db_path = os.path.join(SHARED_DIR, "prompt_schema.json")
@@ -101,7 +94,7 @@ def init_prompt_db(db_path: str | None = None) -> dict:
         return json.load(f)
 
 
-def save_prompt(schema: PromptSchema, db_path: str | None = None) -> str:
+def save_prompt(schema: PromptSchema, db_path: str = None) -> str:
     """Salva uno schema prompt nel database."""
     if db_path is None:
         db_path = os.path.join(SHARED_DIR, "prompt_schema.json")
@@ -125,7 +118,7 @@ def validate_usage_record(record: dict) -> bool:
     try:
         UsageRecordSchema(**record)
         return True
-    except Exception as e:  # noqa: BLE001 - qualsiasi errore di validazione rende il record non valido
+    except Exception as e:
         print(f"Errore validazione record: {e}")
         return False
 
@@ -184,8 +177,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print(__doc__.strip() if __doc__ else "usage: pydantic-ai/schemas.py [-h]")
-        print("usage: pydantic-ai/schemas.py [-h]")
-        raise SystemExit(0)
     main()

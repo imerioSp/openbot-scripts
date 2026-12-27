@@ -19,7 +19,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 PROG = "prompt_audit_periodic.py"
 DEFAULT_GLOBS = ["AGENTS.md", "*.md", "*.txt", "*.prompt"]
@@ -99,8 +99,8 @@ def analyze(paths: list[str], globs: list[str], max_chars: int, max_tokens: int)
             print(f"{PROG}: avviso: impossibile leggere {path}: {exc}", file=sys.stderr)
             continue
         item = {"path": str(path), **_metrics(text)}
-        over_chars = cast(int, item["chars"]) > max_chars
-        over_tokens = cast(int, item["tokens_est"]) > max_tokens
+        over_chars = item["chars"] > max_chars
+        over_tokens = item["tokens_est"] > max_tokens
         item["over_limit"] = over_chars or over_tokens
         if item["over_limit"]:
             reasons = []

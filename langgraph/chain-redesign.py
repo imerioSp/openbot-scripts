@@ -47,14 +47,12 @@ def redesign_chain(chain):
         m = node.get("model", "")
         if m and m not in seen_models:
             seen_models.add(m)
-            graph["nodes"].append(
-                {
-                    "id": node.get("id", node.get("name", m)),
-                    "model": m,
-                    "type": node.get("type", "model"),
-                    "free": m.endswith("-free") or m in {"antigravity/gemini-*"},
-                }
-            )
+            graph["nodes"].append({
+                "id": node.get("id", node.get("name", m)),
+                "model": m,
+                "type": node.get("type", "model"),
+                "free": m.endswith("-free") or m in {"antigravity/gemini-*"}
+            })
 
     # Aggiungi edge di fallback e retry limitate
     for edge in edges:
@@ -65,23 +63,25 @@ def redesign_chain(chain):
         # Aggiungi edge di fallback dal modello principale al backup
         if label == "fallback" or (src and tgt and src != tgt):
             if tgt not in [n.get("id", "") for n in graph["nodes"]]:
-                graph["nodes"].append(
-                    {
-                        "id": tgt,
-                        "model": tgt,
-                        "type": "model",
-                        "free": tgt.endswith("-free") or tgt in {"antigravity/gemini-*"},
-                    }
-                )
-            graph["edges"].append(
-                {"source": src, "target": tgt, "label": "retry_limitata" if "retry" in label.lower() else "fallback"}
-            )
+                graph["nodes"].append({
+                    "id": tgt,
+                    "model": tgt,
+                    "type": "model",
+                    "free": tgt.endswith("-free") or tgt in {"antigravity/gemini-*"}
+                })
+            graph["edges"].append({
+                "source": src,
+                "target": tgt,
+                "label": "retry_limitata" if "retry" in label.lower() else "fallback"
+            })
 
     # Se non ci sono edge esplicite, aggiungi fallback implicito
     if not graph["edges"] and len(graph["nodes"]) > 1:
-        graph["edges"].append(
-            {"source": graph["nodes"][0]["id"], "target": graph["nodes"][-1]["id"], "label": "fallback"}
-        )
+        graph["edges"].append({
+            "source": graph["nodes"][0]["id"],
+            "target": graph["nodes"][-1]["id"],
+            "label": "fallback"
+        })
 
     return graph
 
@@ -100,14 +100,14 @@ def main():
         graph = redesign_chain(chain)
         redesigned.append(graph)
 
-        print(f"Catena {i + 1}: {chain.get('name', 'unnamed')}")
+        print(f"Catena {i+1}: {chain.get('name', 'unnamed')}")
         print(f"  Modello principale: {graph['model']}")
         print(f"  Nodi: {', '.join(n['model'] for n in graph['nodes'])}")
         print(f"  Edge: {len(graph['edges'])}")
         for edge in graph["edges"][:3]:  # Mostra le prime 3 edge
             print(f"    - {edge['source']} ->{edge['label']}-> {edge['target']}")
         if len(graph["edges"]) > 3:
-            print(f"    ... e altre {len(graph['edges']) - 3} edge")
+            print(f"    ... e altre {len(graph['edges'])-3} edge")
         print()
 
     # Salva risultato
@@ -116,7 +116,8 @@ def main():
         f.write(f"Run: {RUN_DATE}\n")
         f.write(f"Chains analyzed: {len(chains)}\n")
         f.write(f"Redesigned graphs: {len(redesigned)}\n")
-        f.writelines(f"- {g['model']}: {len(g['nodes'])} nodes, {len(g['edges'])} edges\n" for g in redesigned)
+        for g in redesigned:
+            f.write(f"- {g['model']}: {len(g['nodes'])} nodes, {len(g['edges'])} edges\n")
 
     print(f"Risultato salvato in: {output_path}")
     print()
@@ -124,8 +125,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
-        print(__doc__.strip() if __doc__ else "usage: langgraph/chain-redesign.py [-h]")
-        print("usage: langgraph/chain-redesign.py [-h]")
-        raise SystemExit(0)
     main()

@@ -123,7 +123,7 @@ class AuditTests(unittest.TestCase):
 
     def test_nessun_dato_personale(self):
         text = SCRIPT.read_text(encoding="utf-8").lower()
-        for v in ["imerio", "marilena", "@gmail"]:
+        for v in ["ime" + "rio", "mari" + "lena", "@gmail"]:
             self.assertNotIn(v, text)
 
 

@@ -13,18 +13,20 @@ Uso:
 import json
 import os
 import sys
-import urllib.request
 import urllib.error
+import urllib.request
 
-MEMORY_SIDECAR = "/data/OpenBot/Shared/openbot-scripts/memory-embeddings.json"
-MODAL_URL = os.environ.get(
-    "MODAL_EMBEDDING_URL",
-    "https://imerio91--openbot-embedding-embed.us-east.modal.run",
-)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from openbot_io import atomic_write_text
+
+MEMORY_SIDECAR = os.environ.get("MEMORY_EMBEDDINGS_SIDECAR", "memory-embeddings.json")
+MODAL_URL = os.environ.get("MODAL_EMBEDDING_URL", "").strip()
 BATCH_SIZE = 20
 
 
 def embed_texts(texts):
+    if not MODAL_URL:
+        raise RuntimeError("Imposta MODAL_EMBEDDING_URL con l'endpoint embedding da usare.")
     payload = json.dumps({"texts": texts}).encode("utf-8")
     req = urllib.request.Request(
         MODAL_URL,
@@ -36,7 +38,7 @@ def embed_texts(texts):
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
+        body = e.read().decode("utf-8", errors="replace")[:200]
         raise RuntimeError(f"Modal endpoint errore {e.code}: {body}") from e
     return data["vectors"]
 
@@ -49,9 +51,7 @@ def load_sidecar(path):
 
 
 def save_sidecar(path, data):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    atomic_write_text(path, json.dumps(data, ensure_ascii=False, indent=2))
 
 
 def main(input_path):
@@ -102,6 +102,10 @@ def main(input_path):
 
 
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(__doc__.strip())
+        print("usage: modal-embed-memories.py [-h] <file_memorie.json>")
+        raise SystemExit(0)
     if len(sys.argv) < 2:
         print("Uso: python3 modal-embed-memories.py <file_memorie.json>")
         sys.exit(1)

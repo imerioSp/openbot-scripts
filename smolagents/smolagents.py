@@ -9,23 +9,24 @@ Usage:
     # or via routine: openbot.run_routine smolagents-ottimizza-prompt
 """
 
-import json
 import os
 import sys
 from datetime import datetime
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
+
 
 def get_essential_tools():
     """Restituisce l'elenco degli tool essenziali (minimo necessario)."""
     return [
-        "db_query",      # Query DB base
-        "token_count",   # Conteggio token base
-        "format_output", # Formattazione output JSON
+        "db_query",  # Query DB base
+        "token_count",  # Conteggio token base
+        "format_output",  # Formattazione output JSON
     ]
+
 
 def optimize_prompt(prompt_text, max_tokens=2000):
     """Ottimizza un prompt rimuovendo ridondanze e tool non necessari."""
@@ -58,6 +59,7 @@ def optimize_prompt(prompt_text, max_tokens=2000):
 
     return "\n".join(optimized_lines)
 
+
 def main():
     """Esegui ottimizzazione prompt con toolset ridotto."""
     # Esempio: prompt tipico di un agente
@@ -80,13 +82,13 @@ User: Analizza questi dati e rispondi in italiano.
 
     # Conta token approssimativi prima dell'ottimizzazione
     original_chars = len(sample_prompt)
-    original_tokens ≈ original_chars / 4
+    original_tokens = original_chars / 4
     print(f"Prompt originale: ~{original_tokens:.0f} token ({original_chars} caratteri)")
 
     # Ottimizza
     optimized = optimize_prompt(sample_prompt)
     opt_chars = len(optimized)
-    opt_tokens ≈ opt_chars / 4
+    opt_tokens = opt_chars / 4
     reduction = original_tokens - opt_tokens
     pct_reduction = (reduction / original_tokens) * 100 if original_tokens > 0 else 0
 
@@ -108,5 +110,10 @@ User: Analizza questi dati e rispondi in italiano.
     print()
     print(f"Risultato salvato in: {output_path}")
 
+
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(__doc__.strip() if __doc__ else "usage: smolagents/smolagents.py [-h]")
+        print("usage: smolagents/smolagents.py [-h]")
+        raise SystemExit(0)
     main()

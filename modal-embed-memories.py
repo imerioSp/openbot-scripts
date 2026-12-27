@@ -27,7 +27,7 @@ BATCH_SIZE = 20
 def embed_texts(texts):
     if not MODAL_URL:
         raise RuntimeError("Imposta MODAL_EMBEDDING_URL con l'endpoint embedding da usare.")
-    payload = json.dumps([redacted-unscanned]).encode("utf-8")
+    payload = json.dumps({"texts": texts}).encode("utf-8")
     req = urllib.request.Request(
         MODAL_URL,
         data=payload,
@@ -81,7 +81,7 @@ def main(input_path):
         if len(batch_texts) >= BATCH_SIZE:
             vectors = embed_texts(batch_texts)
             for mid_i, vec in zip(batch_ids, vectors):
-                sidecar[mid_i] = [redacted-unscanned]
+                sidecar[mid_i] = {"vector": vec, "dimension": len(vec)}
                 nuovi += 1
             save_sidecar(MEMORY_SIDECAR, sidecar)
             print(f"  Embeddati {nuovi} nuovi (saltati {saltati})")

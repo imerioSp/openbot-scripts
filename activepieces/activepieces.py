@@ -19,13 +19,40 @@ SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expand
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
 # App essenziali con configurazione minimale
-ESSENTIAL_APPS = [redacted-unscanned]
+ESSENTIAL_APPS = {
+    "telegram": {
+        "api_base": "https://api.telegram.org/bot{token}/sendMessage",
+        "minimal": True,
+        "purpose": "report token giornalieri",
+    },
+    "email": {
+        "smtp": "smtp.gmail.com:587",
+        "minimal": True,
+        "purpose": "notifiche errore routine",
+    },
+    "file": {
+        "base": SHARED_DIR,
+        "minimal": True,
+        "purpose": "condivisione dati tra agenti",
+    },
+    "mem0": {
+        "local": True,
+        "minimal": True,
+        "purpose": "budget tracking token",
+    },
+}
 
 
 def check_app_health(app_name: str) -> dict:
     """Verifica stato health di un'app essenziale."""
     app = ESSENTIAL_APPS.get(app_name, {})
-    return [redacted-unscanned]
+    return {
+        "app": app_name,
+        "status": "ok" if app.get("minimal") else "missing",
+        "minimal": app.get("minimal", False),
+        "purpose": app.get("purpose", "unknown"),
+        "timestamp": RUN_DATE,
+    }
 
 
 def main():
@@ -42,7 +69,24 @@ def main():
     print()
 
     # Simulated: ciò che servirebbe con Composio pieno
-    composio_apps = [redacted-unscanned]
+    composio_apps = [
+        "jira",
+        "reddit",
+        "google-search-console",
+        "sentry",
+        "spotify",
+        "apple-music",
+        "gmail",
+        "outlook",
+        "teams",
+        "slack",
+        "google-sheets",
+        "notion",
+        "linear",
+        "stripe",
+        "hubspot",
+        "figma",
+    ]
 
     print("App Composio (full - per confronto):")
     for app in composio_apps:

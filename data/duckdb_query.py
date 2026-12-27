@@ -37,7 +37,15 @@ from openbot_io import csv_safe
 
 PROG = "duckdb_query.py"
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-READERS = [redacted-unscanned]
+READERS = {
+    ".csv": "read_csv_auto",
+    ".tsv": "read_csv_auto",
+    ".txt": "read_csv_auto",
+    ".json": "read_json_auto",
+    ".ndjson": "read_json_auto",
+    ".jsonl": "read_json_auto",
+    ".parquet": "read_parquet",
+}
 
 
 def build_parser() -> argparse.ArgumentParser:

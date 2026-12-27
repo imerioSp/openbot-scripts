@@ -44,7 +44,11 @@ def main():
 
     # Simulated Jira query - in real implementation use Composio API
     # Esempio dati fittizi per demo:
-    issues = [redacted-unscanned]
+    issues = [
+        {"id": "IME-123", "status": "To Do", "assignee": None, "key": "IME-123"},
+        {"id": "IME-124", "status": "In Progress", "assignee": "BackendBot", "key": "IME-124"},
+        {"id": "IME-125", "status": "To Do", "assignee": None, "key": "IME-125"},
+    ]
 
     triageate = 0
     for issue in issues:

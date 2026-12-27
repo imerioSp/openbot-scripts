@@ -80,13 +80,13 @@ User: Analizza questi dati e rispondi in italiano.
 
     # Conta token approssimativi prima dell'ottimizzazione
     original_chars = len(sample_prompt)
-    original_tokens ≈ original_chars / 4
+    original_tokens = original_chars / 4
     print(f"Prompt originale: ~{original_tokens:.0f} token ({original_chars} caratteri)")
 
     # Ottimizza
     optimized = optimize_prompt(sample_prompt)
     opt_chars = len(optimized)
-    opt_tokens ≈ opt_chars / 4
+    opt_tokens = opt_chars / 4
     reduction = original_tokens - opt_tokens
     pct_reduction = (reduction / original_tokens) * 100 if original_tokens > 0 else 0
 

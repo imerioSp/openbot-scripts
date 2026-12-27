@@ -33,6 +33,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from cli_wrap import EXIT_TOOL_ERROR, EXIT_USAGE, WrapperError, configure_stdio, emit, fail, require_file
+from openbot_io import csv_safe
 
 PROG = "duckdb_query.py"
 IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -148,9 +149,9 @@ def format_result(columns: list[str], rows: list[tuple[Any, ...]], fmt: str) -> 
     if fmt == "csv":
         buf = io.StringIO()
         writer = csv.writer(buf, lineterminator="\n")
-        writer.writerow(columns)
+        writer.writerow([csv_safe(c) for c in columns])
         for row in rows:
-            writer.writerow(["" if v is None else v for v in row])
+            writer.writerow([csv_safe("" if v is None else v) for v in row])
         return buf.getvalue()
     return format_table(columns, rows)
 

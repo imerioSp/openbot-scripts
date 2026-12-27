@@ -8,20 +8,15 @@ import sys
 from datetime import datetime
 from typing import Any
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
 
 def extract_hermes_patterns() -> dict[str, Any]:
     """Estrae patterns skills/trigger/output da agenti esistenti."""
-    patterns: dict[str, Any] = {
-        "skills": [],
-        "triggers": [],
-        "output_templates": [],
-        "notes": "Patterns estrapolati da agenti OpenBot per riutilizzo cross-agent",
-    }
+    patterns: dict[str, Any] = [redacted-unscanned]
 
     # Look for SKILL.md files in shared scripts
     scripts_dir = os.path.join(SHARED_DIR, "openbot-scripts")
@@ -41,14 +36,10 @@ def extract_hermes_patterns() -> dict[str, Any]:
                     content = f.read()
 
                 # Extract basic info from SKILL.md
-                skill_entry = {
-                    "name": item,
-                    "has_skill_md": True,
-                    "content_preview": content[:100] + "..." if len(content) > 100 else content,
-                }
+                skill_entry = [redacted-unscanned]
                 patterns["skills"].append(skill_entry)
             except (OSError, UnicodeError) as e:
-                patterns["skills"].append({"name": item, "has_skill_md": True, "error": str(e)})
+                patterns["skills"].append([redacted-unscanned])
 
         # Check for trigger references in Python files
         py_files = [f for f in os.listdir(item_path) if f.endswith(".py")]
@@ -60,27 +51,17 @@ def extract_hermes_patterns() -> dict[str, Any]:
 
                 # Look for routine/trigger patterns
                 if "run_routine" in content or "routine" in content.lower():
-                    trigger_entry = {
-                        "script": item,
-                        "file": py_file,
-                        "has_routine_trigger": True,
-                        "trigger_preview": content[:80] + "..." if len(content) > 80 else content,
-                    }
+                    trigger_entry = [redacted-unscanned]
                     patterns["triggers"].append(trigger_entry)
             except (OSError, UnicodeError) as e:
-                patterns["triggers"].append({"script": item, "file": py_file, "error": str(e)})
+                patterns["triggers"].append([redacted-unscanned])
 
     return patterns
 
 
 def generate_output_template(patterns: dict) -> str:
     """Genera template output riutilizzabile dai patterns estratti."""
-    lines = [
-        "=== Hermes Agent: Pattern Skills/Trigger/Output ===",
-        f"Data estrazione: {RUN_DATE}",
-        "",
-        "Skills trovate:",
-    ]
+    lines = [redacted-unscanned]
 
     for skill in patterns.get("skills", []):
         lines.append(f"  - {skill.get('name', 'unknown')}")

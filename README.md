@@ -47,6 +47,10 @@ Raccolta di script CLI riutilizzabili da chiunque. Ogni script è autonomo, si l
 
 Le guide in `docs/` riportano per ogni script: scopo, dipendenze, variabili d'ambiente, **tutti i parametri CLI** (allineati a `--help`), esempi, output di esempio ed exit code. Credenziali YouTube, Instagram e TikTok: [docs/credenziali.md](docs/credenziali.md).
 
+## Skill OpenBot
+
+Le skill riutilizzabili degli agenti OpenBot, in versione generica (senza dati personali o segreti), sono in [`optimization/openbot/skill/`](optimization/openbot/skill/README.md) con la tabella completa. Ogni skill ha la sua guida in `docs/skill-<slug>.md` (scopo, quando usarla, esempio).
+
 ## Requisiti e installazione
 
 - Python 3.10 o successivo.

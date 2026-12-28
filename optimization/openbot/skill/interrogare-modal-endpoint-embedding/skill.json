@@ -1,0 +1,8 @@
+{
+  "name": "Interrogare Modal (endpoint embedding)",
+  "slug": "interrogare-modal-embedding",
+  "description": "Istruzioni per chiamare l'endpoint embedding condiviso su Modal: URL, metodo POST, corpo JSON, esempio curl e Python, integrazione nella ricerca memorie e batch job. Non usare per LLM inference.",
+  "version": 1,
+  "category": "integrazione",
+  "tags": ["modal", "embedding", "ricerca semantica", "batch", "vettori"]
+}

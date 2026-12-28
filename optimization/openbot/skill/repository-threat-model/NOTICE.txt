@@ -1,0 +1,10 @@
+OpenBot production catalog
+
+This skill is an OpenBot-authored derivative of security-threat-model
+from https://github.com/openai/skills at commit 49f948faa9258a0c61caceaf225e179651397431.
+
+The instructions were modified for brand-neutral use, reduced to prompt-only content,
+and stripped of external service, connector, executable, and package requirements.
+
+Upstream source: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-threat-model
+License: Apache License 2.0 (included as LICENSE.txt)

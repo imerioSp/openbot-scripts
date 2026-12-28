@@ -47,18 +47,18 @@ Install guide: https://github.com/imerioSp/openbot-scripts/blob/main/optimizatio
 
 ## OpenBot skills and routines
 
-The folder `optimization/openbot/scripts/` contains OpenBot-only routines (each with its `SKILL.md`). The index is `optimization/openbot/skill/README.md`.
+The folder `optimization/openbot/scripts/` contains OpenBot-only routines (each with its `SKILL.it.md`, and `SKILL.en.md` where available). The index is `optimization/openbot/skill/README.md`.
 
-- `activepieces-ottimizza-flussi` (`optimization/openbot/scripts/activepieces/SKILL.md`)
-- `agno-memory-integrazione` (`optimization/openbot/scripts/agno/SKILL.md`)
-- `hermes-extraction-patterns` (`optimization/openbot/scripts/hermes/SKILL.md`)
-- `langgraph-ridisegno-chain` (`optimization/openbot/scripts/langgraph/SKILL.md`)
-- `monitoraggio-consumi-token-giornaliero` (`optimization/openbot/scripts/monitoraggio_token/SKILL.md`)
-- `n8n-workflow-ottimizzazione` (`optimization/openbot/scripts/n8n/SKILL.md`)
-- `openclaw-route-messages` (`optimization/openbot/scripts/openclaw/SKILL.md`)
-- `pydantic-schema-prompt` (`optimization/openbot/scripts/pydantic-ai/SKILL.md`)
-- `smolagents-ottimizza-prompt` (`optimization/openbot/scripts/smolagents/SKILL.md`)
-- `triage-jira-myp-veloce` (`optimization/openbot/scripts/triage_jira/SKILL.md`)
+- `activepieces-ottimizza-flussi` (`optimization/openbot/scripts/activepieces/SKILL.it.md`)
+- `agno-memory-integrazione` (`optimization/openbot/scripts/agno/SKILL.it.md`)
+- `hermes-extraction-patterns` (`optimization/openbot/scripts/hermes/SKILL.it.md`)
+- `langgraph-ridisegno-chain` (`optimization/openbot/scripts/langgraph/SKILL.it.md`)
+- `monitoraggio-consumi-token-giornaliero` (`optimization/openbot/scripts/monitoraggio_token/SKILL.it.md`)
+- `n8n-workflow-ottimizzazione` (`optimization/openbot/scripts/n8n/SKILL.it.md`)
+- `openclaw-route-messages` (`optimization/openbot/scripts/openclaw/SKILL.it.md`)
+- `pydantic-schema-prompt` (`optimization/openbot/scripts/pydantic-ai/SKILL.it.md`)
+- `smolagents-ottimizza-prompt` (`optimization/openbot/scripts/smolagents/SKILL.it.md`)
+- `triage-jira-myp-veloce` (`optimization/openbot/scripts/triage_jira/SKILL.it.md`)
 
 OpenBot skill index: https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md
 

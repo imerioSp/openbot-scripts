@@ -239,8 +239,13 @@ def audit_skills(workflows_dir: Path, managed_names: set):
     seen: dict[str, list[str]] = {}
     names = set()
     for d in sorted(p for p in workflows_dir.iterdir() if p.is_dir()):
-        f = d / "SKILL.md"
-        if not f.is_file():
+        f = None
+        for candidate in ("SKILL.md", "SKILL.it.md", "SKILL.en.md"):
+            cand = d / candidate
+            if cand.is_file():
+                f = cand
+                break
+        if f is None:
             out["issues"].append({"level": "warn", "skill": d.name, "msg": "SKILL.md mancante"})
             continue
         text = f.read_text(encoding="utf-8", errors="replace")

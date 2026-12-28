@@ -23,35 +23,47 @@ def extract_hermes_patterns() -> dict[str, Any]:
         "notes": "Patterns estrapolati da agenti OpenBot per riutilizzo cross-agent",
     }
 
-    # Look for SKILL.md files in shared scripts
+    # Look for skill files in shared scripts (layout: optimization/grok/skills, optimization/openbot/scripts)
     scripts_dir = os.path.join(SHARED_DIR, "openbot-scripts")
     if not os.path.exists(scripts_dir):
         patterns["note"] = "Directory script non trovata"
         return patterns
 
-    for item in os.listdir(scripts_dir):
-        item_path = os.path.join(scripts_dir, item)
-        if not os.path.isdir(item_path):
+    skill_dirs = [
+        os.path.join(scripts_dir, "optimization", "grok", "skills"),
+        os.path.join(scripts_dir, "optimization", "openbot", "scripts"),
+    ]
+    for item_dir in skill_dirs:
+        if not os.path.isdir(item_dir):
             continue
+        for item in os.listdir(item_dir):
+            item_path = os.path.join(item_dir, item)
+            if not os.path.isdir(item_path):
+                continue
 
-        skill_md = os.path.join(item_path, "SKILL.md")
-        if os.path.exists(skill_md):
-            try:
-                with open(skill_md, "r", encoding="utf-8") as f:
-                    content = f.read()
+            skill_md = None
+            for candidate in ("SKILL.it.md", "SKILL.md", "SKILL.en.md"):
+                cand = os.path.join(item_path, candidate)
+                if os.path.exists(cand):
+                    skill_md = cand
+                    break
+            if skill_md:
+                try:
+                    with open(skill_md, "r", encoding="utf-8") as f:
+                        content = f.read()
 
-                # Extract basic info from SKILL.md
-                skill_entry = {
-                    "name": item,
-                    "has_skill_md": True,
-                    "content_preview": content[:100] + "..." if len(content) > 100 else content,
-                }
-                patterns["skills"].append(skill_entry)
-            except (OSError, UnicodeError) as e:
-                patterns["skills"].append({"name": item, "has_skill_md": True, "error": str(e)})
+                    # Extract basic info from the skill file
+                    skill_entry = {
+                        "name": item,
+                        "has_skill_md": True,
+                        "content_preview": content[:100] + "..." if len(content) > 100 else content,
+                    }
+                    patterns["skills"].append(skill_entry)
+                except (OSError, UnicodeError) as e:
+                    patterns["skills"].append({"name": item, "has_skill_md": True, "error": str(e)})
 
-        # Check for trigger references in Python files
-        py_files = [f for f in os.listdir(item_path) if f.endswith(".py")]
+            # Check for trigger references in Python files
+            py_files = [f for f in os.listdir(item_path) if f.endswith(".py")]
         for py_file in py_files:
             py_path = os.path.join(item_path, py_file)
             try:

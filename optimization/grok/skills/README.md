@@ -8,11 +8,11 @@ I testi sono generici: non contengono nomi di persone, email, identificativi di 
 
 | Percorso | Tipo |
 |---|---|
-| `governance-autonoma-e-proattiva/SKILL.md` | Skill |
-| `script-python-condivisi/SKILL.md` | Skill |
-| `produzione-brano-ai/SKILL.md` | Skill |
-| `checklist-uscita-distrokid/SKILL.md` | Skill |
-| `ultra-human-mode/SKILL.md` | Skill |
+| `governance-autonoma-e-proattiva/SKILL.it.md` | Skill |
+| `script-python-condivisi/SKILL.it.md` | Skill |
+| `produzione-brano-ai/SKILL.it.md` | Skill |
+| `checklist-uscita-distrokid/SKILL.it.md` | Skill |
+| `ultra-human-mode/SKILL.it.md` | Skill |
 | `agent-instructions/coordinatore.md` | Template di istruzioni |
 | `agent-instructions/agente-specialistico.md` | Template di istruzioni |
 | `agent-instructions/routing-modelli-free.md` | Template di istruzioni |
@@ -27,12 +27,12 @@ I testi sono generici: non contengono nomi di persone, email, identificativi di 
 3. Per i template di istruzioni, copia il testo nelle istruzioni dell'agente: il coordinatore usa `coordinatore.md`, gli specialisti usano `agente-specialistico.md`, e gli altri file si aggiungono solo se servono.
 4. Dopo l'importazione, verifica che l'agente citi la skill quando il compito corrisponde alla sua descrizione, e correggi una sola regola alla volta se il comportamento non è quello atteso.
 
-Non esiste un formato proprietario oltre al Markdown. Se la tua installazione di Grok Bot ha una libreria di skill, inserisci ogni cartella che contiene `SKILL.md` in quella libreria.
+Non esiste un formato proprietario oltre al Markdown. Se la tua installazione di Grok Bot ha una libreria di skill, inserisci ogni cartella che contiene `SKILL.it.md` (o `SKILL.en.md` in inglese) in quella libreria.
 
 ## Come adattarle ad altri agenti
 
 - **Cursor:** copia una skill in una regola del progetto (per esempio sotto `.cursor/rules/`) oppure incollala nelle istruzioni dell'agente. Tieni il nome del file uguale al nome della skill.
-- **Claude Code:** copia la cartella della skill dove Claude Code legge le skill del progetto o dell'utente, mantenendo il file `SKILL.md`. I template di istruzioni possono stare in `CLAUDE.md`.
+- **Claude Code:** copia la cartella della skill dove Claude Code legge le skill del progetto o dell'utente, mantenendo il file `SKILL.it.md` (o `SKILL.en.md`). I template di istruzioni possono stare in `CLAUDE.md`.
 - **OpenBot o un agente custom:** salva i file in una cartella di skill o istruzioni letta all'avvio. Se l'agente non supporta le skill, concatena i template pertinenti nel prompt di sistema, senza duplicare le stesse regole in più punti.
 
 In tutti i casi lascia invariati i vincoli di sicurezza: niente segreti nel testo, niente pubblicazioni senza ok esplicito, approvazione del proprietario per pagamenti, invii verso l'esterno e azioni irreversibili.

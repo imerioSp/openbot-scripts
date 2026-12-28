@@ -1,40 +1,39 @@
-# Convenzione multilingue (openbot-scripts)
+# Multilingual convention (openbot-scripts)
 
-Questo documento definisce la convenzione per rendere il repository multilingue. È il riferimento per chi prepara o aggiorna le traduzioni.
+This document defines the convention for making the repository multilingual. It is the reference for anyone preparing or updating translations.
 
-## Lingue supportate
+## Supported languages
 
-Codici lingua (ISO 639-1) usati nei nomi file:
+Language codes (ISO 639-1) used in file names:
 
-- `it` — italiano
-- `en` — inglese
-- `fr` — francese
-- `es` — spagnolo
-- `de` — tedesco
-- `pt` — portoghese
+- `it` — Italian
+- `en` — English
+- `fr` — French
+- `es` — Spanish
+- `de` — German
+- `pt` — Portuguese
 
-## Convenzione per i file Markdown (skill e documenti)
+## Convention for Markdown files (skills and documents)
 
-- I file Markdown tradotti usano il suffisso lingua prima dell'estensione: `NOME.<lang>.md`.
-- Per le skill la convenzione è: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (nella stessa cartella della skill).
-- Mantieni la stessa struttura del file originale: stessi heading, frontmatter, elenchi e ordine delle sezioni.
-- Traduci solo il testo descrittivo. **Non tradurre** comandi, blocchi di codice, path, nomi di file, chiavi/parametri e valori tecnici.
+- Translated Markdown files use the language suffix before the extension: `NAME.<lang>.md`.
+- For skills the convention is: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (in the same folder as the skill).
+- Keep the same structure as the original file: same headings, frontmatter, lists and section order.
+- Translate only the descriptive text. **Do not translate** commands, code blocks, paths, file names, keys/parameters and technical values.
 
-## Convenzione per gli script Python
+## Convention for Python scripts
 
-- Il file `nome.py` è la versione canonica in inglese.
-- Le altre lingue sono file paralleli nella stessa cartella, con suffisso lingua: `nome.it.py`, `nome.fr.py`, `nome.es.py`, `nome.de.py`, `nome.pt.py`.
-- Gli script nelle varie lingue devono avere lo stesso comportamento e gli stessi parametri; cambia solo il testo rivolto all'utente (help da riga di comando, messaggi, docstring/commenti) nella lingua corrispondente.
-- Non introdurre dipendenze esterne per la traduzione o per l'esecuzione: gli script restano utilizzabili così come sono.
+- Every Python file carries its language suffix: `name.it.py` is the canonical Italian version (covered by the tests), `name.en.py`, `name.fr.py`, `name.es.py`, `name.de.py`, `name.pt.py` are the parallel translations in the same folder.
+- Scripts in different languages must have the same behaviour and the same parameters; only the user-facing text changes (command-line help, messages, docstrings/comments) in the matching language.
+- Do not introduce external dependencies for translation or execution: scripts stay usable as they are.
 
-## Come integrare (per chi usa il repo)
+## How to integrate (for repo users)
 
-- Scegli la lingua desiderata e copia solo i file con il suffisso di quella lingua (più gli eventuali file comuni necessari).
-- Esempio: per usare una skill in francese, copia `SKILL.fr.md`; per usare uno script in spagnolo, copia `nome.es.py` (oppure `nome.py` se ti va bene la versione inglese canonica).
-- Non è necessario copiare le versioni in altre lingue.
+- Pick the language you want and copy only the files with that suffix (plus any common files needed).
+- Example: to use a skill in French, copy `SKILL.fr.md`; to use a script in Spanish, copy `name.es.py` (or `name.it.py` for the canonical Italian version).
+- There is no need to copy the versions in other languages.
 
-## Regole pratiche
+## Practical rules
 
-- Non cancellare file esistenti (in particolare i file/cartelle il cui nome inizia per `skill`).
-- Quando aggiungi una nuova lingua, usa il codice ISO 639-1 sopra indicato e mantieni lo stesso nome base del file.
-- In caso di dubbio sulla forma di un termine tecnico, preferisci chiarezza e coerenza con gli altri file della stessa lingua.
+- Do not delete existing files (in particular files/folders whose name starts with `skill`).
+- When adding a new language, use the ISO 639-1 code listed above and keep the same file base name.
+- When in doubt about the form of a technical term, prefer clarity and consistency with the other files in the same language.

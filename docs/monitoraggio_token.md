@@ -11,7 +11,7 @@ Eseguito come routine `monitoraggio-consumi-token-giornaliero` alle 21:00 Europe
 ```bash
 openbot.run_routine monitoraggio-consumi-token-giornaliero
 # oppure
-python3 optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py
+python3 optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.it.py
 ```
 
 ### Output atteso

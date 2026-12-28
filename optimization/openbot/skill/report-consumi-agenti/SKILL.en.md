@@ -15,7 +15,7 @@ Goal: give real numbers on usage, without inventing them and without opening the
 - No OpenBot tool exposes these numbers: always use these tables.
 
 ## Steps
-1. Run `python3 scripts/usage_report.py` (on Windows: `py`). Prints today's and yesterday's totals (Europe/Rome timezone), per bot and per model, and at the bottom the model reliability.
+1. Run `python3 scripts/usage_report.en.py` (on Windows: `py`). Prints today's and yesterday's totals (Europe/Rome timezone), per bot and per model, and at the bottom the model reliability.
 2. Different period: pass dates `YYYY-MM-DD YYYY-MM-DD`.
 3. Convert `agent_id` to readable names with `openbot.list_agents`.
 4. Always note: tokens include cached input; costs are 0 when models are free.

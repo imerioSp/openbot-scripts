@@ -1,58 +1,58 @@
-# Skill e istruzioni per agenti
+# Skills and instructions for agents
 
-Questa cartella raccoglie skill e template di istruzioni usati per far lavorare gli agenti in modo più economico e più ordinato. L'obiettivo è lo stesso della raccolta di script: **risparmiare token garantendo comunque un'alta qualità dell'output**.
+This folder collects skills and instruction templates used to make agents work more cheaply and more neatly. The goal is the same as the script collection: **save tokens while still guaranteeing high-quality output**.
 
-I testi sono generici: non contengono nomi di persone, email, identificativi di agenti o riferimenti a progetti privati. Puoi copiarli e adattarli.
+The texts are generic: they contain no people's names, emails, agent identifiers or references to private projects. You can copy and adapt them.
 
-## Contenuto
+## Contents
 
-| Percorso | Tipo |
+| Path | Type |
 |---|---|
 | `governance-autonoma-e-proattiva/SKILL.it.md` | Skill |
 | `script-python-condivisi/SKILL.it.md` | Skill |
 | `produzione-brano-ai/SKILL.it.md` | Skill |
 | `checklist-uscita-distrokid/SKILL.it.md` | Skill |
 | `ultra-human-mode/SKILL.it.md` | Skill |
-| `agent-instructions/coordinatore.md` | Template di istruzioni |
-| `agent-instructions/agente-specialistico.md` | Template di istruzioni |
-| `agent-instructions/routing-modelli-free.md` | Template di istruzioni |
-| `agent-instructions/soglia-consumo-settimanale.md` | Template di istruzioni |
-| `agent-instructions/handoff-e-anti-sprawl.md` | Template di istruzioni |
-| `agent-instructions/riuso-script-cli.md` | Template di istruzioni |
+| `agent-instructions/coordinatore.md` | Instruction template |
+| `agent-instructions/agente-specialistico.md` | Instruction template |
+| `agent-instructions/routing-modelli-free.md` | Instruction template |
+| `agent-instructions/soglia-consumo-settimanale.md` | Instruction template |
+| `agent-instructions/handoff-e-anti-sprawl.md` | Instruction template |
+| `agent-instructions/riuso-script-cli.md` | Instruction template |
 
-## Come installarle in Grok Bot
+## How to install them in Grok Bot
 
-1. Apri la skill che ti serve e leggila: è un file Markdown con un blocco iniziale `name` e `description`.
-2. Crea una skill nell'agente con lo stesso nome e incolla il contenuto del file, oppure chiedi all'agente di salvarla come skill riutilizzabile.
-3. Per i template di istruzioni, copia il testo nelle istruzioni dell'agente: il coordinatore usa `coordinatore.md`, gli specialisti usano `agente-specialistico.md`, e gli altri file si aggiungono solo se servono.
-4. Dopo l'importazione, verifica che l'agente citi la skill quando il compito corrisponde alla sua descrizione, e correggi una sola regola alla volta se il comportamento non è quello atteso.
+1. Open the skill you need and read it: it is a Markdown file with an initial `name` and `description` block.
+2. Create a skill in the agent with the same name and paste the file's content, or ask the agent to save it as a reusable skill.
+3. For instruction templates, copy the text into the agent's instructions: the coordinator uses `coordinatore.md`, specialists use `agente-specialistico.md`, and the other files are added only when needed.
+4. After importing, verify that the agent mentions the skill when the task matches its description, and correct one rule at a time if the behaviour is not as expected.
 
-Non esiste un formato proprietario oltre al Markdown. Se la tua installazione di Grok Bot ha una libreria di skill, inserisci ogni cartella che contiene `SKILL.it.md` (o `SKILL.en.md` in inglese) in quella libreria.
+There is no proprietary format beyond Markdown. If your Grok Bot installation has a skill library, feed it each folder that contains a `SKILL.it.md` (or `SKILL.en.md` in English).
 
-## Come adattarle ad altri agenti
+## How to adapt them to other agents
 
-- **Cursor:** copia una skill in una regola del progetto (per esempio sotto `.cursor/rules/`) oppure incollala nelle istruzioni dell'agente. Tieni il nome del file uguale al nome della skill.
-- **Claude Code:** copia la cartella della skill dove Claude Code legge le skill del progetto o dell'utente, mantenendo il file `SKILL.it.md` (o `SKILL.en.md`). I template di istruzioni possono stare in `CLAUDE.md`.
-- **OpenBot o un agente custom:** salva i file in una cartella di skill o istruzioni letta all'avvio. Se l'agente non supporta le skill, concatena i template pertinenti nel prompt di sistema, senza duplicare le stesse regole in più punti.
+- **Cursor:** copy a skill into a project rule (for example under `.cursor/rules/`) or paste it into the agent's instructions. Keep the file name equal to the skill name.
+- **Claude Code:** copy the skill folder where Claude Code reads project or user skills, keeping the `SKILL.it.md` (or `SKILL.en.md`) file. Instruction templates can live in `CLAUDE.md`.
+- **OpenBot or a custom agent:** save the files in a skills or instructions folder read at startup. If the agent does not support skills, concatenate the relevant templates into the system prompt, without duplicating the same rules in several places.
 
-In tutti i casi lascia invariati i vincoli di sicurezza: niente segreti nel testo, niente pubblicazioni senza ok esplicito, approvazione del proprietario per pagamenti, invii verso l'esterno e azioni irreversibili.
+In every case keep the safety constraints unchanged: no secrets in the text, no publishing without explicit ok, owner approval for payments, outbound sends and irreversible actions.
 
-## Tabella riassuntiva
+## Summary table
 
-| Elemento | Cosa fa | Quando usarla | Guadagno atteso |
+| Item | What it does | When to use it | Expected gain |
 |---|---|---|---|
-| `governance-autonoma-e-proattiva` | Definisce autonomia, anti-sprawl, gate delle routine verso il coordinatore e i casi in cui serve il proprietario. | Quando un agente o una routine deve decidere se procedere, chiedere o fermarsi. | Meno interruzioni e meno turni di conferma; le decisioni reversibili non risalgono al proprietario. |
-| `script-python-condivisi` | Impone di cercare e riusare gli script CLI prima di rifare un lavoro a mano, e di rendere generici i nuovi script. | Prima di un'attività ripetitiva o quando si crea uno script Python. | Meno token: il lavoro deterministico esce dal prompt e l'agente legge un output breve. |
-| `produzione-brano-ai` | Descrive la produzione di un brano AI dalla richiesta alla consegna, riusando mastering, trascrizione e lyric video. | Per ogni nuova canzone AI, traduzione o strumentale, senza pubblicare. | Meno ripianificazioni e meno script riscritti; consegna in un solo messaggio. |
-| `checklist-uscita-distrokid` | Checklist dei campi, degli errori già visti e dell'anteprima prima di un'uscita su DistroKid. | Quando si prepara o si invia un singolo o un album dal browser. | Una sola sessione browser e meno invii da correggere; nessun extra a pagamento non approvato. |
-| `ultra-human-mode` | Riscrive testi rivolti a persone togliendo i segnali di scrittura artificiale, senza cambiare i fatti. | Post, email, risposte e bozze multilingue che devono suonare naturali. | Qualità del testo più alta, senza aggiungere informazioni inventate. |
-| `agent-instructions/coordinatore.md` | Istruzioni per l'agente che smista il lavoro e decide al posto del proprietario sulle scelte reversibili. | Quando configuri l'agente che coordina gli altri. | Un solo messaggio per consegna e meno passaggi tra agenti. |
-| `agent-instructions/agente-specialistico.md` | Istruzioni per uno specialista: perimetro, riuso script, handoff e approvazioni. | Quando configuri un agente di analisi, contenuti, test o sviluppo. | Meno lavoro fuori perimetro e meno messaggi di sola conferma. |
-| `agent-instructions/routing-modelli-free.md` | Ordine di scelta tra script CLI, modelli gratuiti e fallback economici. | Quando l'agente deve scegliere come eseguire un compito. | Risparmio di crediti, con controllo di qualità e attenzione ai dati privati. |
-| `agent-instructions/soglia-consumo-settimanale.md` | Limita i lavori non bloccanti quando il consumo settimanale è alto. | Prima di avviare lavori lunghi, o quando il limite settimanale è vicino. | Evita di esaurire la quota prima del reset. |
-| `agent-instructions/handoff-e-anti-sprawl.md` | Passaggi lunghi su file, un responsabile per fase, zero conferme tra agenti. | Quando più agenti si passano un lavoro. | Meno token spesi a rileggere conversazioni e meno agenti duplicati. |
-| `agent-instructions/riuso-script-cli.md` | Promemoria breve: `--help`, JSON, `--dry-run`, chiavi solo da variabili d'ambiente. | Come istruzione corta accanto agli script del repository. | Output più corto e meno errori di esecuzione. |
+| `governance-autonoma-e-proattiva` | Defines autonomy, anti-sprawl, routine gates toward the coordinator, and the cases where the owner is needed. | When an agent or routine must decide whether to proceed, ask, or stop. | Fewer interruptions and fewer confirmation turns; reversible decisions do not escalate to the owner. |
+| `script-python-condivisi` | Requires searching and reusing CLI scripts before redoing work by hand, and making new scripts generic. | Before repetitive work, or when creating a Python script. | Fewer tokens: deterministic work leaves the prompt and the agent reads a short output. |
+| `produzione-brano-ai` | Describes producing an AI track from request to delivery, reusing mastering, transcription and lyric video. | For every new AI song, translation or instrumental, without publishing. | Fewer replans and fewer rewritten scripts; delivery in a single message. |
+| `checklist-uscita-distrokid` | Checklist of fields, previously seen errors, and preview before a DistroKid release. | When preparing or submitting a single or album from the browser. | One browser session only and fewer submissions to fix; no unapproved paid extras. |
+| `ultra-human-mode` | Rewrites human-facing text removing artificial-writing signals, without changing the facts. | Posts, emails, replies and multilingual drafts that must sound natural. | Higher text quality, without adding invented information. |
+| `agent-instructions/coordinatore.md` | Instructions for the agent that routes work and decides on reversible choices in place of the owner. | When configuring the agent that coordinates the others. | One message per delivery and fewer hops between agents. |
+| `agent-instructions/agente-specialistico.md` | Instructions for a specialist: scope, script reuse, handoff and approvals. | When configuring an analysis, content, testing or development agent. | Less out-of-scope work and fewer confirmation-only messages. |
+| `agent-instructions/routing-modelli-free.md` | Choice order among CLI scripts, free models and cheap fallbacks. | When the agent must choose how to run a task. | Credit savings, with quality control and care for private data. |
+| `agent-instructions/soglia-consumo-settimanale.md` | Limits non-blocking work when weekly consumption is high. | Before starting long jobs, or when the weekly limit is near. | Avoids exhausting the quota before the reset. |
+| `agent-instructions/handoff-e-anti-sprawl.md` | Long handoffs on files, one owner per phase, zero confirmations between agents. | When several agents pass a piece of work along. | Fewer tokens spent rereading conversations and fewer duplicated agents. |
+| `agent-instructions/riuso-script-cli.md` | Short reminder: `--help`, JSON, `--dry-run`, keys only from environment variables. | As a short instruction alongside the repository's scripts. | Shorter output and fewer execution errors. |
 
-## Licenza
+## License
 
-Questi file fanno parte di openbot-scripts e sono distribuiti con Apache License 2.0. Vedi `LICENSE` e `NOTICE` nella radice del repository.
+These files are part of openbot-scripts and are distributed under the Apache License 2.0. See `LICENSE` and `NOTICE` in the repository root.

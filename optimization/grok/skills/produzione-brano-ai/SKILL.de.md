@@ -1,6 +1,6 @@
 ---
 name: "AI-Titel-Produktion"
-description: "Nutze sie für jeden neuen AI-Song zur Produktion: Übersetzung eines Titels mit einem Cover-Tool, oder generiertes instrumentales Stück, mit den geteilten Script (einschließlich transcribe_audio.py) bis zum Master, langem Video, Short, SEO-Paket und Lieferung in ein Cloud-Archiv. Veröffentlicht nie etwas."
+description: "Nutze sie für jeden neuen AI-Song zur Produktion: Übersetzung eines Titels mit einem Cover-Tool, oder generiertes instrumentales Stück, mit den geteilten Script (einschließlich transcribe_audio.de.py) bis zum Master, langem Video, Short, SEO-Paket und Lieferung in ein Cloud-Archiv. Veröffentlicht nie etwas."
 ---
 # AI-Titel-Produktion (von der Anfrage bis zur Lieferung)
 
@@ -22,13 +22,13 @@ description: "Nutze sie für jeden neuen AI-Song zur Produktion: Übersetzung ei
 ## 2. Generierung
 - Cover: wenn das Original nötig ist, lädt der Benutzer es zuerst auf sein eigenes Konto des Generations-Tools hoch. Füge Text, Stil, Ausschlüsse und Titel ein. Prüfe vor der Generierung, dass die Akzente korrekt sind. Erstelle nur einmal, lade nichts herunter und melde die Links und die Dauer der Varianten.
 - Lass den Benutzer die Variante wählen. Lade dann nur diese herunter, als WAV und nicht als MP3, wenn die Downloads des Plans begrenzt sind: prüfe, wie viele übrig sind.
-- Instrumentale Generierung über API: nutze die vom Benutzer konfigurierte Pipeline. Verifiziere das Instrumentale mit `musica/transcribe_audio.py`, um Stimmen auszuschließen.
+- Instrumentale Generierung über API: nutze die vom Benutzer konfigurierte Pipeline. Verifiziere das Instrumentale mit `musica/transcribe_audio.de.py`, um Stimmen auszuschließen.
 - Schließe eventuelle lokale Server, die für den Browser gestartet wurden.
 
 ## 3. Mastering, Video, SEO und Lieferung
-- Mastering: nutze `musica/master_audio.py`, um das Audio auf -12 LUFS mit Brickwall-Limiter, True Peak bei -1 dBTP und WAV PCM 24 Bit zu bringen (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Senke vor dem Übergang des Audios zu AAC 320k das Ceiling des Limiters auf etwa -2 dBTP, damit das finale MP4 unter -1 dBTP bleibt.
-- Transkription: nutze `musica/transcribe_audio.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`), um Wort-Timestamps, die SRT-Datei und den auf das tatsächlich gesungene Wort synchronisierten Text zu erhalten. Wenn `GROQ_API_KEY` konfiguriert ist, bevorzuge `--backend groq`, mit dem lokalen Backend als Fallback.
-- Video 1920x1080 und Short 9:16: nutze `musica/render_lyric_video.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` für das lange Video und `--format 9:16 --start ... --end ...` für den 15-25-Sekunden-Short über den Hook, plus `--title`). Für Instrumentales, animiertes Cover. Keine Gesichter realer Personen und keine Logos. Bereite auch das Thumbnail vor.
+- Mastering: nutze `musica/master_audio.de.py`, um das Audio auf -12 LUFS mit Brickwall-Limiter, True Peak bei -1 dBTP und WAV PCM 24 Bit zu bringen (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Senke vor dem Übergang des Audios zu AAC 320k das Ceiling des Limiters auf etwa -2 dBTP, damit das finale MP4 unter -1 dBTP bleibt.
+- Transkription: nutze `musica/transcribe_audio.de.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`), um Wort-Timestamps, die SRT-Datei und den auf das tatsächlich gesungene Wort synchronisierten Text zu erhalten. Wenn `GROQ_API_KEY` konfiguriert ist, bevorzuge `--backend groq`, mit dem lokalen Backend als Fallback.
+- Video 1920x1080 und Short 9:16: nutze `musica/render_lyric_video.de.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` für das lange Video und `--format 9:16 --start ... --end ...` für den 15-25-Sekunden-Short über den Hook, plus `--title`). Für Instrumentales, animiertes Cover. Keine Gesichter realer Personen und keine Logos. Bereite auch das Thumbnail vor.
 - SEO-Paket in der Sprache des Videos: 3 Titel, Beschreibung mit Credits und Hinweis zu den Rechten, etwa 15 Tags, Hashtags, Titel des Shorts und Playlist.
 - Miss die finalen MP4 (LUFS, True Peak, Dauer und Auflösung).
 - Lade alles in einen themenspezifischen Unterordner des Titels im Cloud-Archiv des Projekts hoch.

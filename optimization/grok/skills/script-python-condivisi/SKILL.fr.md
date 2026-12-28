@@ -1,6 +1,6 @@
 ---
 name: "Script Python partagés"
-description: "Utilise-la avant d'exécuter une activité répétitive ou quand tu crées un script Python : cherche d'abord les script existants (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), rends les nouveaux script génériques et versionne-les dans le repository des script partagés."
+description: "Utilise-la avant d'exécuter une activité répétitive ou quand tu crées un script Python : cherche d'abord les script existants (free_llm.fr.py, duckdb_query.fr.py, docling_convert.fr.py, context7_docs.fr.py, markitdown_convert.fr.py, tavily_search.fr.py, transcribe_audio.fr.py), rends les nouveaux script génériques et versionne-les dans le repository des script partagés."
 ---
 # Quand utiliser un script Python
 
@@ -10,7 +10,7 @@ Utilise un script Python au lieu de répéter des pas manuels pour les activité
 
 1. **Cherche d'abord si un script existe déjà.**
    - Vérifie le repository partagé des script (clone local ou lecture distante) et vérifie s'il couvre déjà le travail ou s'il suffit d'ajouter un paramètre.
-   - **Modèles LLM gratuits (`llm/free_llm.py`) :**
+   - **Modèles LLM gratuits (`llm/free_llm.fr.py`) :**
      - `--provider openrouter` (env `OPENROUTER_API_KEY`) : part d'un modèle free et applique un **fallback automatique sur 429/5xx et sur les réponses vides** vers les autres modèles free de la chaîne, jusqu'à `openrouter/free`.
      - `--provider ovh` : tier anonyme UE, sans API key, utile comme fallback d'urgence pour des textes courts publics.
      - `--provider groq` (env `GROQ_API_KEY`).
@@ -19,14 +19,14 @@ Utilise un script Python au lieu de répéter des pas manuels pour les activité
      - `--provider gemini` (env `GEMINI_API_KEY`).
      - **Confidentialité :** utilise les free tier externes **seulement sur des données non privées et non sensibles** (jamais de données fiscales ou personnelles).
    - **Recherches web et documentation de libraries :**
-     - Pour les recherches/extractions web, utilise un connecteur de recherche, ou `trend/tavily_search.py`, `trend/collect_public_feeds.py`, `docs/trafilatura_extract.py`.
-     - Pour la documentation à jour de libraries/frameworks publics, utilise un connecteur de documentation ou `docs/context7_docs.py` (fonctionne sans clé sur l'API publique).
+     - Pour les recherches/extractions web, utilise un connecteur de recherche, ou `trend/tavily_search.fr.py`, `trend/collect_public_feeds.fr.py`, `docs/trafilatura_extract.fr.py`.
+     - Pour la documentation à jour de libraries/frameworks publics, utilise un connecteur de documentation ou `docs/context7_docs.fr.py` (fonctionne sans clé sur l'API publique).
    - **Documents et PDF :**
-     - Utilise `docs/markitdown_convert.py` pour HTML, DOCX, XLSX et PDF simples.
-     - Utilise `docs/docling_convert.py` quand le PDF contient des **tableaux complexes** à extraire fidèlement en Markdown ou JSON.
+     - Utilise `docs/markitdown_convert.fr.py` pour HTML, DOCX, XLSX et PDF simples.
+     - Utilise `docs/docling_convert.fr.py` quand le PDF contient des **tableaux complexes** à extraire fidèlement en Markdown ou JSON.
    - **Analyses de données sur CSV/JSON/Parquet :**
-     - Utilise `data/duckdb_query.py` (`--input`, `--query` ou `--sql-file`, `--format table|json|csv`) pour des agrégations SQL rapides.
-   - **Transcription audio :** utilise `musica/transcribe_audio.py` ; avec `--backend groq` (env `GROQ_API_KEY`) la transcription est bien plus rapide que le CPU local.
+     - Utilise `data/duckdb_query.fr.py` (`--input`, `--query` ou `--sql-file`, `--format table|json|csv`) pour des agrégations SQL rapides.
+   - **Transcription audio :** utilise `musica/transcribe_audio.fr.py` ; avec `--backend groq` (env `GROQ_API_KEY`) la transcription est bien plus rapide que le CPU local.
    - Si un script utile existe déjà, réutilise-le ou étends-le au lieu d'en écrire un doublon.
 
 2. **Conçois le script de manière réutilisable.**

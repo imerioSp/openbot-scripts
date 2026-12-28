@@ -1,6 +1,6 @@
 ---
 name: "Produzione brano AI"
-description: "Usala per ogni nuova canzone AI da produrre: traduzione di un brano con uno strumento di cover, oppure brano strumentale generato, usando gli script condivisi (incluso transcribe_audio.py) fino a master, video lungo, Short, pacchetto SEO e consegna su un archivio cloud. Non pubblica mai nulla."
+description: "Usala per ogni nuova canzone AI da produrre: traduzione di un brano con uno strumento di cover, oppure brano strumentale generato, usando gli script condivisi (incluso transcribe_audio.it.py) fino a master, video lungo, Short, pacchetto SEO e consegna su un archivio cloud. Non pubblica mai nulla."
 ---
 # Produzione brano AI (dalla richiesta alla consegna)
 
@@ -22,13 +22,13 @@ description: "Usala per ogni nuova canzone AI da produrre: traduzione di un bran
 ## 2. Generazione
 - Cover: se serve l'originale, l'utente lo carica prima sul proprio account dello strumento di generazione. Incolla testo, stile, esclusioni e titolo. Prima di generare verifica che gli accenti siano corretti. Crea una sola volta, non scaricare nulla e riporta i link e le durate delle varianti.
 - Fai scegliere la variante all'utente. Poi scarica solo quella, in WAV e non in MP3, se i download del piano sono limitati: controlla quanti ne restano.
-- Generazione strumentale via API: usa la pipeline configurata dall'utente. Verifica lo strumentale con `musica/transcribe_audio.py` per escludere voci.
+- Generazione strumentale via API: usa la pipeline configurata dall'utente. Verifica lo strumentale con `musica/transcribe_audio.it.py` per escludere voci.
 - Chiudi eventuali server locali avviati per il browser.
 
 ## 3. Mastering, video, SEO e consegna
-- Mastering: usa `musica/master_audio.py` per portare l'audio a -12 LUFS con limitatore brickwall, true peak a -1 dBTP e WAV PCM 24 bit (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Prima di passare l'audio in AAC 320k abbassa il ceiling del limitatore a circa -2 dBTP, così l'MP4 finale resta sotto -1 dBTP.
-- Trascrizione: usa `musica/transcribe_audio.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) per ottenere i timestamp per parola, il file SRT e il testo sincronizzato su ciò che viene davvero cantato. Quando `GROQ_API_KEY` è configurata, preferisci `--backend groq`, tenendo il backend locale come fallback.
-- Video 1920x1080 e Short 9:16: usa `musica/render_lyric_video.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` per il video lungo e `--format 9:16 --start ... --end ...` per lo Short di 15-25 secondi sul gancio, più `--title`). Per lo strumentale, cover animata. Niente volti di persone reali né loghi. Prepara anche la miniatura.
+- Mastering: usa `musica/master_audio.it.py` per portare l'audio a -12 LUFS con limitatore brickwall, true peak a -1 dBTP e WAV PCM 24 bit (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Prima di passare l'audio in AAC 320k abbassa il ceiling del limitatore a circa -2 dBTP, così l'MP4 finale resta sotto -1 dBTP.
+- Trascrizione: usa `musica/transcribe_audio.it.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) per ottenere i timestamp per parola, il file SRT e il testo sincronizzato su ciò che viene davvero cantato. Quando `GROQ_API_KEY` è configurata, preferisci `--backend groq`, tenendo il backend locale come fallback.
+- Video 1920x1080 e Short 9:16: usa `musica/render_lyric_video.it.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` per il video lungo e `--format 9:16 --start ... --end ...` per lo Short di 15-25 secondi sul gancio, più `--title`). Per lo strumentale, cover animata. Niente volti di persone reali né loghi. Prepara anche la miniatura.
 - Pacchetto SEO nella lingua del video: 3 titoli, descrizione con credits e nota sui diritti, circa 15 tag, hashtag, titolo dello Short e playlist.
 - Misura gli MP4 finali (LUFS, true peak, durata e risoluzione).
 - Carica tutto in una sottocartella dedicata al brano nell'archivio cloud del progetto.

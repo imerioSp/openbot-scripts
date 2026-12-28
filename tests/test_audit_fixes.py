@@ -19,16 +19,16 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "common"))
 
-import openbot_io
-import social_api as s
-
-
 def load_module(name, rel):
     spec = importlib.util.spec_from_file_location(name, ROOT / rel)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+openbot_io = load_module("openbot_io", "common/openbot_io.it.py")
+s = load_module("social_api", "common/social_api.it.py")
 
 
 def run(script, *args, cwd=None, env=None):
@@ -59,11 +59,11 @@ class SharedIoTests(unittest.TestCase):
     def test_scripts_run_from_other_directory(self):
         with tempfile.TemporaryDirectory() as d:
             for script in (
-                "common/trend/google_trends.py",
-                "common/trend/youtube_trends.py",
-                "common/trend/collect_public_feeds.py",
-                "common/fisco/simulazione_royalty_2026.py",
-                "common/fisco/simulazione_piva_ordinaria_2026.py",
+                "common/trend/google_trends.it.py",
+                "common/trend/youtube_trends.it.py",
+                "common/trend/collect_public_feeds.it.py",
+                "common/fisco/simulazione_royalty_2026.it.py",
+                "common/fisco/simulazione_piva_ordinaria_2026.it.py",
             ):
                 with self.subTest(script=script):
                     r = run(script, "--help", cwd=d)
@@ -85,7 +85,7 @@ class SocialApiFixTests(unittest.TestCase):
         ):
             with self.subTest(platform=platform):
                 r = run(
-                    "common/social_api.py",
+                    "common/social_api.it.py",
                     "--queue-file",
                     str(self.queue),
                     platform,
@@ -103,7 +103,7 @@ class SocialApiFixTests(unittest.TestCase):
     def test_default_queue_in_current_directory(self):
         env = {k: v for k, v in os.environ.items() if k != "SOCIAL_QUEUE_FILE"}
         r = run(
-            "common/social_api.py",
+            "common/social_api.it.py",
             "instagram",
             "schedule",
             "--image-url",
@@ -128,7 +128,7 @@ class SocialApiFixTests(unittest.TestCase):
             subprocess.Popen(
                 [
                     sys.executable,
-                    str(ROOT / "common" / "social_api.py"),
+                    str(ROOT / "common" / "social_api.it.py"),
                     "--queue-file",
                     str(self.queue),
                     "instagram",
@@ -220,11 +220,11 @@ class SocialApiFixTests(unittest.TestCase):
 class RenderLyricVideoTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.mod = load_module("render_lyric_video", "common/musica/render_lyric_video.py")
+        cls.mod = load_module("render_lyric_video", "common/musica/render_lyric_video.it.py")
 
     def test_invalid_granularity_exit_2(self):
         r = run(
-            "common/musica/render_lyric_video.py",
+            "common/musica/render_lyric_video.it.py",
             "--audio",
             "a.wav",
             "--lyrics",
@@ -284,21 +284,21 @@ class RenderLyricVideoTests(unittest.TestCase):
 
 class FiscoFixTests(unittest.TestCase):
     def test_piva_loss_no_negative_taxes(self):
-        r = run("common/fisco/simulazione_piva_ordinaria_2026.py", "--utili", "500", "--format", "json")
+        r = run("common/fisco/simulazione_piva_ordinaria_2026.it.py", "--utili", "500", "--format", "json")
         self.assertEqual(r.returncode, 0, r.stderr)
         for row in json.loads(r.stdout)["risultati"]:
             self.assertGreaterEqual(row["imposte"], 0.0, row)
 
     def test_royalty_negative_foreign_withholding_rejected(self):
-        r = run("common/fisco/simulazione_royalty_2026.py", "--lordi", "100", "--ritenuta-estera", "-1")
+        r = run("common/fisco/simulazione_royalty_2026.it.py", "--lordi", "100", "--ritenuta-estera", "-1")
         self.assertEqual(r.returncode, 2)
         self.assertIn("ritenuta-estera", r.stderr)
 
     def test_output_parent_created(self):
         with tempfile.TemporaryDirectory() as d:
             for script, args in (
-                ("common/fisco/simulazione_royalty_2026.py", ["--lordi", "100"]),
-                ("common/fisco/simulazione_piva_ordinaria_2026.py", ["--utili", "100"]),
+                ("common/fisco/simulazione_royalty_2026.it.py", ["--lordi", "100"]),
+                ("common/fisco/simulazione_piva_ordinaria_2026.it.py", ["--utili", "100"]),
             ):
                 target = Path(d) / script.split("/")[-1] / "sub" / "out.txt"
                 r = run(script, *args, "--output", str(target))
@@ -309,11 +309,11 @@ class FiscoFixTests(unittest.TestCase):
 class CollectFeedsFixTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.cpf = load_module("collect_public_feeds_fixes", "common/trend/collect_public_feeds.py")
+        cls.cpf = load_module("collect_public_feeds_fixes", "common/trend/collect_public_feeds.it.py")
 
     def test_rejects_file_scheme(self):
         for url in ("file:///etc/passwd", "ftp://example.com/f.xml", "/etc/passwd"):
-            r = run("common/trend/collect_public_feeds.py", "--sources", "rss", "--feed", url)
+            r = run("common/trend/collect_public_feeds.it.py", "--sources", "rss", "--feed", url)
             self.assertEqual(r.returncode, 2, url)
             self.assertIn("URL non consentito", r.stderr)
             self.assertNotIn("Traceback", r.stderr)
@@ -323,7 +323,7 @@ class CollectFeedsFixTests(unittest.TestCase):
             bad = Path(d) / "state.json"
             bad.write_text("{bad", encoding="utf-8")
             r = run(
-                "common/trend/collect_public_feeds.py",
+                "common/trend/collect_public_feeds.it.py",
                 "--sources",
                 "rss",
                 "--feed",
@@ -338,14 +338,14 @@ class CollectFeedsFixTests(unittest.TestCase):
             self.assertNotIn("Traceback", r.stderr)
 
     def test_missing_queries_file_clean_error(self):
-        r = run("common/trend/collect_public_feeds.py", "--sources", "hn", "--queries-file", "/nonexistent/q.txt")
+        r = run("common/trend/collect_public_feeds.it.py", "--sources", "hn", "--queries-file", "/nonexistent/q.txt")
         self.assertEqual(r.returncode, 2)
         self.assertIn("non trovato", r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
     def test_update_state_without_state_file_warns(self):
         r = run(
-            "common/trend/collect_public_feeds.py",
+            "common/trend/collect_public_feeds.it.py",
             "--sources",
             "rss",
             "--feed",
@@ -416,14 +416,14 @@ class CollectFeedsFixTests(unittest.TestCase):
 
 class TrendsCsvTests(unittest.TestCase):
     def test_google_chunks(self):
-        gt = load_module("google_trends", "common/trend/google_trends.py")
+        gt = load_module("google_trends", "common/trend/google_trends.it.py")
         self.assertEqual(gt.chunks(["a", "b"], "a"), [["a", "b"]])
         kws = ["a", "b", "c", "d", "e", "f", "g"]
         groups = gt.chunks(kws, "a")
         self.assertEqual(groups, [["a", "b", "c", "d", "e"], ["a", "f", "g"]])
 
     def test_google_csv_sanitized(self):
-        gt = load_module("google_trends_csv", "common/trend/google_trends.py")
+        gt = load_module("google_trends_csv", "common/trend/google_trends.it.py")
         import csv
 
         buf = io.StringIO()
@@ -433,7 +433,7 @@ class TrendsCsvTests(unittest.TestCase):
         self.assertIn("'=1+1", buf.getvalue())
 
     def test_youtube_emit_csv_sanitized(self):
-        yt = load_module("youtube_trends", "common/trend/youtube_trends.py")
+        yt = load_module("youtube_trends", "common/trend/youtube_trends.it.py")
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "sub" / "r.csv"
             with contextlib.redirect_stdout(io.StringIO()):
@@ -444,7 +444,7 @@ class TrendsCsvTests(unittest.TestCase):
 
 class TranscribeOverwriteTests(unittest.TestCase):
     def test_overwrite_flag_in_help(self):
-        r = run("common/musica/transcribe_audio.py", "--help")
+        r = run("common/musica/transcribe_audio.it.py", "--help")
         self.assertEqual(r.returncode, 0)
         self.assertIn("--overwrite", r.stdout)
 
@@ -454,7 +454,7 @@ class TranscribeOverwriteTests(unittest.TestCase):
             src.write_bytes(b"RIFF")
             out = Path(d) / "o.json"
             out.write_text("{}", encoding="utf-8")
-            r = run("common/musica/transcribe_audio.py", "-i", str(src), "-o", str(out))
+            r = run("common/musica/transcribe_audio.it.py", "-i", str(src), "-o", str(out))
             self.assertEqual(r.returncode, 2)
             self.assertIn("gia' esistente", r.stderr)
             self.assertEqual(out.read_text(), "{}")
@@ -542,7 +542,7 @@ class BackendCountercheckTests(unittest.TestCase):
 
     def test_cli_http_error_redacts_youtube_api_key(self):
         env = self._stub_env(YT_API_KEY="FAKE_YT_SECRET_123")
-        r = run("common/social_api.py", "youtube", "status", "abc", env=env)
+        r = run("common/social_api.it.py", "youtube", "status", "abc", env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
         self.assertNotIn("FAKE_YT_SECRET_123", r.stdout + r.stderr)
@@ -553,7 +553,7 @@ class BackendCountercheckTests(unittest.TestCase):
         # la chiave compare solo nell'URL dell'errore, non nell'ambiente: va comunque mascherata
         env = self._stub_env(YT_API_KEY="")
         env.pop("YOUTUBE_API_KEY", None)
-        r = run("common/social_api.py", "youtube", "status", "abc", env=env)
+        r = run("common/social_api.it.py", "youtube", "status", "abc", env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
@@ -563,7 +563,7 @@ class BackendCountercheckTests(unittest.TestCase):
         token = self.dir / "token.json"
         token.write_text("{}", encoding="utf-8")
         env["YT_TOKEN_FILE"] = str(token)
-        r = run("common/social_api.py", "youtube", "list", "--mine", env=env)
+        r = run("common/social_api.it.py", "youtube", "list", "--mine", env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
         self.assertIn("RefreshError", r.stderr)
@@ -674,7 +674,7 @@ class BackendCountercheckTests(unittest.TestCase):
         self.assertIn("sconosciuta", rows[0]["error"])
 
     def test_collect_response_size_limited(self):
-        cpf = load_module("cpf_size", "common/trend/collect_public_feeds.py")
+        cpf = load_module("cpf_size", "common/trend/collect_public_feeds.it.py")
 
         class Resp:
             def __enter__(self):
@@ -695,7 +695,7 @@ class BackendCountercheckTests(unittest.TestCase):
         self.assertIn("troppo grande", str(ctx.exception))
 
     def test_collect_save_state_atomic(self):
-        cpf = load_module("cpf_state", "common/trend/collect_public_feeds.py")
+        cpf = load_module("cpf_state", "common/trend/collect_public_feeds.it.py")
         target = self.dir / "st" / "state.json"
         cpf.save_state(str(target), {"seen": []})
         self.assertEqual(json.loads(target.read_text()), {"seen": []})
@@ -703,7 +703,7 @@ class BackendCountercheckTests(unittest.TestCase):
         self.assertEqual([p.name for p in target.parent.iterdir()], ["state.json"])
 
     def test_render_malformed_inputs_exit_2(self):
-        mod = load_module("rlv_escape", "common/musica/render_lyric_video.py")
+        mod = load_module("rlv_escape", "common/musica/render_lyric_video.it.py")
         with tempfile.TemporaryDirectory() as d:
             audio = Path(d) / "a.wav"
             audio.write_bytes(b"RIFF")
@@ -718,7 +718,7 @@ class BackendCountercheckTests(unittest.TestCase):
                     lyrics = Path(d) / name
                     lyrics.write_bytes(content)
                     r = run(
-                        "common/musica/render_lyric_video.py",
+                        "common/musica/render_lyric_video.it.py",
                         "--audio",
                         str(audio),
                         "--lyrics",
@@ -741,7 +741,7 @@ class BackendCountercheckTests(unittest.TestCase):
         lyr = self.dir / "l.txt"
         lyr.write_bytes(b"\xff\xfe\xfa")
         r = run(
-            "common/musica/transcribe_audio.py",
+            "common/musica/transcribe_audio.it.py",
             "-i",
             str(audio),
             "-o",
@@ -754,20 +754,20 @@ class BackendCountercheckTests(unittest.TestCase):
         self.assertIn("UTF-8", r.stderr)
 
     def test_master_timeout_option(self):
-        r = run("common/musica/master_audio.py", "--help")
+        r = run("common/musica/master_audio.it.py", "--help")
         self.assertEqual(r.returncode, 0)
         self.assertIn("--timeout", r.stdout)
 
     def test_fisco_rejects_nan_inf_and_negative_addizionali(self):
         cases = [
-            ("common/fisco/simulazione_piva_ordinaria_2026.py", ["--utili", "nan"]),
-            ("common/fisco/simulazione_piva_ordinaria_2026.py", ["--utili", "inf"]),
-            ("common/fisco/simulazione_piva_ordinaria_2026.py", ["--utili", "100", "--add-regionale", "-1"]),
-            ("common/fisco/simulazione_piva_ordinaria_2026.py", ["--utili", "100", "--add-comunale", "nan"]),
-            ("common/fisco/simulazione_piva_ordinaria_2026.py", ["--utili", "100", "--commercialista", "inf"]),
-            ("common/fisco/simulazione_royalty_2026.py", ["--lordi", "nan"]),
-            ("common/fisco/simulazione_royalty_2026.py", ["--lordi", "100", "--ritenuta-estera", "inf"]),
-            ("common/fisco/simulazione_royalty_2026.py", ["--lordi", "100", "--add-comunale", "-inf"]),
+            ("common/fisco/simulazione_piva_ordinaria_2026.it.py", ["--utili", "nan"]),
+            ("common/fisco/simulazione_piva_ordinaria_2026.it.py", ["--utili", "inf"]),
+            ("common/fisco/simulazione_piva_ordinaria_2026.it.py", ["--utili", "100", "--add-regionale", "-1"]),
+            ("common/fisco/simulazione_piva_ordinaria_2026.it.py", ["--utili", "100", "--add-comunale", "nan"]),
+            ("common/fisco/simulazione_piva_ordinaria_2026.it.py", ["--utili", "100", "--commercialista", "inf"]),
+            ("common/fisco/simulazione_royalty_2026.it.py", ["--lordi", "nan"]),
+            ("common/fisco/simulazione_royalty_2026.it.py", ["--lordi", "100", "--ritenuta-estera", "inf"]),
+            ("common/fisco/simulazione_royalty_2026.it.py", ["--lordi", "100", "--add-comunale", "-inf"]),
         ]
         for script, args in cases:
             with self.subTest(script=script, args=args):
@@ -776,7 +776,7 @@ class BackendCountercheckTests(unittest.TestCase):
                 self.assertNotIn("Traceback", r.stderr)
 
     def test_audit_settings_allowlist_and_output_parents(self):
-        audit = load_module("audit_grokbot_cc", "optimization/grok/config/audit_grokbot.py")
+        audit = load_module("audit_grokbot_cc", "optimization/grok/config/audit_grokbot.it.py")
         filtered = audit._safe_settings({"userTimeZone": "Europe/Rome", "apiToken": "SECRET", "nested": {"k": 1}})
         self.assertEqual(filtered, {"userTimeZone": "Europe/Rome"})
 
@@ -802,7 +802,7 @@ class RecommendedImprovementsTests(unittest.TestCase):
             q = self._queue(content)
             for cmd in (["queue", "list"], ["queue", "run", "--dry-run"], ["queue", "cancel", "abc"]):
                 with self.subTest(content=content, cmd=cmd):
-                    r = run("common/social_api.py", "--queue-file", str(q), *cmd)
+                    r = run("common/social_api.it.py", "--queue-file", str(q), *cmd)
                     self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
                     self.assertNotIn("Traceback", r.stderr)
                     self.assertNotIn("AttributeError", r.stderr)
@@ -810,7 +810,7 @@ class RecommendedImprovementsTests(unittest.TestCase):
 
     def test_queue_valid_items_still_listed(self):
         q = self._queue({"items": [{"id": "a1", "platform": "instagram", "action": "publish", "status": "pending"}]})
-        r = run("common/social_api.py", "--queue-file", str(q), "queue", "list")
+        r = run("common/social_api.it.py", "--queue-file", str(q), "queue", "list")
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_queue_failure_stores_real_redacted_error(self):
@@ -873,7 +873,7 @@ class RecommendedImprovementsTests(unittest.TestCase):
         for cents in range(1, 400):
             lordo = cents * 3.17
             r = run(
-                "common/fisco/simulazione_royalty_2026.py",
+                "common/fisco/simulazione_royalty_2026.it.py",
                 "--lordi",
                 f"{lordo:.2f}",
                 "--add-regionale",
@@ -892,7 +892,7 @@ class RecommendedImprovementsTests(unittest.TestCase):
         self.assertGreater(checked, 0)
 
     def test_audit_allowlist_keeps_notify_flag_and_drops_secrets(self):
-        audit = load_module("audit_grokbot_notify", "optimization/grok/config/audit_grokbot.py")
+        audit = load_module("audit_grokbot_notify", "optimization/grok/config/audit_grokbot.it.py")
         filtered = audit._safe_settings(
             {"notifyOnAgentUpdates": True, "userTimeZone": "Europe/Rome", "apiKey": "SECRET", "token": "SECRET"}
         )

@@ -1,7 +1,7 @@
 """Shared utilities for the CLI wrappers of external tools (seo/, qa/, docs/, llm/).
 
-Standard library only. Scripts in subfolders import this module by adding the repo root
-to ``sys.path``, as for ``openbot_io``.
+Standard library only. Scripts in subfolders load this module with ``importlib``, as for
+``openbot_io``.
 
 Common wrapper conventions:
 - binary resolution: ``--bin`` > ``PATH`` (``shutil.which``) > ``~/.local/bin`` > known folders;

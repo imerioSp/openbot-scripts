@@ -22,7 +22,7 @@ Suis ce skill pour travailler de manière autonome, proactive et coordonnée san
   - une **action destructive ou irréversible** (ex. suppression définitive de données, agents ou repositories, force push).
 
 ## 3. Économie de crédits, handoff et sécurité
-- Utilise d'abord les script Python partagés (y compris `llm/free_llm.py` pour les modèles free) et les connecteurs avant le browser.
+- Utilise d'abord les script Python partagés (y compris `llm/free_llm.fr.py` pour les modèles free) et les connecteurs avant le browser.
 - **Handoff légers :** un seul responsable par phase, **zéro confirmations opérationnelles ou remerciements** entre agents, les passages longs toujours via fichiers de handoff et contextes frais pour les recherches longues.
 - **Sécurité :** écarte les dashboards ou outils tiers (ex. moniteurs de quota) qui demandent des cookies de session ou un élargissement des permissions.
 

@@ -15,20 +15,20 @@ ALL_SCRIPTS = sorted(
     if "tests" not in p.relative_to(ROOT).parts and not any(part.startswith(".") for part in p.relative_to(ROOT).parts)
 )
 SCRIPTS = [
-    "common/musica/master_audio.py",
-    "common/musica/transcribe_audio.py",
-    "common/musica/render_lyric_video.py",
-    "common/trend/youtube_trends.py",
-    "common/trend/google_trends.py",
-    "common/fisco/simulazione_royalty_2026.py",
-    "common/fisco/simulazione_piva_ordinaria_2026.py",
+    "common/musica/master_audio.it.py",
+    "common/musica/transcribe_audio.it.py",
+    "common/musica/render_lyric_video.it.py",
+    "common/trend/youtube_trends.it.py",
+    "common/trend/google_trends.it.py",
+    "common/fisco/simulazione_royalty_2026.it.py",
+    "common/fisco/simulazione_piva_ordinaria_2026.it.py",
 ]
 
 # Parola d'uso localizzata negli help dei paralleli `nome.<lang>.py`
 # (en usage, it/es uso, pt utilização, fr utilisation, es utilización, de verwendung).
 USAGE_WORDS = re.compile(r"\b(usage|uso|utilização|utilization|utilización|utilisation|verwendung)\b")
 
-# usage_report.py* non usa argparse: main() legge sys.argv in posizione, quindi
+# usage_report.it.py* non usa argparse: main() legge sys.argv in posizione, quindi
 # `--help` esegue il report invece di stampare l'uso; aggiungere argparse toccherebbe
 # la logica su 6 file, cosi' lo escludiamo dal test_help.
 NO_ARGPARSE = re.compile(r"(^|/)usage_report(\.[a-z]{2})?\.py$")
@@ -64,17 +64,17 @@ class SmokeTests(unittest.TestCase):
 
     def test_trend_help_subcommands(self):
         for cmd in ("search", "suggest"):
-            r = run("common/trend/youtube_trends.py", cmd, "--help")
+            r = run("common/trend/youtube_trends.it.py", cmd, "--help")
             self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_missing_input_errors(self):
-        r = run("common/musica/master_audio.py", "-i", "file_inesistente.wav", "--measure-only")
+        r = run("common/musica/master_audio.it.py", "-i", "file_inesistente.wav", "--measure-only")
         self.assertEqual(r.returncode, 2)
         self.assertIn("non trovato", r.stderr)
 
     def test_royalty_calcolo(self):
         r = run(
-            "common/fisco/simulazione_royalty_2026.py",
+            "common/fisco/simulazione_royalty_2026.it.py",
             "--lordi",
             "1000",
             "--aliquota-marginale",
@@ -92,7 +92,7 @@ class SmokeTests(unittest.TestCase):
 
     def test_piva_calcolo(self):
         r = run(
-            "common/fisco/simulazione_piva_ordinaria_2026.py",
+            "common/fisco/simulazione_piva_ordinaria_2026.it.py",
             "--utili",
             "3000",
             "--aliquota-marginale",

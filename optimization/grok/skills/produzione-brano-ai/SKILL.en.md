@@ -1,6 +1,6 @@
 ---
 name: "Produzione brano AI"
-description: "Use it for every new AI song to produce: translation of a track with a cover tool, or an instrumental generated track, using shared scripts (including transcribe_audio.py) up to master, long video, Short, SEO package and delivery to a cloud archive. Never publish anything."
+description: "Use it for every new AI song to produce: translation of a track with a cover tool, or an instrumental generated track, using shared scripts (including transcribe_audio.en.py) up to master, long video, Short, SEO package and delivery to a cloud archive. Never publish anything."
 ---
 # AI Song Production (from request to delivery)
 
@@ -22,13 +22,13 @@ description: "Use it for every new AI song to produce: translation of a track wi
 ## 2. Generation
 - Cover: if needed, the user uploads the original first to their own generation tool account. Paste text, style, exclusions and title. Before generating, verify accents are correct. Create only once, do not download anything and return links and durations of variants.
 - Let the user choose the variant. Then download only that one, in WAV and not MP3, if plan downloads are limited: check how many remain.
-- Instrumental generation via API: use the pipeline configured by the user. Verify the instrumental with `musica/transcribe_audio.py` to exclude voices.
+- Instrumental generation via API: use the pipeline configured by the user. Verify the instrumental with `musica/transcribe_audio.en.py` to exclude voices.
 - Close any local servers started for the browser.
 
 ## 3. Mastering, video, SEO and delivery
-- Mastering: use `musica/master_audio.py` to bring audio to -12 LUFS with brickwall limiter, true peak at -1 dBTP and WAV PCM 24 bit (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Before passing audio to AAC 320k, lower limiter ceiling to about -2 dBTP, so final MP4 stays below -1 dBTP.
-- Transcription: use `musica/transcribe_audio.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) to get per-word timestamps, SRT file and text synchronized to what is actually sung. When `GROQ_API_KEY` is configured, prefer `--backend groq`, keeping local backend as fallback.
-- 1920x1080 video and 9:16 Short: use `musica/render_lyric_video.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` for long video and `--format 9:16 --start ... --end ...` for Short of 15-25 seconds on the hook, plus `--title`). For instrumental, animated cover. No real person faces or logos. Also prepare thumbnail.
+- Mastering: use `musica/master_audio.en.py` to bring audio to -12 LUFS with brickwall limiter, true peak at -1 dBTP and WAV PCM 24 bit (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Before passing audio to AAC 320k, lower limiter ceiling to about -2 dBTP, so final MP4 stays below -1 dBTP.
+- Transcription: use `musica/transcribe_audio.en.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) to get per-word timestamps, SRT file and text synchronized to what is actually sung. When `GROQ_API_KEY` is configured, prefer `--backend groq`, keeping local backend as fallback.
+- 1920x1080 video and 9:16 Short: use `musica/render_lyric_video.en.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` for long video and `--format 9:16 --start ... --end ...` for Short of 15-25 seconds on the hook, plus `--title`). For instrumental, animated cover. No real person faces or logos. Also prepare thumbnail.
 - SEO package in video language: 3 titles, description with credits and rights note, about 15 tags, hashtags, Short title and playlist.
 - Measure final MP4s (LUFS, true peak, duration and resolution).
 - Upload everything to a dedicated track subfolder in the project cloud archive.

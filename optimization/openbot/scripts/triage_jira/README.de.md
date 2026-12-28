@@ -22,7 +22,7 @@ version: 1
 - Keine Änderung an geschlossenen/In-Review-Issues ohne Genehmigung von Imerio.
 
 ## Überprüfung
-- Manueller Run: `python triage_jira.py` muss Zeilen `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ` ausgeben.
+- Manueller Run: `python triage_jira.de.py` muss Zeilen `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ` ausgeben.
 - Geplanter Run: die Routine um 07:00 Europe/Rome führt die Schritte 2-5 automatisch aus.
 - Erwartete Ausgabe: Beispiel `IME-123 - Stato: Blocked - Assegnato a: BackendBot`.
 

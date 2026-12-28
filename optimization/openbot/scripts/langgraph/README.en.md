@@ -26,7 +26,7 @@ version: 1
 
 ## Verification
 
-- Manual run: `python chain-redesign.py` must print number of chains analyzed and resulting graph.
+- Manual run: `python chain-redesign.en.py` must print number of chains analyzed and resulting graph.
 - Scheduled run: routine at 19:15 Europe/Rome executes steps 2-4 automatically.
 - Expected output: example `Catene ridisegnate: 36` followed by summary of new graphs.
 

@@ -11,7 +11,7 @@ Eseguito come routine `activepieces-ottimizza-flussi` alle 19:00 Europe/Rome, op
 ```bash
 openbot.run_routine activepieces-ottimizza-flussi
 # oppure
-python3 optimization/openbot/scripts/activepieces/activepieces.py
+python3 optimization/openbot/scripts/activepieces/activepieces.it.py
 ```
 
 ### Output atteso
@@ -30,6 +30,6 @@ Riduzioni consigliate: 2 (sovrapposizioni Buffer/Metricool)
 
 ## Note
 
-- Ispirazione da `optimization/openbot/scripts/activepieces/activepieces.py`.
+- Ispirazione da `optimization/openbot/scripts/activepieces/activepieces.it.py`.
 - Si integra con la routine "Verifica settimanale usage Mem0" per tracciare i risparmi accumulati.
 - Stima: 10-15% in meno chiamate ridondanti.

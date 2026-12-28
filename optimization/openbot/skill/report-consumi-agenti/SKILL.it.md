@@ -15,7 +15,7 @@ Obiettivo: dare numeri veri sui consumi, senza inventarli e senza aprire il brow
 - Nessun tool OpenBot espone questi numeri: usa sempre queste tabelle.
 
 ## Passi
-1. Esegui `python3 scripts/usage_report.py` (su Windows: `py`). Stampa totali di oggi e ieri (fuso Europe/Rome), per bot e per modello, e in fondo l'affidabilità dei modelli.
+1. Esegui `python3 scripts/usage_report.it.py` (su Windows: `py`). Stampa totali di oggi e ieri (fuso Europe/Rome), per bot e per modello, e in fondo l'affidabilità dei modelli.
 2. Periodo diverso: passa le date `YYYY-MM-DD YYYY-MM-DD`.
 3. Converti `agent_id` in nomi leggibili con `openbot.list_agents`.
 4. Segnala sempre: i token includono l'input in cache; i costi sono 0 quando i modelli sono free.

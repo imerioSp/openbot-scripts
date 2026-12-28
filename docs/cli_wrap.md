@@ -1,4 +1,4 @@
-# common/cli_wrap.py (modulo interno)
+# common/cli_wrap.it.py (modulo interno)
 
 **Scopo:** utility condivise dai wrapper CLI dei tool esterni (`common/seo/`, `common/qa/`, `common/docs/`, `common/llm/`). Non è uno script da eseguire direttamente.
 

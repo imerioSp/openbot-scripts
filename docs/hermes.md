@@ -11,7 +11,7 @@ Eseguito come routine `hermes-extraction-patterns` alle 18:45 Europe/Rome, oppur
 ```bash
 openbot.run_routine hermes-extraction-patterns
 # oppure
-python3 optimization/openbot/scripts/hermes/skills-patterns.py
+python3 optimization/openbot/scripts/hermes/skills-patterns.it.py
 ```
 
 ### Output atteso
@@ -30,5 +30,5 @@ Percorso: optimization/openbot/scripts/hermes/extracted-patterns.json
 
 ## Note
 
-- Ispirazione da `optimization/openbot/scripts/hermes/skills-patterns.py`.
+- Ispirazione da `optimization/openbot/scripts/hermes/skills-patterns.it.py`.
 - Stima: 10-15% in meno per prompt lunghi.

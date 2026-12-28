@@ -47,6 +47,11 @@ MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # limite di lettura per ogni risposta HTT
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import importlib.util
+_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.it.py")
+openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
+sys.modules["openbot_io"] = openbot_io
+_openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text, csv_safe_row, write_output
 
 TRACKING = re.compile(r"^(utm_|ref$|ref_|fbclid$|gclid$)")

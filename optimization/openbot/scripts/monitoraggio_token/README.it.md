@@ -19,6 +19,6 @@ version: 1
 - Idempotenza: se già eseguito oggi, non ripetere (check data run precedente).
 
 ## Verifica
-- Run manuale: `python monitoraggio_token.py` deve stampare 2-3 righe essenziali.
+- Run manuale: `python monitoraggio_token.it.py` deve stampare 2-3 righe essenziali.
 - Run scheduled: la routine alle 21:00 Europe/Rome esegue i passi 2-5 automaticamente.
 - Output atteso: `Totale token: ~XXX (input+output). Costo: $0.00 EUR 0.00. Giorno: YYYY-MM-DD.`

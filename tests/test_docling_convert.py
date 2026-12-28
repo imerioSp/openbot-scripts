@@ -1,4 +1,4 @@
-"""Test di docs/docling_convert.py: risoluzione binario, dry-run, conversione con finto docling."""
+"""Test di docs/docling_convert.it.py: risoluzione binario, dry-run, conversione con finto docling."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "docs" / "docling_convert.py"
+SCRIPT = ROOT / "common" / "docs" / "docling_convert.it.py"
 
 FAKE = r"""#!/usr/bin/env python3
 import json, sys

@@ -1,4 +1,4 @@
-"""Test offline di docs/context7_docs.py con un server HTTP locale."""
+"""Test offline di docs/context7_docs.it.py con un server HTTP locale."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "docs" / "context7_docs.py"
+SCRIPT = ROOT / "common" / "docs" / "context7_docs.it.py"
 REQUESTS: list[tuple[str, str | None]] = []
 
 

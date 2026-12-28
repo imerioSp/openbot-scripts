@@ -23,7 +23,7 @@ version: 1
 - Strennes JSON-Ausgabeformat: kein optionales Feld ohne Grund weggelassen.
 
 ## Prüfung
-- Manueller Lauf: `python agno-memory.py` muss „Memorie processate: N“ und „Valid: True/False“ ausgeben.
+- Manueller Lauf: `python agno-memory.de.py` muss „Memorie processate: N“ und „Valid: True/False“ ausgeben.
 - Geplanter Lauf: die Routine um 18:30 Europe/Rome führt die Schritte 2-5 automatisch aus.
 - Erwartete Ausgabe: Beispiel `Memorie processate: 12, Errori: 0`, gefolgt vom Pfad der JSON-Datei.
 

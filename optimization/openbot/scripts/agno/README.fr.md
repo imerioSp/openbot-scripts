@@ -23,7 +23,7 @@ version: 1
 - Format de sortie JSON strict : aucun champ optionnel omis sans raison.
 
 ## Vérification
-- Exécution manuelle : `python agno-memory.py` doit afficher « Memorie processate: N » et « Valid: True/False ».
+- Exécution manuelle : `python agno-memory.fr.py` doit afficher « Memorie processate: N » et « Valid: True/False ».
 - Exécution planifiée : la routine à 18:30 Europe/Rome exécute les étapes 2-5 automatiquement.
 - Sortie attendue : exemple `Memorie processate: 12, Errori: 0` suivi du chemin du fichier JSON.
 

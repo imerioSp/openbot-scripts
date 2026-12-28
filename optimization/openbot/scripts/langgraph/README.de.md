@@ -26,7 +26,7 @@ version: 1
 
 ## Prüfung
 
-- Manueller Lauf: `python chain-redesign.py` muss die Anzahl der analysierten Chains und den resultierenden Graphen ausgeben.
+- Manueller Lauf: `python chain-redesign.de.py` muss die Anzahl der analysierten Chains und den resultierenden Graphen ausgeben.
 - Geplanter Lauf: die Routine um 19:15 Europe/Rome führt die Schritte 2-4 automatisch aus.
 - Erwartete Ausgabe: Beispiel `Catene ridisegnate: 36`, gefolgt von der Zusammenfassung der neuen Graphen.
 

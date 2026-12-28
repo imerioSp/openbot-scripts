@@ -1,6 +1,6 @@
 ---
 name: "Produção de faixa AI"
-description: "Usa-a para cada nova canção AI a produzir: tradução de uma faixa com uma ferramenta de cover, ou faixa instrumental gerada, usando os script partilhados (incluindo transcribe_audio.py) até ao master, vídeo longo, Short, pack SEO e entrega num arquivo cloud. Nunca publica nada."
+description: "Usa-a para cada nova canção AI a produzir: tradução de uma faixa com uma ferramenta de cover, ou faixa instrumental gerada, usando os script partilhados (incluindo transcribe_audio.pt.py) até ao master, vídeo longo, Short, pack SEO e entrega num arquivo cloud. Nunca publica nada."
 ---
 # Produção de faixa AI (da solicitação à entrega)
 
@@ -22,13 +22,13 @@ description: "Usa-a para cada nova canção AI a produzir: tradução de uma fai
 ## 2. Geração
 - Cover: se for preciso o original, o utilizador carrega-o primeiro na sua conta da ferramenta de geração. Cola texto, estilo, exclusões e título. Antes de gerar verifica se os acentos estão corretos. Cria uma só vez, não transfiras nada e reporta as ligações e as durações das variantes.
 - Faz o utilizador escolher a variante. Depois transfere só essa, em WAV e não em MP3, se as transferências do plano forem limitadas: verifica quantas restam.
-- Geração instrumental via API: usa a pipeline configurada pelo utilizador. Verifica o instrumental com `musica/transcribe_audio.py` para excluir vozes.
+- Geração instrumental via API: usa a pipeline configurada pelo utilizador. Verifica o instrumental com `musica/transcribe_audio.pt.py` para excluir vozes.
 - Fecha eventuais servidores locais arrancados para o browser.
 
 ## 3. Mastering, vídeo, SEO e entrega
-- Mastering: usa `musica/master_audio.py` para levar o áudio a -12 LUFS com limitador brickwall, true peak a -1 dBTP e WAV PCM 24 bits (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Antes de passar o áudio a AAC 320k baixa o ceiling do limitador para cerca de -2 dBTP, assim o MP4 final fica abaixo de -1 dBTP.
-- Transcrição: usa `musica/transcribe_audio.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) para obter os timestamps por palavra, o ficheiro SRT e o texto sincronizado com o que é realmente cantado. Quando `GROQ_API_KEY` estiver configurada, prefere `--backend groq`, mantendo o backend local como fallback.
-- Vídeo 1920x1080 e Short 9:16: usa `musica/render_lyric_video.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` para o vídeo longo e `--format 9:16 --start ... --end ...` para o Short de 15-25 segundos no gancho, mais `--title`). Para o instrumental, cover animada. Nada de rostos de pessoas reais nem logos. Prepara também a miniatura.
+- Mastering: usa `musica/master_audio.pt.py` para levar o áudio a -12 LUFS com limitador brickwall, true peak a -1 dBTP e WAV PCM 24 bits (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Antes de passar o áudio a AAC 320k baixa o ceiling do limitador para cerca de -2 dBTP, assim o MP4 final fica abaixo de -1 dBTP.
+- Transcrição: usa `musica/transcribe_audio.pt.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) para obter os timestamps por palavra, o ficheiro SRT e o texto sincronizado com o que é realmente cantado. Quando `GROQ_API_KEY` estiver configurada, prefere `--backend groq`, mantendo o backend local como fallback.
+- Vídeo 1920x1080 e Short 9:16: usa `musica/render_lyric_video.pt.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` para o vídeo longo e `--format 9:16 --start ... --end ...` para o Short de 15-25 segundos no gancho, mais `--title`). Para o instrumental, cover animada. Nada de rostos de pessoas reais nem logos. Prepara também a miniatura.
 - Pack SEO na língua do vídeo: 3 títulos, descrição com credits e nota sobre os direitos, cerca de 15 tags, hashtags, título do Short e playlist.
 - Mede os MP4 finais (LUFS, true peak, duração e resolução).
 - Carrega tudo numa subpasta dedicada à faixa no arquivo cloud do projeto.

@@ -1,4 +1,4 @@
-"""Test offline di trend/tavily_search.py: payload, dry-run, mock HTTP, redazione della chiave."""
+"""Test offline di trend/tavily_search.it.py: payload, dry-run, mock HTTP, redazione della chiave."""
 
 import importlib.util
 import io
@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "trend" / "tavily_search.py"
+SCRIPT = ROOT / "common" / "trend" / "tavily_search.it.py"
 
 spec = importlib.util.spec_from_file_location("tavily_search", SCRIPT)
 assert spec is not None and spec.loader is not None

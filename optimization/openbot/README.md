@@ -1,8 +1,8 @@
 # OpenBot (optimization/openbot)
 
-Contenuto usato solo da OpenBot (routine, Mem0, openbot.db, `openbot.run_routine`).
+Content used only by OpenBot (routines, Mem0, openbot.db, `openbot.run_routine`).
 
-- `scripts/` - script e routine OpenBot (ogni cartella contiene il relativo `README.it.md`, e `README.en.md` dove disponibile).
-- `skill/README.md` - indice delle skill/routine OpenBot.
+- `scripts/` - OpenBot scripts and routines (each folder contains its `README.md` in English, plus `README.<lang>.md` versions where available).
+- `skill/README.md` - index of OpenBot skills/routines.
 
-Gli script generici riutilizzabili stanno in `common/`. Le skill/istruzioni Grok stanno in `optimization/grok/skills/`.
+Reusable generic scripts live in `common/`. Grok skills/instructions live in `optimization/grok/skills/`.

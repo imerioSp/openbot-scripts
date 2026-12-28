@@ -23,7 +23,7 @@ version: 1
 - Formato output JSON rigoroso: nessun campo opzionale omitted senza motivo.
 
 ## Verifica
-- Run manuale: `python schemas.py` deve stampare "Prompt salvati: N" e "Usage record valid: True/False".
+- Run manuale: `python schemas.it.py` deve stampare "Prompt salvati: N" e "Usage record valid: True/False".
 - Run scheduled: la routine alle 18:45 Europe/Rome esegue i passi 2-5 automaticamente.
 - Output atteso: esempio `Prompt processati: 8, Errori: 0` seguito dal percorso del file JSON.
 

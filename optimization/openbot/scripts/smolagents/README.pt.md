@@ -23,7 +23,7 @@ version: 1
 - Apenas ferramentas essenciais: db_query, token_count, format_output.
 
 ## Verificação
-- Run manual: `python smolagents.py` deve imprimir o prompt otimizado e a economia de tokens.
+- Run manual: `python smolagents.pt.py` deve imprimir o prompt otimizado e a economia de tokens.
 - Run agendado: a rotina às 18:30 Europe/Rome executa automaticamente os passos 2-5.
 - Saída esperada: exemplo `Risparmio: 150 token (25% riduzione)` seguido do prompt comprimido.
 

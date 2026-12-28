@@ -30,6 +30,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import importlib.util
+_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.en.py")
+openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
+sys.modules["openbot_io"] = openbot_io
+_openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
 # IRPEF 2026: 23% up to 28,000; 33% from 28,001 to 50,000; 43% above 50,000

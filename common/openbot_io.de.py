@@ -1,10 +1,16 @@
 """Gemeinsame Hilfsfunktionen für die Skripte des Repositorys (nur Standardbibliothek).
 
-Skripte in Unterordnern importieren sie, indem sie die Repository-Wurzel zu ``sys.path``
-hinzufügen::
+Skripte in Unterordnern laden sie mit ``importlib`` (der Dateiname trägt ein Sprach-Suffix und ist nicht auf die übliche Weise importierbar)::
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "openbot_io", str(Path(__file__).resolve().parents[1] / "openbot_io.<lang>.py"))
+    openbot_io = importlib.util.module_from_spec(spec)
+    sys.modules["openbot_io"] = openbot_io
+    spec.loader.exec_module(openbot_io)
     from openbot_io import csv_safe, write_output
+
+Im Beispiel ist ``<lang>`` durch die Sprache des importierenden Skripts zu ersetzen (z. B. ``openbot_io.en.py``).
 
 Funktionen:
 - csv_safe / csv_safe_row: neutralisieren CSV-Formelinjection;

@@ -22,7 +22,7 @@ version: 1
 - No modification to closed/In Review issues without Imerio approval.
 
 ## Verification
-- Manual run: `python triage_jira.py` must print lines `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ`.
+- Manual run: `python triage_jira.en.py` must print lines `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ`.
 - Scheduled run: routine at 07:00 Europe/Rome executes steps 2-5 automatically.
 - Expected output: example `IME-123 - Stato: Blocked - Assegnato a: BackendBot`.
 

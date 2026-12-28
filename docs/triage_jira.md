@@ -11,7 +11,7 @@ Eseguito come routine `triage-jira-myp-veloce` alle 07:00 Europe/Rome, oppure ma
 ```bash
 openbot.run_routine triage-jira-myp-veloce
 # oppure
-python3 optimization/openbot/scripts/triage_jira/triage_jira.py
+python3 optimization/openbot/scripts/triage_jira/triage_jira.it.py
 ```
 
 ### Output atteso

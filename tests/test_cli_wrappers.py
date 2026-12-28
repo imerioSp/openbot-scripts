@@ -23,23 +23,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "common"))
 
-import cli_wrap
+import importlib.util
+
+_cw_spec = importlib.util.spec_from_file_location("cli_wrap", ROOT / "common" / "cli_wrap.it.py")
+cli_wrap = importlib.util.module_from_spec(_cw_spec)
+sys.modules["cli_wrap"] = cli_wrap
+_cw_spec.loader.exec_module(cli_wrap)
 
 WRAPPERS = {
-    "common/seo/seo_audit.py": "seo-audit",
-    "common/seo/siteone_crawler.py": "siteone-crawler",
-    "common/seo/lighthouse_audit.py": "lighthouse",
-    "common/qa/axe_audit.py": "axe",
-    "common/docs/trafilatura_extract.py": "trafilatura",
-    "common/docs/normattiva_md.py": "normattiva2md",
-    "common/docs/markitdown_convert.py": "markitdown",
-    "common/llm/headroom_compress.py": "headroom",
+    "common/seo/seo_audit.it.py": "seo-audit",
+    "common/seo/siteone_crawler.it.py": "siteone-crawler",
+    "common/seo/lighthouse_audit.it.py": "lighthouse",
+    "common/qa/axe_audit.it.py": "axe",
+    "common/docs/trafilatura_extract.it.py": "trafilatura",
+    "common/docs/normattiva_md.it.py": "normattiva2md",
+    "common/docs/markitdown_convert.it.py": "markitdown",
+    "common/llm/headroom_compress.it.py": "headroom",
 }
 URL_WRAPPERS = [
-    "common/seo/seo_audit.py",
-    "common/seo/siteone_crawler.py",
-    "common/seo/lighthouse_audit.py",
-    "common/qa/axe_audit.py",
+    "common/seo/seo_audit.it.py",
+    "common/seo/siteone_crawler.it.py",
+    "common/seo/lighthouse_audit.it.py",
+    "common/qa/axe_audit.it.py",
 ]
 
 HTML = """<!doctype html><html><head><title>Pagina di prova</title>
@@ -206,14 +211,14 @@ class CommonTests(WrapperTestCase):
     def test_missing_binary(self):
         missing = str(self.tmp / "non-esiste")
         cases = {
-            "common/seo/seo_audit.py": ["https://example.test"],
-            "common/seo/siteone_crawler.py": ["https://example.test"],
-            "common/seo/lighthouse_audit.py": ["https://example.test"],
-            "common/qa/axe_audit.py": ["https://example.test"],
-            "common/docs/trafilatura_extract.py": ["--input", str(self._write("p.html", HTML))],
-            "common/docs/normattiva_md.py": ["--input", str(self._write("l.xml", AKN))],
-            "common/docs/markitdown_convert.py": [str(self._write("t.csv", "a,b\n1,2\n"))],
-            "common/llm/headroom_compress.py": [str(self._write("l.txt", "riga\n"))],
+            "common/seo/seo_audit.it.py": ["https://example.test"],
+            "common/seo/siteone_crawler.it.py": ["https://example.test"],
+            "common/seo/lighthouse_audit.it.py": ["https://example.test"],
+            "common/qa/axe_audit.it.py": ["https://example.test"],
+            "common/docs/trafilatura_extract.it.py": ["--input", str(self._write("p.html", HTML))],
+            "common/docs/normattiva_md.it.py": ["--input", str(self._write("l.xml", AKN))],
+            "common/docs/markitdown_convert.it.py": [str(self._write("t.csv", "a,b\n1,2\n"))],
+            "common/llm/headroom_compress.it.py": [str(self._write("l.txt", "riga\n"))],
         }
         for script, args in cases.items():
             with self.subTest(script=script):
@@ -224,7 +229,7 @@ class CommonTests(WrapperTestCase):
     def test_invalid_timeout(self):
         for value in ("0", "-5", "abc", "nan", "inf"):
             with self.subTest(value=value):
-                r = self.run_wrapper("common/seo/seo_audit.py", "https://example.test", "--timeout", value)
+                r = self.run_wrapper("common/seo/seo_audit.it.py", "https://example.test", "--timeout", value)
                 self.assertEqual(r.returncode, 2, r.stderr)
 
     def test_invalid_urls(self):
@@ -248,13 +253,13 @@ class CommonTests(WrapperTestCase):
     def test_timeout_exit_124(self):
         tool = self.fake_tool("time.sleep(30)")
         cases = {
-            "common/seo/seo_audit.py": ["https://example.test"],
-            "common/seo/siteone_crawler.py": ["https://example.test"],
-            "common/seo/lighthouse_audit.py": ["https://example.test"],
-            "common/qa/axe_audit.py": ["https://example.test"],
-            "common/docs/trafilatura_extract.py": ["--input", str(self._write("p.html", HTML))],
-            "common/docs/normattiva_md.py": ["--input", str(self._write("l.xml", AKN))],
-            "common/docs/markitdown_convert.py": [str(self._write("t.csv", "a,b\n1,2\n"))],
+            "common/seo/seo_audit.it.py": ["https://example.test"],
+            "common/seo/siteone_crawler.it.py": ["https://example.test"],
+            "common/seo/lighthouse_audit.it.py": ["https://example.test"],
+            "common/qa/axe_audit.it.py": ["https://example.test"],
+            "common/docs/trafilatura_extract.it.py": ["--input", str(self._write("p.html", HTML))],
+            "common/docs/normattiva_md.it.py": ["--input", str(self._write("l.xml", AKN))],
+            "common/docs/markitdown_convert.it.py": [str(self._write("t.csv", "a,b\n1,2\n"))],
         }
         for script, args in cases.items():
             with self.subTest(script=script):
@@ -265,13 +270,13 @@ class CommonTests(WrapperTestCase):
     def test_tool_failure_exit_1(self):
         tool = self.fake_tool("sys.stderr.write('guasto simulato\\n'); sys.exit(3)")
         cases = {
-            "common/seo/seo_audit.py": ["https://example.test"],
-            "common/seo/siteone_crawler.py": ["https://example.test"],
-            "common/seo/lighthouse_audit.py": ["https://example.test"],
-            "common/qa/axe_audit.py": ["https://example.test"],
-            "common/docs/trafilatura_extract.py": ["--input", str(self._write("p.html", HTML))],
-            "common/docs/normattiva_md.py": ["--input", str(self._write("l.xml", AKN))],
-            "common/docs/markitdown_convert.py": [str(self._write("t.csv", "a,b\n1,2\n"))],
+            "common/seo/seo_audit.it.py": ["https://example.test"],
+            "common/seo/siteone_crawler.it.py": ["https://example.test"],
+            "common/seo/lighthouse_audit.it.py": ["https://example.test"],
+            "common/qa/axe_audit.it.py": ["https://example.test"],
+            "common/docs/trafilatura_extract.it.py": ["--input", str(self._write("p.html", HTML))],
+            "common/docs/normattiva_md.it.py": ["--input", str(self._write("l.xml", AKN))],
+            "common/docs/markitdown_convert.it.py": [str(self._write("t.csv", "a,b\n1,2\n"))],
         }
         for script, args in cases.items():
             with self.subTest(script=script):
@@ -327,7 +332,7 @@ class ParsingTests(WrapperTestCase):
             "sh.copyfile(" + repr(str(report)) + ", args[args.index('--json') + 1])\n"
             "sys.exit(1 if args[args.index('--fail-on') + 1] != 'never' else 0)"
         )
-        r = self.run_wrapper("common/seo/seo_audit.py", "https://example.test", "--bin", tool, "--fail-on", "P1")
+        r = self.run_wrapper("common/seo/seo_audit.it.py", "https://example.test", "--bin", tool, "--fail-on", "P1")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("SEO 71/100 | GEO 40/100 | pagine 3", r.stdout)
         self.assertIn("findings: P1 1  P2 1  P3 1", r.stdout)
@@ -338,16 +343,16 @@ class ParsingTests(WrapperTestCase):
         self.assertEqual(args[args.index("--url") + 1], "https://example.test")
         self.assertEqual(args[args.index("--delay") + 1], "250")
         strict = self.run_wrapper(
-            "common/seo/seo_audit.py", "https://example.test", "--bin", tool, "--fail-on", "P1", "--strict"
+            "common/seo/seo_audit.it.py", "https://example.test", "--bin", tool, "--fail-on", "P1", "--strict"
         )
         self.assertEqual(strict.returncode, 1, strict.stderr)
-        js = self.run_wrapper("common/seo/seo_audit.py", "https://example.test", "--bin", tool, "--format", "json")
+        js = self.run_wrapper("common/seo/seo_audit.it.py", "https://example.test", "--bin", tool, "--format", "json")
         data = json.loads(js.stdout)
         self.assertEqual(data["findings_count"], {"P1": 1, "P2": 1, "P3": 1})
 
     def test_seo_audit_missing_report(self):
         tool = self.fake_tool("pass")
-        r = self.run_wrapper("common/seo/seo_audit.py", "https://example.test", "--bin", tool)
+        r = self.run_wrapper("common/seo/seo_audit.it.py", "https://example.test", "--bin", tool)
         self.assertEqual(r.returncode, 1)
         self.assertIn("report JSON", r.stderr)
 
@@ -363,7 +368,7 @@ class ParsingTests(WrapperTestCase):
         )
         out = self.tmp / "out" / "riassunto.json"
         r = self.run_wrapper(
-            "common/seo/siteone_crawler.py",
+            "common/seo/siteone_crawler.it.py",
             "https://example.test",
             "--bin",
             tool,
@@ -386,7 +391,7 @@ class ParsingTests(WrapperTestCase):
 
     def test_lighthouse_summary_and_default_flags(self):
         tool, log = self.record_args_tool("print(json.dumps(" + repr(LIGHTHOUSE_REPORT) + "))")
-        r = self.run_wrapper("common/seo/lighthouse_audit.py", "https://example.test/", "--bin", tool)
+        r = self.run_wrapper("common/seo/lighthouse_audit.it.py", "https://example.test/", "--bin", tool)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("punteggi: seo 92", r.stdout)
         self.assertIn("audit non superati: 1", r.stdout)
@@ -396,25 +401,25 @@ class ParsingTests(WrapperTestCase):
         self.assertIn("--chrome-flags=--headless=new --no-sandbox", args)
         self.assertIn("--output=json", args)
         r2 = self.run_wrapper(
-            "common/seo/lighthouse_audit.py", "https://example.test/", "--bin", tool, "--chrome-flags=--headless"
+            "common/seo/lighthouse_audit.it.py", "https://example.test/", "--bin", tool, "--chrome-flags=--headless"
         )
         self.assertEqual(r2.returncode, 0, r2.stderr)
         self.assertIn("--chrome-flags=--headless", json.loads(log.read_text(encoding="utf-8")))
         bad = self.run_wrapper(
-            "common/seo/lighthouse_audit.py", "https://example.test/", "--bin", tool, "--categories", "foo"
+            "common/seo/lighthouse_audit.it.py", "https://example.test/", "--bin", tool, "--categories", "foo"
         )
         self.assertEqual(bad.returncode, 2)
 
     def test_lighthouse_runtime_error(self):
         report = {"runtimeError": {"code": "CHROME_INTERSTITIAL_ERROR", "message": "pagina non caricata"}}
         tool = self.fake_tool("print(json.dumps(" + repr(report) + ")); sys.exit(1)")
-        r = self.run_wrapper("common/seo/lighthouse_audit.py", "https://example.test/", "--bin", tool)
+        r = self.run_wrapper("common/seo/lighthouse_audit.it.py", "https://example.test/", "--bin", tool)
         self.assertEqual(r.returncode, 1)
         self.assertIn("CHROME_INTERSTITIAL_ERROR", r.stderr)
 
     def test_axe_summary_and_load_error(self):
         tool, log = self.record_args_tool("print(json.dumps(" + repr(AXE_RESULTS) + "))")
-        r = self.run_wrapper("common/qa/axe_audit.py", "https://example.test/", "--bin", tool)
+        r = self.run_wrapper("common/qa/axe_audit.it.py", "https://example.test/", "--bin", tool)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("violazioni: 1 (critical 0  serious 1", r.stdout)
         self.assertIn("html-has-lang [wcag2a,wcag311]", r.stdout)
@@ -422,48 +427,48 @@ class ParsingTests(WrapperTestCase):
         self.assertIn("--stdout", args)
         self.assertIn("wcag22aa", args[args.index("--tags") + 1])
         strict = self.run_wrapper(
-            "common/qa/axe_audit.py", "https://example.test/", "--bin", tool, "--fail-on-violations"
+            "common/qa/axe_audit.it.py", "https://example.test/", "--bin", tool, "--fail-on-violations"
         )
         self.assertEqual(strict.returncode, 1)
         error_page = [dict(AXE_RESULTS[0], url="chrome-error://chromewebdata/", violations=[])]
         tool2 = self.fake_tool("print(json.dumps(" + repr(error_page) + "))")
-        failed = self.run_wrapper("common/qa/axe_audit.py", "https://example.test/", "--bin", tool2)
+        failed = self.run_wrapper("common/qa/axe_audit.it.py", "https://example.test/", "--bin", tool2)
         self.assertEqual(failed.returncode, 1)
         self.assertIn("non caricata", failed.stdout + failed.stderr)
 
 
 class DocsInputTests(WrapperTestCase):
     def test_trafilatura_requires_input(self):
-        r = self.run_wrapper("common/docs/trafilatura_extract.py")
+        r = self.run_wrapper("common/docs/trafilatura_extract.it.py")
         self.assertEqual(r.returncode, 2)
         self.assertRegex(r.stderr, "nessun input|input HTML vuoto")
-        bad = self.run_wrapper("common/docs/trafilatura_extract.py", "--url", "notaurl")
+        bad = self.run_wrapper("common/docs/trafilatura_extract.it.py", "--url", "notaurl")
         self.assertEqual(bad.returncode, 2)
-        missing = self.run_wrapper("common/docs/trafilatura_extract.py", "--input", str(self.tmp / "manca.html"))
+        missing = self.run_wrapper("common/docs/trafilatura_extract.it.py", "--input", str(self.tmp / "manca.html"))
         self.assertEqual(missing.returncode, 2)
 
     def test_normattiva_input_checks(self):
-        r = self.run_wrapper("common/docs/normattiva_md.py")
+        r = self.run_wrapper("common/docs/normattiva_md.it.py")
         self.assertEqual(r.returncode, 2)
-        host = self.run_wrapper("common/docs/normattiva_md.py", "--url", "https://example.test/legge")
+        host = self.run_wrapper("common/docs/normattiva_md.it.py", "--url", "https://example.test/legge")
         self.assertEqual(host.returncode, 2)
         self.assertIn("normattiva.it", host.stderr)
         xml = self.tmp / "l.xml"
         xml.write_text(AKN, encoding="utf-8")
-        art = self.run_wrapper("common/docs/normattiva_md.py", "--input", str(xml), "--art", "quattro")
+        art = self.run_wrapper("common/docs/normattiva_md.it.py", "--input", str(xml), "--art", "quattro")
         self.assertEqual(art.returncode, 2)
 
     def test_markitdown_missing_file(self):
-        r = self.run_wrapper("common/docs/markitdown_convert.py", str(self.tmp / "manca.pdf"))
+        r = self.run_wrapper("common/docs/markitdown_convert.it.py", str(self.tmp / "manca.pdf"))
         self.assertEqual(r.returncode, 2)
         self.assertIn("non trovato", r.stderr)
 
     def test_headroom_input_checks(self):
-        r = self.run_wrapper("common/llm/headroom_compress.py", str(self.tmp / "manca.log"))
+        r = self.run_wrapper("common/llm/headroom_compress.it.py", str(self.tmp / "manca.log"))
         self.assertEqual(r.returncode, 2)
         empty = self.tmp / "vuoto.log"
         empty.write_text("   \n", encoding="utf-8")
-        r2 = self.run_wrapper("common/llm/headroom_compress.py", str(empty))
+        r2 = self.run_wrapper("common/llm/headroom_compress.it.py", str(empty))
         self.assertEqual(r2.returncode, 2)
         self.assertIn("vuoto", r2.stderr)
 
@@ -499,16 +504,16 @@ class RealSmokeTests(WrapperTestCase):
 
     @unittest.skipUnless(tool_available("trafilatura"), "trafilatura non installato")
     def test_trafilatura_stdin_and_file(self):
-        r = self.run_wrapper("common/docs/trafilatura_extract.py", stdin=HTML)
+        r = self.run_wrapper("common/docs/trafilatura_extract.it.py", stdin=HTML)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("paragrafo di prova", r.stdout)
         self.assertNotIn("DependencyWarning", r.stderr)
         html = self.tmp / "p.html"
         html.write_text(HTML, encoding="utf-8")
-        md = self.run_wrapper("common/docs/trafilatura_extract.py", "--input", str(html), "--format", "markdown")
+        md = self.run_wrapper("common/docs/trafilatura_extract.it.py", "--input", str(html), "--format", "markdown")
         self.assertEqual(md.returncode, 0, md.stderr)
         self.assertIn("# Titolo principale", md.stdout)
-        js = self.run_wrapper("common/docs/trafilatura_extract.py", "--input", str(html), "--format", "json")
+        js = self.run_wrapper("common/docs/trafilatura_extract.it.py", "--input", str(html), "--format", "json")
         self.assertEqual(js.returncode, 0, js.stderr)
         self.assertIn("text", json.loads(js.stdout))
 
@@ -516,14 +521,14 @@ class RealSmokeTests(WrapperTestCase):
     def test_markitdown_file_and_stdin(self):
         csv = self.tmp / "t.csv"
         csv.write_text("a,b\n1,2\n", encoding="utf-8")
-        r = self.run_wrapper("common/docs/markitdown_convert.py", str(csv))
+        r = self.run_wrapper("common/docs/markitdown_convert.it.py", str(csv))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("| a | b |", r.stdout)
-        s = self.run_wrapper("common/docs/markitdown_convert.py", "-", "--extension", ".csv", stdin="x,y\n3,4\n")
+        s = self.run_wrapper("common/docs/markitdown_convert.it.py", "-", "--extension", ".csv", stdin="x,y\n3,4\n")
         self.assertEqual(s.returncode, 0, s.stderr)
         self.assertIn("| x | y |", s.stdout)
         out = self.tmp / "sub" / "t.md"
-        o = self.run_wrapper("common/docs/markitdown_convert.py", str(csv), "--output", str(out))
+        o = self.run_wrapper("common/docs/markitdown_convert.it.py", str(csv), "--output", str(out))
         self.assertEqual(o.returncode, 0, o.stderr)
         self.assertIn("| 1 | 2 |", out.read_text(encoding="utf-8"))
 
@@ -531,15 +536,15 @@ class RealSmokeTests(WrapperTestCase):
     def test_normattiva_local_xml(self):
         xml = self.tmp / "legge.xml"
         xml.write_text(AKN, encoding="utf-8")
-        r = self.run_wrapper("common/docs/normattiva_md.py", "--input", str(xml))
+        r = self.run_wrapper("common/docs/normattiva_md.it.py", "--input", str(xml))
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("Art. 1.", r.stdout)
         self.assertIn("Art. 2.", r.stdout)
-        art = self.run_wrapper("common/docs/normattiva_md.py", "--input", str(xml), "--art", "2")
+        art = self.run_wrapper("common/docs/normattiva_md.it.py", "--input", str(xml), "--art", "2")
         self.assertEqual(art.returncode, 0, art.stderr)
         self.assertIn("Art. 2.", art.stdout)
         self.assertNotIn("Art. 1.", art.stdout)
-        missing = self.run_wrapper("common/docs/normattiva_md.py", "--input", str(xml), "--art", "99")
+        missing = self.run_wrapper("common/docs/normattiva_md.it.py", "--input", str(xml), "--art", "99")
         self.assertEqual(missing.returncode, 1)
 
     @unittest.skipUnless(headroom_python_available(), "headroom non installato")
@@ -550,16 +555,16 @@ class RealSmokeTests(WrapperTestCase):
         log.write_text("\n".join(lines) + "\n", encoding="utf-8")
         workspace_before = Path.home() / ".headroom"
         stamp = workspace_before.stat().st_mtime if workspace_before.exists() else None
-        r = self.run_wrapper("common/llm/headroom_compress.py", str(log), "--format", "json")
+        r = self.run_wrapper("common/llm/headroom_compress.it.py", str(log), "--format", "json")
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
         self.assertGreater(data["tokens_before"], data["tokens_after"])
         self.assertIn("ERROR db connection failed", data["content"])
-        lossless = self.run_wrapper("common/llm/headroom_compress.py", str(log), "--lossless", "--format", "json")
+        lossless = self.run_wrapper("common/llm/headroom_compress.it.py", str(log), "--lossless", "--format", "json")
         self.assertEqual(lossless.returncode, 0, lossless.stderr)
         self.assertEqual(json.loads(lossless.stdout)["mode"], "lossless")
         payload = json.dumps([{"id": i, "name": f"item {i}", "status": "active"} for i in range(300)])
-        js = self.run_wrapper("common/llm/headroom_compress.py", "--stats", stdin=payload)
+        js = self.run_wrapper("common/llm/headroom_compress.it.py", "--stats", stdin=payload)
         self.assertEqual(js.returncode, 0, js.stderr)
         self.assertIn("risparmio", js.stderr)
         if stamp is not None:
@@ -568,7 +573,7 @@ class RealSmokeTests(WrapperTestCase):
     @unittest.skipUnless(tool_available("seo-audit"), "seo-audit non installato")
     def test_seo_audit_local_site(self):
         r = self.run_wrapper(
-            "common/seo/seo_audit.py",
+            "common/seo/seo_audit.it.py",
             self.base,
             "--max-pages",
             "3",
@@ -589,7 +594,7 @@ class RealSmokeTests(WrapperTestCase):
         r = subprocess.run(
             [
                 sys.executable,
-                str(ROOT / "common/seo/siteone_crawler.py"),
+                str(ROOT / "common/seo/siteone_crawler.it.py"),
                 self.base,
                 "--max-urls",
                 "10",
@@ -612,7 +617,7 @@ class RealSmokeTests(WrapperTestCase):
     )
     def test_lighthouse_local_site(self):
         r = self.run_wrapper(
-            "common/seo/lighthouse_audit.py", self.base + "/", "--categories", "seo", "--format", "json"
+            "common/seo/lighthouse_audit.it.py", self.base + "/", "--categories", "seo", "--format", "json"
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
@@ -620,7 +625,7 @@ class RealSmokeTests(WrapperTestCase):
 
     @unittest.skipUnless(tool_available("axe"), "axe non installato")
     def test_axe_local_site(self):
-        r = self.run_wrapper("common/qa/axe_audit.py", self.base + "/", "--format", "json")
+        r = self.run_wrapper("common/qa/axe_audit.it.py", self.base + "/", "--format", "json")
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
         ids = [v["id"] for v in data["pages"][0]["violations"]]

@@ -27,7 +27,7 @@ version: 1
 - Essentielle Tools: nur Keyword-Erkennung, kein externer API-Aufruf in diesem Skript.
 
 ## Überprüfung
-- Manueller Run: `python openclaw.py` muss eine JSON-Ausgabe für jede Beispielnachricht ausgeben.
+- Manueller Run: `python openclaw.de.py` muss eine JSON-Ausgabe für jede Beispielnachricht ausgeben.
 - Geplanter Run: die Routine um 19:00 Europe/Rome führt die Schritte 2-4 automatisch aus.
 - Erwartete Ausgabe: Beispiel `{"intent": "token_analysis", "handler": "OptimizerBot", "action": "Route to OptimizerBot for token analysis"}`.
 

@@ -26,7 +26,7 @@ version: 1
 
 ## Verificación
 
-- Ejecución manual: `python chain-redesign.py` debe imprimir el número de cadenas analizadas y el gráfico resultante.
+- Ejecución manual: `python chain-redesign.es.py` debe imprimir el número de cadenas analizadas y el gráfico resultante.
 - Ejecución programada: la rutina a las 19:15 Europe/Rome ejecuta automáticamente los pasos 2-4.
 - Salida esperada: ejemplo `Catene ridisegnate: 36` seguido de la síntesis de los nuevos grafos.
 

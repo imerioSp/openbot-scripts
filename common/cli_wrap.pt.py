@@ -1,7 +1,7 @@
 """Utilitários partilhados pelos wrappers CLI de ferramentas externas (seo/, qa/, docs/, llm/).
 
-Apenas biblioteca padrão. Os scripts nas subpastas importam este módulo adicionando a raiz
-do repo ao ``sys.path``, tal como com ``openbot_io``.
+Apenas biblioteca padrão. Os scripts nas subpastas carregam este módulo com ``importlib``,
+tal como com ``openbot_io``.
 
 Convenções comuns dos wrappers:
 - resolução do binário: ``--bin`` > ``PATH`` (``shutil.which``) > ``~/.local/bin`` > pastas conhecidas;

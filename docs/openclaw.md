@@ -11,7 +11,7 @@ Eseguito come routine `openclaw-route-messages` alle 19:00 Europe/Rome, oppure m
 ```bash
 openbot.run_routine openclaw-route-messages
 # oppure
-python3 optimization/openbot/scripts/openclaw/openclaw.py
+python3 optimization/openbot/scripts/openclaw/openclaw.it.py
 ```
 
 ### Output atteso
@@ -29,5 +29,5 @@ python3 optimization/openbot/scripts/openclaw/openclaw.py
 
 ## Note
 
-- Ispirazione da `optimization/openbot/scripts/openclaw/openclaw.py`.
+- Ispirazione da `optimization/openbot/scripts/openclaw/openclaw.it.py`.
 - Stima: 15-20% in meno chiamate errate.

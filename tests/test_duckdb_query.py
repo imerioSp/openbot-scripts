@@ -1,4 +1,4 @@
-"""Test di data/duckdb_query.py (saltati se duckdb non e' installato, tranne dry-run ed errori d'uso)."""
+"""Test di data/duckdb_query.it.py (saltati se duckdb non e' installato, tranne dry-run ed errori d'uso)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "data" / "duckdb_query.py"
+SCRIPT = ROOT / "common" / "data" / "duckdb_query.it.py"
 HAS_DUCKDB = importlib.util.find_spec("duckdb") is not None
 
 

@@ -11,16 +11,16 @@ Cada script es autónomo, se lanza desde la línea de comandos en cualquier carp
 
 ## Categorías de scripts (37 scripts)
 
-- llm (2): `common/llm/free_llm.py`, `common/llm/headroom_compress.py`
-- docs (6): `common/docs/trafilatura_extract.py`, `common/docs/normattiva_md.py`, `common/docs/markitdown_convert.py`, `common/docs/docling_convert.py`, `common/docs/context7_docs.py`, `common/data/duckdb_query.py`
-- seo (3): `common/seo/seo_audit.py`, `common/seo/siteone_crawler.py`, `common/seo/lighthouse_audit.py`
-- musica (3): `common/musica/master_audio.py`, `common/musica/transcribe_audio.py`, `common/musica/render_lyric_video.py`
-- trend (4): `common/trend/youtube_trends.py`, `common/trend/google_trends.py`, `common/trend/collect_public_feeds.py`, `common/trend/tavily_search.py`
-- qa (1): `common/qa/axe_audit.py`
-- social (1): `common/social_api.py`
-- otros (17): `common/fisco/simulazione_royalty_2026.py`, `common/fisco/simulazione_piva_ordinaria_2026.py`, `optimization/grok/config/audit_grokbot.py`, `common/prompt_audit_periodic.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py`, `optimization/openbot/scripts/smolagents/smolagents.py`, `optimization/openbot/scripts/agno/agno-memory.py`, `optimization/openbot/scripts/activepieces/activepieces.py`, `optimization/openbot/scripts/hermes/skills-patterns.py`, `optimization/openbot/scripts/langgraph/chain-redesign.py`, `optimization/openbot/scripts/openclaw/openclaw.py`, `optimization/openbot/scripts/pydantic-ai/schemas.py`, `optimization/openbot/scripts/triage_jira/triage_jira.py`, `optimization/openbot/scripts/modal-embed-memories.py`, `optimization/openbot/scripts/modal_embedding_integration.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
+- llm (2): `common/llm/free_llm.es.py`, `common/llm/headroom_compress.es.py`
+- docs (6): `common/docs/trafilatura_extract.es.py`, `common/docs/normattiva_md.es.py`, `common/docs/markitdown_convert.es.py`, `common/docs/docling_convert.es.py`, `common/docs/context7_docs.es.py`, `common/data/duckdb_query.es.py`
+- seo (3): `common/seo/seo_audit.es.py`, `common/seo/siteone_crawler.es.py`, `common/seo/lighthouse_audit.es.py`
+- musica (3): `common/musica/master_audio.es.py`, `common/musica/transcribe_audio.es.py`, `common/musica/render_lyric_video.es.py`
+- trend (4): `common/trend/youtube_trends.es.py`, `common/trend/google_trends.es.py`, `common/trend/collect_public_feeds.es.py`, `common/trend/tavily_search.es.py`
+- qa (1): `common/qa/axe_audit.es.py`
+- social (1): `common/social_api.es.py`
+- otros (17): `common/fisco/simulazione_royalty_2026.es.py`, `common/fisco/simulazione_piva_ordinaria_2026.es.py`, `optimization/grok/config/audit_grokbot.es.py`, `common/prompt_audit_periodic.es.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.es.py`, `optimization/openbot/scripts/smolagents/smolagents.es.py`, `optimization/openbot/scripts/agno/agno-memory.es.py`, `optimization/openbot/scripts/activepieces/activepieces.es.py`, `optimization/openbot/scripts/hermes/skills-patterns.es.py`, `optimization/openbot/scripts/langgraph/chain-redesign.es.py`, `optimization/openbot/scripts/openclaw/openclaw.es.py`, `optimization/openbot/scripts/pydantic-ai/schemas.es.py`, `optimization/openbot/scripts/triage_jira/triage_jira.es.py`, `optimization/openbot/scripts/modal-embed-memories.es.py`, `optimization/openbot/scripts/modal_embedding_integration.es.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
 
-Módulos compartidos: `common/openbot_io.py`, `common/cli_wrap.py`.
+Módulos compartidos: `common/openbot_io.es.py`, `common/cli_wrap.es.py`.
 
 ## Skills e instrucciones para agentes
 
@@ -80,7 +80,7 @@ git clone https://github.com/imerioSp/openbot-scripts.git
 cd openbot-scripts
 python3 -m venv .venv && source .venv/bin/activate
 python3 -m pip install -e .
-python3 common/llm/free_llm.py --help
+python3 common/llm/free_llm.es.py --help
 ```
 
 Requiere Python 3.10 o posterior. Ejecuta `python3 <script> --help` y usa solo las opciones documentadas. Las claves de API permanecen en variables de entorno o en un archivo `.env` local.

@@ -22,7 +22,7 @@ version: 1
 - Nenhuma modificação em issues fechadas/In Review sem aprovação do Imerio.
 
 ## Verificação
-- Run manual: `python triage_jira.py` deve imprimir linhas `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ`.
+- Run manual: `python triage_jira.pt.py` deve imprimir linhas `ID: XXXX - Stato: YYYY - Assegnato a: ZZZZ`.
 - Run agendado: a rotina às 07:00 Europe/Rome executa automaticamente os passos 2-5.
 - Saída esperada: exemplo `IME-123 - Stato: Blocked - Assegnato a: BackendBot`.
 

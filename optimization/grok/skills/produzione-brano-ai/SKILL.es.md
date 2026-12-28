@@ -1,6 +1,6 @@
 ---
 name: "Producción de tema AI"
-description: "Úsala para cada nueva canción AI que hay que producir: traducción de un tema con una herramienta de cover, o tema instrumental generado, usando los script compartidos (incluido transcribe_audio.py) hasta el máster, vídeo largo, Short, pack SEO y entrega en un archivo cloud. Nunca publica nada."
+description: "Úsala para cada nueva canción AI que hay que producir: traducción de un tema con una herramienta de cover, o tema instrumental generado, usando los script compartidos (incluido transcribe_audio.es.py) hasta el máster, vídeo largo, Short, pack SEO y entrega en un archivo cloud. Nunca publica nada."
 ---
 # Producción de tema AI (de la solicitud a la entrega)
 
@@ -22,13 +22,13 @@ description: "Úsala para cada nueva canción AI que hay que producir: traducci�
 ## 2. Generación
 - Cover: si hace falta el original, el usuario lo sube primero a su cuenta de la herramienta de generación. Pega texto, estilo, exclusiones y título. Antes de generar verifica que las tildes sean correctas. Crea una sola vez, no descargues nada y reporta los enlaces y las duraciones de las variantes.
 - Haz que el usuario elija la variante. Luego descarga solo esa, en WAV y no en MP3, si los descargas del plan son limitados: comprueba cuántas quedan.
-- Generación instrumental vía API: usa la pipeline configurada por el usuario. Verifica el instrumental con `musica/transcribe_audio.py` para excluir voces.
+- Generación instrumental vía API: usa la pipeline configurada por el usuario. Verifica el instrumental con `musica/transcribe_audio.es.py` para excluir voces.
 - Cierra los posibles servidores locales arrancados para el browser.
 
 ## 3. Mastering, vídeo, SEO y entrega
-- Mastering: usa `musica/master_audio.py` para llevar el audio a -12 LUFS con limitador brickwall, true peak a -1 dBTP y WAV PCM 24 bits (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Antes de pasar el audio a AAC 320k baja el ceiling del limitador a unos -2 dBTP, así el MP4 final queda por debajo de -1 dBTP.
-- Transcripción: usa `musica/transcribe_audio.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) para obtener los timestamps por palabra, el archivo SRT y el texto sincronizado con lo que realmente se canta. Cuando `GROQ_API_KEY` está configurada, prefiere `--backend groq`, dejando el backend local como fallback.
-- Vídeo 1920x1080 y Short 9:16: usa `musica/render_lyric_video.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` para el vídeo largo y `--format 9:16 --start ... --end ...` para el Short de 15-25 segundos sobre el gancho, más `--title`). Para el instrumental, cover animado. Nada de rostros de personas reales ni logos. Prepara también la miniatura.
+- Mastering: usa `musica/master_audio.es.py` para llevar el audio a -12 LUFS con limitador brickwall, true peak a -1 dBTP y WAV PCM 24 bits (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Antes de pasar el audio a AAC 320k baja el ceiling del limitador a unos -2 dBTP, así el MP4 final queda por debajo de -1 dBTP.
+- Transcripción: usa `musica/transcribe_audio.es.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) para obtener los timestamps por palabra, el archivo SRT y el texto sincronizado con lo que realmente se canta. Cuando `GROQ_API_KEY` está configurada, prefiere `--backend groq`, dejando el backend local como fallback.
+- Vídeo 1920x1080 y Short 9:16: usa `musica/render_lyric_video.es.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` para el vídeo largo y `--format 9:16 --start ... --end ...` para el Short de 15-25 segundos sobre el gancho, más `--title`). Para el instrumental, cover animado. Nada de rostros de personas reales ni logos. Prepara también la miniatura.
 - Pack SEO en el idioma del vídeo: 3 títulos, descripción con credits y nota sobre los derechos, unos 15 tags, hashtags, título del Short y playlist.
 - Mide los MP4 finales (LUFS, true peak, duración y resolución).
 - Sube todo a una subcarpeta dedicada al tema en el archivo cloud del proyecto.

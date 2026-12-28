@@ -19,6 +19,6 @@ version: 1
 - Idempotency: if already run today, do not repeat (check previous run date).
 
 ## Verification
-- Manual run: `python monitoraggio_token.py` must print 2-3 essential lines.
+- Manual run: `python monitoraggio_token.en.py` must print 2-3 essential lines.
 - Scheduled run: routine at 21:00 Europe/Rome executes steps 2-5 automatically.
 - Expected output: `Totale token: ~XXX (input+output). Costo: $0.00 EUR 0.00. Giorno: YYYY-MM-DD.`

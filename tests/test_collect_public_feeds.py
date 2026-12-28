@@ -1,4 +1,4 @@
-"""Test minimi per trend/collect_public_feeds.py, senza accesso alla rete."""
+"""Test minimi per trend/collect_public_feeds.it.py, senza accesso alla rete."""
 
 import importlib.util
 import json
@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "trend" / "collect_public_feeds.py"
+SCRIPT = ROOT / "common" / "trend" / "collect_public_feeds.it.py"
 
 spec = importlib.util.spec_from_file_location("collect_public_feeds", SCRIPT)
 assert spec is not None and spec.loader is not None

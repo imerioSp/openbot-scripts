@@ -1,4 +1,4 @@
-# common/qa/axe_audit.py
+# common/qa/axe_audit.it.py
 
 **Scopo:** audit di accessibilità WCAG con axe-core, con riepilogo per impatto.
 
@@ -8,8 +8,8 @@
 
 ## Uso
 ```bash
-python3 common/qa/axe_audit.py https://example.com
-python3 common/qa/axe_audit.py https://example.com --format json --fail-on-violations
+python3 common/qa/axe_audit.it.py https://example.com
+python3 common/qa/axe_audit.it.py https://example.com --format json --fail-on-violations
 ```
 
 Opzioni comuni: `--bin`, `--timeout`, `--output/-o`, `--format`, `--dry-run`. Tag predefiniti: `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`.

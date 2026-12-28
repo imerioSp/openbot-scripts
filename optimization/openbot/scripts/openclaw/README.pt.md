@@ -27,7 +27,7 @@ version: 1
 - Ferramentas essenciais: apenas detecção de palavras-chave, nenhuma chamada API externa neste script.
 
 ## Verificação
-- Run manual: `python openclaw.py` deve imprimir uma saída JSON para cada mensagem de exemplo.
+- Run manual: `python openclaw.pt.py` deve imprimir uma saída JSON para cada mensagem de exemplo.
 - Run agendado: a rotina às 19:00 Europe/Rome executa automaticamente os passos 2-4.
 - Saída esperada: exemplo `{"intent": "token_analysis", "handler": "OptimizerBot", "action": "Route to OptimizerBot for token analysis"}`.
 

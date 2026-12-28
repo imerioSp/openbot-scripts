@@ -23,7 +23,7 @@ version: 1
 - Nur essenzielle Tools: db_query, token_count, format_output.
 
 ## Überprüfung
-- Manueller Run: `python smolagents.py` muss den optimierten Prompt und die Token-Ersparnis ausgeben.
+- Manueller Run: `python smolagents.de.py` muss den optimierten Prompt und die Token-Ersparnis ausgeben.
 - Geplanter Run: die Routine um 18:30 Europe/Rome führt die Schritte 2-5 automatisch aus.
 - Erwartete Ausgabe: Beispiel `Risparmio: 150 token (25% riduzione)` gefolgt vom komprimierten Prompt.
 

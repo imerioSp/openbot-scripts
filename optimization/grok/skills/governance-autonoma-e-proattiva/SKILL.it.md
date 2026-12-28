@@ -22,7 +22,7 @@ Segui questa skill per lavorare in modo autosufficiente, proattivo e coordinato 
   - un'**azione distruttiva o irreversibile** (es. eliminazione definitiva di dati, agenti o repository, force push).
 
 ## 3. Risparmio crediti, handoff e sicurezza
-- Usa prima gli script Python condivisi (incluso `llm/free_llm.py` per i modelli free) e i connettori prima del browser.
+- Usa prima gli script Python condivisi (incluso `llm/free_llm.it.py` per i modelli free) e i connettori prima del browser.
 - **Handoff snelli:** un solo responsabile per fase, **zero conferme operative o ringraziamenti** tra agenti, passaggi lunghi sempre via file di handoff e contesti freschi per ricerche lunghe.
 - **Sicurezza:** scarta dashboard o tool terzi (es. monitor di quota) che chiedano cookie di sessione o ampliamento di permessi.
 

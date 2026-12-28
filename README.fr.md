@@ -32,11 +32,11 @@ Les fichiers sont publiés par langue avec un suffixe. Langue par défaut = angl
 
 | Élément | Canonique / par défaut | Autres langues |
 |---|---|---|
-| Scripts Python | `nome.py` (italien, rétrocompatible) | `nome.en.py`, `nome.fr.py`, `nome.es.py`, `nome.de.py`, `nome.pt.py` |
+| Scripts Python | `nome.it.py` (italien, canonique : couvert par les tests) | `nome.en.py`, `nome.fr.py`, `nome.es.py`, `nome.de.py`, `nome.pt.py` |
 | Compétences | `SKILL.it.md` | `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` |
 | README / docs | `README.md` (par défaut EN) | `README.en.md`, `README.it.md`, `README.fr.md`, `README.es.md`, `README.de.md`, `README.pt.md` |
 
-Pour utiliser une langue, copiez uniquement les fichiers avec ce suffixe (plus les modules partagés `common/openbot_io.py`, `common/cli_wrap.py` si un script en a besoin):
+Pour utiliser une langue, copiez uniquement les fichiers avec ce suffixe (plus les modules partagés `common/openbot_io.fr.py`, `common/cli_wrap.fr.py` si un script en a besoin):
 
 ```bash
 # Exemple : utiliser les fichiers de skill en français
@@ -56,44 +56,44 @@ Chaque ligne : script, ce qu'il fait, commande d'installation/utilisation rapide
 
 | Domaine | Script | Ce qu'il fait | Utilisation rapide |
 |---|---|---|---|
-| LLM | `common/llm/free_llm.py` | Appeler un LLM gratuit (OpenRouter, Gemini, Groq, Cloudflare, Vercel, OVH) depuis la CLI | `python3 common/llm/free_llm.py --provider openrouter --prompt "..."` |
-| LLM | `common/llm/headroom_compress.py` | Compresser les logs / le JSON / le texte pour réduire les jetons | `python3 common/llm/headroom_compress.py file.log --stats` |
-| Docs | `common/docs/trafilatura_extract.py` | Extraire le texte principal d'une URL / d'un fichier HTML / de stdin | `python3 common/docs/trafilatura_extract.py --url https://example.com` |
-| Docs | `common/docs/normattiva_md.py` | Convertir les lois italiennes (XML Akoma Ntoso / normattiva.it) en Markdown | `python3 common/docs/normattiva_md.py --input legge.xml --output legge.md` |
-| Docs | `common/docs/markitdown_convert.py` | Convertir PDF / DOCX / XLSX / HTML / CSV en Markdown | `python3 common/docs/markitdown_convert.py doc.pdf --output doc.md` |
-| Docs | `common/docs/docling_convert.py` | Convertir des PDF avec des tableaux complexes en Markdown ou JSON | `python3 common/docs/docling_convert.py tabella.pdf --format json` |
-| Docs | `common/docs/context7_docs.py` | Télécharger la documentation à jour d'une bibliothèque publique depuis Context7 | `python3 common/docs/context7_docs.py --library zod --topic schema` |
-| Data | `common/data/duckdb_query.py` | Exécuter du SQL DuckDB sur des fichiers CSV / JSON / Parquet | `python3 common/data/duckdb_query.py --input d.csv --query "SELECT * FROM input"` |
-| SEO | `common/seo/seo_audit.py` | Audit technique SEO + GEO d'un site | `python3 common/seo/seo_audit.py https://example.com` |
-| SEO | `common/seo/siteone_crawler.py` | Explorer et analyser un site | `python3 common/seo/siteone_crawler.py https://example.com` |
-| SEO | `common/seo/lighthouse_audit.py` | Audit Lighthouse d'une page | `python3 common/seo/lighthouse_audit.py https://example.com` |
-| QA | `common/qa/axe_audit.py` | Audit d'accessibilité WCAG avec axe-core | `python3 common/qa/axe_audit.py https://example.com` |
-| Social | `common/social_api.py` | Publier / gérer YouTube, Instagram, TikTok | `python3 common/social_api.py youtube status VIDEO_ID` |
-| Trend | `common/trend/youtube_trends.py` | Rechercher des vidéos YouTube et des suggestions | `python3 common/trend/youtube_trends.py suggest "query"` |
-| Trend | `common/trend/google_trends.py` | Comparer l'intérêt de recherche entre mots-clés | `python3 common/trend/google_trends.py ...` |
-| Trend | `common/trend/collect_public_feeds.py` | Collecter les flux Hacker News / GitHub / Reddit / RSS | `python3 common/trend/collect_public_feeds.py --days 1` |
-| Trend | `common/trend/tavily_search.py` | Recherche web et extraction avec Tavily | `python3 common/trend/tavily_search.py --mode search --query "..."` |
-| Musique | `common/musica/master_audio.py` | Masteriser un titre en WAV PCM 24-bit | `python3 common/musica/master_audio.py -i in.wav -o out.wav` |
-| Musique | `common/musica/transcribe_audio.py` | Transcrire l'audio avec des horodatages par mot | `python3 common/musica/transcribe_audio.py -i in.wav -o out.json` |
-| Musique | `common/musica/render_lyric_video.py` | Créer une vidéo de paroles (16:9 / 9:16 / 1:1) | `python3 common/musica/render_lyric_video.py --audio a.wav --lyrics l.srt` |
-| Fiscalité | `common/fisco/simulazione_royalty_2026.py` | Simuler l'IRPEF + les surtaxes sur les revenus supplémentaires (sans numéro de TVA) | `python3 common/fisco/simulazione_royalty_2026.py --lordi 1000 3000` |
-| Fiscalité | `common/fisco/simulazione_piva_ordinaria_2026.py` | Comparer le net avec / sans numéro de TVA ordinaire italien | `python3 common/fisco/simulazione_piva_ordinaria_2026.py --utili 3000 5000` |
-| Grok | `optimization/grok/config/audit_grokbot.py` | Audit en lecture seule des bots, compétences, env, dépôt git | `python3 optimization/grok/config/audit_grokbot.py --json` |
-| OpenBot | `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py` | Surveillance quotidienne de l'utilisation des jetons | `python3 .../monitoraggio_token.py` |
-| OpenBot | `optimization/openbot/scripts/activepieces/activepieces.py` | Optimisation des flux Activepieces | `python3 .../activepieces.py` |
-| OpenBot | `optimization/openbot/scripts/agno/agno-memory.py` | Mémoire Mem0 + schéma de prompt | `python3 .../agno-memory.py` |
-| OpenBot | `optimization/openbot/scripts/hermes/skills-patterns.py` | Extraire les modèles de prompts récurrents | `python3 .../skills-patterns.py` |
-| OpenBot | `optimization/openbot/scripts/langgraph/chain-redesign.py` | Redessiner les chaînes d'agents en DAG | `python3 .../chain-redesign.py` |
-| OpenBot | `optimization/openbot/scripts/openclaw/openclaw.py` | Router les intentions de chat vers les gestionnaires | `python3 .../openclaw.py` |
-| OpenBot | `optimization/openbot/scripts/pydantic-ai/schemas.py` | Schémas typés pour les prompts / l'utilisation | `python3 .../schemas.py` |
-| OpenBot | `optimization/openbot/scripts/smolagents/smolagents.py` | Optimisation / compaction de prompts | `python3 .../smolagents.py` |
-| OpenBot | `optimization/openbot/scripts/triage_jira/triage_jira.py` | Tri rapide des problèmes Jira MYP | `python3 .../triage_jira.py` |
-| OpenBot | `optimization/openbot/scripts/modal-embed-memories.py` | Régénérer les embeddings de mémoire vers un JSON sidecar | `python3 .../modal-embed-memories.py` |
-| OpenBot | `optimization/openbot/scripts/modal_embedding_integration.py` | Enregistrer / rechercher des embeddings de mémoire (Modal + cosine) | `python3 .../modal_embedding_integration.py` |
-| OpenBot | `optimization/openbot/skill/report-consumi-agenti/scripts/usage_report.py` | Rapport d'utilisation des agents | `python3 .../usage_report.py` |
-| Commun | `common/prompt_audit_periodic.py` | Audit périodique de la taille des prompts/AGENTS.md (caractères, jetons estimés) | `python3 common/prompt_audit_periodic.py --help` |
-| Shared | `common/cli_wrap.py` | Module wrapper CLI (résolution binaire, codes de sortie, délai d'attente) | importé par les autres scripts |
-| Shared | `common/openbot_io.py` | Module d'E/S partagé (CSV sûr, écriture atomique) | importé par les autres scripts |
+| LLM | `common/llm/free_llm.fr.py` | Appeler un LLM gratuit (OpenRouter, Gemini, Groq, Cloudflare, Vercel, OVH) depuis la CLI | `python3 common/llm/free_llm.fr.py --provider openrouter --prompt "..."` |
+| LLM | `common/llm/headroom_compress.fr.py` | Compresser les logs / le JSON / le texte pour réduire les jetons | `python3 common/llm/headroom_compress.fr.py file.log --stats` |
+| Docs | `common/docs/trafilatura_extract.fr.py` | Extraire le texte principal d'une URL / d'un fichier HTML / de stdin | `python3 common/docs/trafilatura_extract.fr.py --url https://example.com` |
+| Docs | `common/docs/normattiva_md.fr.py` | Convertir les lois italiennes (XML Akoma Ntoso / normattiva.it) en Markdown | `python3 common/docs/normattiva_md.fr.py --input legge.xml --output legge.md` |
+| Docs | `common/docs/markitdown_convert.fr.py` | Convertir PDF / DOCX / XLSX / HTML / CSV en Markdown | `python3 common/docs/markitdown_convert.fr.py doc.pdf --output doc.md` |
+| Docs | `common/docs/docling_convert.fr.py` | Convertir des PDF avec des tableaux complexes en Markdown ou JSON | `python3 common/docs/docling_convert.fr.py tabella.pdf --format json` |
+| Docs | `common/docs/context7_docs.fr.py` | Télécharger la documentation à jour d'une bibliothèque publique depuis Context7 | `python3 common/docs/context7_docs.fr.py --library zod --topic schema` |
+| Data | `common/data/duckdb_query.fr.py` | Exécuter du SQL DuckDB sur des fichiers CSV / JSON / Parquet | `python3 common/data/duckdb_query.fr.py --input d.csv --query "SELECT * FROM input"` |
+| SEO | `common/seo/seo_audit.fr.py` | Audit technique SEO + GEO d'un site | `python3 common/seo/seo_audit.fr.py https://example.com` |
+| SEO | `common/seo/siteone_crawler.fr.py` | Explorer et analyser un site | `python3 common/seo/siteone_crawler.fr.py https://example.com` |
+| SEO | `common/seo/lighthouse_audit.fr.py` | Audit Lighthouse d'une page | `python3 common/seo/lighthouse_audit.fr.py https://example.com` |
+| QA | `common/qa/axe_audit.fr.py` | Audit d'accessibilité WCAG avec axe-core | `python3 common/qa/axe_audit.fr.py https://example.com` |
+| Social | `common/social_api.fr.py` | Publier / gérer YouTube, Instagram, TikTok | `python3 common/social_api.fr.py youtube status VIDEO_ID` |
+| Trend | `common/trend/youtube_trends.fr.py` | Rechercher des vidéos YouTube et des suggestions | `python3 common/trend/youtube_trends.fr.py suggest "query"` |
+| Trend | `common/trend/google_trends.fr.py` | Comparer l'intérêt de recherche entre mots-clés | `python3 common/trend/google_trends.fr.py ...` |
+| Trend | `common/trend/collect_public_feeds.fr.py` | Collecter les flux Hacker News / GitHub / Reddit / RSS | `python3 common/trend/collect_public_feeds.fr.py --days 1` |
+| Trend | `common/trend/tavily_search.fr.py` | Recherche web et extraction avec Tavily | `python3 common/trend/tavily_search.fr.py --mode search --query "..."` |
+| Musique | `common/musica/master_audio.fr.py` | Masteriser un titre en WAV PCM 24-bit | `python3 common/musica/master_audio.fr.py -i in.wav -o out.wav` |
+| Musique | `common/musica/transcribe_audio.fr.py` | Transcrire l'audio avec des horodatages par mot | `python3 common/musica/transcribe_audio.fr.py -i in.wav -o out.json` |
+| Musique | `common/musica/render_lyric_video.fr.py` | Créer une vidéo de paroles (16:9 / 9:16 / 1:1) | `python3 common/musica/render_lyric_video.fr.py --audio a.wav --lyrics l.srt` |
+| Fiscalité | `common/fisco/simulazione_royalty_2026.fr.py` | Simuler l'IRPEF + les surtaxes sur les revenus supplémentaires (sans numéro de TVA) | `python3 common/fisco/simulazione_royalty_2026.fr.py --lordi 1000 3000` |
+| Fiscalité | `common/fisco/simulazione_piva_ordinaria_2026.fr.py` | Comparer le net avec / sans numéro de TVA ordinaire italien | `python3 common/fisco/simulazione_piva_ordinaria_2026.fr.py --utili 3000 5000` |
+| Grok | `optimization/grok/config/audit_grokbot.fr.py` | Audit en lecture seule des bots, compétences, env, dépôt git | `python3 optimization/grok/config/audit_grokbot.fr.py --json` |
+| OpenBot | `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.fr.py` | Surveillance quotidienne de l'utilisation des jetons | `python3 .../monitoraggio_token.fr.py` |
+| OpenBot | `optimization/openbot/scripts/activepieces/activepieces.fr.py` | Optimisation des flux Activepieces | `python3 .../activepieces.fr.py` |
+| OpenBot | `optimization/openbot/scripts/agno/agno-memory.fr.py` | Mémoire Mem0 + schéma de prompt | `python3 .../agno-memory.fr.py` |
+| OpenBot | `optimization/openbot/scripts/hermes/skills-patterns.fr.py` | Extraire les modèles de prompts récurrents | `python3 .../skills-patterns.fr.py` |
+| OpenBot | `optimization/openbot/scripts/langgraph/chain-redesign.fr.py` | Redessiner les chaînes d'agents en DAG | `python3 .../chain-redesign.fr.py` |
+| OpenBot | `optimization/openbot/scripts/openclaw/openclaw.fr.py` | Router les intentions de chat vers les gestionnaires | `python3 .../openclaw.fr.py` |
+| OpenBot | `optimization/openbot/scripts/pydantic-ai/schemas.fr.py` | Schémas typés pour les prompts / l'utilisation | `python3 .../schemas.fr.py` |
+| OpenBot | `optimization/openbot/scripts/smolagents/smolagents.fr.py` | Optimisation / compaction de prompts | `python3 .../smolagents.fr.py` |
+| OpenBot | `optimization/openbot/scripts/triage_jira/triage_jira.fr.py` | Tri rapide des problèmes Jira MYP | `python3 .../triage_jira.fr.py` |
+| OpenBot | `optimization/openbot/scripts/modal-embed-memories.fr.py` | Régénérer les embeddings de mémoire vers un JSON sidecar | `python3 .../modal-embed-memories.fr.py` |
+| OpenBot | `optimization/openbot/scripts/modal_embedding_integration.fr.py` | Enregistrer / rechercher des embeddings de mémoire (Modal + cosine) | `python3 .../modal_embedding_integration.fr.py` |
+| OpenBot | `optimization/openbot/skill/report-consumi-agenti/scripts/usage_report.fr.py` | Rapport d'utilisation des agents | `python3 .../usage_report.fr.py` |
+| Commun | `common/prompt_audit_periodic.fr.py` | Audit périodique de la taille des prompts/AGENTS.md (caractères, jetons estimés) | `python3 common/prompt_audit_periodic.fr.py --help` |
+| Shared | `common/cli_wrap.fr.py` | Module wrapper CLI (résolution binaire, codes de sortie, délai d'attente) | importé par les autres scripts |
+| Shared | `common/openbot_io.fr.py` | Module d'E/S partagé (CSV sûr, écriture atomique) | importé par les autres scripts |
 
 ## 5. Catalogue de compétences — télécharger, installer, utiliser
 
@@ -142,3 +142,10 @@ Lisez le tableau des compétences pour les liens : `optimization/openbot/skill/R
 - Les tokens sont masqués dans les erreurs.
 - `.env`, tokens, fichiers de file d'attente et de verrouillage sont exclus de git.
 - Les publications sont réelles : utilisez `--dry-run` pour essayer.
+
+## Soutenez le projet
+
+openbot-scripts est gratuit et open source. S'il vous fait gagner du temps, un petit café aide à maintenir les scripts et les skills : [ko-fi.com/imeriosp](https://ko-fi.com/imeriosp).
+
+- Ko-fi convient pour un don ponctuel ou mensuel ; l'alternative est [PayPal.Me](https://www.paypal.me/ispagnuolo). Le bouton **Sponsor** de GitHub lit les mêmes liens depuis `.github/FUNDING.yml`.
+- Les dons transitent par ces plateformes, selon leurs conditions : ce dépôt ne voit ni ne conserve vos données de paiement.

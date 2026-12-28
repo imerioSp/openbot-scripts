@@ -58,8 +58,8 @@ vectors = resp.json()  # lista di vettori di 384 numeri ciascuno
 
 ## File collegati
 - Endpoint deployato: `https://imerio91--openbot-embedding-embed.us-east.modal.run`
-- Script batch: `/data/OpenBot/Shared/openbot-scripts/optimization/openbot/scripts/modal-embed-memories.py`
-- Integrazione search: `/data/OpenBot/Shared/openbot-scripts/optimization/openbot/scripts/modal_embedding_integration.py`
+- Script batch: `/data/OpenBot/Shared/openbot-scripts/optimization/openbot/scripts/modal-embed-memories.it.py`
+- Integrazione search: `/data/OpenBot/Shared/openbot-scripts/optimization/openbot/scripts/modal_embedding_integration.it.py`
 - Vettori salvati: `/data/OpenBot/Shared/openbot-scripts/optimization/openbot/scripts/memory-embeddings.json (variabile MEMORY_SIDECAR per cambio percorso)`
 
 ## Chi può usarla

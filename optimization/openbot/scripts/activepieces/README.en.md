@@ -21,7 +21,7 @@ version: 1
 - No modification to running automations without approval.
 
 ## Verification
-- Manual run: `python activepieces.py` must print the number of automations reviewed.
+- Manual run: `python activepieces.en.py` must print the number of automations reviewed.
 - Scheduled run: routine at 19:00 Europe/Rome executes steps 2-4 automatically.
 - Expected output: example `Automazioni revisionate: 5` followed by any recommendations.
 

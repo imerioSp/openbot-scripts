@@ -1,9 +1,16 @@
 """Utility condivise dagli script del repo (solo libreria standard).
 
-Gli script nelle sottocartelle lo importano aggiungendo la radice del repo a ``sys.path``::
+Gli script nelle sottocartelle lo caricano con ``importlib`` (il nome del file ha il suffisso della lingua e non è importabile nel modo classico)::
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "openbot_io", str(Path(__file__).resolve().parents[1] / "openbot_io.<lang>.py"))
+    openbot_io = importlib.util.module_from_spec(spec)
+    sys.modules["openbot_io"] = openbot_io
+    spec.loader.exec_module(openbot_io)
     from openbot_io import csv_safe, write_output
+
+Nell'esempio, ``<lang>`` va sostituito con la lingua dello script che importa (es. ``openbot_io.en.py``).
 
 Funzioni:
 - csv_safe / csv_safe_row: neutralizzano la CSV formula injection;

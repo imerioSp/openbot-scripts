@@ -1,6 +1,6 @@
 ---
 name: "Production de morceau AI"
-description: "Utilise-la pour chaque nouvelle chanson AI à produire : traduction d'un morceau avec un outil de cover, ou morceau instrumental généré, en utilisant les script partagés (y compris transcribe_audio.py) jusqu'au master, vidéo longue, Short, pack SEO et livraison sur une archive cloud. Ne publie jamais rien."
+description: "Utilise-la pour chaque nouvelle chanson AI à produire : traduction d'un morceau avec un outil de cover, ou morceau instrumental généré, en utilisant les script partagés (y compris transcribe_audio.fr.py) jusqu'au master, vidéo longue, Short, pack SEO et livraison sur une archive cloud. Ne publie jamais rien."
 ---
 # Production de morceau AI (de la demande à la livraison)
 
@@ -22,13 +22,13 @@ description: "Utilise-la pour chaque nouvelle chanson AI à produire : traductio
 ## 2. Génération
 - Cover : si l'original est nécessaire, l'utilisateur le télécharge d'abord sur son propre compte de l'outil de génération. Colle le texte, le style, les exclusions et le titre. Avant de générer, vérifie que les accents soient corrects. Crée une seule fois, ne télécharge rien et rapporte les liens et les durées des variantes.
 - Fais choisir la variante à l'utilisateur. Puis télécharge seulement celle-ci, en WAV et pas en MP3, si les téléchargements du plan sont limités : vérifie combien il en reste.
-- Génération instrumentale via API : utilise la pipeline configurée par l'utilisateur. Vérifie l'instrumental avec `musica/transcribe_audio.py` pour exclure les voix.
+- Génération instrumentale via API : utilise la pipeline configurée par l'utilisateur. Vérifie l'instrumental avec `musica/transcribe_audio.fr.py` pour exclure les voix.
 - Ferme les éventuels serveurs locaux démarrés pour le browser.
 
 ## 3. Mastering, vidéo, SEO et livraison
-- Mastering : utilise `musica/master_audio.py` pour porter l'audio à -12 LUFS avec limiteur brickwall, true peak à -1 dBTP et WAV PCM 24 bits (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Avant de passer l'audio en AAC 320k, baisse le ceiling du limiteur à environ -2 dBTP, ainsi le MP4 final reste sous -1 dBTP.
-- Transcription : utilise `musica/transcribe_audio.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) pour obtenir les timestamps par mot, le fichier SRT et le texte synchronisé sur ce qui est vraiment chanté. Quand `GROQ_API_KEY` est configurée, préfère `--backend groq`, en gardant le backend local comme fallback.
-- Vidéo 1920x1080 et Short 9:16 : utilise `musica/render_lyric_video.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` pour la vidéo longue et `--format 9:16 --start ... --end ...` pour le Short de 15-25 secondes sur le hook, plus `--title`). Pour l'instrumental, cover animée. Pas de visages de personnes réelles ni de logos. Prépare aussi la miniature.
+- Mastering : utilise `musica/master_audio.fr.py` pour porter l'audio à -12 LUFS avec limiteur brickwall, true peak à -1 dBTP et WAV PCM 24 bits (`--input`, `--output`, `--target-lufs`, `--ceiling`, `--report`, `--measure-only`). Avant de passer l'audio en AAC 320k, baisse le ceiling du limiteur à environ -2 dBTP, ainsi le MP4 final reste sous -1 dBTP.
+- Transcription : utilise `musica/transcribe_audio.fr.py` (`--input`, `--output`, `--srt`, `--txt`, `--language`, `--lyrics-file`) pour obtenir les timestamps par mot, le fichier SRT et le texte synchronisé sur ce qui est vraiment chanté. Quand `GROQ_API_KEY` est configurée, préfère `--backend groq`, en gardant le backend local comme fallback.
+- Vidéo 1920x1080 et Short 9:16 : utilise `musica/render_lyric_video.fr.py` (`--audio`, `--lyrics`, `--image`, `--output`, `--format 16:9` pour la vidéo longue et `--format 9:16 --start ... --end ...` pour le Short de 15-25 secondes sur le hook, plus `--title`). Pour l'instrumental, cover animée. Pas de visages de personnes réelles ni de logos. Prépare aussi la miniature.
 - Pack SEO dans la langue de la vidéo : 3 titres, description avec credits et note sur les droits, environ 15 tags, hashtags, titre du Short et playlist.
 - Mesure les MP4 finaux (LUFS, true peak, durée et résolution).
 - Charge tout dans un sous-dossier dédié au morceau dans l'archive cloud du projet.

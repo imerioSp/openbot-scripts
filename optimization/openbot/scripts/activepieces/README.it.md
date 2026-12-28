@@ -21,7 +21,7 @@ version: 1
 - Nessuna modifica a automazioni in esecuzione senza approvazione.
 
 ## Verifica
-- Run manuale: `python activepieces.py` deve stampare il numero di automazioni revisionate.
+- Run manuale: `python activepieces.it.py` deve stampare il numero di automazioni revisionate.
 - Run scheduled: la routine alle 19:00 Europe/Rome esegue i passi 2-4 automaticamente.
 - Output atteso: esempio `Automazioni revisionate: 5` seguito da eventuali raccomandazioni.
 

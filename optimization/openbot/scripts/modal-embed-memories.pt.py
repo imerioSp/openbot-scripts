@@ -19,6 +19,11 @@ import urllib.request
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 sys.path.insert(0, os.path.join(_HERE, "..", "..", "..", "common"))
+import importlib.util
+_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", os.path.join(_HERE, "..", "..", "..", "common") + "/openbot_io.pt.py")
+openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
+sys.modules["openbot_io"] = openbot_io
+_openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text
 
 # Sidecar padrão ao lado do script (fora do repo público, ignorado pelo git).

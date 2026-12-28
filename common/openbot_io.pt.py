@@ -1,9 +1,16 @@
 """Utilitários partilhados pelos scripts do repositório (apenas biblioteca padrão).
 
-Os scripts nas subpastas importam-no adicionando a raiz do repo ao ``sys.path``::
+Os scripts nas subpastas carregam-no com ``importlib`` (o nome do ficheiro inclui um sufixo de idioma e não é importável da forma habitual)::
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "openbot_io", str(Path(__file__).resolve().parents[1] / "openbot_io.<lang>.py"))
+    openbot_io = importlib.util.module_from_spec(spec)
+    sys.modules["openbot_io"] = openbot_io
+    spec.loader.exec_module(openbot_io)
     from openbot_io import csv_safe, write_output
+
+No exemplo, substitua ``<lang>`` pelo idioma do script que importa (ex. ``openbot_io.en.py``).
 
 Funções:
 - csv_safe / csv_safe_row: neutralizam a injeção de fórmulas em CSV;

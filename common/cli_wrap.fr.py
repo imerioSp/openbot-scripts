@@ -1,7 +1,7 @@
 """Utilitaires partagés par les wrappers CLI des outils externes (seo/, qa/, docs/, llm/).
 
-Bibliothèque standard uniquement. Les scripts des sous-dossiers importent ce module en
-ajoutant la racine du repo à ``sys.path``, comme pour ``openbot_io``.
+Bibliothèque standard uniquement. Les scripts des sous-dossiers chargent ce module avec
+``importlib``, comme pour ``openbot_io``.
 
 Conventions communes des wrappers :
 - résolution du binaire : ``--bin`` > ``PATH`` (``shutil.which``) > ``~/.local/bin`` > dossiers connus ;

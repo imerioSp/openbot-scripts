@@ -23,7 +23,7 @@ version: 1
 - Format de sortie JSON : label, description, token_risparmio_stimato.
 
 ## Vérification
-- Exécution manuelle : `python skills-patterns.py` doit afficher « Pattern estratti: N » et « Suggerimenti: M ».
+- Exécution manuelle : `python skills-patterns.fr.py` doit afficher « Pattern estratti: N » et « Suggerimenti: M ».
 - Exécution planifiée : la routine à 18:45 Europe/Rome exécute les étapes 2-5 automatiquement.
 - Sortie attendue : exemple `Pattern estratti: 8, Suggerimenti: 3` suivi du chemin du fichier JSON.
 

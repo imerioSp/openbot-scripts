@@ -11,16 +11,16 @@ Each script is standalone, runs from the command line in any folder, contains no
 
 ## Script categories (37 scripts)
 
-- llm (2): `common/llm/free_llm.py`, `common/llm/headroom_compress.py`
-- docs (6): `common/docs/trafilatura_extract.py`, `common/docs/normattiva_md.py`, `common/docs/markitdown_convert.py`, `common/docs/docling_convert.py`, `common/docs/context7_docs.py`, `common/data/duckdb_query.py`
-- seo (3): `common/seo/seo_audit.py`, `common/seo/siteone_crawler.py`, `common/seo/lighthouse_audit.py`
-- musica (3): `common/musica/master_audio.py`, `common/musica/transcribe_audio.py`, `common/musica/render_lyric_video.py`
-- trend (4): `common/trend/youtube_trends.py`, `common/trend/google_trends.py`, `common/trend/collect_public_feeds.py`, `common/trend/tavily_search.py`
-- qa (1): `common/qa/axe_audit.py`
-- social (1): `common/social_api.py`
-- altri (17): `common/fisco/simulazione_royalty_2026.py`, `common/fisco/simulazione_piva_ordinaria_2026.py`, `optimization/grok/config/audit_grokbot.py`, `common/prompt_audit_periodic.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py`, `optimization/openbot/scripts/smolagents/smolagents.py`, `optimization/openbot/scripts/agno/agno-memory.py`, `optimization/openbot/scripts/activepieces/activepieces.py`, `optimization/openbot/scripts/hermes/skills-patterns.py`, `optimization/openbot/scripts/langgraph/chain-redesign.py`, `optimization/openbot/scripts/openclaw/openclaw.py`, `optimization/openbot/scripts/pydantic-ai/schemas.py`, `optimization/openbot/scripts/triage_jira/triage_jira.py`, `optimization/openbot/scripts/modal-embed-memories.py`, `optimization/openbot/scripts/modal_embedding_integration.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
+- llm (2): `common/llm/free_llm.en.py`, `common/llm/headroom_compress.en.py`
+- docs (6): `common/docs/trafilatura_extract.en.py`, `common/docs/normattiva_md.en.py`, `common/docs/markitdown_convert.en.py`, `common/docs/docling_convert.en.py`, `common/docs/context7_docs.en.py`, `common/data/duckdb_query.en.py`
+- seo (3): `common/seo/seo_audit.en.py`, `common/seo/siteone_crawler.en.py`, `common/seo/lighthouse_audit.en.py`
+- musica (3): `common/musica/master_audio.en.py`, `common/musica/transcribe_audio.en.py`, `common/musica/render_lyric_video.en.py`
+- trend (4): `common/trend/youtube_trends.en.py`, `common/trend/google_trends.en.py`, `common/trend/collect_public_feeds.en.py`, `common/trend/tavily_search.en.py`
+- qa (1): `common/qa/axe_audit.en.py`
+- social (1): `common/social_api.en.py`
+- altri (17): `common/fisco/simulazione_royalty_2026.en.py`, `common/fisco/simulazione_piva_ordinaria_2026.en.py`, `optimization/grok/config/audit_grokbot.en.py`, `common/prompt_audit_periodic.en.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.en.py`, `optimization/openbot/scripts/smolagents/smolagents.en.py`, `optimization/openbot/scripts/agno/agno-memory.en.py`, `optimization/openbot/scripts/activepieces/activepieces.en.py`, `optimization/openbot/scripts/hermes/skills-patterns.en.py`, `optimization/openbot/scripts/langgraph/chain-redesign.en.py`, `optimization/openbot/scripts/openclaw/openclaw.en.py`, `optimization/openbot/scripts/pydantic-ai/schemas.en.py`, `optimization/openbot/scripts/triage_jira/triage_jira.en.py`, `optimization/openbot/scripts/modal-embed-memories.en.py`, `optimization/openbot/scripts/modal_embedding_integration.en.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
 
-Shared modules: `common/openbot_io.py`, `common/cli_wrap.py`.
+Shared modules: `common/openbot_io.en.py`, `common/cli_wrap.en.py`.
 
 ## Skills and agent instructions
 
@@ -80,7 +80,7 @@ git clone https://github.com/imerioSp/openbot-scripts.git
 cd openbot-scripts
 python3 -m venv .venv && source .venv/bin/activate
 python3 -m pip install -e .
-python3 common/llm/free_llm.py --help
+python3 common/llm/free_llm.en.py --help
 ```
 
 Requires Python 3.10 or later. Run `python3 <script> --help` and use only documented options. API keys stay in environment variables or a local `.env` file.

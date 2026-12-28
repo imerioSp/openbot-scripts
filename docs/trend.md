@@ -4,7 +4,7 @@ Negli esempi, su Windows usa `py` al posto di `python3`. Gli script si possono l
 
 Tutti e tre gli export CSV neutralizzano la **CSV formula injection**: le celle testuali che iniziano con `=`, `+`, `-`, `@`, tabulazione o ritorno a capo ricevono un apostrofo iniziale (i numeri negativi restano numeri).
 
-## common/trend/youtube_trends.py
+## common/trend/youtube_trends.it.py
 
 **Cosa fa:** `search` cerca video con la YouTube Data API v3; `suggest` mostra suggerimenti di ricerca YouTube (endpoint pubblico non ufficiale).
 
@@ -31,16 +31,16 @@ Tutti e tre gli export CSV neutralizzano la **CSV formula injection**: le celle 
 | entrambi | `--output` | file di output (crea le cartelle mancanti) | stdout |
 
 ```bash
-python3 common/trend/youtube_trends.py search "phonk mix" --order viewCount --days 7 --limit 10
-python3 common/trend/youtube_trends.py search --queries-file query.txt --order date --format csv --output out/risultati.csv
-python3 common/trend/youtube_trends.py suggest "traduzione" --language it
+python3 common/trend/youtube_trends.it.py search "phonk mix" --order viewCount --days 7 --limit 10
+python3 common/trend/youtube_trends.it.py search --queries-file query.txt --order date --format csv --output out/risultati.csv
+python3 common/trend/youtube_trends.it.py suggest "traduzione" --language it
 ```
 
 Output di esempio (`search`, tabella): `2026-12-20 | Titolo del video | Nome canale | https://www.youtube.com/watch?v=...`
 
 Exit code: `0` ok; `2` errore (chiave mancante, nessuna query, file query mancante, errore API, output non scrivibile).
 
-## common/trend/google_trends.py
+## common/trend/google_trends.it.py
 
 **Cosa fa:** confronta l'interesse di ricerca di più keyword (media, primo e ultimo quarto del periodo, massimo, variazione). Oltre 5 keyword divide in gruppi con la prima come riferimento.
 
@@ -63,15 +63,15 @@ Exit code: `0` ok; `2` errore (chiave mancante, nessuna query, file query mancan
 | `-h`, `--help` | aiuto | — |
 
 ```bash
-python3 common/trend/google_trends.py "keyword uno" "keyword due" --timeframe "now 7-d" --geo IT
-python3 common/trend/google_trends.py --keywords-file keyword.txt --property youtube --format csv --output out/gt.csv
+python3 common/trend/google_trends.it.py "keyword uno" "keyword due" --timeframe "now 7-d" --geo IT
+python3 common/trend/google_trends.it.py --keywords-file keyword.txt --property youtube --format csv --output out/gt.csv
 ```
 
 Output di esempio: `keyword uno                    media   42.3 | inizio   30.1 | fine   55.0 | max 100 | var 1.83`
 
 Exit code: `0` risultati trovati; `1` nessun risultato; `2` errore (nessuna keyword, file mancante, pytrends non installato, output non scrivibile).
 
-## common/trend/collect_public_feeds.py
+## common/trend/collect_public_feeds.it.py
 
 **Cosa fa:** raccoglie novità recenti da Hacker News, GitHub, Reddit e feed RSS/Atom, con anti-duplicati tramite file di stato. Le fonti vengono interrogate in parallelo.
 
@@ -108,9 +108,9 @@ Exit code: `0` risultati trovati; `1` nessun risultato; `2` errore (nessuna keyw
 Sono accettati solo URL `http://` e `https://` (`file://` viene rifiutato). Se il JSON di Reddit non risponde, il fallback RSS usa la ricerca del subreddit quando c'è una query.
 
 ```bash
-python3 common/trend/collect_public_feeds.py --days 1 --query "MCP server" --query "free tier LLM" --format md
-python3 common/trend/collect_public_feeds.py --sources hn,github,rss --github-query "mcp server" --feed https://github.blog/changelog/feed/ --state-file seen.json --update-state --output out/nuovi.json
-python3 common/trend/collect_public_feeds.py --sources reddit --subreddit LocalLLaMA --days 3 --dry-run
+python3 common/trend/collect_public_feeds.it.py --days 1 --query "MCP server" --query "free tier LLM" --format md
+python3 common/trend/collect_public_feeds.it.py --sources hn,github,rss --github-query "mcp server" --feed https://github.blog/changelog/feed/ --state-file seen.json --update-state --output out/nuovi.json
+python3 common/trend/collect_public_feeds.it.py --sources reddit --subreddit LocalLLaMA --days 3 --dry-run
 ```
 
 Output di esempio (`--format md`):
@@ -125,7 +125,7 @@ I messaggi di avanzamento vanno su stderr.
 
 Exit code: `0` ok; `1` nessun elemento e tutte le fonti in errore; `2` parametri o file non validi (fonte sconosciuta, URL non http/https, `--queries-file` mancante, stato JSON corrotto, output non scrivibile).
 
-## common/trend/tavily_search.py
+## common/trend/tavily_search.it.py
 
 **Cosa fa:** ricerca web con la Tavily Search API (`--mode search`) oppure estrazione del testo pulito da uno o più URL con la Tavily Extract API (`--mode extract`). Solo libreria standard.
 
@@ -150,9 +150,9 @@ Exit code: `0` ok; `1` nessun elemento e tutte le fonti in errore; `2` parametri
 | `--dry-run` | mostra endpoint e payload senza chiamare l'API e senza chiave | no |
 
 ```bash
-python3 common/trend/tavily_search.py --mode search --query "free tier LLM dicembre" --topic news --max-results 5
-python3 common/trend/tavily_search.py --mode search --query "promo banche" --depth advanced --json --output out/risultati.json
-python3 common/trend/tavily_search.py --mode extract --urls https://example.com/regolamento --depth advanced
+python3 common/trend/tavily_search.it.py --mode search --query "free tier LLM dicembre" --topic news --max-results 5
+python3 common/trend/tavily_search.it.py --mode search --query "promo banche" --depth advanced --json --output out/risultati.json
+python3 common/trend/tavily_search.it.py --mode extract --urls https://example.com/regolamento --depth advanced
 ```
 
 Output di esempio (search, testo):

@@ -1,4 +1,4 @@
-"""Test offline di llm/free_llm.py: dry-run, costruzione payload, parsing risposte (mock), segreti."""
+"""Test offline di llm/free_llm.it.py: dry-run, costruzione payload, parsing risposte (mock), segreti."""
 
 import importlib.util
 import io
@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "llm" / "free_llm.py"
+SCRIPT = ROOT / "common" / "llm" / "free_llm.it.py"
 
 spec = importlib.util.spec_from_file_location("free_llm", SCRIPT)
 assert spec is not None and spec.loader is not None

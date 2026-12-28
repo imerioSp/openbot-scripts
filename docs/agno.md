@@ -11,7 +11,7 @@ Eseguito come routine `agno-memory-integrazione` alle 18:30 Europe/Rome, oppure 
 ```bash
 openbot.run_routine agno-memory-integrazione
 # oppure
-python3 optimization/openbot/scripts/agno/agno-memory.py
+python3 optimization/openbot/scripts/agno/agno-memory.it.py
 ```
 
 ### Output atteso
@@ -30,5 +30,5 @@ Percorso schema: optimization/openbot/scripts/agno/prompt_schema.json
 
 ## Note
 
-- Ispirazione da `optimization/openbot/scripts/agno/agno-memory.py`.
+- Ispirazione da `optimization/openbot/scripts/agno/agno-memory.it.py`.
 - Stima: 15-20% in meno ridondanze per perdite contesto evitate.

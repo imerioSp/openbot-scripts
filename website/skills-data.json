@@ -30,13 +30,13 @@
       "slug": "produzione-brano-ai",
       "group": "grok",
       "path": "optimization/grok/skills/produzione-brano-ai/",
-      "it": "Usala per ogni nuova canzone AI da produrre: traduzione di un brano con uno strumento di cover, oppure brano strumentale generato, usando gli script condivisi (incluso transcribe_audio.py) fino a master, video lungo, Short, pacchetto SEO e consegna su un archivio cloud. Non pubblica mai nulla."
+      "it": "Usala per ogni nuova canzone AI da produrre: traduzione di un brano con uno strumento di cover, oppure brano strumentale generato, usando gli script condivisi (incluso transcribe_audio.it.py) fino a master, video lungo, Short, pacchetto SEO e consegna su un archivio cloud. Non pubblica mai nulla."
     },
     {
       "slug": "script-python-condivisi",
       "group": "grok",
       "path": "optimization/grok/skills/script-python-condivisi/",
-      "it": "Usala prima di eseguire un'attività ripetitiva o quando crei uno script Python: cerca prima script esistenti (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), rendi i nuovi script generici e versionali nel repository degli script condivisi."
+      "it": "Usala prima di eseguire un'attività ripetitiva o quando crei uno script Python: cerca prima script esistenti (free_llm.it.py, duckdb_query.it.py, docling_convert.it.py, context7_docs.it.py, markitdown_convert.it.py, tavily_search.it.py, transcribe_audio.it.py), rendi i nuovi script generici e versionali nel repository degli script condivisi."
     },
     {
       "slug": "ultra-human-mode",
@@ -920,13 +920,13 @@
       "slug": "produzione-brano-ai",
       "group": "grok",
       "path": "optimization/grok/skills/produzione-brano-ai/",
-      "en": "Use it for every new AI song to produce: translation of a track with a cover tool, or an instrumental generated track, using shared scripts (including transcribe_audio.py) up to master, long video, Short, SEO package and delivery to a cloud archive. Never publish anything."
+      "en": "Use it for every new AI song to produce: translation of a track with a cover tool, or an instrumental generated track, using shared scripts (including transcribe_audio.en.py) up to master, long video, Short, SEO package and delivery to a cloud archive. Never publish anything."
     },
     {
       "slug": "script-python-condivisi",
       "group": "grok",
       "path": "optimization/grok/skills/script-python-condivisi/",
-      "en": "Use it before performing a repetitive activity or when creating a Python script: first look for existing scripts (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), make new scripts generic and version them in the shared scripts repository."
+      "en": "Use it before performing a repetitive activity or when creating a Python script: first look for existing scripts (free_llm.en.py, duckdb_query.en.py, docling_convert.en.py, context7_docs.en.py, markitdown_convert.en.py, tavily_search.en.py, transcribe_audio.en.py), make new scripts generic and version them in the shared scripts repository."
     },
     {
       "slug": "ultra-human-mode",
@@ -1810,13 +1810,13 @@
       "slug": "produzione-brano-ai",
       "group": "grok",
       "path": "optimization/grok/skills/produzione-brano-ai/",
-      "fr": "Utilise-la pour chaque nouvelle chanson AI à produire : traduction d'un morceau avec un outil de cover, ou morceau instrumental généré, en utilisant les script partagés (y compris transcribe_audio.py) jusqu'au master, vidéo longue, Short, pack SEO et livraison sur une archive cloud. Ne publie jamais rien."
+      "fr": "Utilise-la pour chaque nouvelle chanson AI à produire : traduction d'un morceau avec un outil de cover, ou morceau instrumental généré, en utilisant les script partagés (y compris transcribe_audio.fr.py) jusqu'au master, vidéo longue, Short, pack SEO et livraison sur une archive cloud. Ne publie jamais rien."
     },
     {
       "slug": "script-python-condivisi",
       "group": "grok",
       "path": "optimization/grok/skills/script-python-condivisi/",
-      "fr": "Utilise-la avant d'exécuter une activité répétitive ou quand tu crées un script Python : cherche d'abord les script existants (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), rends les nouveaux script génériques et versionne-les dans le repository des script partagés."
+      "fr": "Utilise-la avant d'exécuter une activité répétitive ou quand tu crées un script Python : cherche d'abord les script existants (free_llm.fr.py, duckdb_query.fr.py, docling_convert.fr.py, context7_docs.fr.py, markitdown_convert.fr.py, tavily_search.fr.py, transcribe_audio.fr.py), rends les nouveaux script génériques et versionne-les dans le repository des script partagés."
     },
     {
       "slug": "ultra-human-mode",
@@ -2700,13 +2700,13 @@
       "slug": "produzione-brano-ai",
       "group": "grok",
       "path": "optimization/grok/skills/produzione-brano-ai/",
-      "es": "Úsala para cada nueva canción AI que hay que producir: traducción de un tema con una herramienta de cover, o tema instrumental generado, usando los script compartidos (incluido transcribe_audio.py) hasta el máster, vídeo largo, Short, pack SEO y entrega en un archivo cloud. Nunca publica nada."
+      "es": "Úsala para cada nueva canción AI que hay que producir: traducción de un tema con una herramienta de cover, o tema instrumental generado, usando los script compartidos (incluido transcribe_audio.es.py) hasta el máster, vídeo largo, Short, pack SEO y entrega en un archivo cloud. Nunca publica nada."
     },
     {
       "slug": "script-python-condivisi",
       "group": "grok",
       "path": "optimization/grok/skills/script-python-condivisi/",
-      "es": "Úsala antes de ejecutar una actividad repetitiva o cuando creas un script Python: busca primero scripts existentes (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), haz los nuevos scripts genéricos y versionéalos en el repositorio de scripts compartidos."
+      "es": "Úsala antes de ejecutar una actividad repetitiva o cuando creas un script Python: busca primero scripts existentes (free_llm.es.py, duckdb_query.es.py, docling_convert.es.py, context7_docs.es.py, markitdown_convert.es.py, tavily_search.es.py, transcribe_audio.es.py), haz los nuevos scripts genéricos y versionéalos en el repositorio de scripts compartidos."
     },
     {
       "slug": "ultra-human-mode",
@@ -3590,13 +3590,13 @@
       "slug": "produzione-brano-ai",
       "group": "grok",
       "path": "optimization/grok/skills/produzione-brano-ai/",
-      "de": "Nutze sie für jeden neuen AI-Song zur Produktion: Übersetzung eines Titels mit einem Cover-Tool, oder generiertes instrumentales Stück, mit den geteilten Script (einschließlich transcribe_audio.py) bis zum Master, langem Video, Short, SEO-Paket und Lieferung in ein Cloud-Archiv. Veröffentlicht nie etwas."
+      "de": "Nutze sie für jeden neuen AI-Song zur Produktion: Übersetzung eines Titels mit einem Cover-Tool, oder generiertes instrumentales Stück, mit den geteilten Script (einschließlich transcribe_audio.de.py) bis zum Master, langem Video, Short, SEO-Paket und Lieferung in ein Cloud-Archiv. Veröffentlicht nie etwas."
     },
     {
       "slug": "script-python-condivisi",
       "group": "grok",
       "path": "optimization/grok/skills/script-python-condivisi/",
-      "de": "Nutze sie, bevor du eine wiederkehrende Tätigkeit ausführst oder wenn du ein Python-Script erstellst: suche zuerst existente Script (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), mache neue Script generisch und versioniere sie im Repository der geteilten Script."
+      "de": "Nutze sie, bevor du eine wiederkehrende Tätigkeit ausführst oder wenn du ein Python-Script erstellst: suche zuerst existente Script (free_llm.de.py, duckdb_query.de.py, docling_convert.de.py, context7_docs.de.py, markitdown_convert.de.py, tavily_search.de.py, transcribe_audio.de.py), mache neue Script generisch und versioniere sie im Repository der geteilten Script."
     },
     {
       "slug": "ultra-human-mode",
@@ -4480,13 +4480,13 @@
       "slug": "produzione-brano-ai",
       "group": "grok",
       "path": "optimization/grok/skills/produzione-brano-ai/",
-      "pt": "Usa-a para cada nova canção AI a produzir: tradução de uma faixa com uma ferramenta de cover, ou faixa instrumental gerada, usando os script partilhados (incluindo transcribe_audio.py) até ao master, vídeo longo, Short, pack SEO e entrega num arquivo cloud. Nunca publica nada."
+      "pt": "Usa-a para cada nova canção AI a produzir: tradução de uma faixa com uma ferramenta de cover, ou faixa instrumental gerada, usando os script partilhados (incluindo transcribe_audio.pt.py) até ao master, vídeo longo, Short, pack SEO e entrega num arquivo cloud. Nunca publica nada."
     },
     {
       "slug": "script-python-condivisi",
       "group": "grok",
       "path": "optimization/grok/skills/script-python-condivisi/",
-      "pt": "Usa-a antes de executar uma atividade repetitiva ou quando criares um script Python: procura primeiro scripts existentes (free_llm.py, duckdb_query.py, docling_convert.py, context7_docs.py, markitdown_convert.py, tavily_search.py, transcribe_audio.py), torna os novos scripts genéricos e versioná-los no repositório dos scripts partilhados."
+      "pt": "Usa-a antes de executar uma atividade repetitiva ou quando criares um script Python: procura primeiro scripts existentes (free_llm.pt.py, duckdb_query.pt.py, docling_convert.pt.py, context7_docs.pt.py, markitdown_convert.pt.py, tavily_search.pt.py, transcribe_audio.pt.py), torna os novos scripts genéricos e versioná-los no repositório dos scripts partilhados."
     },
     {
       "slug": "ultra-human-mode",

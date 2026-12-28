@@ -11,7 +11,7 @@ Eseguito come routine `langgraph-ridisegno-chain` alle 19:15 Europe/Rome, oppure
 ```bash
 openbot.run_routine langgraph-ridisegno-chain
 # oppure
-python3 optimization/openbot/scripts/langgraph/chain-redesign.py
+python3 optimization/openbot/scripts/langgraph/chain-redesign.it.py
 ```
 
 ### Output atteso

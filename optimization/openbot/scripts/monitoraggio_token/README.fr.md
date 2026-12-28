@@ -19,6 +19,6 @@ version: 1
 - Idempotence : si déjà exécuté aujourd'hui, ne pas répéter (vérifier la date du run précédent).
 
 ## Vérification
-- Exécution manuelle : `python monitoraggio_token.py` doit afficher 2-3 lignes essentielles.
+- Exécution manuelle : `python monitoraggio_token.fr.py` doit afficher 2-3 lignes essentielles.
 - Exécution planifiée : la routine à 21:00 Europe/Rome exécute les étapes 2-5 automatiquement.
 - Output attendu : `Totale token: ~XXX (input+output). Costo: $0.00 EUR 0.00. Giorno: YYYY-MM-DD.`

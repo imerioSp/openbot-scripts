@@ -1,4 +1,4 @@
-"""Test minimi per config/audit_grokbot.py (solo libreria standard, nessuna rete)."""
+"""Test minimi per config/audit_grokbot.it.py (solo libreria standard, nessuna rete)."""
 
 import json
 import subprocess
@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "optimization" / "grok" / "config" / "audit_grokbot.py"
+SCRIPT = ROOT / "optimization" / "grok" / "config" / "audit_grokbot.it.py"
 
 
 def run(*args):

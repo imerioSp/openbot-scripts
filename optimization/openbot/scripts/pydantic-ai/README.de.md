@@ -23,7 +23,7 @@ version: 1
 - Strenge JSON-Ausgabeformate: kein optionales Feld ohne Grund omitted.
 
 ## Überprüfung
-- Manueller Run: `python schemas.py` muss "Prompt salvati: N" und "Usage record valid: True/False" ausgeben.
+- Manueller Run: `python schemas.de.py` muss "Prompt salvati: N" und "Usage record valid: True/False" ausgeben.
 - Geplanter Run: die Routine um 18:45 Europe/Rome führt die Schritte 2-5 automatisch aus.
 - Erwartete Ausgabe: Beispiel `Prompt processati: 8, Errori: 0` gefolgt vom Pfad der JSON-Datei.
 

@@ -1,9 +1,16 @@
 """Utilities shared by the repo scripts (standard library only).
 
-Scripts in subfolders import it by adding the repo root to ``sys.path``::
+Scripts in subfolders load it with ``importlib`` (the file name carries a language suffix and is not importable the usual way)::
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "openbot_io", str(Path(__file__).resolve().parents[1] / "openbot_io.<lang>.py"))
+    openbot_io = importlib.util.module_from_spec(spec)
+    sys.modules["openbot_io"] = openbot_io
+    spec.loader.exec_module(openbot_io)
     from openbot_io import csv_safe, write_output
+
+In the example, replace ``<lang>`` with the language of the importing script (e.g. ``openbot_io.en.py``).
 
 Functions:
 - csv_safe / csv_safe_row: neutralize CSV formula injection;

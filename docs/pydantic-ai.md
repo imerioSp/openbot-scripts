@@ -11,7 +11,7 @@ Eseguito come routine `pydantic-schema-prompt` alle 18:45 Europe/Rome, oppure ma
 ```bash
 openbot.run_routine pydantic-schema-prompt
 # oppure
-python3 optimization/openbot/scripts/pydantic-ai/schemas.py
+python3 optimization/openbot/scripts/pydantic-ai/schemas.it.py
 ```
 
 ### Output atteso

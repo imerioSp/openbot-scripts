@@ -1,7 +1,7 @@
 """Gemeinsame Hilfsfunktionen für die CLI-Wrapper externer Tools (seo/, qa/, docs/, llm/).
 
-Nur Standardbibliothek. Skripte in Unterordern importieren dieses Modul, indem sie die
-Repository-Wurzel zu ``sys.path`` hinzufügen, wie bei ``openbot_io``.
+Nur Standardbibliothek. Skripte in Unterordnern laden dieses Modul mit ``importlib``,
+wie bei ``openbot_io``.
 
 Gemeinsame Wrapper-Konventionen:
 - Binärauflösung: ``--bin`` > ``PATH`` (``shutil.which``) > ``~/.local/bin`` > bekannte Ordner;

@@ -1,9 +1,16 @@
 """Utilitaires partagés par les scripts du dépôt (bibliothèque standard uniquement).
 
-Les scripts dans les sous-dossiers l'importent en ajoutant la racine du dépôt à ``sys.path``::
+Les scripts dans les sous-dossiers le chargent avec ``importlib`` (le nom du fichier porte un suffixe de langue et n'est pas importable de manière classique)::
 
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "openbot_io", str(Path(__file__).resolve().parents[1] / "openbot_io.<lang>.py"))
+    openbot_io = importlib.util.module_from_spec(spec)
+    sys.modules["openbot_io"] = openbot_io
+    spec.loader.exec_module(openbot_io)
     from openbot_io import csv_safe, write_output
+
+Dans l'exemple, remplacez ``<lang>`` par la langue du script importateur (ex. ``openbot_io.en.py``).
 
 Fonctions :
 - csv_safe / csv_safe_row : neutralisent l'injection de formules CSV ;

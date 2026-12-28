@@ -22,7 +22,7 @@ Follow this skill to work autonomously, proactively and coordinated without inte
   - a **destructive or irreversible action** (e.g. permanent deletion of data, agents or repositories, force push).
 
 ## 3. Credit saving, handoff and security
-- First use shared Python scripts (including `llm/free_llm.py` for free models) and connectors before the browser.
+- First use shared Python scripts (including `llm/free_llm.en.py` for free models) and connectors before the browser.
 - **Lean handoff:** one owner per phase, **zero operational confirmations or thanks** between agents, long handovers always via handoff file and fresh contexts for long searches.
 - **Security:** discard third-party dashboards or tools (e.g. quota monitor) that ask for session cookies or permission expansion.
 

@@ -19,6 +19,6 @@ version: 1
 - Idempotenz: wenn heute bereits ausgeführt, nicht wiederholen (Datum des vorherigen Runs prüfen).
 
 ## Prüfung
-- Manueller Lauf: `python monitoraggio_token.py` muss 2-3 wesentliche Zeilen ausgeben.
+- Manueller Lauf: `python monitoraggio_token.de.py` muss 2-3 wesentliche Zeilen ausgeben.
 - Geplanter Lauf: die Routine um 21:00 Europe/Rome führt die Schritte 2-5 automatisch aus.
 - Erwartete Ausgabe: `Totale token: ~XXX (input+output). Costo: $0.00 EUR 0.00. Giorno: YYYY-MM-DD.`

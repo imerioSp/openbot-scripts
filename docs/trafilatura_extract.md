@@ -1,4 +1,4 @@
-# common/docs/trafilatura_extract.py
+# common/docs/trafilatura_extract.it.py
 
 **Scopo:** estrae il testo principale di una pagina web con il tool esterno `trafilatura`, da URL, file HTML locale o stdin.
 
@@ -10,9 +10,9 @@
 ## Uso
 
 ```bash
-python3 common/docs/trafilatura_extract.py --url https://example.com/articolo --format markdown
-cat pagina.html | python3 common/docs/trafilatura_extract.py
-python3 common/docs/trafilatura_extract.py --input pagina.html --format json --output testo.json
+python3 common/docs/trafilatura_extract.it.py --url https://example.com/articolo --format markdown
+cat pagina.html | python3 common/docs/trafilatura_extract.it.py
+python3 common/docs/trafilatura_extract.it.py --input pagina.html --format json --output testo.json
 ```
 
 ### Parametri

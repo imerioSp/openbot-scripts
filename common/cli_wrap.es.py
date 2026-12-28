@@ -1,7 +1,7 @@
 """Utilidades compartidas por los wrappers CLI de herramientas externas (seo/, qa/, docs/, llm/).
 
-Solo biblioteca estándar. Los scripts en subcarpetas importan este módulo añadiendo la raíz
-del repo a ``sys.path``, igual que con ``openbot_io``.
+Solo biblioteca estándar. Los scripts en subcarpetas cargan este módulo con ``importlib``,
+igual que con ``openbot_io``.
 
 Convenciones comunes de los wrappers:
 - resolución del binario: ``--bin`` > ``PATH`` (``shutil.which``) > ``~/.local/bin`` > carpetas conocidas;

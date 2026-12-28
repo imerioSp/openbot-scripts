@@ -26,7 +26,7 @@ version: 1
 
 ## Verifica
 
-- Run manuale: `python chain-redesign.py` deve stampare il numero di catene analizzate e il grafico risultante.
+- Run manuale: `python chain-redesign.it.py` deve stampare il numero di catene analizzate e il grafico risultante.
 - Run scheduled: la routine alle 19:15 Europe/Rome esegue i passi 2-4 automaticamente.
 - Output atteso: esempio `Catene ridisegnate: 36` seguito dalla sintesi dei nuovi grafi.
 

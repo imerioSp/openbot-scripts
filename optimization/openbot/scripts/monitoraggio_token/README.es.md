@@ -19,6 +19,6 @@ version: 1
 - Idempotencia: si ya se ejecutó hoy, no repetir (comprobar la fecha del run anterior).
 
 ## Verificación
-- Ejecución manual: `python monitoraggio_token.py` debe imprimir 2-3 líneas esenciales.
+- Ejecución manual: `python monitoraggio_token.es.py` debe imprimir 2-3 líneas esenciales.
 - Ejecución programada: la rutina a las 21:00 Europe/Rome ejecuta automáticamente los pasos 2-5.
 - Output esperado: `Totale token: ~XXX (input+output). Costo: $0.00 EUR 0.00. Giorno: YYYY-MM-DD.`

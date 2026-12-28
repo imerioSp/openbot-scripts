@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "prompt_audit_periodic.py"
+SCRIPT = ROOT / "common" / "prompt_audit_periodic.it.py"
 
 
 def run(*args):

@@ -21,7 +21,7 @@ version: 1
 - Nenhuma alteração em automações em execução sem aprovação.
 
 ## Verificação
-- Execução manual: `python activepieces.py` deve imprimir o número de automações revistas.
+- Execução manual: `python activepieces.pt.py` deve imprimir o número de automações revistas.
 - Execução agendada: a rotina às 19:00 Europe/Rome executa automaticamente os passos 2-4.
 - Output esperado: exemplo `Automazioni revisionate: 5` seguido de eventuais recomendações.
 

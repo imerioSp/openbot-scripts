@@ -1,5 +1,5 @@
 # Skill: import-md-notion-subpages
 
-Skill creata da Tuttofare per l'utente. Importa file `.md` locali da `/data/OpenBot/Shared/` come sottopagine Notion sotto l'hub di progetto corretto e sostituisce i link `.md` nelle pagine Notion con menzioni native Notion.
+Skill created by Tuttofare for the user. Imports local `.md` files from `/data/OpenBot/Shared/` as Notion subpages under the correct project hub, and replaces `.md` links in Notion pages with native Notion mentions.
 
-Vedi `skill.md` per la procedura completa.
+See `skill.md` for the full procedure.

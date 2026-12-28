@@ -23,7 +23,7 @@ version: 1
 - Strict JSON output format: no optional field omitted without reason.
 
 ## Verification
-- Manual run: `python schemas.py` must print "Prompt salvati: N" and "Usage record valid: True/False".
+- Manual run: `python schemas.en.py` must print "Prompt salvati: N" and "Usage record valid: True/False".
 - Scheduled run: routine at 18:45 Europe/Rome executes steps 2-5 automatically.
 - Expected output: example `Prompt processati: 8, Errori: 0` followed by JSON file path.
 

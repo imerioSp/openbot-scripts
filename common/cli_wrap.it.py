@@ -1,7 +1,6 @@
 """Utility condivise dai wrapper CLI dei tool esterni (seo/, qa/, docs/, llm/).
 
-Solo libreria standard. Gli script nelle sottocartelle importano questo modulo aggiungendo
-la radice del repo a ``sys.path``, come per ``openbot_io``.
+Solo libreria standard. Gli script nelle sottocartelle caricano questo modulo con ``importlib``, come per ``openbot_io``.
 
 Convenzioni comuni dei wrapper:
 - risoluzione del binario: ``--bin`` > ``PATH`` (``shutil.which``) > ``~/.local/bin`` > cartelle note;

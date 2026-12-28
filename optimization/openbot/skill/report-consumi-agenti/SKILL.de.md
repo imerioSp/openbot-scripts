@@ -15,7 +15,7 @@ Ziel: echte Zahlen über die Verbräuche liefern, ohne sie zu erfinden und ohne 
 - Kein OpenBot-Tool exponiert diese Zahlen: nutze immer diese Tabellen.
 
 ## Schritte
-1. Führe `python3 scripts/usage_report.py` aus (auf Windows: `py`). Gibt Gesamtzahlen für heute und gestern (Zeitzone Europe/Rome), pro Bot und pro Modell, und am Ende die Zuverlässigkeit der Modelle aus.
+1. Führe `python3 scripts/usage_report.de.py` aus (auf Windows: `py`). Gibt Gesamtzahlen für heute und gestern (Zeitzone Europe/Rome), pro Bot und pro Modell, und am Ende die Zuverlässigkeit der Modelle aus.
 2. Anderer Zeitraum: übergib die Daten `YYYY-MM-DD YYYY-MM-DD`.
 3. Konvertiere `agent_id` in lesbare Namen mit `openbot.list_agents`.
 4. Weise immer hin: die Tokens inklusive den Input im Cache; die Kosten sind 0, wenn die Modelle kostenlos sind.

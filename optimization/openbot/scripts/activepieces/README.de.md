@@ -21,7 +21,7 @@ version: 1
 - Keine Änderungen an laufenden Automatisierungen ohne Genehmigung.
 
 ## Prüfung
-- Manueller Lauf: `python activepieces.py` muss die Anzahl der revidierten Automatisierungen ausgeben.
+- Manueller Lauf: `python activepieces.de.py` muss die Anzahl der revidierten Automatisierungen ausgeben.
 - Geplanter Lauf: die Routine um 19:00 Europe/Rome führt die Schritte 2-4 automatisch aus.
 - Erwartete Ausgabe: Beispiel `Automazioni revisionate: 5`, gefolgt von ggf. Empfehlungen.
 

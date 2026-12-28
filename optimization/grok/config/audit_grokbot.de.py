@@ -30,6 +30,11 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
+import importlib.util
+_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.de.py")
+openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
+sys.modules["openbot_io"] = openbot_io
+_openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
 # Standardpfade relativ zum Home-Verzeichnis des Benutzers (über CLI-Optionen oder

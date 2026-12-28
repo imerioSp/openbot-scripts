@@ -1,4 +1,4 @@
-# common/llm/free_llm.py
+# common/llm/free_llm.it.py
 
 **Scopo:** chiamare un modello LLM gratuito (o con quota gratuita) da riga di comando per delegare coding, calcoli o ricerca, risparmiando crediti.
 
@@ -21,11 +21,11 @@
 ## Uso
 
 ```bash
-python3 common/llm/free_llm.py --provider openrouter --prompt "Rispondi solo OK"
-python3 common/llm/free_llm.py --provider gemini --prompt-file richiesta.txt --system "Rispondi in italiano"
-echo "Riassumi: ..." | python3 common/llm/free_llm.py --provider openrouter --prompt - --json
-python3 common/llm/free_llm.py --provider ovh --prompt "Riassumi il testo pubblico ..."
-python3 common/llm/free_llm.py --provider groq --prompt "test" --dry-run
+python3 common/llm/free_llm.it.py --provider openrouter --prompt "Rispondi solo OK"
+python3 common/llm/free_llm.it.py --provider gemini --prompt-file richiesta.txt --system "Rispondi in italiano"
+echo "Riassumi: ..." | python3 common/llm/free_llm.it.py --provider openrouter --prompt - --json
+python3 common/llm/free_llm.it.py --provider ovh --prompt "Riassumi il testo pubblico ..."
+python3 common/llm/free_llm.it.py --provider groq --prompt "test" --dry-run
 ```
 
 Opzioni principali: `--provider`, `--model`, `--prompt` / `--prompt-file` / stdin (`-`), `--system`, `--temperature`, `--max-tokens`, `--timeout`, `--json`, `--output`, `--no-fallback`, `--fallback-models`, `--dry-run`.

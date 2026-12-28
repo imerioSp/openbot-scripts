@@ -10,7 +10,7 @@ python3 -m pip install ".[transcribe]"    # trascrizione
 # lyric video: ffmpeg e ffprobe con libass nel PATH
 ```
 
-## common/musica/master_audio.py
+## common/musica/master_audio.it.py
 
 **Cosa fa:** porta un brano al loudness target (default -12 LUFS) con true peak sotto il tetto (default -1 dBTP) ed esporta WAV PCM 24 bit. Opzionale EQ + compressione leggera (`--enhance`), ricampionamento, report JSON, sola misura.
 
@@ -32,9 +32,9 @@ python3 -m pip install ".[transcribe]"    # trascrizione
 | `-h`, `--help` | aiuto | — |
 
 ```bash
-python3 common/musica/master_audio.py --input brano.wav --output brano_master.wav
-python3 common/musica/master_audio.py -i brano.mp3 -o out/master.wav --target-lufs -14 --enhance --sample-rate 48000 --report out/master.json
-python3 common/musica/master_audio.py -i brano.wav --measure-only
+python3 common/musica/master_audio.it.py --input brano.wav --output brano_master.wav
+python3 common/musica/master_audio.it.py -i brano.mp3 -o out/master.wav --target-lufs -14 --enhance --sample-rate 48000 --report out/master.json
+python3 common/musica/master_audio.it.py -i brano.wav --measure-only
 ```
 
 Output di esempio:
@@ -45,9 +45,9 @@ OK brano_master.wav: -12.0 LUFS | true peak -1.0 dBTP | 48000 Hz | PCM 24 bit
 
 Exit code: `0` ok; `2` errore (file mancante, dipendenza assente, output già esistente, audio non valido).
 
-## common/musica/transcribe_audio.py
+## common/musica/transcribe_audio.it.py
 
-**Cosa fa:** trascrive un audio o video con faster-whisper e timestamp per parola. Produce un JSON (compatibile con `render_lyric_video.py`) e, su richiesta, SRT e TXT.
+**Cosa fa:** trascrive un audio o video con faster-whisper e timestamp per parola. Produce un JSON (compatibile con `render_lyric_video.it.py`) e, su richiesta, SRT e TXT.
 
 **Dipendenze:** `faster-whisper` (extra `.[transcribe]`); `ffmpeg` per i formati compressi. Il modello viene scaricato al primo uso.
 
@@ -76,9 +76,9 @@ Exit code: `0` ok; `2` errore (file mancante, dipendenza assente, output già es
 Senza `--overwrite`, se uno dei file di output esiste già lo script si ferma con exit code 2 senza modificarlo.
 
 ```bash
-python3 common/musica/transcribe_audio.py --input brano.wav --output trascrizione.json --srt brano.srt --txt brano.txt
-python3 common/musica/transcribe_audio.py -i brano.mp3 -o out/t.json --model medium --language it --lyrics-file testo.txt --overwrite
-python3 common/musica/transcribe_audio.py -i brano.mp3 -o out/t.json --backend groq --language it --srt out/t.srt
+python3 common/musica/transcribe_audio.it.py --input brano.wav --output trascrizione.json --srt brano.srt --txt brano.txt
+python3 common/musica/transcribe_audio.it.py -i brano.mp3 -o out/t.json --model medium --language it --lyrics-file testo.txt --overwrite
+python3 common/musica/transcribe_audio.it.py -i brano.mp3 -o out/t.json --backend groq --language it --srt out/t.srt
 ```
 
 **Backend Groq (`--backend groq`):** invia l'audio a `https://api.groq.com/openai/v1/audio/transcriptions` (multipart, solo libreria standard, `response_format=verbose_json`, timestamp per parola) e produce gli stessi JSON/SRT/TXT del backend locale; il JSON aggiunge `"backend": "groq"` e `language_probability` è `null`. `--model`, `--device`, `--compute-type` e `--vad` valgono solo per il backend locale. L'audio esce dal computer: usalo solo per contenuti non riservati. La chiave non viene mai stampata.
@@ -87,9 +87,9 @@ Output di esempio: `OK trascrizione.json: 42 segmenti, lingua it`
 
 Exit code: `0` ok; `2` errore (input mancante, output esistente senza `--overwrite`, faster-whisper non installato).
 
-## common/musica/render_lyric_video.py
+## common/musica/render_lyric_video.it.py
 
-**Cosa fa:** crea un lyric video MP4 da audio, testo temporizzato e immagine di sfondo (con lento zoom) o colore pieno. Testo da `.srt`, dal `.json` di `transcribe_audio.py` o da `.txt`.
+**Cosa fa:** crea un lyric video MP4 da audio, testo temporizzato e immagine di sfondo (con lento zoom) o colore pieno. Testo da `.srt`, dal `.json` di `transcribe_audio.it.py` o da `.txt`.
 
 **Dipendenze:** `ffmpeg` e `ffprobe` con libass.
 
@@ -98,7 +98,7 @@ Exit code: `0` ok; `2` errore (input mancante, output esistente senza `--overwri
 | Parametro | Descrizione | Default |
 |---|---|---|
 | `--audio AUDIO` | file audio | obbligatorio |
-| `--lyrics LYRICS` | `.srt`, `.json` (output di transcribe_audio.py) o `.txt` | obbligatorio |
+| `--lyrics LYRICS` | `.srt`, `.json` (output di transcribe_audio.it.py) o `.txt` | obbligatorio |
 | `--output OUTPUT` | file MP4 di output (crea le cartelle mancanti) | obbligatorio |
 | `--image IMAGE` | immagine di sfondo | colore pieno |
 | `--background-color BACKGROUND_COLOR` | colore di sfondo RRGGBB senza `--image` | 101018 |
@@ -126,9 +126,9 @@ Exit code: `0` ok; `2` errore (input mancante, output esistente senza `--overwri
 | `-h`, `--help` | aiuto | — |
 
 ```bash
-python3 common/musica/render_lyric_video.py --audio master.wav --lyrics trascrizione.json --image cover.png --output video/video.mp4 --title "Titolo"
-python3 common/musica/render_lyric_video.py --audio master.wav --lyrics brano.srt --format 9:16 --start 30 --end 50 --output short.mp4
-python3 common/musica/render_lyric_video.py --audio master.wav --lyrics testo.txt --background-color 101018 --output video.mp4 --dry-run --keep-ass video.ass
+python3 common/musica/render_lyric_video.it.py --audio master.wav --lyrics trascrizione.json --image cover.png --output video/video.mp4 --title "Titolo"
+python3 common/musica/render_lyric_video.it.py --audio master.wav --lyrics brano.srt --format 9:16 --start 30 --end 50 --output short.mp4
+python3 common/musica/render_lyric_video.it.py --audio master.wav --lyrics testo.txt --background-color 101018 --output video.mp4 --dry-run --keep-ass video.ass
 ```
 
 Output di esempio: `OK video/video.mp4: 1920x1080, 180.00s, 42 versi`

@@ -11,16 +11,16 @@ Jedes Skript ist eigenständig, läuft von der Kommandozeile aus jedem Ordner, e
 
 ## Skript-Kategorien (37 Skripte)
 
-- llm (2): `common/llm/free_llm.py`, `common/llm/headroom_compress.py`
-- docs (6): `common/docs/trafilatura_extract.py`, `common/docs/normattiva_md.py`, `common/docs/markitdown_convert.py`, `common/docs/docling_convert.py`, `common/docs/context7_docs.py`, `common/data/duckdb_query.py`
-- seo (3): `common/seo/seo_audit.py`, `common/seo/siteone_crawler.py`, `common/seo/lighthouse_audit.py`
-- musica (3): `common/musica/master_audio.py`, `common/musica/transcribe_audio.py`, `common/musica/render_lyric_video.py`
-- trend (4): `common/trend/youtube_trends.py`, `common/trend/google_trends.py`, `common/trend/collect_public_feeds.py`, `common/trend/tavily_search.py`
-- qa (1): `common/qa/axe_audit.py`
-- social (1): `common/social_api.py`
-- andere (17): `common/fisco/simulazione_royalty_2026.py`, `common/fisco/simulazione_piva_ordinaria_2026.py`, `optimization/grok/config/audit_grokbot.py`, `common/prompt_audit_periodic.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py`, `optimization/openbot/scripts/smolagents/smolagents.py`, `optimization/openbot/scripts/agno/agno-memory.py`, `optimization/openbot/scripts/activepieces/activepieces.py`, `optimization/openbot/scripts/hermes/skills-patterns.py`, `optimization/openbot/scripts/langgraph/chain-redesign.py`, `optimization/openbot/scripts/openclaw/openclaw.py`, `optimization/openbot/scripts/pydantic-ai/schemas.py`, `optimization/openbot/scripts/triage_jira/triage_jira.py`, `optimization/openbot/scripts/modal-embed-memories.py`, `optimization/openbot/scripts/modal_embedding_integration.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
+- llm (2): `common/llm/free_llm.de.py`, `common/llm/headroom_compress.de.py`
+- docs (6): `common/docs/trafilatura_extract.de.py`, `common/docs/normattiva_md.de.py`, `common/docs/markitdown_convert.de.py`, `common/docs/docling_convert.de.py`, `common/docs/context7_docs.de.py`, `common/data/duckdb_query.de.py`
+- seo (3): `common/seo/seo_audit.de.py`, `common/seo/siteone_crawler.de.py`, `common/seo/lighthouse_audit.de.py`
+- musica (3): `common/musica/master_audio.de.py`, `common/musica/transcribe_audio.de.py`, `common/musica/render_lyric_video.de.py`
+- trend (4): `common/trend/youtube_trends.de.py`, `common/trend/google_trends.de.py`, `common/trend/collect_public_feeds.de.py`, `common/trend/tavily_search.de.py`
+- qa (1): `common/qa/axe_audit.de.py`
+- social (1): `common/social_api.de.py`
+- andere (17): `common/fisco/simulazione_royalty_2026.de.py`, `common/fisco/simulazione_piva_ordinaria_2026.de.py`, `optimization/grok/config/audit_grokbot.de.py`, `common/prompt_audit_periodic.de.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.de.py`, `optimization/openbot/scripts/smolagents/smolagents.de.py`, `optimization/openbot/scripts/agno/agno-memory.de.py`, `optimization/openbot/scripts/activepieces/activepieces.de.py`, `optimization/openbot/scripts/hermes/skills-patterns.de.py`, `optimization/openbot/scripts/langgraph/chain-redesign.de.py`, `optimization/openbot/scripts/openclaw/openclaw.de.py`, `optimization/openbot/scripts/pydantic-ai/schemas.de.py`, `optimization/openbot/scripts/triage_jira/triage_jira.de.py`, `optimization/openbot/scripts/modal-embed-memories.de.py`, `optimization/openbot/scripts/modal_embedding_integration.de.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
 
-Gemeinsame Module: `common/openbot_io.py`, `common/cli_wrap.py`.
+Gemeinsame Module: `common/openbot_io.de.py`, `common/cli_wrap.de.py`.
 
 ## Skills und Agenten-Anweisungen
 
@@ -80,7 +80,7 @@ git clone https://github.com/imerioSp/openbot-scripts.git
 cd openbot-scripts
 python3 -m venv .venv && source .venv/bin/activate
 python3 -m pip install -e .
-python3 common/llm/free_llm.py --help
+python3 common/llm/free_llm.de.py --help
 ```
 
 Benötigt Python 3.10 oder neuer. Führe `python3 <script> --help` aus und nutze nur dokumentierte Optionen. API-Keys bleiben in Umgebungsvariablen oder einer lokalen `.env`-Datei.

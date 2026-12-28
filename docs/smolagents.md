@@ -11,7 +11,7 @@ Eseguito come routine `smolagents-ottimizza-prompt` alle 18:30 Europe/Rome, oppu
 ```bash
 openbot.run_routine smolagents-ottimizza-prompt
 # oppure
-python3 optimization/openbot/scripts/smolagents/smolagents.py
+python3 optimization/openbot/scripts/smolagents/smolagents.it.py
 ```
 
 ### Output atteso

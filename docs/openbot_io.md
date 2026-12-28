@@ -1,4 +1,4 @@
-# common/openbot_io.py (modulo interno)
+# common/openbot_io.it.py (modulo interno)
 
 **Scopo:** utility condivise dagli script del repo (solo libreria standard). Non è uno script da eseguire direttamente.
 

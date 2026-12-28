@@ -26,7 +26,7 @@ version: 1
 
 ## Vérification
 
-- Exécution manuelle : `python chain-redesign.py` doit afficher le nombre de chaînes analysées et le graphe résultant.
+- Exécution manuelle : `python chain-redesign.fr.py` doit afficher le nombre de chaînes analysées et le graphe résultant.
 - Exécution planifiée : la routine à 19:15 Europe/Rome exécute les étapes 2-4 automatiquement.
 - Sortie attendue : exemple `Catene ridisegnate: 36` suivi de la synthèse des nouveaux graphes.
 

@@ -23,7 +23,7 @@ version: 1
 - Formato output JSON rigoroso: nessun campo opzionale omitted senza motivo.
 
 ## Verifica
-- Run manuale: `python agno-memory.py` deve stampare "Memorie processate: N" e "Valid: True/False".
+- Run manuale: `python agno-memory.it.py` deve stampare "Memorie processate: N" e "Valid: True/False".
 - Run scheduled: la routine alle 18:30 Europe/Rome esegue i passi 2-5 automaticamente.
 - Output atteso: esempio `Memorie processate: 12, Errori: 0` seguito dal percorso del file JSON.
 

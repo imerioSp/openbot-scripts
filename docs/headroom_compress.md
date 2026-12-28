@@ -1,4 +1,4 @@
-# common/llm/headroom_compress.py
+# common/llm/headroom_compress.it.py
 
 **Scopo:** comprimere log, JSON o testo per ridurre i token, usando la libreria Headroom.
 
@@ -11,9 +11,9 @@
 ## Uso
 
 ```bash
-python3 common/llm/headroom_compress.py esecuzione.log
-cat dati.json | python3 common/llm/headroom_compress.py --format json
-python3 common/llm/headroom_compress.py log.txt --lossless --output log.compresso.txt
+python3 common/llm/headroom_compress.it.py esecuzione.log
+cat dati.json | python3 common/llm/headroom_compress.it.py --format json
+python3 common/llm/headroom_compress.it.py log.txt --lossless --output log.compresso.txt
 ```
 
 ### Parametri principali

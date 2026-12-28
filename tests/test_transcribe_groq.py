@@ -1,4 +1,4 @@
-"""Test offline del backend Groq di musica/transcribe_audio.py (mock HTTP, nessuna rete)."""
+"""Test offline del backend Groq di musica/transcribe_audio.it.py (mock HTTP, nessuna rete)."""
 
 import importlib.util
 import io
@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "common" / "musica" / "transcribe_audio.py"
+SCRIPT = ROOT / "common" / "musica" / "transcribe_audio.it.py"
 
 spec = importlib.util.spec_from_file_location("transcribe_audio", SCRIPT)
 assert spec is not None and spec.loader is not None

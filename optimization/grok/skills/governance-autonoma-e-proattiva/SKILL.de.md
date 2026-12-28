@@ -22,7 +22,7 @@ Folge diesem Skill, um selbstständig, proaktiv und koordiniert zu arbeiten, ohn
   - einer **destruktiven oder irreversiblen Aktion** (z. B. endgültige Löschung von Daten, Agenten oder Repositories, Force Push).
 
 ## 3. Kreditersparnis, Handoff und Sicherheit
-- Nutze zuerst die geteilten Python-Script (einschließlich `llm/free_llm.py` für die free-Modelle) und die Konnektoren vor dem Browser.
+- Nutze zuerst die geteilten Python-Script (einschließlich `llm/free_llm.de.py` für die free-Modelle) und die Konnektoren vor dem Browser.
 - **Schlanke Handoffs:** ein einziger Verantwortlicher pro Phase, **null operationelle Bestätigungen oder Danksagungen** zwischen Agenten, lange Passagen immer über Handoff-Dateien und frische Kontexte für lange Recherchen.
 - **Sicherheit:** verwerfe Dashboards oder Fremd-Tools (z. B. Quoten-Monitore), die Session-Cookies oder eine Erweiterung der Berechtigungen verlangen.
 

@@ -2,7 +2,7 @@
 
 Qui trovi le skill riutilizzabili degli agenti OpenBot, in versione **generica**: nomi propri di persone sostituiti, nessun segreto o dato personale. Le versioni originali restano nei workspace degli agenti e non vengono modificate.
 
-Le skill legate a uno script specifico (routine con Python) restano in `../scripts/<nome>/SKILL.it.md` (con `SKILL.en.md` in inglese dove presente).
+Le skill legate a uno script specifico (routine con Python) restano in `../scripts/<nome>/README.it.md` (con `README.en.md` in inglese dove presente).
 
 | Skill | Percorso | Cosa fa | Uso |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnostica un agente che non avanza o ripete. | Usala per turni bloccati. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Gestisce richieste generiche una alla volta. | Usala per compiti misti. |
 | triage-email | `triage-email/SKILL.it.md` | Legge e classifica email: priorità, azione, risposta. | Usala per il controllo caselle. |
-| triage-jira-myp-veloce | `../scripts/triage_jira/SKILL.it.md` | Triage rapido issue Jira MYP. | `openbot.run_routine triage-jira-myp-veloce`. |
+| triage-jira-myp-veloce | `../scripts/triage_jira/README.it.md` | Triage rapido issue Jira MYP. | `openbot.run_routine triage-jira-myp-veloce`. |
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B su Suno per la pronuncia cantata guidata. | Usala per validare accenti. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifica e configura Modal quando il CLI non è compatibile. | Usala per endpoint Modal. |
 | verifica-link-promozioni | `verifica-link-promozioni/SKILL.it.md` | Verifica aprendo davvero le pagine di offerte e omaggi. | Usala prima di salvare candidati. |

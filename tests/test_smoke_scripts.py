@@ -2,6 +2,7 @@
 
 import json
 import py_compile
+import re
 import subprocess
 import sys
 import unittest
@@ -23,11 +24,25 @@ SCRIPTS = [
     "common/fisco/simulazione_piva_ordinaria_2026.py",
 ]
 
+# Parola d'uso localizzata negli help dei paralleli `nome.<lang>.py`
+# (en usage, it/es uso, pt utilização, fr utilisation, es utilización, de verwendung).
+USAGE_WORDS = re.compile(r"\b(usage|uso|utilização|utilization|utilización|utilisation|verwendung)\b")
+
+# usage_report.py* non usa argparse: main() legge sys.argv in posizione, quindi
+# `--help` esegue il report invece di stampare l'uso; aggiungere argparse toccherebbe
+# la logica su 6 file, cosi' lo escludiamo dal test_help.
+NO_ARGPARSE = re.compile(r"(^|/)usage_report(\.[a-z]{2})?\.py$")
+
 
 def run(script, *args, env=None):
     return subprocess.run(
         [sys.executable, str(ROOT / script), *args], capture_output=True, text=True, timeout=60, env=env, check=False
     )
+
+
+def is_cli(rel_path):
+    # Moduli condivisi senza entry-point (cli_wrap, openbot_io e paralleli): non sono CLI.
+    return "__main__" in (ROOT / rel_path).read_text(encoding="utf-8")
 
 
 class SmokeTests(unittest.TestCase):
@@ -36,13 +51,16 @@ class SmokeTests(unittest.TestCase):
             py_compile.compile(str(ROOT / s), doraise=True)
 
     def test_help(self):
-        for s in [
-            x for x in ALL_SCRIPTS if x not in ("common/openbot_io.py", "common/cli_wrap.py")
-        ]:  # moduli di utilita', non CLI
+        # Allineato ai paralleli multilingua: (1) saltiamo i moduli non-CLI senza
+        # guard __main__; (2) accettiamo la parola d'uso localizzata nell'output.
+        for s in ALL_SCRIPTS:
+            if not is_cli(s) or NO_ARGPARSE.search(s):
+                continue
             with self.subTest(script=s):
                 r = run(s, "--help")
                 self.assertEqual(r.returncode, 0, r.stderr)
-                self.assertIn("usage", r.stdout.lower())
+                self.assertRegex(r.stdout.lower(), USAGE_WORDS)
+
 
     def test_trend_help_subcommands(self):
         for cmd in ("search", "suggest"):

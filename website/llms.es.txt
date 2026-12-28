@@ -1,0 +1,100 @@
+# openbot-scripts
+
+> Colección open source de scripts CLI Python y skills/instrucciones para agentes, nacida de los proyectos OpenBot y Grok Bot, organizada en tres áreas: `common/` (herramientas CLI genéricas), `optimization/openbot/` (rutinas y skills solo para OpenBot) y `optimization/grok/` (skills y config solo para Grok). El objetivo es ahorrar tokens manteniendo una salida de alta calidad.
+
+Cada script es autónomo, se lanza desde la línea de comandos en cualquier carpeta, no contiene rutas fijas, datos personales ni secretos, y usa solo API oficiales cuando existen. Prefiere la salida JSON (`--json` o `--format json`) y lee solo el stdout/stderr que necesitas.
+
+- Repositorio: https://github.com/imerioSp/openbot-scripts
+- Guía: https://openbot-scripts.pages.dev/
+- Soporte: https://ko-fi.com/imeriosp
+- Licencia: Apache-2.0. La redistribución debe mantener las atribuciones y los enlaces en el archivo NOTICE (Apache License 2.0, sección 4(d)): https://github.com/imerioSp/openbot-scripts y https://openbot-scripts.pages.dev/
+
+## Categorías de scripts (37 scripts)
+
+- llm (2): `common/llm/free_llm.py`, `common/llm/headroom_compress.py`
+- docs (6): `common/docs/trafilatura_extract.py`, `common/docs/normattiva_md.py`, `common/docs/markitdown_convert.py`, `common/docs/docling_convert.py`, `common/docs/context7_docs.py`, `common/data/duckdb_query.py`
+- seo (3): `common/seo/seo_audit.py`, `common/seo/siteone_crawler.py`, `common/seo/lighthouse_audit.py`
+- musica (3): `common/musica/master_audio.py`, `common/musica/transcribe_audio.py`, `common/musica/render_lyric_video.py`
+- trend (4): `common/trend/youtube_trends.py`, `common/trend/google_trends.py`, `common/trend/collect_public_feeds.py`, `common/trend/tavily_search.py`
+- qa (1): `common/qa/axe_audit.py`
+- social (1): `common/social_api.py`
+- otros (17): `common/fisco/simulazione_royalty_2026.py`, `common/fisco/simulazione_piva_ordinaria_2026.py`, `optimization/grok/config/audit_grokbot.py`, `common/prompt_audit_periodic.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py`, `optimization/openbot/scripts/smolagents/smolagents.py`, `optimization/openbot/scripts/agno/agno-memory.py`, `optimization/openbot/scripts/activepieces/activepieces.py`, `optimization/openbot/scripts/hermes/skills-patterns.py`, `optimization/openbot/scripts/langgraph/chain-redesign.py`, `optimization/openbot/scripts/openclaw/openclaw.py`, `optimization/openbot/scripts/pydantic-ai/schemas.py`, `optimization/openbot/scripts/triage_jira/triage_jira.py`, `optimization/openbot/scripts/modal-embed-memories.py`, `optimization/openbot/scripts/modal_embedding_integration.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
+
+Módulos compartidos: `common/openbot_io.py`, `common/cli_wrap.py`.
+
+## Skills e instrucciones para agentes
+
+La carpeta `optimization/grok/skills/` contiene skills y plantillas de instrucciones genéricas con el mismo objetivo: ahorrar tokens manteniendo una salida de alta calidad. Se pueden importar en Grok Bot y adaptar a Cursor, Claude Code u OpenBot.
+
+Skills:
+
+- `governance-autonoma-e-proattiva`
+- `script-python-condivisi`
+- `produzione-brano-ai`
+- `checklist-uscita-distrokid`
+- `ultra-human-mode`
+- `best-practice-repo-multilingue-ai`
+
+Plantillas de instrucciones en `optimization/grok/skills/agent-instructions/`:
+
+- `coordinatore.md`
+- `agente-specialistico.md`
+- `routing-modelli-free.md`
+- `soglia-consumo-settimanale.md`
+- `handoff-e-anti-sprawl.md`
+- `riuso-script-cli.md`
+
+Guía de instalación: https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/README.md
+
+## Skills y rutinas de OpenBot
+
+La carpeta `optimization/openbot/scripts/` contiene rutinas solo para OpenBot (cada una con su `README.it.md`, y `README.en.md` cuando está disponible).
+
+La carpeta `optimization/openbot/skill/` contiene 142 skills genéricas reutilizables de los agentes OpenBot (copias limpias: nombres personales y secretos eliminados; los originales permanecen en los espacios de trabajo de los agentes). Cada skill vive en `<slug>/README.it.md` con una guía en `docs/skill-<slug>.md` (propósito, cuándo usarla, ejemplo). Dos skills se omitieron como duplicados ya presentes en `optimization/grok/skills/`: `checklist-uscita-distrokid` y `produzione-brano-ai`.
+
+Cada carpeta de skill es multilingüe: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (148 carpetas, 888 archivos). El sitio lee los mismos datos a través de `website/skills-data.json`, generado por `website/generate_skills_data.py` desde esos archivos.
+
+Datos de skills legibles por máquina (6 idiomas, slug, grupo, ruta, descripción): https://openbot-scripts.pages.dev/skills-data.json
+
+Índice de skills de OpenBot (tabla completa de las 142 skills, ruta, qué hace y cuándo usarla): https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md
+
+Skills de rutinas de OpenBot:
+
+- `activepieces-ottimizza-flussi` (`optimization/openbot/scripts/activepieces/README.it.md`)
+- `agno-memory-integrazione` (`optimization/openbot/scripts/agno/README.it.md`)
+- `hermes-extraction-patterns` (`optimization/openbot/scripts/hermes/README.it.md`)
+- `langgraph-ridisegno-chain` (`optimization/openbot/scripts/langgraph/README.it.md`)
+- `monitoraggio-consumi-token-giornaliero` (`optimization/openbot/scripts/monitoraggio_token/README.it.md`)
+- `n8n-workflow-ottimizzazione` (`optimization/openbot/scripts/n8n/README.it.md`)
+- `openclaw-route-messages` (`optimization/openbot/scripts/openclaw/README.it.md`)
+- `pydantic-schema-prompt` (`optimization/openbot/scripts/pydantic-ai/README.it.md`)
+- `smolagents-ottimizza-prompt` (`optimization/openbot/scripts/smolagents/README.it.md`)
+- `triage-jira-myp-veloce` (`optimization/openbot/scripts/triage_jira/README.it.md`)
+
+Índice de skills de OpenBot: https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md
+
+## Inicio rápido
+
+```bash
+git clone https://github.com/imerioSp/openbot-scripts.git
+cd openbot-scripts
+python3 -m venv .venv && source .venv/bin/activate
+python3 -m pip install -e .
+python3 common/llm/free_llm.py --help
+```
+
+Requiere Python 3.10 o posterior. Ejecuta `python3 <script> --help` y usa solo las opciones documentadas. Las claves de API permanecen en variables de entorno o en un archivo `.env` local.
+
+## Opcional
+
+- [README](https://github.com/imerioSp/openbot-scripts/blob/main/README.md)
+- [NOTICE](https://github.com/imerioSp/openbot-scripts/blob/main/NOTICE)
+- [LICENSE](https://github.com/imerioSp/openbot-scripts/blob/main/LICENSE)
+- [Sitemap](https://openbot-scripts.pages.dev/sitemap.xml)
+
+## Notas legales
+
+- openbot-scripts es un proyecto open source de imerioSp (contacto: abre un issue en el repositorio de GitHub).
+- El sitio no instala cookies, no usa trackers ni anuncios y no recopila datos personales.
+- Las donaciones voluntarias pasan por la plataforma Ko-fi (ko-fi.com/imeriosp): aplican los términos de Ko-fi y el sitio no gestiona datos de pago.
+- Los scripts se distribuyen bajo la licencia Apache License 2.0, «tal cual», sin garantías, y no sustituyen el consejo profesional. Los scripts en la carpeta common/fisco/ son simulaciones indicativas, no consejos de un asesor fiscal.

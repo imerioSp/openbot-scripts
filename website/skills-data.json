@@ -9,6 +9,12 @@
   ],
   "it": [
     {
+      "slug": "best-practice-repo-multilingue-ai",
+      "group": "grok",
+      "path": "optimization/grok/skills/best-practice-repo-multilingue-ai/",
+      "it": "Usala quando crei o riorganizzi un repository GitHub multilingue di script, prompt e skill per modelli AI: definisce struttura, frontmatter SKILL.md, convenzioni i18n, script Python paralleli, catalogo generato dai dati del repo, validazione, review indipendente e flusso di contributo."
+    },
+    {
       "slug": "checklist-uscita-distrokid",
       "group": "grok",
       "path": "optimization/grok/skills/checklist-uscita-distrokid/",
@@ -51,12 +57,6 @@
       "it": "Procedura per trovare e leggere pagine Notion con gli strumenti MCP (notion-search, notion-fetch), riducendo il consumo di token: una pagina per volta, estrazione mirata, nessun re-fetch e salvataggio dell'output enorme in file locale."
     },
     {
-      "slug": "activepieces",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/activepieces/",
-      "it": "Script Activepieces alternativa leggera a Composio: riduce overhead e consumo token per operazioni di automazione, con ~75% app in meno rispetto a Composio."
-    },
-    {
       "slug": "adozione-repo-open-source",
       "group": "openbot",
       "path": "optimization/openbot/skill/adozione-repo-open-source/",
@@ -85,12 +85,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/aggiornare-stato-issue-linear/",
       "it": "Aggiorna lo stato delle issue su Linear usando prima il connettore Composio, che applica correttamente i cambi di stato; se non è disponibile o non riesce, delega l'operazione a Orchestratore. Usala quando devi spostare issue di stato su Linear (Done, In Progress o altro)."
-    },
-    {
-      "slug": "agno",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/agno/",
-      "it": "Script agno per integrazione memoria persistente: gestisce cross-turn memory persistence e registrazione schema prompt in Mem0, riducendo perdite contesto tra turni."
     },
     {
       "slug": "analisi-monetizzazione",
@@ -459,12 +453,6 @@
       "it": "Esegue la merge di una pull request quando l'integrazione GitHub restituisce 403, usando le API REST con token prelevato dalla Vault. Usalo quando la merge automatica fallisce per permessi dell'integrazione su una PR con CI verde."
     },
     {
-      "slug": "hermes",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/hermes/",
-      "it": "Script hermes per extraction pattern skills/triggers/output: estrae pattern ricorrenti da prompt/istruzioni agenti, riduce ripetizioni e migliora qualità output."
-    },
-    {
       "slug": "importa-md-come-sottopagine-notion",
       "group": "openbot",
       "path": "optimization/openbot/skill/importa-md-come-sottopagine-notion/",
@@ -537,12 +525,6 @@
       "it": "Prepara i metadati KDP di un libro low-content: descrizione in HTML con soli tag ammessi, esattamente 3 categorie dal selettore KDP, adult only ed età minima per ogni versione, con verifica finale obbligatoria contro la guida di pubblicazione KDP. Usa quando devi compilare o aggiornare la scheda metadati di un libro destinato ad Amazon KDP."
     },
     {
-      "slug": "langgraph",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/langgraph/",
-      "it": "Script langgraph per ridisegno catene agenti a grafo con retry limitati: riduce chiamate API ridondanti e consumo token riorganizzando i modelli in grafi direzionali aciclici."
-    },
-    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -609,28 +591,10 @@
       "it": "Testa una web app da browser su viewport mobili (iPhone 14 e Pixel 7) e sui foldable (Android e iPhone), con matrice esiti e evidenze. Usalo per la QA mobile su preview/staging, per controllare layout, menu, form, link, console e accessibilità di base."
     },
     {
-      "slug": "monitoraggio_token",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/monitoraggio_token/",
-      "it": "Script per il monitoraggio giornaliero dei consumi token: esegue la routine di riepilogo alle 21:00 Europe/Rome, salva l'output su Mem0 con budget tracking, output breve per Telegram. Riutilizza i dati già in memoria (budget 50K add/mese, ~23% usato)."
-    },
-    {
-      "slug": "n8n",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/n8n/",
-      "it": "Script n8n per ottimizzazione workflow: riduce nodi ridondanti e consumo token nelle catene di automazione, con dry-run mode per testare modifiche prima di applicarle."
-    },
-    {
       "slug": "notion-reordinamento",
       "group": "openbot",
       "path": "optimization/openbot/skill/notion-reordinamento/",
       "it": "Workflow per riordinare e organizzare pagine e database su Notion: inventario, diagnostiche, backup pre-riordino, creazione di hub e sottopagine, rinomina con update_properties, aggiornamento indici. Usalo quando l'utente vuole pulire/riordinare un workspace Notion o quando emerge uno spreco di struttura (pagine duplicate, troppo lunghe, orfane)."
-    },
-    {
-      "slug": "openclaw",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/openclaw/",
-      "it": "Script per routing intenti messaggi chat: rileva l'intent e dirotta al handler appropriato, riducendo chiamate API sbagliate e consumo token."
     },
     {
       "slug": "pacchetto-songwriting",
@@ -697,12 +661,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/pulizia-tracker-linear-jira-notion/",
       "it": "Routine di pulizia periodica di Linear, Jira e Notion: elimina solo attività davvero chiuse o abbandonate da più di 7 giorni senza modifiche, archivia lo storico recente e preserva backlog e feature previste. Usala quando l'utente chiede di ripulire i tracker o di impostare una routine giornaliera."
-    },
-    {
-      "slug": "pydantic-ai",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/pydantic-ai/",
-      "it": "Script per schemi typed (pydantic) di prompt e usage records: validazione, documentazione auto-generata, riduzione errori di formattazione. Si integra con Mem0 per tracking risparmio token."
     },
     {
       "slug": "ragionamento-da-primi-principi",
@@ -843,12 +801,6 @@
       "it": "Esegue uno smoke test riutilizzabile su una preview o un sito appena deployato (HTTP, redirect, asset, console, mobile su WebKit reale per iPhone). Usala prima di un merge o dopo un deploy quando serve una verifica rapida e ripetibile."
     },
     {
-      "slug": "smolagents",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/smolagents/",
-      "it": "Script per ottimizzare i prompt usando un toolset essenziale (smolagents): riduce token e costo mantenendo qualità. Riutilizza logica di compressione da hermes-agent."
-    },
-    {
       "slug": "spostare-storage-openbot",
       "group": "openbot",
       "path": "optimization/openbot/skill/spostare-storage-openbot/",
@@ -895,12 +847,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/triage-email/",
       "it": "Procedura per leggere e classificare email (priorità, azione, risposta, bollette, disiscrizioni, curatori, flussi del controllo serale). Usala quando devi controllare caselle e segnalare solo ciò che conta."
-    },
-    {
-      "slug": "triage_jira",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/triage_jira/",
-      "it": "Script per triage rapido issue Jira MYP: legge le issue assegnate/non assegnate, genera 1 commento per bot, aggiorna stato/assegnatario se il tool lo permette. Riutilizza la logica già scritta nelle outbox della routine \"Triage issue Jira e KDP\" (23/12 07:00)."
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -953,6 +899,12 @@
   ],
   "en": [
     {
+      "slug": "best-practice-repo-multilingue-ai",
+      "group": "grok",
+      "path": "optimization/grok/skills/best-practice-repo-multilingue-ai/",
+      "en": "Use it when creating or reorganizing a multilingual GitHub repository of scripts, prompts and skills for AI models: defines structure, SKILL.md frontmatter, i18n conventions, parallel Python scripts, repo-data-driven catalog, validation, independent review and contribution flow."
+    },
+    {
       "slug": "checklist-uscita-distrokid",
       "group": "grok",
       "path": "optimization/grok/skills/checklist-uscita-distrokid/",
@@ -995,12 +947,6 @@
       "en": "Procedure to find and read Notion pages with MCP tools (notion-search, notion-fetch), reducing token consumption: one page at a time, targeted extraction, no re-fetch, and saving huge output to a local file."
     },
     {
-      "slug": "activepieces",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/activepieces/",
-      "en": "Activepieces script lightweight alternative to Composio: reduces overhead and token consumption for automation operations, with ~75% fewer apps compared to Composio."
-    },
-    {
       "slug": "adozione-repo-open-source",
       "group": "openbot",
       "path": "optimization/openbot/skill/adozione-repo-open-source/",
@@ -1029,12 +975,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/aggiornare-stato-issue-linear/",
       "en": "Update the status of Linear issues using the Composio connector first, which correctly applies status changes; if unavailable or failing, delegate the operation to Orchestrator. Use when you need to move Linear issues between statuses (Done, In Progress or other)."
-    },
-    {
-      "slug": "agno",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/agno/",
-      "en": "AgnO script for persistent memory integration: manages cross-turn memory persistence and prompt schema registration in Mem0, reducing context loss between turns."
     },
     {
       "slug": "analisi-monetizzazione",
@@ -1403,12 +1343,6 @@
       "en": "Merges a pull request when the GitHub integration returns 403, using REST APIs with a token taken from the Vault. Use it when automatic merge fails due to integration permissions on a PR with green CI."
     },
     {
-      "slug": "hermes",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/hermes/",
-      "en": "Hermes script for skills/triggers/output pattern extraction: extracts recurring patterns from agent prompts/instructions, reduces repetitions and improves output quality."
-    },
-    {
       "slug": "importa-md-come-sottopagine-notion",
       "group": "openbot",
       "path": "optimization/openbot/skill/importa-md-come-sottopagine-notion/",
@@ -1481,12 +1415,6 @@
       "en": "Prepare the KDP metadata of a low-content book: HTML description with only the allowed tags, exactly 3 categories from the KDP selector, adult only and minimum age for each version, with a mandatory final verification against the KDP publishing guide. Use when you need to fill in or update the metadata sheet of a book intended for Amazon KDP."
     },
     {
-      "slug": "langgraph",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/langgraph/",
-      "en": "LangGraph script for agent chain redesign as graph with limited retries: reduces redundant API calls and token consumption by reorganizing models into directed acyclic graphs."
-    },
-    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -1553,28 +1481,10 @@
       "en": "Test a web app in the browser on mobile viewports (iPhone 14 and Pixel 7) and on foldables (Android and iPhone), with a results matrix and evidence. Use it for mobile QA on preview/staging, to check layout, menus, forms, links, console and basic accessibility."
     },
     {
-      "slug": "monitoraggio_token",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/monitoraggio_token/",
-      "en": "Script for daily token consumption monitoring: executes summary routine at 21:00 Europe/Rome, saves output to Mem0 with budget tracking, short output for Telegram. Reuses data already in memory (budget 50K adds/month, ~23% used)."
-    },
-    {
-      "slug": "n8n",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/n8n/",
-      "en": "n8n script for workflow optimization: reduces redundant nodes and token consumption in automation chains, with dry-run mode to test modifications before applying them."
-    },
-    {
       "slug": "notion-reordinamento",
       "group": "openbot",
       "path": "optimization/openbot/skill/notion-reordinamento/",
       "en": "Workflow to reorder and organize pages and databases in Notion: inventory, diagnostics, pre-reorder backup, creation of hubs and subpages, rename via update_properties, index updates. Use when the user wants to clean up/reorder a Notion workspace or when structural waste emerges (duplicate pages, overly long pages, orphan pages)."
-    },
-    {
-      "slug": "openclaw",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/openclaw/",
-      "en": "Script for chat message intent routing: detects intent and redirects to appropriate handler, reducing wrong API calls and token consumption."
     },
     {
       "slug": "pacchetto-songwriting",
@@ -1641,12 +1551,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/pulizia-tracker-linear-jira-notion/",
       "en": "Periodic cleanup routine for Linear, Jira, and Notion: it deletes only tasks that are truly closed or abandoned for more than 7 days without changes, archives recent history, and preserves backlog and planned features. Use it when the user asks to clean up the trackers or to set up a daily routine."
-    },
-    {
-      "slug": "pydantic-ai",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/pydantic-ai/",
-      "en": "Script for typed (pydantic) schemas of prompts and usage records: validation, auto-generated documentation, reduction of formatting errors. Integrates with Mem0 for token savings tracking."
     },
     {
       "slug": "ragionamento-da-primi-principi",
@@ -1787,12 +1691,6 @@
       "en": "Runs a reusable smoke test on a preview or a freshly deployed site (HTTP, redirects, assets, console, mobile on real WebKit for iPhone). Use it before a merge or after a deploy when you need a quick, repeatable check."
     },
     {
-      "slug": "smolagents",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/smolagents/",
-      "en": "Script to optimize prompts using an essential toolset (smolagents): reduces tokens and cost while maintaining quality. Reuses compression logic from hermes-agent."
-    },
-    {
       "slug": "spostare-storage-openbot",
       "group": "openbot",
       "path": "optimization/openbot/skill/spostare-storage-openbot/",
@@ -1839,12 +1737,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/triage-email/",
       "en": "Procedure for reading and classifying email (priority, action, reply, bills, unsubscribes, curators, flows of the evening check). Use it when you need to check mailboxes and report only what matters."
-    },
-    {
-      "slug": "triage_jira",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/triage_jira/",
-      "en": "Script for fast Jira MYP issue triage: reads assigned/unassigned issues, generates 1 comment per bot, updates status/assignee if tool allows. Reuses logic already written in \"Triage issue Jira e KDP\" routine outbox (23/12 07:00)."
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -1897,6 +1789,12 @@
   ],
   "fr": [
     {
+      "slug": "best-practice-repo-multilingue-ai",
+      "group": "grok",
+      "path": "optimization/grok/skills/best-practice-repo-multilingue-ai/",
+      "fr": "Utilisez-la lorsque vous créez ou réorganisez un dépôt GitHub multilingue de scripts, invites et compétences pour modèles IA : définit la structure, le frontmatter SKILL.md, les conventions i18n, les scripts Python parallèles, le catalogue généré à partir des données du dépôt, la validation, la revue indépendante et le flux de contribution."
+    },
+    {
       "slug": "checklist-uscita-distrokid",
       "group": "grok",
       "path": "optimization/grok/skills/checklist-uscita-distrokid/",
@@ -1939,12 +1837,6 @@
       "fr": "Procédure pour trouver et lire des pages Notion avec les outils MCP (notion-search, notion-fetch), en réduisant la consommation de tokens : une page à la fois, extraction ciblée, aucun re-fetch et sauvegarde de la sortie énorme dans un fichier local."
     },
     {
-      "slug": "activepieces",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/activepieces/",
-      "fr": "Script Activepieces : alternative légère à Composio, réduit l'overhead et la consommation de tokens pour les opérations d'automatisation, avec ~75% d'applications en moins par rapport à Composio."
-    },
-    {
       "slug": "adozione-repo-open-source",
       "group": "openbot",
       "path": "optimization/openbot/skill/adozione-repo-open-source/",
@@ -1973,12 +1865,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/aggiornare-stato-issue-linear/",
       "fr": "Mettez à jour le statut des issues sur Linear en utilisant d'abord le connecteur Composio, qui applique correctement les changements de statut ; s'il n'est pas disponible ou s'il échoue, déléguez l'opération à Orchestratore. Utilisez-la quand vous devez déplacer des issues de statut sur Linear (Done, In Progress ou autre)."
-    },
-    {
-      "slug": "agno",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/agno/",
-      "fr": "Script agno pour l'intégration de la mémoire persistante : gère la persistance de mémoire cross-turn et l'enregistrement des schémas de prompt dans Mem0, réduisant les pertes de contexte entre les tours."
     },
     {
       "slug": "analisi-monetizzazione",
@@ -2347,12 +2233,6 @@
       "fr": "Effectue la fusion d'une pull request quand l'intégration GitHub renvoie 403, en utilisant les API REST avec un token récupéré depuis la Vault. Utilise-la quand la fusion automatique échoue à cause des permissions de l'intégration sur une PR avec un CI vert."
     },
     {
-      "slug": "hermes",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/hermes/",
-      "fr": "Script hermes pour les skills/triggers/output d'extraction de patterns : extrait les patterns récurrents des prompts/instructions des agents, réduit les répétitions et améliore la qualité des outputs."
-    },
-    {
       "slug": "importa-md-come-sottopagine-notion",
       "group": "openbot",
       "path": "optimization/openbot/skill/importa-md-come-sottopagine-notion/",
@@ -2425,12 +2305,6 @@
       "fr": "Prépare les métadonnées KDP d'un livre low-content : description en HTML avec uniquement les balises autorisées, exactement 3 catégories du sélecteur KDP, adult only et âge minimal pour chaque version, avec une vérification finale obligatoire contre le guide de publication KDP. Utilise-le quand tu dois remplir ou mettre à jour la fiche de métadonnées d'un livre destiné à Amazon KDP."
     },
     {
-      "slug": "langgraph",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/langgraph/",
-      "fr": "Script langgraph pour le redessin des chaînes d'agents en graphe avec retries limités : réduit les appels API redondants et la consommation de tokens en réorganisant les modèles en graphes orientés acycliques."
-    },
-    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -2497,28 +2371,10 @@
       "fr": "Teste une web app dans le navigateur sur des viewports mobiles (iPhone 14 et Pixel 7) et sur des pliables (Android et iPhone), avec matrice de résultats et preuves. Utilise-le pour la QA mobile sur preview/staging, pour contrôler la mise en page, les menus, les formulaires, les liens, la console et l'accessibilité de base."
     },
     {
-      "slug": "monitoraggio_token",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/monitoraggio_token/",
-      "fr": "Script pour le suivi quotidien de la consommation de tokens : exécute la routine de synthèse à 21:00 Europe/Rome, enregistre l'output sur Mem0 avec budget tracking, output court pour Telegram. Réutilise les données déjà en mémoire (budget 50K add/mois, ~23% utilisé)."
-    },
-    {
-      "slug": "n8n",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/n8n/",
-      "fr": "Script n8n pour optimisation de workflow : réduit les nœuds redondants et la consommation de tokens dans les chaînes d'automatisation, avec dry-run mode pour tester les modifications avant de les appliquer."
-    },
-    {
       "slug": "notion-reordinamento",
       "group": "openbot",
       "path": "optimization/openbot/skill/notion-reordinamento/",
       "fr": "Workflow pour réorganiser et structurer les pages et bases Notion : inventaire, diagnostics, backup avant réorganisation, création de hub et sous-pages, renommage via update_properties, mise à jour des index. Utilise-le quand l'utilisateur veut nettoyer/réorganiser un workspace Notion ou quand un gaspillage de structure émerge (pages dupliquées, trop longues, orphelines)."
-    },
-    {
-      "slug": "openclaw",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/openclaw/",
-      "fr": "Script pour le routing des intentions des messages de chat : détecte l'intent et redirige vers le handler approprié, réduisant les appels API erronés et la consommation de tokens."
     },
     {
       "slug": "pacchetto-songwriting",
@@ -2585,12 +2441,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/pulizia-tracker-linear-jira-notion/",
       "fr": "Routine de nettoyage périodique de Linear, Jira et Notion : supprime uniquement les tâches vraiment clôturées ou abandonnées depuis plus de 7 jours sans modifications, archive l'historique récent et préserve le backlog et les fonctionnalités prévues. Utilise-la quand l'utilisateur demande de nettoyer les trackers ou de mettre en place une routine quotidienne."
-    },
-    {
-      "slug": "pydantic-ai",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/pydantic-ai/",
-      "fr": "Script pour les schémas typed (pydantic) de prompts et records d'usage : validation, documentation auto-générée, réduction des erreurs de formatage. S'intègre avec Mem0 pour le tracking de l'économie de tokens."
     },
     {
       "slug": "ragionamento-da-primi-principi",
@@ -2731,12 +2581,6 @@
       "fr": "Exécute un smoke test réutilisable sur une preview ou un site viennent d'être déployé (HTTP, redirects, assets, console, mobile sur WebKit réel pour iPhone). Utilise-la avant un merge ou après un deploy quand il faut une vérification rapide et reproductible."
     },
     {
-      "slug": "smolagents",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/smolagents/",
-      "fr": "Script pour optimiser les prompts en utilisant un toolset essentiel (smolagents) : réduit les tokens et le coût tout en maintenant la qualité. Réutilise la logique de compression de hermes-agent."
-    },
-    {
       "slug": "spostare-storage-openbot",
       "group": "openbot",
       "path": "optimization/openbot/skill/spostare-storage-openbot/",
@@ -2783,12 +2627,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/triage-email/",
       "fr": "Procédure pour lire et classer les emails (priorité, action, réponse, factures, désabonnements, curateurs, flux du contrôle du soir). Utilise-la quand tu dois vérifier les boîtes et signaler seulement ce qui compte."
-    },
-    {
-      "slug": "triage_jira",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/triage_jira/",
-      "fr": "Script pour le triage rapide des issues Jira MYP : lit les issues assignées/non assignées, génère 1 commentaire par bot, met à jour le statut/l'assignataire si le tool le permet. Réutilise la logique déjà écrite dans les outbox de la routine « Triage issue Jira e KDP » (23/12 07:00)."
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -2841,6 +2679,12 @@
   ],
   "es": [
     {
+      "slug": "best-practice-repo-multilingue-ai",
+      "group": "grok",
+      "path": "optimization/grok/skills/best-practice-repo-multilingue-ai/",
+      "es": "Úsala cuando crees o reorganices un repositorio GitHub multilingüe de scripts, indicaciones y habilidades para modelos de IA: define estructura, frontmatter SKILL.md, convenciones i18n, scripts Python en paralelo, catálogo generado a partir de los datos del repositorio, validación, revisión independiente y flujo de contribución."
+    },
+    {
       "slug": "checklist-uscita-distrokid",
       "group": "grok",
       "path": "optimization/grok/skills/checklist-uscita-distrokid/",
@@ -2883,12 +2727,6 @@
       "es": "Procedimiento para encontrar y leer páginas de Notion con las herramientas MCP (notion-search, notion-fetch), reduciendo el consumo de tokens: una página a la vez, extracción dirigida, sin re-fetch y guardado de la salida enorme en un archivo local."
     },
     {
-      "slug": "activepieces",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/activepieces/",
-      "es": "Script Activepieces: alternativa ligera a Composio, reduce el overhead y el consumo de tokens para operaciones de automatización, con ~75% menos de apps respecto a Composio."
-    },
-    {
       "slug": "adozione-repo-open-source",
       "group": "openbot",
       "path": "optimization/openbot/skill/adozione-repo-open-source/",
@@ -2917,12 +2755,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/aggiornare-stato-issue-linear/",
       "es": "Actualiza el estado de las issues en Linear usando primero el conector Composio, que aplica correctamente los cambios de estado; si no está disponible o no logra, delega la operación a Orchestratore. Úsala cuando debas mover issues de estado en Linear (Done, In Progress u otro)."
-    },
-    {
-      "slug": "agno",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/agno/",
-      "es": "Script agno para la integración de memoria persistente: gestiona la persistencia de memoria cross-turn y el registro del esquema de prompt en Mem0, reduciendo las pérdidas de contexto entre turnos."
     },
     {
       "slug": "analisi-monetizzazione",
@@ -3291,12 +3123,6 @@
       "es": "Ejecuta la merge de una pull request cuando la integración GitHub devuelve 403, usando las API REST con token obtenido de la Vault. Úsala cuando el merge automático falla por permisos de la integración en una PR con CI verde."
     },
     {
-      "slug": "hermes",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/hermes/",
-      "es": "Script hermes para skills/triggers/output de extracción de patrones: extrae patrones recurrentes de prompts/instrucciones de agentes, reduce repeticiones y mejora la calidad del output."
-    },
-    {
       "slug": "importa-md-come-sottopagine-notion",
       "group": "openbot",
       "path": "optimization/openbot/skill/importa-md-come-sottopagine-notion/",
@@ -3369,12 +3195,6 @@
       "es": "Prepara los metadatos KDP de un libro low-content: descripción en HTML con solo las etiquetas permitidas, exactamente 3 categorías del selector KDP, adult only y edad mínima para cada versión, con verificación final obligatoria contra la guía de publicación KDP. Úsala cuando debas completar o actualizar la ficha de metadatos de un libro destinado a Amazon KDP."
     },
     {
-      "slug": "langgraph",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/langgraph/",
-      "es": "Script langgraph para el rediseño de cadenas de agentes en grafo con retries limitados: reduce llamadas API redundantes y consumo de tokens reorganizando los modelos en grafos direccionales acíclicos."
-    },
-    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -3441,28 +3261,10 @@
       "es": "Prueba una web app en navegador en viewports móviles (iPhone 14 y Pixel 7) y en plegables (Android e iPhone), con matriz de resultados y evidencias. Úsalo para la QA mobile en preview/staging, para controlar layout, menús, formularios, enlaces, consola y accesibilidad básica."
     },
     {
-      "slug": "monitoraggio_token",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/monitoraggio_token/",
-      "es": "Script para el monitoreo diario del consumo de tokens: ejecuta la rutina de resumen a las 21:00 Europe/Rome, guarda el output en Mem0 con budget tracking, output breve para Telegram. Reutiliza los datos ya en memoria (presupuesto 50K add/mes, ~23% usado)."
-    },
-    {
-      "slug": "n8n",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/n8n/",
-      "es": "Script n8n para optimización de workflow: reduce nodos redundantes y consumo de tokens en las cadenas de automatización, con dry-run mode para probar los cambios antes de aplicarlos."
-    },
-    {
       "slug": "notion-reordinamento",
       "group": "openbot",
       "path": "optimization/openbot/skill/notion-reordinamento/",
       "es": "Workflow para reordenar y organizar páginas y bases de datos en Notion: inventario, diagnósticos, backup antes del reorden, creación de hub y subpáginas, renombrado con update_properties, actualización de índices. Úsalo cuando el usuario quiere limpiar/reordenar un workspace Notion o cuando emerge un desperdicio de estructura (páginas duplicadas, demasiado largas, huérfanas)."
-    },
-    {
-      "slug": "openclaw",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/openclaw/",
-      "es": "Script para el routing de intenciones de mensajes de chat: detecta la intención y desvía al handler apropiado, reduciendo llamadas API erróneas y consumo de tokens."
     },
     {
       "slug": "pacchetto-songwriting",
@@ -3529,12 +3331,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/pulizia-tracker-linear-jira-notion/",
       "es": "Routine de limpieza periódica de Linear, Jira y Notion: elimina solo tareas realmente cerradas o abandonadas hace más de 7 días sin cambios, archiva el histórico reciente y preserva el backlog y las funcionalidades previstas. Úsala cuando el usuario pida limpiar los trackers o configurar una rutina diaria."
-    },
-    {
-      "slug": "pydantic-ai",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/pydantic-ai/",
-      "es": "Script para esquemas typed (pydantic) de prompts y registros de uso: validación, documentación autogenerada, reducción de errores de formato. Se integra con Mem0 para el tracking del ahorro de tokens."
     },
     {
       "slug": "ragionamento-da-primi-principi",
@@ -3675,12 +3471,6 @@
       "es": "Ejecuta un smoke test reutilizable sobre una preview o un sitio recién deployado (HTTP, redirects, assets, consola, móvil con WebKit real para iPhone). Úsala antes de un merge o después de un deploy cuando necesitas una verificación rápida y repetible."
     },
     {
-      "slug": "smolagents",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/smolagents/",
-      "es": "Script para optimizar prompts usando un toolset esencial (smolagents): reduce tokens y coste manteniendo la calidad. Reutiliza la lógica de compresión de hermes-agent."
-    },
-    {
       "slug": "spostare-storage-openbot",
       "group": "openbot",
       "path": "optimization/openbot/skill/spostare-storage-openbot/",
@@ -3727,12 +3517,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/triage-email/",
       "es": "Procedimiento para leer y clasificar emails (prioridad, acción, respuesta, facturas, cancelaciones de suscripción, curadores, flujos del control nocturno). Úsala cuando debas revisar buzones y señalar solo lo que importa."
-    },
-    {
-      "slug": "triage_jira",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/triage_jira/",
-      "es": "Script para el triage rápido de issues de Jira MYP: lee las issues asignadas/no asignadas, genera 1 comentario por bot, actualiza estado/assignee si la herramienta lo permite. Reutiliza la lógica ya escrita en los outbox de la rutina \\\"Triage issue Jira e KDP\\\" (23/12 07:00)."
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -3785,6 +3569,12 @@
   ],
   "de": [
     {
+      "slug": "best-practice-repo-multilingue-ai",
+      "group": "grok",
+      "path": "optimization/grok/skills/best-practice-repo-multilingue-ai/",
+      "de": "Verwenden Sie sie, wenn Sie ein mehrsprachiges GitHub-Repository mit Skripts, Prompts und Skills für KI-Modelle erstellen oder neu organisieren: definiert Struktur, SKILL.md-Frontmatter, i18n-Konventionen, parallele Python-Skripte, aus Repository-Daten generierten Katalog, Validierung, unabhängige Review und Beitragsablauf."
+    },
+    {
       "slug": "checklist-uscita-distrokid",
       "group": "grok",
       "path": "optimization/grok/skills/checklist-uscita-distrokid/",
@@ -3827,12 +3617,6 @@
       "de": "Procedure zum Finden und Lesen von Notion-Seiten mit den MCP-Tools (notion-search, notion-fetch) bei reduziertem Token-Verbrauch: eine Seite pro Schritt, gezielte Extraktion, kein re-fetch und Speichern der enormen Ausgabe in einer lokalen Datei."
     },
     {
-      "slug": "activepieces",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/activepieces/",
-      "de": "Activepieces-Skript: leichte Alternative zu Composio, reduziert Overhead und Token-Verbrauch für Automatisierungsvorgänge, mit ~75% weniger Apps im Vergleich zu Composio."
-    },
-    {
       "slug": "adozione-repo-open-source",
       "group": "openbot",
       "path": "optimization/openbot/skill/adozione-repo-open-source/",
@@ -3861,12 +3645,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/aggiornare-stato-issue-linear/",
       "de": "Aktualisiere den Status von Issues auf Linear zuerst mit dem Composio-Connector, der Statuswechsel korrekt anwendet; ist er nicht verfügbar oder scheitert er, delegiere die Operation an Orchestratore. Nutze sie, wenn du Issues auf Linear im Status verschieben musst (Done, In Progress oder anderes)."
-    },
-    {
-      "slug": "agno",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/agno/",
-      "de": "agno-Skript für die Integration dauerhafter Gedächtnisse: verwaltet die cross-turn Memory-Persistenz und die Registrierung von Prompt-Schemas in Mem0 und reduziert Kontextverluste zwischen Turns."
     },
     {
       "slug": "analisi-monetizzazione",
@@ -4235,12 +4013,6 @@
       "de": "Führt den Merge einer Pull Request durch, wenn die GitHub-Integration 403 zurückgibt, mit den REST-APIs und einem Token aus der Vault. Nutze sie, wenn der automatische Merge wegen der Integrationsrechte auf einer PR mit grünem CI fehlschlägt."
     },
     {
-      "slug": "hermes",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/hermes/",
-      "de": "hermes-Skript für Pattern-Extraktion bei skills/triggers/output: extrahiert wiederkehrende Patterns aus Agent-Prompts/-Anweisungen, reduziert Wiederholungen und verbessert die Output-Qualität."
-    },
-    {
       "slug": "importa-md-come-sottopagine-notion",
       "group": "openbot",
       "path": "optimization/openbot/skill/importa-md-come-sottopagine-notion/",
@@ -4313,12 +4085,6 @@
       "de": "Bereitet die KDP-Metadaten eines Low-Content-Buchs vor: Beschreibung in HTML nur mit zugelassenen Tags, genau 3 Kategorien aus dem KDP-Selector, adult only und Mindestalter für jede Version, mit verpflichtender Endprüfung gegen die KDP-Publikationsanleitung. Nutze sie, wenn du die Metadaten eines für Amazon KDP bestimmten Buches ausfüllen oder aktualisieren musst."
     },
     {
-      "slug": "langgraph",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/langgraph/",
-      "de": "langgraph-Skript für das Neudesign von Agenten-Chains als Graph mit begrenzten Retries: reduziert redundante API-Aufrufe und Token-Verbrauch durch Umstrukturierung der Modelle in gerichtete azyklische Graphen."
-    },
-    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -4385,28 +4151,10 @@
       "de": "Testet eine Web-App im Browser auf mobilen Viewports (iPhone 14 und Pixel 7) und auf Faltgeräten (Android und iPhone), mit Ergebnis-Matrix und Belegen. Nutze es für Mobile-QA auf Preview/Staging, um Layout, Menüs, Formulare, Links, Konsole und basis-Accessibility zu prüfen."
     },
     {
-      "slug": "monitoraggio_token",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/monitoraggio_token/",
-      "de": "Skript für die tägliche Überwachung des Token-Verbrauchs: führt die Zusammenfassungs-Routine um 21:00 Europe/Rome aus, speichert den Output auf Mem0 mit Budget-Tracking, kurze Ausgabe für Telegram. Wiederverwendet die bereits im Speicher vorhandenen Daten (Budget 50K add/Monat, ~23% genutzt)."
-    },
-    {
-      "slug": "n8n",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/n8n/",
-      "de": "n8n-Skript zur Workflow-Optimierung: reduziert redundante Nodes und Token-Verbrauch in Automatisierungsketten, mit dry-run mode zum Testen von Änderungen vor dem Anwenden."
-    },
-    {
       "slug": "notion-reordinamento",
       "group": "openbot",
       "path": "optimization/openbot/skill/notion-reordinamento/",
       "de": "Workflow zum Umordnen und Structurieren von Seiten und Datenbanken in Notion: Inventar, Diagnosen, Backup vor der Umordnung, Erzeugen von Hub und Unterseiten, Umbenennung mit update_properties, Aktualisierung der Indizes. Nutze es, wenn der Nutzer einen Notion-Workspace aufräumen/umordnen will oder wenn Strukturverschwendung auffällt (doppelte, zu lange, verwaiste Seiten)."
-    },
-    {
-      "slug": "openclaw",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/openclaw/",
-      "de": "Skript für das Routing von Chat-Nachrichten-Intents: erkennt die Intent und leitet sie an den appropriate Handler weiter, reduziert falsche API-Aufrufe und Token-Verbrauch."
     },
     {
       "slug": "pacchetto-songwriting",
@@ -4473,12 +4221,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/pulizia-tracker-linear-jira-notion/",
       "de": "Routine zur regelmäßigen Bereinigung von Linear, Jira und Notion: löscht nur Aufgaben, die wirklich abgeschlossen oder seit mehr als 7 Tagen ohne Änderungen verworfen sind, archiviert den jüngeren Verlauf und bewahrt Backlog und geplante Features. Nutze sie, wenn der Nutzer die Tracker aufzuräumen oder eine tägliche Routine einzurichten bittet."
-    },
-    {
-      "slug": "pydantic-ai",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/pydantic-ai/",
-      "de": "Skript für typed-Schemata (pydantic) von Prompts und Usage-Records: Validierung, auto-generierte Dokumentation, Reduzierung von Formatierungsfehlern. Integriert sich mit Mem0 für das Token-Ersparnis-Tracking."
     },
     {
       "slug": "ragionamento-da-primi-principi",
@@ -4619,12 +4361,6 @@
       "de": "Führt einen wiederverwendbaren Smoke-Test auf einer Preview oder einer frisch deployten Site aus (HTTP, Redirects, Assets, Konsole, Mobil mit echtem WebKit für iPhone). Nutze ihn vor einem Merge oder nach einem Deploy, wenn eine schnelle, wiederholbare Prüfung nötig ist."
     },
     {
-      "slug": "smolagents",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/smolagents/",
-      "de": "Skript zur Prompt-Optimierung mit einem essentiellen Toolset (smolagents): reduziert Tokens und Kosten bei Erhalt der Qualität. Wiederverwendet die Kompressionslogik von hermes-agent."
-    },
-    {
       "slug": "spostare-storage-openbot",
       "group": "openbot",
       "path": "optimization/openbot/skill/spostare-storage-openbot/",
@@ -4671,12 +4407,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/triage-email/",
       "de": "Vorgehen zum Lesen und Klassifizieren von Emails (Priorität, Aktion, Antwort, Rechnungen, Abbestellungen, Kuratoren, Abläufe der Abendkontrolle). Nutze es, wenn du Postfächer prüfen und nur melden sollst, was zählt."
-    },
-    {
-      "slug": "triage_jira",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/triage_jira/",
-      "de": "Skript für schnelles Triage der Jira-Issues von MYP: liest zugewiesene/nicht zugewiesene Issues, generiert 1 Kommentar pro Bot, aktualisiert Status/Zuweisung, wenn das Tool es erlaubt. Wiederverwendet die bereits in den outbox der Routine \\\"Triage issue Jira e KDP\\\" (23/12 07:00) geschriebene Logik."
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -4729,6 +4459,12 @@
   ],
   "pt": [
     {
+      "slug": "best-practice-repo-multilingue-ai",
+      "group": "grok",
+      "path": "optimization/grok/skills/best-practice-repo-multilingue-ai/",
+      "pt": "Use-a ao criar ou reorganizar um repositório GitHub multilíngue de scripts, prompts e skills para modelos de IA: define estrutura, frontmatter SKILL.md, convenções i18n, scripts Python paralelos, catálogo gerado a partir dos dados do repositório, validação, revisão independente e fluxo de contribuição."
+    },
+    {
       "slug": "checklist-uscita-distrokid",
       "group": "grok",
       "path": "optimization/grok/skills/checklist-uscita-distrokid/",
@@ -4771,12 +4507,6 @@
       "pt": "Procedimento para encontrar e ler páginas do Notion com as ferramentas MCP (notion-search, notion-fetch), reduzindo o consumo de tokens: uma página de cada vez, extração dirigida, sem re-fetch e gravação da saída enorme num ficheiro local."
     },
     {
-      "slug": "activepieces",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/activepieces/",
-      "pt": "Script Activepieces: alternativa leve ao Composio, reduz overhead e consumo de tokens para operações de automação, com ~75% menos de apps em relação ao Composio."
-    },
-    {
       "slug": "adozione-repo-open-source",
       "group": "openbot",
       "path": "optimization/openbot/skill/adozione-repo-open-source/",
@@ -4805,12 +4535,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/aggiornare-stato-issue-linear/",
       "pt": "Atualize o status das issues no Linear usando primeiro o conector Composio, que aplica corretamente as mudanças de status; se ele não estiver disponível ou não conseguir, delegue a operação ao Orchestratore. Use-a quando você precisar mover issues de status no Linear (Done, In Progress ou outro)."
-    },
-    {
-      "slug": "agno",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/agno/",
-      "pt": "Script agno para integração de memória persistente: gereencia a persistência de memória cross-turn e o registo do esquema de prompt no Mem0, reduzindo perdas de contexto entre turnos."
     },
     {
       "slug": "analisi-monetizzazione",
@@ -5179,12 +4903,6 @@
       "pt": "Executa o merge de uma pull request quando a integração GitHub retorna 403, usando as API REST com token obtido da Vault. Usa-a quando o merge automático falha por permissões da integração numa PR com CI verde."
     },
     {
-      "slug": "hermes",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/hermes/",
-      "pt": "Script hermes para skills/triggers/output de extração de padrões: extrai padrões recorrentes de prompts/instruções de agentes, reduz repetições e melhora a qualidade do output."
-    },
-    {
       "slug": "importa-md-come-sottopagine-notion",
       "group": "openbot",
       "path": "optimization/openbot/skill/importa-md-come-sottopagine-notion/",
@@ -5257,12 +4975,6 @@
       "pt": "Prepara os metadados KDP de um livro low-content: descrição em HTML com apenas as tags permitidas, exatamente 3 categorias do seletor KDP, adult only e idade mínima para cada versão, com verificação final obrigatória contra o guia de publicação KDP. Usa-a quando tiveres de preencher ou atualizar a ficha de metadados de um livro destinado à Amazon KDP."
     },
     {
-      "slug": "langgraph",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/langgraph/",
-      "pt": "Script langgraph para o redesenho de cadeias de agentes em grafo com retries limitados: reduz chamadas API redundantes e consumo de tokens reorganizando os modelos em grafos direcionais acíclicos."
-    },
-    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -5329,28 +5041,10 @@
       "pt": "Testa uma web app no navegador em viewports móveis (iPhone 14 e Pixel 7) e em dobráveis (Android e iPhone), com matriz de resultados e evidências. Usa-o para a QA mobile em preview/staging, para controlar layout, menus, formulários, links, consola e acessibilidade básica."
     },
     {
-      "slug": "monitoraggio_token",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/monitoraggio_token/",
-      "pt": "Script para o monitoramento diário do consumo de tokens: executa a rotina de resumo às 21:00 Europe/Rome, grava o output no Mem0 com budget tracking, output curto para Telegram. Reutiliza os dados já em memória (orçamento 50K add/mês, ~23% usado)."
-    },
-    {
-      "slug": "n8n",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/n8n/",
-      "pt": "Script n8n para otimização de workflow: reduz nodes redundantes e consumo de tokens nas cadeias de automação, com dry-run mode para testar as mudanças antes de aplicá-las."
-    },
-    {
       "slug": "notion-reordinamento",
       "group": "openbot",
       "path": "optimization/openbot/skill/notion-reordinamento/",
       "pt": "Workflow para reordenar e organizar páginas e bases de dados no Notion: inventário, diagnósticos, backup antes da reordenação, criação de hub e subpáginas, renomeação com update_properties, atualização dos índices. Usa-o quando o utilizador quiser limpar/reordenar um workspace Notion ou quando aparecer desperdício de estrutura (páginas duplicadas, demasiado longas, órfãs)."
-    },
-    {
-      "slug": "openclaw",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/openclaw/",
-      "pt": "Script para roteamento de intenções de mensagens de chat: detecta a intenção e redireciona ao handler adequado, reduzindo chamadas API erradas e consumo de tokens."
     },
     {
       "slug": "pacchetto-songwriting",
@@ -5417,12 +5111,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/pulizia-tracker-linear-jira-notion/",
       "pt": "Rotina de limpeza periódica do Linear, Jira e Notion: elimina apenas tarefas mesmo encerradas ou abandonadas há mais de 7 dias sem alterações, arquiva o histórico recente e preserva o backlog e as funcionalidades previstas. Use-a quando o utilizador pedir para limpar os trackers ou configurar uma rotina diária."
-    },
-    {
-      "slug": "pydantic-ai",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/pydantic-ai/",
-      "pt": "Script para esquemas typed (pydantic) de prompts e records de uso: validação, documentação autogerada, redução de erros de formatação. Integra-se com Mem0 para o tracking de economia de tokens."
     },
     {
       "slug": "ragionamento-da-primi-principi",
@@ -5563,12 +5251,6 @@
       "pt": "Executa um smoke test reutilizável numa preview ou num site acabado de fazer deploy (HTTP, redirects, assets, consola, mobile com WebKit real para iPhone). Usa-a antes de um merge ou depois de um deploy quando é necessária uma verificação rápida e repetível."
     },
     {
-      "slug": "smolagents",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/smolagents/",
-      "pt": "Script para otimizar prompts usando um toolset essencial (smolagents): reduz tokens e custo mantendo a qualidade. Reutiliza a lógica de compressão do hermes-agent."
-    },
-    {
       "slug": "spostare-storage-openbot",
       "group": "openbot",
       "path": "optimization/openbot/skill/spostare-storage-openbot/",
@@ -5615,12 +5297,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/triage-email/",
       "pt": "Procedimento para ler e classificar emails (prioridade, ação, resposta, faturas, cancelamentos, curadores, fluxos do controlo noturno). Usa-o quando tiveres de verificar caixas de correo e comunicar só o que conta."
-    },
-    {
-      "slug": "triage_jira",
-      "group": "openbot",
-      "path": "optimization/openbot/scripts/triage_jira/",
-      "pt": "Script para o triage rápido de issues do Jira MYP: lê as issues atribuídas/não atribuídas, gera 1 comentário por bot, atualiza status/assignee se a ferramenta permitir. Reutiliza a lógica já escrita nos outbox da rotina \\\"Triage issue Jira e KDP\\\" (23/12 07:00)."
     },
     {
       "slug": "validare-pronuncia-con-suno",

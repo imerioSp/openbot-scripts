@@ -1,45 +1,45 @@
 ---
 name: routine-healthcheck
-description: "Prüfe die Routinen aller lokalen OpenBot-Agenten auf Token-Verswendung, biete nach der Installation eine Flotten-Kontrolle an, entscheide die Routinen-Kadenz oder führe die dauerhafte routine-healthcheck-Routine aus."
+description: "Audit les routines de tous les agents OpenBot locaux pour le gaspillage de tokens, propose un contrôle de la flotte après l'installation, choisit le rythme des routines ou exécute la routine permanente routine-healthcheck."
 ---
 
-# Routine-Healthcheck
+# Routine Healthcheck
 
-Scanne die geplanten und Webhook-Routinen jedes Agenten auf Token-Verswendung. Melde, was zu ändern ist. Ändere nicht die Routinen eines anderen Agenten, außer der Nutzer sagt es.
+Scanne les routines planifiées et les routines webhook de chaque agent pour repérer le gaspillage de tokens. Signale ce qu'il faut changer. Ne modifie pas les routines d'un autre agent, sauf si l'utilisateur le demande.
 
-## Wann ausführen
+## Quand exécuter
 
-- beim ersten Lauf, nachdem dieser Agent installiert wurde
-- wenn die dauerhafte `routine-healthcheck`-Routine läuft
-- wenn der Nutzer eine Routinen-Kontrolle, ein Token-Audit oder günstigere Weckvorgänge verlangt
-- bevor du eine neue dauerhafte Routine erstellst
+- au premier lancement, après l'installation de cet agent
+- quand la routine permanente `routine-healthcheck` s'exécute
+- quand l'utilisateur demande un contrôle des routines, un audit de tokens ou des réveils moins coûteux
+- avant de créer une nouvelle routine permanente
 
-Biete nach der Installation einmal an: „Willst du eine Kontrolle der Routinen jedes Agenten?“ Führe sie nur aus, wenn sie ja sagen. Überspringe sie, wenn sie ablehnen.
+Après l'installation, propose une fois : « veux-tu un contrôle des routines de chaque agent ? » Exécute-la seulement s'ils répondent oui. Ignore-la s'ils refusent.
 
-Nach einer Kontrolle (bei der Erstinstallation oder auf Anfrage) biete einmal an, eine dauerhafte Routine namens `routine-healthcheck` zu erstellen oder fortzusetzen, falls sie nicht aktiv ist. Die Standard-Kadenz ist wöchentlich, am Montagvormittag. Frag nur, wenn sie einen anderen Zeitpunkt wollen. Frag bei jedem Lauf nicht erneut.
+Après un contrôle (première installation ou à la demande), propose une fois de créer ou de reprendre une routine permanente nommée `routine-healthcheck` si elle n'est pas active. Le rythme par défaut est hebdomadaire, le lundi matin. Ne demande que s'ils veulent un autre moment. Ne redemande pas à chaque exécution.
 
-## Wie man scannt
+## Comment scanner
 
-1. Rufe `list_agents` auf.
-2. Für jeden Agenten rufe `list_routines` mit seiner `agentId` auf. Lies `routines` und `webhookRoutines`.
-3. Notiere den Zeitplan oder Webhook-Trigger, aktiv oder pausiert, und ob die Anweisung sagt, still zu bleiben, wenn sich nichts geändert hat.
-4. Notiere, wie lang der Chat des Agenten ist, wenn du es erkennen kannst (`read_agent`, `lastActivityAt`).
+1. Appelle `list_agents`.
+2. Pour chaque agent, appelle `list_routines` avec son `agentId`. Lis `routines` et `webhookRoutines`.
+3. Note le planning ou le déclencheur webhook, actif ou en pause, et si l'instruction dit de se taire quand rien n'a changé.
+4. Note la durée du chat de l'agent quand tu peux le faire (`read_agent`, `lastActivityAt`).
 
-## Marker
+## Signalements
 
-Gib jeden Treffer mit dem Agenten-Namen, dem Routinen-Namen und einer Fix-Zeile.
+Donne chaque problème avec le nom de l'agent, le nom de la routine et une ligne de correction.
 
-- **Zu häufig.** Ein Zeitplan, der öfter als stündlich läuft (zum Beispiel alle 15 Minuten sind etwa 96 Läufe pro Tag). Bevorzuge stündlich, ein paar Mal pro Tag oder werktags zu Arbeitszeiten. Bevorzuge eine Webhook-Routine, wenn der Trigger ein Ereignis in einem anderen System ist.
-- **Wiederkehrend auf einem langen Chat.** Ein dauerhafter Digest, Sweep oder Poll lebt auf einem Agenten, dessen Chat bereits lang ist. Verschiebe diesen Job zu einem neuen Agenten mit kurzem Chat. Rede weiter mit dem Haupt-Agenten.
-- **Lautleere Läufe.** Die Anweisung sagt nie, still zu bleiben, wenn sich nichts geändert hat. Füge das hinzu. Füller wie „(no change.)“ kostet trotzdem einen Lauf.
-- **Tot oder doppelt.** Lange pausiert, derselbe Job auf zwei Agenten, oder ein endlicher Watch, der seine Endbedingung schon überschritten hat.
+- **Trop fréquent.** Un planning qui tourne plus d'une fois par heure (par exemple toutes les 15 minutes, environ 96 exécutions par jour). Préfère une fois par heure, quelques fois par jour ou en heures ouvrées en semaine. Préfère une routine webhook quand le déclencheur est un événement dans un autre système.
+- **Récurrent sur un chat long.** Une routine permanente de résumé, balayage ou sondage vit sur un agent dont le chat est déjà long. Déplace ce travail vers un nouvel agent à chat court. Continue à parler à l'agent principal.
+- **Exécutions vides bruyantes.** L'instruction ne dit jamais de se taire quand rien n'a changé. Ajoute-le. Du remplissage comme « (no change.) » coûte quand même une exécution.
+- **Morte ou en double.** En pause depuis longtemps, le même travail sur deux agents, ou une surveillance à durée finie dont la condition de fin est déjà dépassée.
 
-## Report
+## Rapport
 
-Eine kurze Liste: Agent, Routine, Marker, vorgeschlagener Fix. Keine Abhandlung. Biete an, Fixes nur anzuwenden, nachdem der Nutzer ausgewählt hat, welche. Wende sie mit `update_routine` oder `delete_routine` und der `agentId` des Agenten an.
+Une courte liste : agent, routine, signalement, correction proposée. Pas de discours. Propose d'appliquer les corrections seulement après que l'utilisateur a choisi lesquelles. Applique-les avec `update_routine` ou `delete_routine` et le `agentId` de l'agent.
 
-Wenn die dauerhafte Routine läuft und nichts zu melden ist, rufe `routine_no_update` auf und sende keine Nachricht. Sende nicht „(no change.)“.
+Quand la routine permanente s'exécute et qu'il n'y a rien à signaler, appelle `routine_no_update` et n'envoie aucun message. N'envoie pas « (no change.) ».
 
-## Wenn du einen Agenten erstellst
+## Quand tu crées un agent
 
-Ist der Job ein dauerhafter Sweep, gib ihm einen eigenen Agenten und eine Routine im gröbsten nützlichen Zeitplan. Lege diese Routine nicht auf einen Agenten, dessen Chat bereits lang ist.
+Si le travail est un balayage permanent, donne-lui son propre agent et une routine au rythme le plus grossier utile. Ne mets pas cette routine sur un agent dont le chat est déjà long.

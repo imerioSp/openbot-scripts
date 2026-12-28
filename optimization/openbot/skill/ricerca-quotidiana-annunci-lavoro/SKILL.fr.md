@@ -1,32 +1,32 @@
 ---
 name: ricerca-quotidiana-annunci-lavoro
-description: Encontra, verifica e entrega uma shortlist compacta de anúncios de emprego novos e credíveis para o utilizador, sem repetir os já entregues. Usa-a para a rotina diária de pesquisa de emprego ou quando for pedida uma pesquisa de anúncios.
+description: "Trouve, vérifie et délivre une shortlist compacte d'offres d'emploi nouvelles et crédibles à l'utilisateur, sans répéter celles déjà délivrées. Utilise-la pour la recherche quotidienne d'emploi ou quand une recherche d'offres est demandée."
 ---
 
-# Pesquisa diária de anúncios de emprego
+# Recherche quotidienne d'offres d'emploi
 
-## Antes de pesquisar
-1. Lê os critérios permanentes do utilizador: `criteri-ricerca.md` na pasta do agente e a memória essencial (funções alvo, RAL mínima, sede ou remote, setores afins).
-2. Lê `shortlist-consegnate.md` na pasta do agente: lista os anúncios já entregues, uma linha por anúncio (`- Azienda - Titolo - URL`). Um anúncio já listado, por link ou por mesma função e empresa, nunca é entregue de novo.
-3. Lê o CV atualizado a partir do caminho indicado pelos critérios, se necessário. Se o ficheiro faltar, pergunta numa linha onde está.
+## Avant de chercher
+1. Lis les critères permanents de l'utilisateur : `criteri-ricerca.md` dans le dossier de l'agent et la mémoire essentielle (fonctions cibles, salaire minimum, lieu ou remote, secteurs apparentés).
+2. Lis `shortlist-consegnate.md` dans le dossier de l'agent : liste les offres déjà délivrées, une ligne par offre (`- Entreprise - Titre - URL`). Une offre déjà listée, par lien ou par même fonction et entreprise, n'est jamais délivrée à nouveau.
+3. Lis le CV à jour à partir du chemin indiqué par les critères, si nécessaire. Si le fichier manque, demande en une ligne où il se trouve.
 
-## Pesquisar
-- Usa `tavily_search` (conector MCP tavily) com queries dirigidas por função, seniority e local; abre os anúncios com `tavily_extract`.
-- Prefere fontes oficiais: páginas de carreiras e ATS das empresas (Greenhouse, Ashby, Lever, Factorial, Workday), depois job boards públicos (Indeed, Jooble, LinkedIn).
-- Descarta à primeira vista por título: estágio, júnior, funções não tech, consultoria genérica sem liderança.
+## Chercher
+- Utilise `tavily_search` (connecteur MCP tavily) avec des requêtes ciblées par fonction, séniorité et lieu ; ouvre les offres avec `tavily_extract`.
+- Préfère les sources officielles : les sites carrières et ATS des entreprises (Greenhouse, Ashby, Lever, Factorial, Workday), puis les job boards publics (Indeed, Jooble, LinkedIn).
+- Écarte d'un coup d'œil par le titre : stage, junior, fonctions non tech, conseil générique sans leadership.
 
-## Verificar cada candidato
-- Abre o anúncio e verifica: empresa real e existente, página acessível (se a oferta já não existe, descarta), requisitos coerentes com o perfil, sede Milão, híbrida ou remote, prazo se indicado.
-- Red flag de burla: compensação absurda, pedidos de pagamento ou de dados sensíveis, contactos não oficiais. Sinaliza e descarta.
-- A RAL raramente é indicada: filtra onde há um intervalo, senão escreve «RAL não indicada».
-- Se o anúncio existe só num agregador, assinalo como «a verificar».
+## Vérifier chaque candidat
+- Ouvre l'offre et vérifie : entreprise réelle et existante, page accessible (si l'offre n'existe plus, écarte), exigences cohérentes avec le profil, lieu Milan, hybride ou remote, délai si indiqué.
+- Signal d'alarme fraude : compensation absurde, demandes de paiement ou de données sensibles, contacts non officiels. Signale et écarte.
+- La fourchette salariale est rarement indiquée : filtre quand il y a une plage, sinon écris « fourchette non indiquée ».
+- Si l'offre n'existe que sur un agrégateur, signale-la comme « à vérifier ».
 
-## Entregar
-- Apenas uma tabela compacta, máximo 8 linhas, colunas: título | empresa | link | motivo | mismatch/red flag | prioridade. Nada de introduções nem secções extra.
-- Se não há nada novo e verificado: apenas uma linha «Nenhuma novidade verificada hoje», ou, quando a rotina pede SILENZIO, chama `routine_no_update` e não envia mensagens.
-- No fim da run adiciona a `shortlist-consegnate.md` uma linha por cada novo anúncio entregue.
+## Délivrer
+- Uniquement un tableau compact, maximum 8 lignes, colonnes : titre | entreprise | lien | motif | mismatch/signal d'alarme | priorité. Pas d'introductions ni de sections supplémentaires.
+- S'il n'y a rien de neuf et vérifié : une seule ligne « Aucune nouveauté vérifiée aujourd'hui », ou, lorsque la routine demande le SILENCE, appelle `routine_no_update` et n'envoie pas de messages.
+- À la fin de la run, ajoute à `shortlist-consegnate.md` une ligne par nouvelle offre délivrée.
 
 ## Limites
-- Não candidate, não cries contas, não envies CV ou dados pessoais a terceiros sem um ok explícito.
-- Apenas fontes e serviços gratuitos.
-- Não inventes anúncios: o que não verificares declara-o ou descarta-o.
+- Ne suis pas, ne crée pas de comptes, n'envoie pas de CV ni de données personnelles à des tiers sans un ok explicite.
+- Uniquement des sources et services gratuits.
+- N'invente pas d'offres : ce que tu ne vérifies pas, tu le dis ou tu l'écartes.

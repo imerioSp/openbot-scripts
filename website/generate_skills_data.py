@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Genera website/skills-data.json dai file SKILL.<lang>.md del repository.
+
+Nessuna dipendenza esterna: usa solo la libreria standard (Python 3.10+).
+
+Cosa legge
+    optimization/grok/skills/<slug>/SKILL.<lang>.md
+    optimization/openbot/skill/<slug>/SKILL.<lang>.md
+    optimization/openbot/scripts/<slug>/SKILL.<lang>.md
+
+Il frontmatter e' YAML semplice; lo script supporta i casi presenti nel repo:
+
+- valore su una riga:  description: "testo"
+- valore su piu' righe, anche non indentate (apre la virgoletta e chiude piu' avanti)
+- blocco folded:       description: >-
+                         testo su piu' righe
+
+La descrizione pubblica e' il campo `description`; lo slug della cartella e'
+l'identificatore usato dal sito. Il gruppo si ricava dal path:
+optimization/grok/skills -> grok, optimization/openbot/skill e
+optimization/openbot/scripts -> openbot.
+
+Il file ha una sezione per lingua, con slug, group, path e la descrizione di
+quella lingua: nessuna descrizione ripetuta sei volte, quindi il JSON resta
+compatto (circa 400 KB, 942 voci).
+
+Output deterministico: lingue in ordine fisso, skill ordinate per gruppo e
+slug, JSON indentato di 2 spazi, UTF-8, newline finale. Eseguire due volte di
+fila produce lo stesso file byte per byte.
+
+Uso
+    python3 website/generate_skills_data.py
+    python3 website/generate_skills_data.py --repo . --out website/skills-data.json
+
+Il file generato va committato: il sito lo legge con fetch, senza build step.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+LANGS = ("it", "en", "fr", "es", "de", "pt")
+
+# (radice, gruppo, prefisso path da tenere nel JSON)
+ROOTS = (
+    ("optimization/openbot/skill", "openbot", "optimization/openbot/skill/"),
+    ("optimization/openbot/scripts", "openbot", "optimization/openbot/scripts/"),
+    ("optimization/grok/skills", "grok", "optimization/grok/skills/"),
+)
+
+GROUP_ORDER = {"grok": 0, "openbot": 1}
+
+
+def read_lines(path: Path) -> list[str]:
+    raw = path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    return raw.decode("utf-8").replace("\r\n", "\n").split("\n")
+
+
+def clean_quotes(value: str) -> str:
+    """Toglie le virgolette YAML di apertura/chiusura, anche se il valore e' su piu' righe."""
+    value = value.strip()
+    if value.startswith('"'):
+        value = value[1:]
+        if value.endswith('"'):
+            value = value[:-1]
+    elif value.startswith("'"):
+        value = value[1:]
+        if value.endswith("'"):
+            value = value[:-1]
+    return value.strip()
+
+
+def frontmatter(lines: list[str]) -> dict[str, str]:
+    """Estrae il frontmatter YAML semplice (mapping chiave: valore).
+
+    Gestisce il valore su una riga, su piu' righe (anche non indentate, come
+    in alcuni file del repo) e i blocchi YAML ">", ">-", "|".
+    """
+    idx = 0
+    end = len(lines)
+    if lines and lines[0].strip() == "---":
+        idx = 1
+        for i in range(1, min(len(lines), 60)):
+            if lines[i].strip() == "---":
+                end = i
+                break
+        else:
+            return {}
+    # Altrimenti (file senza fence) si leggono le prime righe "chiave: valore".
+
+    data: dict[str, str] = {}
+    key: str | None = None
+    buf: list[str] = []
+    continued = False  # il valore in corso e' ancora aperto su altre righe
+
+    def flush() -> None:
+        nonlocal key, buf, continued
+        if key is None:
+            return
+        value = clean_quotes(" ".join(part.strip() for part in buf if part.strip()))
+        data[key] = value
+        key, buf, continued = None, [], False
+
+    def open_key(line: str) -> bool:
+        """Legge una nuova chiave; ritorna False se la riga e' un'altra cosa."""
+        nonlocal key, buf, continued
+        m = re.match(r"^([A-Za-z_][A-Za-z0-9_-]*):\s*(.*)$", line)
+        if not m:
+            return False
+        key, value = m.group(1), m.group(2).strip()
+        buf = [] if value in (">", ">-", "|", "|-") or value == "" else [value]
+        continued = bool(buf) and not clean_quotes(buf[0]).endswith(('"', "'")) and value not in (">", ">-", "|", "|-")
+        # valore tra virgolette su una riga sola: gia' chiuso
+        if buf and clean_quotes(buf[0]):
+            v = clean_quotes(buf[0])
+            continued = not (buf[0].strip().startswith(('"', "'")) and buf[0].strip().endswith(('"', "'")) and len(v) > 0)
+        return True
+
+    for line in lines[idx:end]:
+        indented = line[:1] in (" ", "\t")
+        if key is not None and (indented or (continued and not open_key_probe(line))):
+            buf.append(line.strip())
+            continue
+        if key is not None:
+            flush()
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        open_key(line)
+    flush()
+    return data
+
+
+def open_key_probe(line: str) -> bool:
+    """True se la riga inizia una nuova chiave del frontmatter."""
+    return bool(re.match(r"^[A-Za-z_][A-Za-z0-9_-]*:\s", line))
+
+
+def group_of(rel: str) -> str:
+    if rel.startswith("optimization/grok/"):
+        return "grok"
+    return "openbot"
+
+
+def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
+    entries: list[dict[str, str]] = []
+    seen: set[str] = set()
+
+    for root, _group, prefix in ROOTS:
+        base = repo / root
+        if not base.is_dir():
+            continue
+        for skill_dir in sorted(p for p in base.iterdir() if p.is_dir()):
+            slug = skill_dir.name
+            entry: dict[str, str] = {"slug": slug, "path": prefix + slug + "/"}
+            for lang in LANGS:
+                file = skill_dir / f"SKILL.{lang}.md"
+                if not file.is_file():
+                    continue
+                fm = frontmatter(read_lines(file))
+                description = re.sub(r"\s+", " ", fm.get("description") or "").strip()
+                if description:
+                    entry[lang] = description
+            if len(entry) <= 1:
+                continue  # nessuna descrizione: la skill non e' pubblicabile
+            if slug in seen:
+                continue
+            seen.add(slug)
+            entry["group"] = group_of(entry["path"])
+            entries.append(entry)
+
+    # Per ogni lingua solo la descrizione di quella lingua: il file resta
+    # compatto (una voce per skill e lingua, nessuna descrizione ripetuta).
+    out: dict[str, list[dict[str, str]]] = {}
+    for lang in LANGS:
+        items = []
+        for s in entries:
+            if lang not in s:
+                continue
+            items.append({"slug": s["slug"], "group": s["group"], "path": s["path"], lang: s[lang]})
+        items.sort(key=lambda s: (GROUP_ORDER.get(s["group"], 9), s["slug"]))
+        out[lang] = items
+    return {"languages": list(LANGS), **out}
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Genera website/skills-data.json dai SKILL.<lang>.md")
+    parser.add_argument("--repo", default=".", help="Cartella del repository (default:cwd)")
+    parser.add_argument("--out", default=None, help="Path del JSON da scrivere (default: <repo>/website/skills-data.json)")
+    args = parser.parse_args(argv)
+
+    repo = Path(args.repo).resolve()
+    out_path = Path(args.out) if args.out else repo / "website" / "skills-data.json"
+
+    data = collect(repo)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
+    out_path.write_text(text, encoding="utf-8", newline="\n")
+
+    counts = {lang: len(data.get(lang, [])) for lang in LANGS}
+    print(f"{out_path}: " + ", ".join(f"{lang}={counts[lang]}" for lang in LANGS))
+    missing = [lang for lang in LANGS if not counts[lang]]
+    if missing:
+        print("Attenzione: nessuna skill per " + ", ".join(missing), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

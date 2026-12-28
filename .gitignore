@@ -21,3 +21,4 @@ social_queue.*.json
 # state/run files
 .last-*
 perf-log.txt
+.wrangler/

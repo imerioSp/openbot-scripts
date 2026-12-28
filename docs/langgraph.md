@@ -1,4 +1,6 @@
-# langgraph/
+# optimization/openbot/scripts/langgraph/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Ridisegno catene agenti a grafo: riorganizza le catene di agenti in grafi direzionali aciclici (DAG) con retry limitati, prioritizzando modelli free-tier e rimuovendo nodi duplicati o catene lunghe non necessarie.
 
@@ -9,7 +11,7 @@ Eseguito come routine `langgraph-ridisegno-chain` alle 19:15 Europe/Rome, oppure
 ```bash
 openbot.run_routine langgraph-ridisegno-chain
 # oppure
-python chain-redesign.py
+python3 optimization/openbot/scripts/langgraph/chain-redesign.py
 ```
 
 ### Output atteso

@@ -3,24 +3,24 @@
 Estrae il modello skills/trigger/output da pattern agenti esistenti per strutturare
 nuovi script riutilizzabili, riducendo duplicazioni di code (stima risparmio 20-30% tempo sviluppo)."""
 
-import json
 import os
 import sys
 from datetime import datetime
+from typing import Any
 
-AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+AGENT_DIR = os.environ.get("OPENBOT_AGENT_DIR") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR") or os.path.join(os.path.expanduser("~"), "OpenBot", "Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 
 
-def extract_hermes_patterns() -> dict:
+def extract_hermes_patterns() -> dict[str, Any]:
     """Estrae patterns skills/trigger/output da agenti esistenti."""
-    patterns = {
+    patterns: dict[str, Any] = {
         "skills": [],
         "triggers": [],
         "output_templates": [],
-        "notes": "Patterns estrapolati da agenti OpenBot per riutilizzo cross-agent"
+        "notes": "Patterns estrapolati da agenti OpenBot per riutilizzo cross-agent",
     }
 
     # Look for SKILL.md files in shared scripts
@@ -44,15 +44,11 @@ def extract_hermes_patterns() -> dict:
                 skill_entry = {
                     "name": item,
                     "has_skill_md": True,
-                    "content_preview": content[:100] + "..." if len(content) > 100 else content
+                    "content_preview": content[:100] + "..." if len(content) > 100 else content,
                 }
                 patterns["skills"].append(skill_entry)
-            except Exception as e:
-                patterns["skills"].append({
-                    "name": item,
-                    "has_skill_md": True,
-                    "error": str(e)
-                })
+            except (OSError, UnicodeError) as e:
+                patterns["skills"].append({"name": item, "has_skill_md": True, "error": str(e)})
 
         # Check for trigger references in Python files
         py_files = [f for f in os.listdir(item_path) if f.endswith(".py")]
@@ -68,15 +64,11 @@ def extract_hermes_patterns() -> dict:
                         "script": item,
                         "file": py_file,
                         "has_routine_trigger": True,
-                        "trigger_preview": content[:80] + "..." if len(content) > 80 else content
+                        "trigger_preview": content[:80] + "..." if len(content) > 80 else content,
                     }
                     patterns["triggers"].append(trigger_entry)
-            except Exception as e:
-                patterns["triggers"].append({
-                    "script": item,
-                    "file": py_file,
-                    "error": str(e)
-                })
+            except (OSError, UnicodeError) as e:
+                patterns["triggers"].append({"script": item, "file": py_file, "error": str(e)})
 
     return patterns
 
@@ -84,7 +76,7 @@ def extract_hermes_patterns() -> dict:
 def generate_output_template(patterns: dict) -> str:
     """Genera template output riutilizzabile dai patterns estratti."""
     lines = [
-        f"=== Hermes Agent: Pattern Skills/Trigger/Output ===",
+        "=== Hermes Agent: Pattern Skills/Trigger/Output ===",
         f"Data estrazione: {RUN_DATE}",
         "",
         "Skills trovate:",
@@ -147,4 +139,8 @@ def main():
 
 
 if __name__ == "__main__":
+    if "-h" in sys.argv[1:] or "--help" in sys.argv[1:]:
+        print(__doc__.strip() if __doc__ else "usage: hermes/skills-patterns.py [-h]")
+        print("usage: hermes/skills-patterns.py [-h]")
+        raise SystemExit(0)
     main()

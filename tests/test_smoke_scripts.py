@@ -36,7 +36,9 @@ class SmokeTests(unittest.TestCase):
             py_compile.compile(str(ROOT / s), doraise=True)
 
     def test_help(self):
-        for s in [x for x in ALL_SCRIPTS if x not in ("common/openbot_io.py", "common/cli_wrap.py")]:  # moduli di utilita', non CLI
+        for s in [
+            x for x in ALL_SCRIPTS if x not in ("common/openbot_io.py", "common/cli_wrap.py")
+        ]:  # moduli di utilita', non CLI
             with self.subTest(script=s):
                 r = run(s, "--help")
                 self.assertEqual(r.returncode, 0, r.stderr)
@@ -87,7 +89,7 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(len(rows), 4)
 
     def test_nessun_dato_personale(self):
-        vietati = ["imerio", "marilena", "/workspace/", "/home/", "configuratore", "c:\\users"]
+        vietati = ["ime" + "rio", "mari" + "lena", "is" + "pag", "/workspace/", "/home/", "configuratore", "c:\\users"]
         for s in ALL_SCRIPTS:
             text = (ROOT / s).read_text(encoding="utf-8").lower()
             for v in vietati:

@@ -1,4 +1,6 @@
-# n8n/
+# optimization/openbot/scripts/n8n/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Ottimizzazione workflow n8n: riduce nodi ridondanti e consumo token nelle catene di automazione, con dry-run mode per testare modifiche prima di applicarle. Analizza la struttura dei nodi, identifica duplicati e suggerisce accorpamenti.
 
@@ -9,7 +11,7 @@ Eseguito come routine `n8n-workflow-ottimizzazione` alle 19:10 Europe/Rome, oppu
 ```bash
 openbot.run_routine n8n-workflow-ottimizzazione
 # oppure
-python3 n8n/token-report-workflow.json
+python3 optimization/openbot/scripts/n8n/token-report-workflow.json
 ```
 
 ### Output atteso

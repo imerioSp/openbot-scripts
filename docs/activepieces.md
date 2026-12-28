@@ -1,4 +1,6 @@
-# activepieces/
+# optimization/openbot/scripts/activepieces/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Ottimizzazione flussi Activepieces: alternativa leggera a Composio per operazioni di automazione, con stima di ~75% app in meno rispetto a Composio. Elenca le automazioni attive, verifica l'overlap con altri servizi (es. Buffer vs Metricool) e propone di mantenere uno solo dei servizi sovrapposti.
 
@@ -9,7 +11,7 @@ Eseguito come routine `activepieces-ottimizza-flussi` alle 19:00 Europe/Rome, op
 ```bash
 openbot.run_routine activepieces-ottimizza-flussi
 # oppure
-python activepieces.py
+python3 optimization/openbot/scripts/activepieces/activepieces.py
 ```
 
 ### Output atteso
@@ -28,6 +30,6 @@ Riduzioni consigliate: 2 (sovrapposizioni Buffer/Metricool)
 
 ## Note
 
-- Ispirazione da `activepieces/activepieces`.
+- Ispirazione da `optimization/openbot/scripts/activepieces/activepieces.py`.
 - Si integra con la routine "Verifica settimanale usage Mem0" per tracciare i risparmi accumulati.
 - Stima: 10-15% in meno chiamate ridondanti.

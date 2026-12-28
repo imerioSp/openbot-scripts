@@ -1,4 +1,6 @@
-# pydantic-ai/
+# optimization/openbot/scripts/pydantic-ai/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Schemi typed (pydantic) per prompt e usage records: validazione, documentazione auto-generata e riduzione errori di formattazione. Genera/aggiorna schemi typed per tutti i prompt degli agenti (system + user template con `{{input}}`), validando la presenza di `{{input}}` e stimando i token.
 
@@ -9,14 +11,14 @@ Eseguito come routine `pydantic-schema-prompt` alle 18:45 Europe/Rome, oppure ma
 ```bash
 openbot.run_routine pydantic-schema-prompt
 # oppure
-python schemas.py
+python3 optimization/openbot/scripts/pydantic-ai/schemas.py
 ```
 
 ### Output atteso
 
 ```
 Prompt processati: 8, Errori: 0
-Percorso: shared/openbot-scripts/pydantic-ai/prompt_schema.json
+Percorso: optimization/openbot/scripts/pydantic-ai/prompt_schema.json
 ```
 
 ## Vincoli

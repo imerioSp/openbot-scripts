@@ -1,6 +1,6 @@
 # openbot-scripts
 
-> Open-source collection of reusable Python CLI scripts and skills/agent instructions, born from the OpenBot and Grok Bot projects. The goal is to save tokens while keeping output quality high.
+> Open-source collection of reusable Python CLI scripts and skills/agent instructions, born from the OpenBot and Grok Bot projects, organized into three areas: `common/` (generic CLI tools), `optimization/openbot/` (OpenBot-only routines and skills) and `optimization/grok/` (Grok-only skills and config). The goal is to save tokens while keeping output quality high.
 
 Each script is standalone, runs from the command line in any folder, contains no fixed paths, personal data or secrets, and uses official APIs when they exist. Prefer JSON output (`--json` or `--format json`) and read only the stdout/stderr you need.
 
@@ -45,6 +45,23 @@ Instruction templates in `optimization/grok/skills/agent-instructions/`:
 
 Install guide: https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/README.md
 
+## OpenBot skills and routines
+
+The folder `optimization/openbot/scripts/` contains OpenBot-only routines (each with its `SKILL.md`). The index is `optimization/openbot/skill/README.md`.
+
+- `activepieces-ottimizza-flussi` (`optimization/openbot/scripts/activepieces/SKILL.md`)
+- `agno-memory-integrazione` (`optimization/openbot/scripts/agno/SKILL.md`)
+- `hermes-extraction-patterns` (`optimization/openbot/scripts/hermes/SKILL.md`)
+- `langgraph-ridisegno-chain` (`optimization/openbot/scripts/langgraph/SKILL.md`)
+- `monitoraggio-consumi-token-giornaliero` (`optimization/openbot/scripts/monitoraggio_token/SKILL.md`)
+- `n8n-workflow-ottimizzazione` (`optimization/openbot/scripts/n8n/SKILL.md`)
+- `openclaw-route-messages` (`optimization/openbot/scripts/openclaw/SKILL.md`)
+- `pydantic-schema-prompt` (`optimization/openbot/scripts/pydantic-ai/SKILL.md`)
+- `smolagents-ottimizza-prompt` (`optimization/openbot/scripts/smolagents/SKILL.md`)
+- `triage-jira-myp-veloce` (`optimization/openbot/scripts/triage_jira/SKILL.md`)
+
+OpenBot skill index: https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md
+
 ## Quick Start
 
 ```bash
@@ -69,4 +86,4 @@ Requires Python 3.10 or later. Run `python3 <script> --help` and use only docume
 - openbot-scripts is an open-source project by imerioSp (contact: open an issue on the GitHub repository).
 - The site installs no cookies, uses no trackers or ads, and collects no personal data.
 - Voluntary donations go through the Ko-fi platform (ko-fi.com/imeriosp): Ko-fi's terms apply and the site does not handle payment data.
-- The scripts are distributed under the Apache License 2.0, "as is", without warranties, and do not replace professional advice. The scripts in the fisco/ folder are indicative simulations, not advice from a tax accountant.
+- The scripts are distributed under the Apache License 2.0, "as is", without warranties, and do not replace professional advice. The scripts in the common/fisco/ folder are indicative simulations, not advice from a tax accountant.

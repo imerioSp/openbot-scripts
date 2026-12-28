@@ -1,4 +1,6 @@
-# smolagents/
+# optimization/openbot/scripts/smolagents/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Ottimizzazione prompt con toolset essenziale (smolagents): riduce token e costo mantenendo qualità. Rimuove righe duplicate e placeholder eccessivi, istruzioni non essenziali e riduce a 1-2 esempi rappresentativi. Imposta un limite massimo di token (default 2000).
 
@@ -9,7 +11,7 @@ Eseguito come routine `smolagents-ottimizza-prompt` alle 18:30 Europe/Rome, oppu
 ```bash
 openbot.run_routine smolagents-ottimizza-prompt
 # oppure
-python smolagents.py
+python3 optimization/openbot/scripts/smolagents/smolagents.py
 ```
 
 ### Output atteso

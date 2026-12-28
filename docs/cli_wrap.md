@@ -1,6 +1,6 @@
 # common/cli_wrap.py (modulo interno)
 
-**Scopo:** utility condivise dai wrapper CLI dei tool esterni (`seo/`, `qa/`, `docs/`, `llm/`). Non è uno script da eseguire direttamente.
+**Scopo:** utility condivise dai wrapper CLI dei tool esterni (`common/seo/`, `common/qa/`, `common/docs/`, `common/llm/`). Non è uno script da eseguire direttamente.
 
 ## Cosa fornisce
 - Risoluzione binario: `--bin` > `PATH` (`shutil.which`) > `~/.local/bin` > cartelle note.

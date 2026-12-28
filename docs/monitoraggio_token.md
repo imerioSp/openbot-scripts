@@ -1,4 +1,6 @@
-# monitoraggio_token/
+# optimization/openbot/scripts/monitoraggio_token/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Monitoraggio giornaliero dei consumi token: esegue la routine di riepilogo alle 21:00 Europe/Rome, interroga `openbot.db` (tabella `agent_usage_records`) per il giorno precedente, calcola totali (input, output, costo_usd, costo_eur) per bot e modello, e salva su Mem0 con budget tracking.
 
@@ -9,7 +11,7 @@ Eseguito come routine `monitoraggio-consumi-token-giornaliero` alle 21:00 Europe
 ```bash
 openbot.run_routine monitoraggio-consumi-token-giornaliero
 # oppure
-python monitoraggio_token.py
+python3 optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py
 ```
 
 ### Output atteso

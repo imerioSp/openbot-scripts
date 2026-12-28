@@ -35,7 +35,12 @@ WRAPPERS = {
     "common/docs/markitdown_convert.py": "markitdown",
     "common/llm/headroom_compress.py": "headroom",
 }
-URL_WRAPPERS = ["common/seo/seo_audit.py", "common/seo/siteone_crawler.py", "common/seo/lighthouse_audit.py", "common/qa/axe_audit.py"]
+URL_WRAPPERS = [
+    "common/seo/seo_audit.py",
+    "common/seo/siteone_crawler.py",
+    "common/seo/lighthouse_audit.py",
+    "common/qa/axe_audit.py",
+]
 
 HTML = """<!doctype html><html><head><title>Pagina di prova</title>
 <meta name="description" content="Descrizione di prova"></head><body><main>
@@ -358,7 +363,14 @@ class ParsingTests(WrapperTestCase):
         )
         out = self.tmp / "out" / "riassunto.json"
         r = self.run_wrapper(
-            "common/seo/siteone_crawler.py", "https://example.test", "--bin", tool, "--format", "json", "--output", str(out)
+            "common/seo/siteone_crawler.py",
+            "https://example.test",
+            "--bin",
+            tool,
+            "--format",
+            "json",
+            "--output",
+            str(out),
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(out.read_text(encoding="utf-8"))
@@ -388,7 +400,9 @@ class ParsingTests(WrapperTestCase):
         )
         self.assertEqual(r2.returncode, 0, r2.stderr)
         self.assertIn("--chrome-flags=--headless", json.loads(log.read_text(encoding="utf-8")))
-        bad = self.run_wrapper("common/seo/lighthouse_audit.py", "https://example.test/", "--bin", tool, "--categories", "foo")
+        bad = self.run_wrapper(
+            "common/seo/lighthouse_audit.py", "https://example.test/", "--bin", tool, "--categories", "foo"
+        )
         self.assertEqual(bad.returncode, 2)
 
     def test_lighthouse_runtime_error(self):
@@ -407,7 +421,9 @@ class ParsingTests(WrapperTestCase):
         args = json.loads(log.read_text(encoding="utf-8"))
         self.assertIn("--stdout", args)
         self.assertIn("wcag22aa", args[args.index("--tags") + 1])
-        strict = self.run_wrapper("common/qa/axe_audit.py", "https://example.test/", "--bin", tool, "--fail-on-violations")
+        strict = self.run_wrapper(
+            "common/qa/axe_audit.py", "https://example.test/", "--bin", tool, "--fail-on-violations"
+        )
         self.assertEqual(strict.returncode, 1)
         error_page = [dict(AXE_RESULTS[0], url="chrome-error://chromewebdata/", violations=[])]
         tool2 = self.fake_tool("print(json.dumps(" + repr(error_page) + "))")
@@ -552,7 +568,14 @@ class RealSmokeTests(WrapperTestCase):
     @unittest.skipUnless(tool_available("seo-audit"), "seo-audit non installato")
     def test_seo_audit_local_site(self):
         r = self.run_wrapper(
-            "common/seo/seo_audit.py", self.base, "--max-pages", "3", "--no-field-data", "--no-live-bots", "--format", "json"
+            "common/seo/seo_audit.py",
+            self.base,
+            "--max-pages",
+            "3",
+            "--no-field-data",
+            "--no-live-bots",
+            "--format",
+            "json",
         )
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
@@ -564,7 +587,15 @@ class RealSmokeTests(WrapperTestCase):
         cwd = self.tmp / "lavoro"
         cwd.mkdir()
         r = subprocess.run(
-            [sys.executable, str(ROOT / "common/seo/siteone_crawler.py"), self.base, "--max-urls", "10", "--format", "json"],
+            [
+                sys.executable,
+                str(ROOT / "common/seo/siteone_crawler.py"),
+                self.base,
+                "--max-urls",
+                "10",
+                "--format",
+                "json",
+            ],
             capture_output=True,
             text=True,
             cwd=cwd,
@@ -580,7 +611,9 @@ class RealSmokeTests(WrapperTestCase):
         tool_available("lighthouse") and shutil.which("google-chrome") is not None, "lighthouse/Chrome non installati"
     )
     def test_lighthouse_local_site(self):
-        r = self.run_wrapper("common/seo/lighthouse_audit.py", self.base + "/", "--categories", "seo", "--format", "json")
+        r = self.run_wrapper(
+            "common/seo/lighthouse_audit.py", self.base + "/", "--categories", "seo", "--format", "json"
+        )
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
         self.assertIn("seo", data["scores"])

@@ -7,13 +7,13 @@ Batch job che chiama l'endpoint Modal embedding condiviso (POST JSON `{"texts": 
 ## Dipendenze
 
 - Python 3.10+ (solo libreria standard)
-- Variabile d'ambiente `MODAL_EMBEDDING_URL` (opzionale, default l'endpoint condiviso)
+- Variabile d'ambiente `MODAL_EMBEDDING_URL` (obbligatoria: URL dell'endpoint embedding Modal)
 - Token Modal `MODAL_TOKEN_SECRET` nel Vault (non esporre in chat)
 
 ## Uso
 
 ```bash
-MODAL_EMBEDDING_URL=https://imerio91--openbot-embedding-embed.us-east.modal.run python3 optimization/openbot/scripts/modal-embed-memories.py memorie.json
+MODAL_EMBEDDING_URL=<url-endpoint-modal> python3 optimization/openbot/scripts/modal-embed-memories.py memorie.json
 ```
 
 ### Passi

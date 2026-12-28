@@ -85,7 +85,7 @@ class SocialApiFixTests(unittest.TestCase):
         ):
             with self.subTest(platform=platform):
                 r = run(
-                    "social_api.py",
+                    "common/social_api.py",
                     "--queue-file",
                     str(self.queue),
                     platform,
@@ -103,7 +103,7 @@ class SocialApiFixTests(unittest.TestCase):
     def test_default_queue_in_current_directory(self):
         env = {k: v for k, v in os.environ.items() if k != "SOCIAL_QUEUE_FILE"}
         r = run(
-            "social_api.py",
+            "common/social_api.py",
             "instagram",
             "schedule",
             "--image-url",
@@ -542,7 +542,7 @@ class BackendCountercheckTests(unittest.TestCase):
 
     def test_cli_http_error_redacts_youtube_api_key(self):
         env = self._stub_env(YT_API_KEY="FAKE_YT_SECRET_123")
-        r = run("social_api.py", "youtube", "status", "abc", env=env)
+        r = run("common/social_api.py", "youtube", "status", "abc", env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
         self.assertNotIn("FAKE_YT_SECRET_123", r.stdout + r.stderr)
@@ -553,7 +553,7 @@ class BackendCountercheckTests(unittest.TestCase):
         # la chiave compare solo nell'URL dell'errore, non nell'ambiente: va comunque mascherata
         env = self._stub_env(YT_API_KEY="")
         env.pop("YOUTUBE_API_KEY", None)
-        r = run("social_api.py", "youtube", "status", "abc", env=env)
+        r = run("common/social_api.py", "youtube", "status", "abc", env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
 
@@ -563,7 +563,7 @@ class BackendCountercheckTests(unittest.TestCase):
         token = self.dir / "token.json"
         token.write_text("{}", encoding="utf-8")
         env["YT_TOKEN_FILE"] = str(token)
-        r = run("social_api.py", "youtube", "list", "--mine", env=env)
+        r = run("common/social_api.py", "youtube", "list", "--mine", env=env)
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
         self.assertIn("RefreshError", r.stderr)
@@ -741,7 +741,13 @@ class BackendCountercheckTests(unittest.TestCase):
         lyr = self.dir / "l.txt"
         lyr.write_bytes(b"\xff\xfe\xfa")
         r = run(
-            "common/musica/transcribe_audio.py", "-i", str(audio), "-o", str(self.dir / "o.json"), "--lyrics-file", str(lyr)
+            "common/musica/transcribe_audio.py",
+            "-i",
+            str(audio),
+            "-o",
+            str(self.dir / "o.json"),
+            "--lyrics-file",
+            str(lyr),
         )
         self.assertEqual(r.returncode, 2, r.stderr)
         self.assertNotIn("Traceback", r.stderr)
@@ -796,7 +802,7 @@ class RecommendedImprovementsTests(unittest.TestCase):
             q = self._queue(content)
             for cmd in (["queue", "list"], ["queue", "run", "--dry-run"], ["queue", "cancel", "abc"]):
                 with self.subTest(content=content, cmd=cmd):
-                    r = run("social_api.py", "--queue-file", str(q), *cmd)
+                    r = run("common/social_api.py", "--queue-file", str(q), *cmd)
                     self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
                     self.assertNotIn("Traceback", r.stderr)
                     self.assertNotIn("AttributeError", r.stderr)
@@ -804,7 +810,7 @@ class RecommendedImprovementsTests(unittest.TestCase):
 
     def test_queue_valid_items_still_listed(self):
         q = self._queue({"items": [{"id": "a1", "platform": "instagram", "action": "publish", "status": "pending"}]})
-        r = run("social_api.py", "--queue-file", str(q), "queue", "list")
+        r = run("common/social_api.py", "--queue-file", str(q), "queue", "list")
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_queue_failure_stores_real_redacted_error(self):

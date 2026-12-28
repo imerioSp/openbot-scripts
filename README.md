@@ -5,15 +5,15 @@ Raccolta di script CLI riutilizzabili da chiunque. Ogni script è autonomo, si l
 | Script | Cosa fa | Guida dettagliata |
 |---|---|---|
 | `common/social_api.py` | consulta/gestisce post e video su YouTube, Instagram e TikTok | [docs/social_api.md](docs/social_api.md) |
-| `common/musica/master_audio.py` | masterizza un brano a -12 LUFS / -1 dBTP in WAV PCM 24 bit | [docs/musica.md](docs/musica.md#musicamaster_audiopy) |
-| `common/musica/transcribe_audio.py` | trascrive un brano con timestamp per parola (JSON, SRT, TXT); backend locale faster-whisper (default) o Groq (`--backend groq`) | [docs/musica.md](docs/musica.md#musicatranscribe_audiopy) |
-| `common/musica/render_lyric_video.py` | crea un lyric video 16:9, 9:16 o 1:1 da audio, testo e immagine | [docs/musica.md](docs/musica.md#musicarender_lyric_videopy) |
-| `common/trend/youtube_trends.py` | cerca video e suggerimenti di ricerca YouTube | [docs/trend.md](docs/trend.md#trendyoutube_trendspy) |
-| `common/trend/google_trends.py` | confronta l'interesse di ricerca di più keyword | [docs/trend.md](docs/trend.md#trendgoogle_trendspy) |
-| `common/trend/collect_public_feeds.py` | raccoglie novità da Hacker News, GitHub, Reddit e feed RSS/Atom, con anti-duplicati | [docs/trend.md](docs/trend.md#trendcollect_public_feedspy) |
-| `common/trend/tavily_search.py` | ricerca web (Tavily Search) ed estrazione di testo da URL (Tavily Extract) | [docs/trend.md](docs/trend.md#trendtavily_searchpy) |
-| `common/fisco/simulazione_royalty_2026.py` | simula IRPEF e addizionali su redditi extra senza P.IVA | [docs/fisco.md](docs/fisco.md#fiscosimulazione_royalty_2026py) |
-| `common/fisco/simulazione_piva_ordinaria_2026.py` | confronta il netto con e senza P.IVA ordinaria | [docs/fisco.md](docs/fisco.md#fiscosimulazione_piva_ordinaria_2026py) |
+| `common/musica/master_audio.py` | masterizza un brano a -12 LUFS / -1 dBTP in WAV PCM 24 bit | [docs/musica.md](docs/musica.md#commonmusicamaster_audiopy) |
+| `common/musica/transcribe_audio.py` | trascrive un brano con timestamp per parola (JSON, SRT, TXT); backend locale faster-whisper (default) o Groq (`--backend groq`) | [docs/musica.md](docs/musica.md#commonmusicatranscribe_audiopy) |
+| `common/musica/render_lyric_video.py` | crea un lyric video 16:9, 9:16 o 1:1 da audio, testo e immagine | [docs/musica.md](docs/musica.md#commonmusicarender_lyric_videopy) |
+| `common/trend/youtube_trends.py` | cerca video e suggerimenti di ricerca YouTube | [docs/trend.md](docs/trend.md#commontrendyoutube_trendspy) |
+| `common/trend/google_trends.py` | confronta l'interesse di ricerca di più keyword | [docs/trend.md](docs/trend.md#commontrendgoogle_trendspy) |
+| `common/trend/collect_public_feeds.py` | raccoglie novità da Hacker News, GitHub, Reddit e feed RSS/Atom, con anti-duplicati | [docs/trend.md](docs/trend.md#commontrendcollect_public_feedspy) |
+| `common/trend/tavily_search.py` | ricerca web (Tavily Search) ed estrazione di testo da URL (Tavily Extract) | [docs/trend.md](docs/trend.md#commontrendtavily_searchpy) |
+| `common/fisco/simulazione_royalty_2026.py` | simula IRPEF e addizionali su redditi extra senza P.IVA | [docs/fisco.md](docs/fisco.md#commonfiscosimulazione_royalty_2026py) |
+| `common/fisco/simulazione_piva_ordinaria_2026.py` | confronta il netto con e senza P.IVA ordinaria | [docs/fisco.md](docs/fisco.md#commonfiscosimulazione_piva_ordinaria_2026py) |
 | `optimization/grok/config/audit_grokbot.py` | audit in sola lettura di bot, skill, ambiente e repository git | [docs/config.md](docs/config.md) |
 | `common/llm/free_llm.py` | chiama un modello LLM gratuito da riga di comando (prompt da `--prompt`, file o stdin) | [docs/free_llm.md](docs/free_llm.md) (dettagli anche sotto in README) |
 | `common/seo/seo_audit.py` | audit SEO tecnico + GEO di un sito con `seo-audit`, riepilogo compatto | [docs/seo_audit.md](docs/seo_audit.md) |
@@ -37,7 +37,7 @@ Raccolta di script CLI riutilizzabili da chiunque. Ogni script è autonomo, si l
 | `optimization/openbot/scripts/agno/agno-memory.py` | integrazione memoria persistente Mem0 e schema prompt (routine) | [docs/agno.md](docs/agno.md) |
 | `optimization/openbot/scripts/hermes/skills-patterns.py` | estrazione pattern ricorrenti da prompt/istruzioni (routine) | [docs/hermes.md](docs/hermes.md) |
 | `optimization/openbot/scripts/langgraph/chain-redesign.py` | ridisegno catene agenti in grafo DAG con fallback (routine) | [docs/langgraph.md](docs/langgraph.md) |
-| `n8n/` (workflow JSON) | ottimizzazione workflow n8n (nodi ridondanti/token) | [docs/n8n.md](docs/n8n.md) |
+| `optimization/openbot/scripts/n8n/` (workflow JSON) | ottimizzazione workflow n8n (nodi ridondanti/token) | [docs/n8n.md](docs/n8n.md) |
 | `optimization/openbot/scripts/openclaw/openclaw.py` | routing intenti messaggi chat verso l'handler giusto (routine) | [docs/openclaw.md](docs/openclaw.md) |
 | `optimization/openbot/scripts/pydantic-ai/schemas.py` | schemi typed per prompt/usage records (validazione) | [docs/pydantic-ai.md](docs/pydantic-ai.md) |
 | `optimization/openbot/scripts/smolagents/smolagents.py` | ottimizzazione/compattazione prompt con toolset essenziale (routine) | [docs/smolagents.md](docs/smolagents.md) |
@@ -74,7 +74,7 @@ py -m venv .venv; .venv\Scripts\Activate.ps1
 py -m pip install -e ".[all]"
 ```
 
-Si può anche usare il repo senza installarlo: `python3 common/social_api.py --help` (basta `pip install requests`). Gli script delle sottocartelle trovano i moduli condivisi `common/openbot_io.py` e `common/cli_wrap.py` nella radice del repo.
+Si può anche usare il repo senza installarlo: `python3 common/social_api.py --help` (basta `pip install requests`). Gli script delle sottocartelle trovano i moduli condivisi `common/openbot_io.py` e `common/cli_wrap.py` nella cartella `common/`.
 
 ## Esempi rapidi
 
@@ -140,7 +140,7 @@ Solo nomi: i valori vanno nell'ambiente o in un `.env` locale, mai nel repo.
 - **Instagram Graph API:** solo account Business/Creator collegato a una Pagina Facebook; media raggiungibili via URL pubblico.
 - **TikTok:** pubblicazione diretta solo con app approvata, altrimenti post `SELF_ONLY`.
 
-## llm/
+## common/llm/
 
 ### common/llm/free_llm.py
 
@@ -213,11 +213,11 @@ python3 common/trend/tavily_search.py --mode extract --urls https://example.com/
 python3 common/trend/tavily_search.py --query "test" --dry-run
 ```
 
-Opzioni: `--mode search|extract` (default `search`), `--query`, `--urls` (uno o piu', anche separati da virgola, max 20), `--depth basic|advanced`, `--max-results` (0-20, default 5), `--topic general|news`, `--include-answer`, `--timeout`, `--json`, `--output`, `--dry-run`. Exit code: 0 ok; 1 errore (chiave mancante, parametri non validi, errore API). Dettagli in [docs/trend.md](docs/trend.md#trendtavily_searchpy).
+Opzioni: `--mode search|extract` (default `search`), `--query`, `--urls` (uno o piu', anche separati da virgola, max 20), `--depth basic|advanced`, `--max-results` (0-20, default 5), `--topic general|news`, `--include-answer`, `--timeout`, `--json`, `--output`, `--dry-run`. Exit code: 0 ok; 1 errore (chiave mancante, parametri non validi, errore API). Dettagli in [docs/trend.md](docs/trend.md#commontrendtavily_searchpy).
 
-## Wrapper dei tool esterni (seo/, qa/, docs/, llm/)
+## Wrapper dei tool esterni (common/seo/, common/qa/, common/docs/, common/llm/)
 
-Questi script richiamano tool esterni gia' installati e ne restituiscono un output compatto, pensato per essere letto dai bot. Usano solo la libreria standard e il modulo condiviso `common/cli_wrap.py` nella radice del repo.
+Questi script richiamano tool esterni gia' installati e ne restituiscono un output compatto, pensato per essere letto dai bot. Usano solo la libreria standard e il modulo condiviso `common/cli_wrap.py` nella cartella `common/`.
 
 Convenzioni comuni:
 

@@ -1,4 +1,4 @@
-# Script musica/
+# Script common/musica/
 
 Negli esempi, su Windows usa `py` al posto di `python3`.
 

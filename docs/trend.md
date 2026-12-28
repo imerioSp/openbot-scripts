@@ -1,4 +1,4 @@
-# Script trend/
+# Script common/trend/
 
 Negli esempi, su Windows usa `py` al posto di `python3`. Gli script si possono lanciare da qualsiasi cartella.
 

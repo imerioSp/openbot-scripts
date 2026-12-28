@@ -1,4 +1,6 @@
-# agno/
+# optimization/openbot/scripts/agno/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Integrazione memoria persistente: gestisce cross-turn memory persistence e registrazione schema prompt in Mem0, riducendo perdite contesto tra turni. Carica le memorie attive da Mem0, verifica coerenza, stima token e tagga automaticamente le memorie.
 
@@ -9,14 +11,14 @@ Eseguito come routine `agno-memory-integrazione` alle 18:30 Europe/Rome, oppure 
 ```bash
 openbot.run_routine agno-memory-integrazione
 # oppure
-python agno-memory.py
+python3 optimization/openbot/scripts/agno/agno-memory.py
 ```
 
 ### Output atteso
 
 ```
 Memorie processate: 12, Errori: 0
-Percorso schema: shared/openbot-scripts/agno/prompt_schema.json
+Percorso schema: optimization/openbot/scripts/agno/prompt_schema.json
 ```
 
 ## Vincoli
@@ -28,5 +30,5 @@ Percorso schema: shared/openbot-scripts/agno/prompt_schema.json
 
 ## Note
 
-- Ispirazione da `agno/agno-memory`.
+- Ispirazione da `optimization/openbot/scripts/agno/agno-memory.py`.
 - Stima: 15-20% in meno ridondanze per perdite contesto evitate.

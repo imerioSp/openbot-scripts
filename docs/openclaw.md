@@ -1,4 +1,6 @@
-# openclaw/
+# optimization/openbot/scripts/openclaw/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Routing intenti messaggi chat: rileva l'intent di un messaggio in arrivo usando mapping parole chiave per 5 intent principali (`token_analysis`, `triage_jira`, `prompt_optimization`, `qa_test`, `social_post`) e dirotta al handler appropriato, riducendo chiamate API sbagliate e consumo token.
 
@@ -9,7 +11,7 @@ Eseguito come routine `openclaw-route-messages` alle 19:00 Europe/Rome, oppure m
 ```bash
 openbot.run_routine openclaw-route-messages
 # oppure
-python openclaw.py
+python3 optimization/openbot/scripts/openclaw/openclaw.py
 ```
 
 ### Output atteso
@@ -27,5 +29,5 @@ python openclaw.py
 
 ## Note
 
-- Ispirazione da `openclaw/openclaw`.
+- Ispirazione da `optimization/openbot/scripts/openclaw/openclaw.py`.
 - Stima: 15-20% in meno chiamate errate.

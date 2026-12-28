@@ -1,4 +1,6 @@
-# hermes/
+# optimization/openbot/scripts/hermes/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Estrazione pattern ricorrenti da prompt e istruzioni agenti: rileva pattern strutturali (formato, tono, struttura), rimuove ripetizioni non essenziali e suggerisce ottimizzazioni per ridurre token mantenendo qualità. Salva gli pattern estratti in JSON.
 
@@ -9,14 +11,14 @@ Eseguito come routine `hermes-extraction-patterns` alle 18:45 Europe/Rome, oppur
 ```bash
 openbot.run_routine hermes-extraction-patterns
 # oppure
-python skills-patterns.py
+python3 optimization/openbot/scripts/hermes/skills-patterns.py
 ```
 
 ### Output atteso
 
 ```
 Pattern estratti: 8, Suggerimenti: 3
-Percorso: shared/openbot-scripts/hermes/extracted-patterns.json
+Percorso: optimization/openbot/scripts/hermes/extracted-patterns.json
 ```
 
 ## Vincoli
@@ -28,5 +30,5 @@ Percorso: shared/openbot-scripts/hermes/extracted-patterns.json
 
 ## Note
 
-- Ispirazione da `hermes/skills-patterns`.
+- Ispirazione da `optimization/openbot/scripts/hermes/skills-patterns.py`.
 - Stima: 10-15% in meno per prompt lunghi.

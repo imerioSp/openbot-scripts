@@ -7,7 +7,7 @@ Modulo Python che fornisce `MemoryEmbeddingStore` per calcolare e salvare l'embe
 ## Dipendenze
 
 - Python 3.10+ (solo libreria standard)
-- Variabile d'ambiente `MODAL_EMBEDDING_URL` (opzionale, default l'endpoint condiviso)
+- Variabile d'ambiente `MODAL_EMBEDDING_URL` (obbligatoria: URL dell'endpoint embedding Modal)
 - Token Modal `MODAL_TOKEN_SECRET` nel Vault (non esporre in chat)
 
 ## Uso

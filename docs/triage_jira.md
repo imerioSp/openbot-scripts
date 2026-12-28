@@ -1,4 +1,6 @@
-# triage_jira/
+# optimization/openbot/scripts/triage_jira/
+
+> Richiede runtime OpenBot (routine, Mem0/openbot.db dove applicabile).
 
 Triage rapido issue Jira MYP: legge le issue assegnate/non assegnate, genera 1 commento per bot, aggiorna stato/assegnatario se il tool lo permette. Riutilizza la logica della routine "Triage issue Jira e KDP" (23/12 07:00).
 
@@ -9,7 +11,7 @@ Eseguito come routine `triage-jira-myp-veloce` alle 07:00 Europe/Rome, oppure ma
 ```bash
 openbot.run_routine triage-jira-myp-veloce
 # oppure
-python triage_jira.py
+python3 optimization/openbot/scripts/triage_jira/triage_jira.py
 ```
 
 ### Output atteso

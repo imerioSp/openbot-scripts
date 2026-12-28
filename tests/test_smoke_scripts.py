@@ -14,13 +14,13 @@ ALL_SCRIPTS = sorted(
     if "tests" not in p.relative_to(ROOT).parts and not any(part.startswith(".") for part in p.relative_to(ROOT).parts)
 )
 SCRIPTS = [
-    "musica/master_audio.py",
-    "musica/transcribe_audio.py",
-    "musica/render_lyric_video.py",
-    "trend/youtube_trends.py",
-    "trend/google_trends.py",
-    "fisco/simulazione_royalty_2026.py",
-    "fisco/simulazione_piva_ordinaria_2026.py",
+    "common/musica/master_audio.py",
+    "common/musica/transcribe_audio.py",
+    "common/musica/render_lyric_video.py",
+    "common/trend/youtube_trends.py",
+    "common/trend/google_trends.py",
+    "common/fisco/simulazione_royalty_2026.py",
+    "common/fisco/simulazione_piva_ordinaria_2026.py",
 ]
 
 
@@ -36,7 +36,7 @@ class SmokeTests(unittest.TestCase):
             py_compile.compile(str(ROOT / s), doraise=True)
 
     def test_help(self):
-        for s in [x for x in ALL_SCRIPTS if x not in ("openbot_io.py", "cli_wrap.py")]:  # moduli di utilita', non CLI
+        for s in [x for x in ALL_SCRIPTS if x not in ("common/openbot_io.py", "common/cli_wrap.py")]:  # moduli di utilita', non CLI
             with self.subTest(script=s):
                 r = run(s, "--help")
                 self.assertEqual(r.returncode, 0, r.stderr)
@@ -44,17 +44,17 @@ class SmokeTests(unittest.TestCase):
 
     def test_trend_help_subcommands(self):
         for cmd in ("search", "suggest"):
-            r = run("trend/youtube_trends.py", cmd, "--help")
+            r = run("common/trend/youtube_trends.py", cmd, "--help")
             self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_missing_input_errors(self):
-        r = run("musica/master_audio.py", "-i", "file_inesistente.wav", "--measure-only")
+        r = run("common/musica/master_audio.py", "-i", "file_inesistente.wav", "--measure-only")
         self.assertEqual(r.returncode, 2)
         self.assertIn("non trovato", r.stderr)
 
     def test_royalty_calcolo(self):
         r = run(
-            "fisco/simulazione_royalty_2026.py",
+            "common/fisco/simulazione_royalty_2026.py",
             "--lordi",
             "1000",
             "--aliquota-marginale",
@@ -72,7 +72,7 @@ class SmokeTests(unittest.TestCase):
 
     def test_piva_calcolo(self):
         r = run(
-            "fisco/simulazione_piva_ordinaria_2026.py",
+            "common/fisco/simulazione_piva_ordinaria_2026.py",
             "--utili",
             "3000",
             "--aliquota-marginale",

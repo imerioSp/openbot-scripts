@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "trend" / "tavily_search.py"
+SCRIPT = ROOT / "common" / "trend" / "tavily_search.py"
 
 spec = importlib.util.spec_from_file_location("tavily_search", SCRIPT)
 assert spec is not None and spec.loader is not None

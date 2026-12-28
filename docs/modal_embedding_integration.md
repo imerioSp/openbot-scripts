@@ -1,4 +1,4 @@
-# modal_embedding_integration.py
+# optimization/openbot/scripts/modal_embedding_integration.py
 
 **Scopo:** integrare l'endpoint Modal Embedding con il flusso OpenBot `search_memories` (salvataggio embedding e ricerca per similarità).
 
@@ -39,8 +39,8 @@ Il sidecar predefinito è `memory-embeddings.json` (o variabile `MEMORY_EMBEDDIN
 ### Esempi (da riga di comando)
 
 ```bash
-python3 modal_embedding_integration.py  # stampa statistiche del sidecar
-python3 modal_embedding_integration.py "cerca memorie su X"  # top 5 simili
+python3 optimization/openbot/scripts/modal_embedding_integration.py  # stampa statistiche del sidecar
+python3 optimization/openbot/scripts/modal_embedding_integration.py "cerca memorie su X"  # top 5 simili
 ```
 
 ### Quando NON usarlo

@@ -1,4 +1,4 @@
-# docs/normattiva_md.py
+# common/docs/normattiva_md.py
 
 **Scopo:** converte norme italiane (XML Akoma Ntoso o URL di normattiva.it) in Markdown con il tool esterno `normattiva2md`.
 
@@ -10,9 +10,9 @@
 ## Uso
 
 ```bash
-python3 docs/normattiva_md.py --input legge.xml --output legge.md
-python3 docs/normattiva_md.py --url "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241"
-python3 docs/normattiva_md.py --input legge.xml --art 4
+python3 common/docs/normattiva_md.py --input legge.xml --output legge.md
+python3 common/docs/normattiva_md.py --url "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241"
+python3 common/docs/normattiva_md.py --input legge.xml --art 4
 ```
 
 ### Parametri

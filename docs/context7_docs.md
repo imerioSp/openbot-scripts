@@ -1,4 +1,4 @@
-# docs/context7_docs.py
+# common/docs/context7_docs.py
 
 **Scopo:** cerca una libreria pubblica su Context7 e ne scarica la documentazione aggiornata (utile per API di librerie pubbliche come Next.js, Zod, Pydantic).
 
@@ -11,11 +11,11 @@
 ## Uso
 
 ```bash
-python3 docs/context7_docs.py --library zod --topic schema
-python3 docs/context7_docs.py --library-id /vercel/next.js --topic generateMetadata --tokens 3000
-python3 docs/context7_docs.py --library pydantic --search-only
-python3 docs/context7_docs.py --library react --json --output react-docs.json
-python3 docs/context7_docs.py --library react --dry-run
+python3 common/docs/context7_docs.py --library zod --topic schema
+python3 common/docs/context7_docs.py --library-id /vercel/next.js --topic generateMetadata --tokens 3000
+python3 common/docs/context7_docs.py --library pydantic --search-only
+python3 common/docs/context7_docs.py --library react --json --output react-docs.json
+python3 common/docs/context7_docs.py --library react --dry-run
 ```
 
 ### Parametri

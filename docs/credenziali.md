@@ -9,7 +9,7 @@ Non incollare mai token o file di credenziali in chat, issue o commit. Tienili i
 3. In **API e servizi → Schermata consenso OAuth** configura la schermata e aggiungi il tuo account come utente di test se l'app è in modalità *Testing*.
 4. In **Credenziali → Crea credenziali → ID client OAuth** scegli **App desktop** e scarica il JSON: è il file indicato da `YT_CLIENT_SECRETS_FILE`.
 5. Imposta `YT_TOKEN_FILE` su un percorso scrivibile (es. `~/.config/openbot-scripts/yt_token.json`). Al primo comando che richiede OAuth si apre il browser per il consenso e il token viene salvato lì.
-6. Per le sole letture pubbliche puoi creare una **chiave API** e metterla in `YT_API_KEY` (o `YOUTUBE_API_KEY` per `trend/youtube_trends.py`).
+6. Per le sole letture pubbliche puoi creare una **chiave API** e metterla in `YT_API_KEY` (o `YOUTUBE_API_KEY` per `common/trend/youtube_trends.py`).
 
 Nota: con l'app OAuth in modalità *Testing* i refresh token scadono dopo 7 giorni; se compare `invalid_grant`, cancella il file del token e rifai il consenso.
 

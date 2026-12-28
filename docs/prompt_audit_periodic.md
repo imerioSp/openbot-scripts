@@ -1,4 +1,4 @@
-# prompt_audit_periodic.py
+# common/prompt_audit_periodic.py
 
 Audit periodico dei prompt e degli AGENTS.md: misura dimensione (caratteri, parole, righe, stima token ≈ char/4) e segnala i file sopra una soglia configurabile. Non modifica i file e non chiama servizi esterni.
 
@@ -9,7 +9,7 @@ Audit periodico dei prompt e degli AGENTS.md: misura dimensione (caratteri, paro
 ## Uso
 
 ```bash
-python3 prompt_audit_periodic.py [percorso...] [--glob PATTERN] [--max-chars N] [--max-tokens N] [--format text|json] [--output FILE] [--fail-on-warn]
+python3 common/prompt_audit_periodic.py [percorso...] [--glob PATTERN] [--max-chars N] [--max-tokens N] [--format text|json] [--output FILE] [--fail-on-warn]
 ```
 
 Su Windows sostituisci `python3` con `py`.
@@ -29,9 +29,9 @@ Su Windows sostituisci `python3` con `py`.
 ### Esempi
 
 ```bash
-python3 prompt_audit_periodic.py
-python3 prompt_audit_periodic.py /data/OpenBot/Agents --glob 'AGENTS.md' --max-chars 12000
-python3 prompt_audit_periodic.py . --format json --output report.json
+python3 common/prompt_audit_periodic.py
+python3 common/prompt_audit_periodic.py /data/OpenBot/Agents --glob 'AGENTS.md' --max-chars 12000
+python3 common/prompt_audit_periodic.py . --format json --output report.json
 ```
 
 ### Exit code

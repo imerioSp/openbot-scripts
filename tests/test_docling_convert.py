@@ -12,7 +12,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "docs" / "docling_convert.py"
+SCRIPT = ROOT / "common" / "docs" / "docling_convert.py"
 
 FAKE = r"""#!/usr/bin/env python3
 import json, sys

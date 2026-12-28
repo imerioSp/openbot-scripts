@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "trend" / "collect_public_feeds.py"
+SCRIPT = ROOT / "common" / "trend" / "collect_public_feeds.py"
 
 spec = importlib.util.spec_from_file_location("collect_public_feeds", SCRIPT)
 assert spec is not None and spec.loader is not None

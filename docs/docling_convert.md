@@ -1,4 +1,4 @@
-# docs/docling_convert.py
+# common/docs/docling_convert.py
 
 **Scopo:** converte documenti (soprattutto PDF con tabelle complesse) in Markdown o JSON con il tool esterno `docling`, usando conversione locale.
 
@@ -12,10 +12,10 @@
 ## Uso
 
 ```bash
-python3 docs/docling_convert.py regolamento.pdf --output regolamento.md
-python3 docs/docling_convert.py tabella.pdf --format json --output tabella.json
-python3 docs/docling_convert.py scansione.pdf --no-ocr --timeout 600
-python3 docs/docling_convert.py tabella.pdf --dry-run
+python3 common/docs/docling_convert.py regolamento.pdf --output regolamento.md
+python3 common/docs/docling_convert.py tabella.pdf --format json --output tabella.json
+python3 common/docs/docling_convert.py scansione.pdf --no-ocr --timeout 600
+python3 common/docs/docling_convert.py tabella.pdf --dry-run
 ```
 
 ### Parametri

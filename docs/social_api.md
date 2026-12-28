@@ -1,4 +1,4 @@
-# social_api.py
+# common/social_api.py
 
 **Scopo:** consultare e gestire post e video su **YouTube**, **Instagram** e **TikTok** da riga di comando, usando solo le API ufficiali (niente scraping).
 
@@ -33,7 +33,7 @@ Come ottenere le credenziali: [credenziali.md](credenziali.md).
 ## Uso
 
 ```bash
-python3 social_api.py [--format json|table] [--notion] [--env-file .env] [--queue-file coda.json] <piattaforma> <comando> ...
+python3 common/social_api.py [--format json|table] [--notion] [--env-file .env] [--queue-file coda.json] <piattaforma> <comando> ...
 ```
 
 Su Windows sostituisci `python3` con `py`.
@@ -94,19 +94,19 @@ La coda viene scritta in modo **atomico** (file temporaneo + `os.replace`) e pro
 
 ```bash
 # Linux/macOS
-python3 social_api.py youtube list --mine --limit 10
-python3 social_api.py youtube schedule VIDEO_ID --at 2030-01-31T18:00:00+01:00 --dry-run
-python3 social_api.py youtube upload video.mp4 --title "Titolo" --publish-at 2030-01-31T18:00:00+01:00 --dry-run
-python3 social_api.py instagram schedule --image-url https://example.com/cover.jpg --caption "Testo" --at 2030-01-31T18:00:00+01:00 --dry-run
-python3 social_api.py tiktok schedule --file video.mp4 --title "Titolo" --at 2030-01-31T18:00:00+01:00 --dry-run
-python3 social_api.py queue list
-python3 social_api.py queue run --dry-run
+python3 common/social_api.py youtube list --mine --limit 10
+python3 common/social_api.py youtube schedule VIDEO_ID --at 2030-01-31T18:00:00+01:00 --dry-run
+python3 common/social_api.py youtube upload video.mp4 --title "Titolo" --publish-at 2030-01-31T18:00:00+01:00 --dry-run
+python3 common/social_api.py instagram schedule --image-url https://example.com/cover.jpg --caption "Testo" --at 2030-01-31T18:00:00+01:00 --dry-run
+python3 common/social_api.py tiktok schedule --file video.mp4 --title "Titolo" --at 2030-01-31T18:00:00+01:00 --dry-run
+python3 common/social_api.py queue list
+python3 common/social_api.py queue run --dry-run
 ```
 
 ```powershell
 # Windows
-py social_api.py youtube status VIDEO_ID
-py social_api.py instagram publish --video-url https://example.com/reel.mp4 --caption "Testo" --dry-run
+py common/social_api.py youtube status VIDEO_ID
+py common/social_api.py instagram publish --video-url https://example.com/reel.mp4 --caption "Testo" --dry-run
 ```
 
 ## Esempio di output

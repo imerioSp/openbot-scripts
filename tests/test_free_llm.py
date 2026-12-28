@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "llm" / "free_llm.py"
+SCRIPT = ROOT / "common" / "llm" / "free_llm.py"
 
 spec = importlib.util.spec_from_file_location("free_llm", SCRIPT)
 assert spec is not None and spec.loader is not None

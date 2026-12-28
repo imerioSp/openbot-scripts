@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "docs" / "context7_docs.py"
+SCRIPT = ROOT / "common" / "docs" / "context7_docs.py"
 REQUESTS: list[tuple[str, str | None]] = []
 
 

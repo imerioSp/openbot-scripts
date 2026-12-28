@@ -11,16 +11,16 @@ Each script is standalone, runs from the command line in any folder, contains no
 
 ## Script categories (37 scripts)
 
-- llm (2): `llm/free_llm.py`, `llm/headroom_compress.py`
-- docs (6): `docs/trafilatura_extract.py`, `docs/normattiva_md.py`, `docs/markitdown_convert.py`, `docs/docling_convert.py`, `docs/context7_docs.py`, `data/duckdb_query.py`
-- seo (3): `seo/seo_audit.py`, `seo/siteone_crawler.py`, `seo/lighthouse_audit.py`
-- musica (3): `musica/master_audio.py`, `musica/transcribe_audio.py`, `musica/render_lyric_video.py`
-- trend (4): `trend/youtube_trends.py`, `trend/google_trends.py`, `trend/collect_public_feeds.py`, `trend/tavily_search.py`
-- qa (1): `qa/axe_audit.py`
-- social (1): `social_api.py`
-- altri (17): `fisco/simulazione_royalty_2026.py`, `fisco/simulazione_piva_ordinaria_2026.py`, `config/audit_grokbot.py`, `prompt_audit_periodic.py`, `monitoraggio_token/monitoraggio_token.py`, `smolagents/smolagents.py`, `agno/agno-memory.py`, `activepieces/activepieces.py`, `hermes/skills-patterns.py`, `langgraph/chain-redesign.py`, `openclaw/openclaw.py`, `pydantic-ai/schemas.py`, `triage_jira/triage_jira.py`, `modal-embed-memories.py`, `modal_embedding_integration.py`, `move-to-f.ps1`, `move-local-to-F.ps1`
+- llm (2): `common/llm/free_llm.py`, `common/llm/headroom_compress.py`
+- docs (6): `common/docs/trafilatura_extract.py`, `common/docs/normattiva_md.py`, `common/docs/markitdown_convert.py`, `common/docs/docling_convert.py`, `common/docs/context7_docs.py`, `common/data/duckdb_query.py`
+- seo (3): `common/seo/seo_audit.py`, `common/seo/siteone_crawler.py`, `common/seo/lighthouse_audit.py`
+- musica (3): `common/musica/master_audio.py`, `common/musica/transcribe_audio.py`, `common/musica/render_lyric_video.py`
+- trend (4): `common/trend/youtube_trends.py`, `common/trend/google_trends.py`, `common/trend/collect_public_feeds.py`, `common/trend/tavily_search.py`
+- qa (1): `common/qa/axe_audit.py`
+- social (1): `common/social_api.py`
+- altri (17): `common/fisco/simulazione_royalty_2026.py`, `common/fisco/simulazione_piva_ordinaria_2026.py`, `optimization/grok/config/audit_grokbot.py`, `common/prompt_audit_periodic.py`, `optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.py`, `optimization/openbot/scripts/smolagents/smolagents.py`, `optimization/openbot/scripts/agno/agno-memory.py`, `optimization/openbot/scripts/activepieces/activepieces.py`, `optimization/openbot/scripts/hermes/skills-patterns.py`, `optimization/openbot/scripts/langgraph/chain-redesign.py`, `optimization/openbot/scripts/openclaw/openclaw.py`, `optimization/openbot/scripts/pydantic-ai/schemas.py`, `optimization/openbot/scripts/triage_jira/triage_jira.py`, `optimization/openbot/scripts/modal-embed-memories.py`, `optimization/openbot/scripts/modal_embedding_integration.py`, `common/windows/move-to-f.ps1`, `common/windows/move-local-to-F.ps1`
 
-Shared modules: `openbot_io.py`, `cli_wrap.py`.
+Shared modules: `common/openbot_io.py`, `common/cli_wrap.py`.
 
 ## Skills and agent instructions
 
@@ -52,7 +52,7 @@ git clone https://github.com/imerioSp/openbot-scripts.git
 cd openbot-scripts
 python3 -m venv .venv && source .venv/bin/activate
 python3 -m pip install -e .
-python3 llm/free_llm.py --help
+python3 common/llm/free_llm.py --help
 ```
 
 Requires Python 3.10 or later. Run `python3 <script> --help` and use only documented options. API keys stay in environment variables or a local `.env` file.

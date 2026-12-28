@@ -1,4 +1,4 @@
-# seo/lighthouse_audit.py
+# common/seo/lighthouse_audit.py
 
 **Scopo:** audit Lighthouse di una pagina (punteggi, metriche, audit non superati) con riepilogo compatto.
 
@@ -8,9 +8,9 @@
 
 ## Uso
 ```bash
-python3 seo/lighthouse_audit.py https://example.com --categories seo,accessibility
-python3 seo/lighthouse_audit.py https://example.com --preset desktop --chrome-flags="--headless=new"
-python3 seo/lighthouse_audit.py https://example.com --format json --output report.json
+python3 common/seo/lighthouse_audit.py https://example.com --categories seo,accessibility
+python3 common/seo/lighthouse_audit.py https://example.com --preset desktop --chrome-flags="--headless=new"
+python3 common/seo/lighthouse_audit.py https://example.com --format json --output report.json
 ```
 
 Opzioni comuni: `--bin`, `--timeout`, `--output/-o`, `--format`, `--dry-run`. Chrome headless: `--chrome-flags="--headless=new --no-sandbox"` (sovrascrivibile).

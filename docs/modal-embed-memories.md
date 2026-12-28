@@ -1,4 +1,4 @@
-# modal-embed-memories.py
+# optimization/openbot/scripts/modal-embed-memories.py
 
 **Scopo:** rigenerare gli embedding di tutte le memorie OpenBot tramite l'endpoint Modal condiviso e salvarli in un sidecar JSON locale, per abilitare la ricerca per similarità.
 
@@ -13,7 +13,7 @@ Batch job che chiama l'endpoint Modal embedding condiviso (POST JSON `{"texts": 
 ## Uso
 
 ```bash
-MODAL_EMBEDDING_URL=https://imerio91--openbot-embedding-embed.us-east.modal.run python3 modal-embed-memories.py memorie.json
+MODAL_EMBEDDING_URL=https://imerio91--openbot-embedding-embed.us-east.modal.run python3 optimization/openbot/scripts/modal-embed-memories.py memorie.json
 ```
 
 ### Passi
@@ -27,7 +27,7 @@ Il sidecar predefinito è `memory-embeddings.json` nella cartella dello script. 
 
 ```bash
 # Recupera le memorie (da execute con openbot.search_memories), poi:
-python3 modal-embed-memories.py memorie.json
+python3 optimization/openbot/scripts/modal-embed-memories.py memorie.json
 # Output: Embeddati N nuovi vettori, M saltati. Sidecar: ... (N voci totali)
 ```
 

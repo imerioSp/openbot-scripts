@@ -1,4 +1,4 @@
-# data/duckdb_query.py
+# common/data/duckdb_query.py
 
 **Scopo:** eseguire query SQL DuckDB su file CSV, JSON/NDJSON o Parquet da riga di comando, con database in memoria (nessun file modificato).
 
@@ -10,11 +10,11 @@
 ## Uso
 
 ```bash
-python3 data/duckdb_query.py --input stats.csv --query "SELECT * FROM input ORDER BY views DESC LIMIT 10"
-python3 data/duckdb_query.py --input post=posts.csv --input stats=stats.parquet \
+python3 common/data/duckdb_query.py --input stats.csv --query "SELECT * FROM input ORDER BY views DESC LIMIT 10"
+python3 common/data/duckdb_query.py --input post=posts.csv --input stats=stats.parquet \
   --query "SELECT p.id, s.views FROM post p JOIN stats s USING (id)" --format json
-python3 data/duckdb_query.py --sql-file report.sql --format csv --output report.csv
-python3 data/duckdb_query.py --input dati.csv --query "SELECT * FROM input" --dry-run
+python3 common/data/duckdb_query.py --sql-file report.sql --format csv --output report.csv
+python3 common/data/duckdb_query.py --input dati.csv --query "SELECT * FROM input" --dry-run
 ```
 
 ### Parametri

@@ -39,11 +39,9 @@ all = [
     "openbot-scripts[google,musica,transcribe,trends,dev]",
 ]
 
-[project.scripts]
-social-api = "social_api:main"
-
 [tool.setuptools]
-py-modules = ["social_api", "openbot_io"]
+# I moduli CLI vivono in common/ e optimization/. I test e gli script si eseguono per path.
+# Moduli condivisi: common/openbot_io.py, common/cli_wrap.py
 
 [tool.ruff]
 line-length = 120

@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "data" / "duckdb_query.py"
+SCRIPT = ROOT / "common" / "data" / "duckdb_query.py"
 HAS_DUCKDB = importlib.util.find_spec("duckdb") is not None
 
 

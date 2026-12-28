@@ -1,4 +1,4 @@
-# move-to-f.ps1
+# common/windows/move-to-f.ps1
 
 Script PowerShell generico che sposta una cartella sorgente su `F:\UserData\<Nome>` e lascia una junction simbolica al posto dell'originale. Utile per spostare dati pesanti su un disco secondario senza rompere i percorsi attesi dalle applicazioni.
 
@@ -12,7 +12,7 @@ Script PowerShell generico che sposta una cartella sorgente su `F:\UserData\<Nom
 ## Uso
 
 ```powershell
-.\move-to-f.ps1 -Name opencode -Source "C:\Users\ispag\AppData\Local\share\opencode"
+.\common/windows/move-to-f.ps1 -Name opencode -Source "C:\Users\ispag\AppData\Local\share\opencode"
 ```
 
 ### Comportamento

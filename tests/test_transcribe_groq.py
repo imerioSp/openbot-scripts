@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "musica" / "transcribe_audio.py"
+SCRIPT = ROOT / "common" / "musica" / "transcribe_audio.py"
 
 spec = importlib.util.spec_from_file_location("transcribe_audio", SCRIPT)
 assert spec is not None and spec.loader is not None

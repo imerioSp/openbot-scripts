@@ -1,4 +1,4 @@
-# move-local-to-F.ps1
+# common/windows/move-local-to-F.ps1
 
 Script PowerShell che sposta la cartella `C:\Users\ispag\.local` su `F:\OpenBot\.local` e lascia una junction simbolica al posto dell'originale. Eseguito come SYSTEM all'avvio, prima del login, quando nessun processo usa i file.
 

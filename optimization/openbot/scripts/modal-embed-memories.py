@@ -16,7 +16,15 @@ import sys
 import urllib.request
 import urllib.error
 
-MEMORY_SIDECAR = "/data/OpenBot/Shared/openbot-scripts/memory-embeddings.json"
+# Sidecar di default accanto allo script (non nel repo pubblico, ignorato da git).
+# Override tramite variabili d'ambiente MEMORY_SIDECAR o MEMORY_EMBEDDINGS_SIDECAR.
+MEMORY_SIDECAR = os.environ.get(
+    "MEMORY_SIDECAR",
+    os.environ.get(
+        "MEMORY_EMBEDDINGS_SIDECAR",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "memory-embeddings.json"),
+    ),
+)
 MODAL_URL = os.environ.get(
     "MODAL_EMBEDDING_URL",
     "https://imerio91--openbot-embedding-embed.us-east.modal.run",

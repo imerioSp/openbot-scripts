@@ -4,7 +4,7 @@ Simulazioni fiscali 2026 generiche, solo calcolo locale, solo libreria standard.
 
 **Variabili d'ambiente:** nessuna per entrambi gli script.
 
-## fisco/simulazione_royalty_2026.py
+## common/fisco/simulazione_royalty_2026.py
 
 **Cosa fa:** calcola IRPEF e addizionali su redditi extra senza P.IVA (royalty, piattaforme) per diritti d'autore (deduzione forfettaria 25%, o 40% under 35) e redditi diversi. `--ritenuta-estera` stima il credito d'imposta estero (art. 165 TUIR).
 
@@ -21,8 +21,8 @@ Simulazioni fiscali 2026 generiche, solo calcolo locale, solo libreria standard.
 | `-h`, `--help` | aiuto | — |
 
 ```bash
-python3 fisco/simulazione_royalty_2026.py --lordi 1000 3000 5000 --add-regionale 1.73 --add-comunale 0.8
-python3 fisco/simulazione_royalty_2026.py --lordi 2000 --aliquota-marginale 33 --classificazione diritti_autore --format json --output out/royalty.json
+python3 common/fisco/simulazione_royalty_2026.py --lordi 1000 3000 5000 --add-regionale 1.73 --add-comunale 0.8
+python3 common/fisco/simulazione_royalty_2026.py --lordi 2000 --aliquota-marginale 33 --classificazione diritti_autore --format json --output out/royalty.json
 ```
 
 Output di esempio:
@@ -37,7 +37,7 @@ Risultato indicativo: verificare con un commercialista.
 
 Exit code: `0` ok; `2` errore (importi, addizionali o ritenuta estera negativi, argomenti non validi, output non scrivibile). `totale_imposte` e' la somma di IRPEF e addizionali gia' arrotondati al centesimo, e `netto` = lordo - `totale_imposte`: le colonne tornano sempre, senza differenze di 0,01.
 
-## fisco/simulazione_piva_ordinaria_2026.py
+## common/fisco/simulazione_piva_ordinaria_2026.py
 
 **Cosa fa:** confronta il netto annuo di un dipendente con redditi extra restando senza P.IVA oppure aprendo una P.IVA ordinaria (Gestione Separata, Commercianti o senza contributi). Se i costi superano l'utile, imponibile e imposte degli scenari P.IVA restano a zero (mai imposte negative); il netto può essere negativo perché i costi restano dovuti.
 
@@ -62,8 +62,8 @@ Exit code: `0` ok; `2` errore (importi, addizionali o ritenuta estera negativi, 
 | `-h`, `--help` | aiuto | — |
 
 ```bash
-python3 fisco/simulazione_piva_ordinaria_2026.py --utili 3000 5000 10000 --aliquota-marginale 43 --add-regionale 1.73 --add-comunale 0.8 --commercialista 1500
-python3 fisco/simulazione_piva_ordinaria_2026.py --utili 500 --format json
+python3 common/fisco/simulazione_piva_ordinaria_2026.py --utili 3000 5000 10000 --aliquota-marginale 43 --add-regionale 1.73 --add-comunale 0.8 --commercialista 1500
+python3 common/fisco/simulazione_piva_ordinaria_2026.py --utili 500 --format json
 ```
 
 Output di esempio:

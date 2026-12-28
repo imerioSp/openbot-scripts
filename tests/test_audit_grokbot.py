@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "config" / "audit_grokbot.py"
+SCRIPT = ROOT / "optimization" / "grok" / "config" / "audit_grokbot.py"
 
 
 def run(*args):

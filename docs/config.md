@@ -1,4 +1,4 @@
-# config/audit_grokbot.py
+# optimization/grok/config/audit_grokbot.py
 
 **Scopo:** audit in sola lettura della configurazione di una box di agenti (profili, impostazioni, skill, disco/cache, CLI, repository git) senza modificare nulla e senza stampare segreti.
 
@@ -39,9 +39,9 @@
 | `-h`, `--help` | aiuto |
 
 ```bash
-python3 config/audit_grokbot.py
-python3 config/audit_grokbot.py --json --output report/audit.json
-python3 config/audit_grokbot.py --agents-dir ./agents --workflows-dir ./workflows --settings-file ./settings.json --workspace . --strict
+python3 optimization/grok/config/audit_grokbot.py
+python3 optimization/grok/config/audit_grokbot.py --json --output report/audit.json
+python3 optimization/grok/config/audit_grokbot.py --agents-dir ./agents --workflows-dir ./workflows --settings-file ./settings.json --workspace . --strict
 ```
 
 Su Windows usa `py` al posto di `python3`.

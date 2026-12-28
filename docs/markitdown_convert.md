@@ -1,4 +1,4 @@
-# docs/markitdown_convert.py
+# common/docs/markitdown_convert.py
 
 **Scopo:** converte documenti locali (PDF, DOCX, PPTX, XLSX, HTML, CSV, ...) in Markdown con il tool esterno `markitdown`.
 
@@ -11,9 +11,9 @@
 ## Uso
 
 ```bash
-python3 docs/markitdown_convert.py documento.pdf --output documento.md
-python3 docs/markitdown_convert.py tabella.csv dati.xlsx
-cat pagina.html | python3 docs/markitdown_convert.py - --extension .html
+python3 common/docs/markitdown_convert.py documento.pdf --output documento.md
+python3 common/docs/markitdown_convert.py tabella.csv dati.xlsx
+cat pagina.html | python3 common/docs/markitdown_convert.py - --extension .html
 ```
 
 ### Parametri

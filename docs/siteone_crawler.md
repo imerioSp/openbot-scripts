@@ -1,4 +1,4 @@
-# seo/siteone_crawler.py
+# common/seo/siteone_crawler.py
 
 **Scopo:** crawl e analisi di un sito con il tool esterno `siteone-crawler`, con riepilogo compatto (punteggi, statistiche, problemi, 404).
 
@@ -8,8 +8,8 @@
 
 ## Uso
 ```bash
-python3 seo/siteone_crawler.py https://example.com --max-urls 50
-python3 seo/siteone_crawler.py https://example.com --single-page --format json
+python3 common/seo/siteone_crawler.py https://example.com --max-urls 50
+python3 common/seo/siteone_crawler.py https://example.com --single-page --format json
 ```
 
 Opzioni comuni: `--bin`, `--timeout`, `--output/-o`, `--format`, `--dry-run`.

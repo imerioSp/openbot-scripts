@@ -272,6 +272,9 @@
   .note a { display: inline-flex; align-items: center; min-height: 44px; }
   .foot .small a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
   .note { margin: 16px 0 0; color: var(--text-3); font-size: 14px; }
+  .badge.new { color: #34D399; border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.12); font-weight: 700; }
+  .entry-updated { margin: 6px 0 0; font-size: 12px; color: var(--text-3); font-style: italic; }
+  a.gh-disabled { opacity: 0.45; text-decoration: line-through; cursor: not-allowed; pointer-events: auto; }
 
   /* Quick start */
   .start-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px; align-items: start; }
@@ -350,10 +353,10 @@
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="line-top" d="M4 7h16"/><path class="line-mid" d="M4 12h16"/><path class="line-bot" d="M4 17h16"/></svg>
       </button>
       <nav class="nav" id="navPanel" aria-label="Sezioni" data-i18n-aria="navLabel">
+        <a class="lnk" href="#start" data-i18n="navStart">Quick start</a>
         <a class="lnk" href="#catalogo" data-i18n="navCatalog">Catalogo</a>
         <a class="lnk" href="#agenti" data-i18n="navAgents">Agenti</a>
         <a class="lnk" href="#skills" data-i18n="navSkills">Skill</a>
-        <a class="lnk" href="#start" data-i18n="navStart">Quick start</a>
       </nav>
       <div class="lang">
         <label class="sr" for="langSel" data-i18n="langLabel">Lingua</label>
@@ -397,6 +400,8 @@
           </a>
         </div>
         <p class="hero-meta"><span data-i18n="meta1">Zero pubblicità</span><span data-i18n="meta2">Solo API ufficiali</span><span data-i18n="meta3">Output JSON compatto</span></p>
+        <p id="ghUpdateNote" class="note" data-i18n="ghUpdateNote" hidden>Ultimo aggiornamento: <span id="ghUpdateDate">—</span></p>
+        <p id="ghLockNote" class="note" data-i18n="ghLockNote" hidden>Supporta il progetto su Ko-fi o PayPal per sbloccare l'accesso al codice su GitHub.</p>
       </div>
       <div class="terminal" aria-hidden="true">
         <div class="tbar"><i></i><i></i><i></i><span data-i18n="termBar">agente → cli</span></div>
@@ -417,9 +422,41 @@
     </div>
   </section>
 
+  <section class="block" id="start" aria-labelledby="startTitle">
+    <div class="wrap">
+      <p class="eyebrow">01 / quick start</p>
+      <h2 id="startTitle">Quick start</h2>
+      <p class="section-lead" data-i18n="startLead">Python 3.10 o successivo. Il pacchetto base installa requests. Gli extra sono facoltativi.</p>
+      <div class="start-grid">
+        <div class="codeblock">
+          <div class="chead">
+            <span>bash</span>
+            <button type="button" class="copy" data-copy="install">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="copy">Copia</span>
+            </button>
+          </div>
+          <pre id="install" tabindex="0" aria-label="bash"><code>git clone https://github.com/imerioSp/openbot-scripts.git
+cd openbot-scripts
+python3 -m pip install -e .
+python3 -m pip install -e ".[all]"   # extra: google, musica, transcribe, trends, dev</code></pre>
+        </div>
+        <div class="reqs">
+          <h3 data-i18n="reqTitle">Requisiti</h3>
+          <ul>
+            <li data-i18n="req1">Python 3.10 o successivo.</li>
+            <li><span data-i18n="req2">ffmpeg/ffprobe (con libass) per</span> <code data-script="common/musica/render_lyric_video">common/musica/render_lyric_video.it.py</code> <span data-i18n="req3">e per i formati audio compressi.</span></li>
+            <li><span data-i18n="req4">Senza installazione:</span> <code>python3 <span data-script="common/social_api">common/social_api.it.py</span> --help</code> <span data-i18n="req5">(basta pip install requests).</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" data-i18n="envNote">Variabili opzionali per i provider gratuiti di common/llm/free_llm.it.py: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, AI_GATEWAY_API_KEY. OVHcloud può funzionare anche senza chiave, con limiti di frequenza.</p>
+    </div>
+  </section>
+
   <section class="block" id="catalogo" aria-labelledby="catalogTitle">
     <div class="wrap">
-      <p class="eyebrow">01 / catalog</p>
+      <p class="eyebrow">02 / catalog</p>
       <h2 id="catalogTitle" data-i18n="catalogTitle">Catalogo degli script</h2>
       <p class="section-lead" data-i18n="catalogLead">Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.</p>
       <div class="toolbar">
@@ -436,7 +473,7 @@
 
   <section class="block" id="agenti" aria-labelledby="agentsTitle">
     <div class="wrap">
-      <p class="eyebrow">02 / agents</p>
+      <p class="eyebrow">03 / agents</p>
       <h2 id="agentsTitle" data-i18n="agentsTitle">Come usarli negli agenti AI</h2>
       <p class="section-lead" data-i18n="agentsLead">Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.</p>
       <ol class="pattern" aria-label="Pattern">
@@ -489,11 +526,12 @@ export GROQ_API_KEY=...</code></pre>
 
   <section class="block" id="skills" aria-labelledby="skillsTitle">
     <div class="wrap">
-      <p class="eyebrow">03 / skill, prompt e script</p>
+      <p class="eyebrow">04 / skill, prompt e script</p>
       <h2 id="skillsTitle" data-i18n="skillsTitle">Skill e istruzioni per agenti</h2>
       <p class="section-lead" data-i18n="skillsLead">Le skill qui sotto sono lette dai file SKILL.&lt;lingua&gt;.md del repository e mostrate nella lingua scelta: ogni voce porta la descrizione e il link alla guida completa.</p>
       <label class="sr" for="skillQ" data-i18n-aria="skillSearchLabel">Cerca una skill</label>
       <input class="search" id="skillQ" type="search" autocomplete="off" placeholder="Cerca una skill…" data-i18n-ph="skillSearchPh">
+      <div class="filters" id="skillFilters" role="group" aria-label="Filtri per skill" data-i18n-aria="skillFiltersLabel"></div>
       <p class="note" id="skillCount" aria-live="polite"></p>
       <div id="skillGroups"></div>
       <p class="empty" id="skillEmpty" hidden aria-live="polite" data-i18n="skillEmpty">Nessuna skill corrisponde alla ricerca.</p>
@@ -501,38 +539,39 @@ export GROQ_API_KEY=...</code></pre>
       <p class="note"><a href="https://github.com/imerioSp/openbot-scripts/tree/main/optimization/grok/skills" data-i18n="skillsLink">Guida alle skill su GitHub →</a> · <a href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md" data-i18n="openbotSkillsLink">Indice skill OpenBot (142) →</a></p>
     </div>
   </section>
-
-  <section class="block" id="start" aria-labelledby="startTitle">
-    <div class="wrap">
-      <p class="eyebrow">04 / quick start</p>
-      <h2 id="startTitle">Quick start</h2>
-      <p class="section-lead" data-i18n="startLead">Python 3.10 o successivo. Il pacchetto base installa requests. Gli extra sono facoltativi.</p>
-      <div class="start-grid">
-        <div class="codeblock">
-          <div class="chead">
-            <span>bash</span>
-            <button type="button" class="copy" data-copy="install">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <span data-i18n="copy">Copia</span>
-            </button>
-          </div>
-          <pre id="install" tabindex="0" aria-label="bash"><code>git clone https://github.com/imerioSp/openbot-scripts.git
-cd openbot-scripts
-python3 -m pip install -e .
-python3 -m pip install -e ".[all]"   # extra: google, musica, transcribe, trends, dev</code></pre>
-        </div>
-        <div class="reqs">
-          <h3 data-i18n="reqTitle">Requisiti</h3>
-          <ul>
-            <li data-i18n="req1">Python 3.10 o successivo.</li>
-            <li><span data-i18n="req2">ffmpeg/ffprobe (con libass) per</span> <code data-script="common/musica/render_lyric_video">common/musica/render_lyric_video.it.py</code> <span data-i18n="req3">e per i formati audio compressi.</span></li>
-            <li><span data-i18n="req4">Senza installazione:</span> <code>python3 <span data-script="common/social_api">common/social_api.it.py</span> --help</code> <span data-i18n="req5">(basta pip install requests).</span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="note" data-i18n="envNote">Variabili opzionali per i provider gratuiti di common/llm/free_llm.it.py: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, AI_GATEWAY_API_KEY. OVHcloud può funzionare anche senza chiave, con limiti di frequenza.</p>
-    </div>
-  </section>
+  <script>
+  (() => {
+    const lang = document.documentElement.lang || 'en';
+    const dateFormats = {
+      it: (d) => `agli ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`,
+      en: (d) => `updated ${d.toLocaleDateString('en-US')}`,
+      es: (d) => `actualizado ${d.toLocaleDateString('es-ES')}`,
+      fr: (d) => `mis à jour ${d.toLocaleDateString('fr-FR')}`,
+      de: (d) => `aktualisiert ${d.toLocaleDateString('de-DE')}`,
+      pt: (d) => `atualizado ${d.toLocaleDateString('pt-PT')}`
+    };
+    const fetchDate = async () => {
+      try {
+        const res = await fetch('https://api.github.com/repos/imerioSp/openbot-scripts/commits/main', {
+          headers: { 'User-Agent': 'openbot-scripts' },
+          timeout: 8000
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const date = new Date(data.commit.committer.date);
+        const formatted = dateFormats[lang] ? dateFormats[lang](date) : date.toLocaleDateString();
+        const el = document.getElementById('ghUpdateDate');
+        const note = document.getElementById('ghUpdateNote');
+        if (el) el.textContent = formatted;
+        if (note) note.hidden = false;
+      } catch (e) {
+        // graceful degradation: zero console errors
+        try { document.getElementById('ghUpdateNote').hidden = true; } catch (_) {}
+      }
+    };
+    fetchDate();
+  })();
+  </script>
 </main>
 
 <footer>
@@ -641,7 +680,7 @@ const I18N = {
     legalNote: "Legal notes. openbot-scripts is an open-source project by imerioSp (contact: open an issue on the GitHub repository). The site installs no cookies, uses no trackers or ads, and collects no personal data. Voluntary donations go through the Ko-fi (ko-fi.com/imeriosp) and PayPal.Me (paypal.me/ispagnuolo) platforms: the platforms' terms apply and the site does not handle payment data. The scripts are distributed under the Apache License 2.0, \"as is\", without warranties, and do not replace professional advice: the scripts in the tax folder are simulations, not advice from a tax accountant. See LICENSE and NOTICE in the repository.",
     licenseLink: "License", langLabel: "Language", termBar: "agent → cli", term1: "# 1. the agent asks for the options", term2: "# 2. runs it and reads short JSON",
     term3: "# 3. keys only from the environment", title: "openbot-scripts — CLI scripts and skills for AI agents", desc: "Open-source collection of Python CLI scripts and reusable skills born from the OpenBot and Grok Bot projects.",
-    skillSearchLabel: "Search a skill", skillSearchPh: "Search a skill…", skillEmpty: "No skill matches this search.",
+    skillSearchLabel: "Search a skill", skillSearchPh: "Search a skill…", skillEmpty: "No skill matches this search.", skillAll: "All", skillFiltersLabel: "Filter skills", ghLockNote: "Support the project on Ko-fi or PayPal to unlock access to the code on GitHub.", skillUpdated: (d) => "Updated " + d + ".",
     count: (n, tot) => n + " of " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " languages", docAria: (id) => "Docs for " + id
   },
   it: {
@@ -663,7 +702,7 @@ const I18N = {
     legalNote: "Note legali. openbot-scripts è un progetto open source di imerioSp (contatti: apri una issue sul repository GitHub). Il sito non installa cookie, non usa tracker né pubblicità e non raccoglie dati personali. Le donazioni volontarie passano per le piattaforme Ko-fi (ko-fi.com/imeriosp) e PayPal.Me (paypal.me/ispagnuolo): si applicano i termini delle piattaforme e il sito non gestisce dati di pagamento. Gli script sono distribuiti sotto Apache License 2.0, \"come sono\", senza garanzie, e non sostituiscono pareri professionali: gli script della cartella fiscale sono simulazioni, non consulenza di un commercialista. Vedi LICENSE e NOTICE nel repository.",
     licenseLink: "Licenza", langLabel: "Lingua", termBar: "agente → cli", term1: "# 1. l'agente chiede le opzioni", term2: "# 2. esegue e legge JSON breve",
     term3: "# 3. chiavi solo dall'ambiente", title: "openbot-scripts — script CLI e skill per agenti AI", desc: "Raccolta open-source di script Python CLI e skill riutilizzabili nati dai progetti OpenBot e Grok Bot.",
-    skillSearchLabel: "Cerca una skill", skillSearchPh: "Cerca una skill…", skillEmpty: "Nessuna skill corrisponde alla ricerca.",
+    skillSearchLabel: "Cerca una skill", skillSearchPh: "Cerca una skill…", skillEmpty: "Nessuna skill corrisponde alla ricerca.", skillAll: "Tutte", skillFiltersLabel: "Filtri per le skill", ghLockNote: "Supporta il progetto su Ko-fi o PayPal per sbloccare l'accesso al codice su GitHub.", skillUpdated: (d) => "Aggiornato il " + d + ".",
     count: (n, tot) => n + " di " + tot + " script", skillCount: (n, langs) => n + " skill, " + langs + " lingue", docAria: (id) => "Guida completa di " + id
   },
   es: {
@@ -685,7 +724,7 @@ const I18N = {
     legalNote: "Notas legales. openbot-scripts es un proyecto open source de imerioSp (contacto: abre una issue en el repositorio de GitHub). El sitio no instala cookies, no usa rastreadores ni publicidad y no recopila datos personales. Las donaciones voluntarias pasan por las plataformas Ko-fi (ko-fi.com/imeriosp) y PayPal.Me (paypal.me/ispagnuolo): se aplican los términos de las plataformas y el sitio no gestiona datos de pago. Los scripts se distribuyen bajo Apache License 2.0, \"tal cual\", sin garantías, y no sustituyen opiniones profesionales: los scripts de la carpeta fiscal son simulaciones, no asesoramiento de un asesor fiscal. Ver LICENSE y NOTICE en el repositorio.",
     licenseLink: "Licencia", langLabel: "Idioma", termBar: "agente → cli", term1: "# 1. el agente pide las opciones", term2: "# 2. ejecuta y lee un JSON breve",
     term3: "# 3. claves solo desde el entorno", title: "openbot-scripts — scripts CLI y skills para agentes de IA", desc: "Colección open source de scripts CLI de Python y skills reutilizables nacida de los proyectos OpenBot y Grok Bot.",
-    skillSearchLabel: "Buscar una skill", skillSearchPh: "Buscar una skill…", skillEmpty: "Ninguna skill coincide con la búsqueda.",
+    skillSearchLabel: "Buscar una skill", skillSearchPh: "Buscar una skill…", skillEmpty: "Ninguna skill coincide con la búsqueda.", skillAll: "Todas", skillFiltersLabel: "Filtros para las skill", ghLockNote: "Apoya el proyecto en Ko-fi o PayPal para desbloquear el acceso al código en GitHub.", skillUpdated: (d) => "Actualizado el " + d + ".",
     count: (n, tot) => n + " de " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " idiomas", docAria: (id) => "Guía completa de " + id
   },
   fr: {
@@ -708,7 +747,7 @@ const I18N = {
     legalNote: "Mentions légales. openbot-scripts est un projet open source de imerioSp (contact : ouvrez une issue sur le dépôt GitHub). Le site n'installe aucun cookie, n'utilise ni traceurs ni publicité et ne collecte aucune donnée personnelle. Les dons volontaires passent par les plateformes Ko-fi (ko-fi.com/imeriosp) et PayPal.Me (paypal.me/ispagnuolo) : les conditions des plateformes s'appliquent et le site ne gère aucune donnée de paiement. Les scripts sont distribués sous la licence Apache 2.0, « tels quels », sans garantie, et ne remplacent pas un avis professionnel : les scripts du dossier fiscal sont des simulations, pas un conseil d'un expert-comptable. Voir LICENSE et NOTICE dans le dépôt.",
     licenseLink: "Licence", langLabel: "Langue", termBar: "agent → cli", term1: "# 1. l'agent demande les options", term2: "# 2. il exécute et lit un JSON court",
     term3: "# 3. clés uniquement depuis l'environnement", title: "openbot-scripts — scripts CLI et skills pour agents IA", desc: "Collection open source de scripts CLI Python et de skills réutilisables, issue des projets OpenBot et Grok Bot.",
-    skillSearchLabel: "Rechercher une skill", skillSearchPh: "Rechercher une skill…", skillEmpty: "Aucune skill ne correspond à la recherche.",
+    skillSearchLabel: "Rechercher une skill", skillSearchPh: "Rechercher une skill…", skillEmpty: "Aucune skill ne correspond à la recherche.", skillAll: "Toutes", skillFiltersLabel: "Filtres pour les skills", ghLockNote: "Soutiens le projet sur Ko-fi ou PayPal pour débloquer l'accès au code sur GitHub.", skillUpdated: (d) => "Mis à jour le " + d + ".",
     count: (n, tot) => n + " sur " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " langues", docAria: (id) => "Guide complète de " + id
   },
   de: {
@@ -730,7 +769,7 @@ const I18N = {
     legalNote: "Rechtliche Hinweise. openbot-scripts ist ein Open-Source-Projekt von imerioSp (Kontakt: eröffne ein Issue im GitHub-Repository). Die Website setzt keine Cookies, nutzt keine Tracker oder Werbung und erhebt keine persönlichen Daten. Freiwillige Spenden laufen über die Plattformen Ko-fi (ko-fi.com/imeriosp) und PayPal.Me (paypal.me/ispagnuolo): es gelten die Bedingungen der Plattformen, und die Website verarbeitet keine Zahlungsdaten. Die Skripte werden unter der Apache License 2.0, wie sie sind, ohne Gewähr, vertrieben und ersetzen keine professionelle Beratung: die Skripte im Steuer-Ordner sind Simulationen, keine Beratung eines Steuerberaters. Siehe LICENSE und NOTICE im Repository.",
     licenseLink: "Lizenz", langLabel: "Sprache", termBar: "Agent → cli", term1: "# 1. der Agent fragt die Optionen ab", term2: "# 2. führt aus und liest kurzes JSON",
     term3: "# 3. Schlüssel nur aus der Umgebung", title: "openbot-scripts — CLI-Skripte und Skills für KI-Agenten", desc: "Open-Source-Sammlung von Python-CLI-Skripten und wiederverwendbaren Skills aus den Projekten OpenBot und Grok Bot.",
-    skillSearchLabel: "Skill suchen", skillSearchPh: "Skill suchen…", skillEmpty: "Keine Skill passt zur Suche.",
+    skillSearchLabel: "Skill suchen", skillSearchPh: "Skill suchen…", skillEmpty: "Keine Skill passt zur Suche.", skillAll: "Alle", skillFiltersLabel: "Filter für Skills", ghLockNote: "Unterstütze das Projekt auf Ko-fi oder PayPal, um den Zugriff auf den Code auf GitHub freizuschalten.", skillUpdated: (d) => "Aktualisiert am " + d + ".",
     count: (n, tot) => n + " von " + tot + " Skripten", skillCount: (n, langs) => n + " Skills, " + langs + " Sprachen", docAria: (id) => "Komplette Anleitung für " + id
   },
   pt: {
@@ -752,7 +791,7 @@ const I18N = {
     legalNote: "Notas legais. openbot-scripts é um projeto open source de imerioSp (contacto: abre uma issue no repositório GitHub). O site não instala cookies, não usa rastreadores nem publicidade e não recolhe dados pessoais. As donações voluntárias passam pelas plataformas Ko-fi (ko-fi.com/imeriosp) e PayPal.Me (paypal.me/ispagnuolo): aplicam-se os termos das plataformas e o site não gere dados de pagamento. Os scripts são distribuídos sob a Apache License 2.0, «tal como estão», sem garantias, e não substituem pareceres profissionais: os scripts da pasta fiscal são simulações, não aconselhamento de um contador. Vê LICENSE e NOTICE no repositório.",
     licenseLink: "Licença", langLabel: "Idioma", termBar: "agente → cli", term1: "# 1. o agente pede as opções", term2: "# 2. executa e lê um JSON curto", term3: "# 3. chaves apenas a partir do ambiente",
     title: "openbot-scripts — scripts CLI e skills para agentes de IA", desc: "Coleção open source de scripts CLI em Python e skills reutilizáveis, nascida dos projetos OpenBot e Grok Bot.",
-    skillSearchLabel: "Pesquisar uma skill", skillSearchPh: "Pesquisar uma skill…", skillEmpty: "Nenhuma skill corresponde à pesquisa.",
+    skillSearchLabel: "Pesquisar uma skill", skillSearchPh: "Pesquisar uma skill…", skillEmpty: "Nenhuma skill corresponde à pesquisa.", skillAll: "Todas", skillFiltersLabel: "Filtros para as skills", ghLockNote: "Apoia o projeto no Ko-fi ou PayPal para desbloquear o acesso ao código no GitHub.", skillUpdated: (d) => "Atualizado em " + d + ".",
     count: (n, tot) => n + " de " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " idiomas", docAria: (id) => "Guia completa de " + id
   },
 };
@@ -761,6 +800,33 @@ const LANGS = ["en", "it", "es", "fr", "de", "pt"];
 const LANG_KEY = "openbot_lang";
 let lang = "en";
 let cat = "all";
+let skillGroup = "all";
+const GH_UNLOCK_KEY = "openbot_scripts_github_unlocked";
+function isGitHubUnlocked() { try { return localStorage.getItem(GH_UNLOCK_KEY) === "1"; } catch (e) { return false; } }
+function preventGitHubClick(e) { e.preventDefault(); e.stopPropagation(); }
+function lockGitHub() {
+  document.querySelectorAll('a[href*="github.com"]').forEach((a) => {
+    a.classList.add("gh-disabled");
+    a.setAttribute("aria-disabled", "true");
+    a.setAttribute("tabindex", "-1");
+    a.setAttribute("title", t("ghLockNote"));
+    a.addEventListener("click", preventGitHubClick, true);
+  });
+  const note = document.getElementById("ghLockNote");
+  if (note) note.hidden = false;
+}
+function unlockGitHub() {
+  document.querySelectorAll('a[href*="github.com"]').forEach((a) => {
+    a.classList.remove("gh-disabled");
+    a.removeAttribute("aria-disabled");
+    a.removeAttribute("tabindex");
+    a.removeAttribute("title");
+    a.removeEventListener("click", preventGitHubClick, true);
+  });
+  const note = document.getElementById("ghLockNote");
+  if (note) note.hidden = true;
+}
+function initGitHubLock() { if (isGitHubUnlocked()) unlockGitHub(); else lockGitHub(); }
 const t = (k) => I18N[lang][k];
 
 function renderFilters() {
@@ -780,6 +846,35 @@ function renderFilters() {
     n.textContent = key === "all" ? SCRIPTS.length : SCRIPTS.filter((s) => s.cat === key).length;
     b.append(label, n);
     b.addEventListener("click", () => { cat = key; renderFilters(); renderGrid(); });
+    box.appendChild(b);
+  });
+}
+
+function renderSkillFilters() {
+  const box = document.getElementById("skillFilters");
+  if (!box) return;
+  box.innerHTML = "";
+  const counts = {};
+  skillsData.forEach((s) => { counts[s.group || "openbot"] = (counts[s.group || "openbot"] || 0) + 1; });
+  const order = ["grok", "openbot"];
+  const keys = [...new Set(skillsData.map((s) => s.group || "openbot"))];
+  keys.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const entries = [{ key: "all", label: t("skillAll"), n: skillsData.length }]
+    .concat(keys.map((key) => ({ key, label: key === "grok" ? t("groupGrok") : key === "openbot" ? t("groupOpenbot") : key, n: counts[key] || 0 })));
+  entries.forEach((entry) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.skillGroup = entry.key;
+    b.setAttribute("aria-pressed", String(skillGroup === entry.key));
+    const label = document.createElement("span");
+    label.textContent = entry.label;
+    const n = document.createElement("span");
+    n.className = "n";
+    n.setAttribute("aria-hidden", "true");
+    n.textContent = entry.n;
+    b.append(label, n);
+    b.addEventListener("click", () => { skillGroup = entry.key; renderSkillFilters(); renderSkills(); });
     box.appendChild(b);
   });
 }
@@ -858,6 +953,8 @@ async function loadSkillsData() {
         let item = bySlug.get(s.slug);
         if (!item) {
           item = { slug: s.slug, group: s.group, path: s.path, desc: {} };
+          if (s.created) item.created = s.created;
+          if (s.updated) item.updated = s.updated;
           bySlug.set(s.slug, item);
         }
         item.desc[code] = s[code] || "";
@@ -867,6 +964,7 @@ async function loadSkillsData() {
     if (items.length) {
       skillsData = items;
       renderSkills();
+      initGitHubLock();
     }
   } catch (e) {
     // fetch non disponibile (file:// o offline): si resta sul fallback in pagina
@@ -887,6 +985,7 @@ function updateSkillCount(n) {
 function renderSkills() {
   const box = document.getElementById("skillGroups");
   if (!box) return;
+  renderSkillFilters();
   box.innerHTML = "";
   const q = (document.getElementById("skillQ")?.value || "").trim().toLowerCase();
   const groups = [
@@ -894,6 +993,7 @@ function renderSkills() {
     { key: "openbot", label: t("groupOpenbot"), cls: "openbot" }
   ];
   const items = skillsData.filter((s) => {
+    if (skillGroup !== "all" && (s.group || "openbot") !== skillGroup) return false;
     if (!q) return true;
     const hay = (s.slug + " " + LANGS.map((l) => (s.desc && s.desc[l]) || "").join(" ")).toLowerCase();
     return hay.includes(q);
@@ -924,10 +1024,31 @@ function renderSkills() {
       badge.className = "badge platform " + group.cls;
       badge.textContent = group.key === "grok" ? "Grok" : "OpenBot";
       head.append(name, badge);
+      // NEW badge for skills created in the last 14 days
+      if (s.created) {
+        const createdDate = new Date(s.created);
+        const now = new Date();
+        const diffDays = Math.floor((now - createdDate) / (1000 * 60 * 60 * 24));
+        if (diffDays <= 14) {
+          const newBadge = document.createElement("span");
+          newBadge.className = "badge new";
+          newBadge.textContent = "NEW";
+          head.append(newBadge);
+        }
+      }
       const desc = document.createElement("p");
       desc.className = "entry-when";
       desc.textContent = skillDesc(s);
       card.append(head, desc);
+      // Updated note per skill
+      if (s.updated) {
+        const updatedDate = new Date(s.updated);
+        const formatted = updatedDate.toLocaleDateString(LANG, { year: "numeric", month: "short", day: "numeric" });
+        const updatedNote = document.createElement("p");
+        updatedNote.className = "entry-updated";
+        updatedNote.textContent = t("skillUpdated")(formatted);
+        card.appendChild(updatedNote);
+      }
       const a = document.createElement("a");
       a.className = "doc";
       a.href = GH + s.path + "SKILL." + lang + ".md";
@@ -981,6 +1102,7 @@ function applyLang(next) {
   renderFilters();
   renderGrid();
   renderSkills();
+  initGitHubLock();
 }
 
 function setLang(next) {
@@ -1057,7 +1179,7 @@ document.addEventListener("focusin", (e) => {
   (navLinks()[0] || burger).focus();
 });
 window.addEventListener("resize", () => { if (!window.matchMedia("(max-width: 720px)").matches) closeNav(false); });
-const spyIds = ["catalogo", "agenti", "skills", "start"];
+const spyIds = ["start", "catalogo", "agenti", "skills"];
 const spySections = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
 function setActiveNav(id) { navLinks().forEach((a) => { const on = !!id && a.getAttribute("href") === "#" + id; if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
 if ("IntersectionObserver" in window && spySections.length) {
@@ -1071,6 +1193,13 @@ if ("IntersectionObserver" in window && spySections.length) {
 function onScroll() { if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 8); }
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+document.querySelectorAll('a[href*="ko-fi.com"], a[href*="paypal.me"]').forEach((a) => {
+  a.addEventListener("click", () => {
+    try { localStorage.setItem(GH_UNLOCK_KEY, "1"); } catch (e) {}
+    unlockGitHub();
+  }, true);
+});
 
 applyLang(detectLang());
 loadSkillsData();

@@ -147,6 +147,37 @@ def group_of(rel: str) -> str:
     return "openbot"
 
 
+def git_log_dates(repo: Path, path: Path) -> tuple[str, str]:
+    """Restituisce (data_prima_commit, data_ultimo_commit) per un percorso.
+    Usa solo la libreria standard: 'git log --format=%ai'.
+    Restituisce ('', '') se non si riesce a ottenere i dati.
+    """
+    try:
+        rel = str(path.relative_to(repo))
+        # data del primo commit che ha toccato questo percorso
+        first = run_git(repo, "log", "--format=%ai", "--follow", "--", rel)
+        first_date = first.strip().split()[0] if first else ""
+        # data dell'ultimo commit che ha toccato questo percorso
+        last = run_git(repo, "log", "--format=%ai", "--follow", "--", rel)
+        last_date = last.strip().split()[0] if last else ""
+        return first_date, last_date
+    except Exception:
+        return "", ""
+
+
+def run_git(repo: Path, *args: str) -> str:
+    import subprocess  # allowed: stdlib, no external deps
+    try:
+        result = subprocess.run(
+            ["git", *args], cwd=str(repo), capture_output=True, text=True, timeout=30
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip()
+        return ""
+    except Exception:
+        return ""
+
+
 def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
     entries: list[dict[str, str]] = []
     seen: set[str] = set()
@@ -158,6 +189,8 @@ def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
         for skill_dir in sorted(p for p in base.iterdir() if p.is_dir()):
             slug = skill_dir.name
             entry: dict[str, str] = {"slug": slug, "path": prefix + slug + "/"}
+            # Datei from git log
+            entry["created"], entry["updated"] = git_log_dates(repo, skill_dir)
             for lang in LANGS:
                 file = skill_dir / f"SKILL.{lang}.md"
                 if not file.is_file():
@@ -182,7 +215,13 @@ def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
         for s in entries:
             if lang not in s:
                 continue
-            items.append({"slug": s["slug"], "group": s["group"], "path": s["path"], lang: s[lang]})
+            item: dict[str, str] = {"slug": s["slug"], "group": s["group"], "path": s["path"], lang: s[lang]}
+            # Mantieni created/updated se presenti
+            if "created" in s:
+                item["created"] = s["created"]
+            if "updated" in s:
+                item["updated"] = s["updated"]
+            items.append(item)
         items.sort(key=lambda s: (GROUP_ORDER.get(s["group"], 9), s["slug"]))
         out[lang] = items
     return {"languages": list(LANGS), **out}

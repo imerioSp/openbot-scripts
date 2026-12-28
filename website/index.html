@@ -355,7 +355,6 @@
       <nav class="nav" id="navPanel" aria-label="Sezioni" data-i18n-aria="navLabel">
         <a class="lnk" href="#start" data-i18n="navStart">Quick start</a>
         <a class="lnk" href="#catalogo" data-i18n="navCatalog">Catalogo</a>
-        <a class="lnk" href="#agenti" data-i18n="navAgents">Agenti</a>
         <a class="lnk" href="#skills" data-i18n="navSkills">Skill</a>
       </nav>
       <div class="lang">
@@ -424,8 +423,8 @@
 
   <section class="block" id="start" aria-labelledby="startTitle">
     <div class="wrap">
-      <p class="eyebrow">01 / quick start</p>
-      <h2 id="startTitle">Quick start</h2>
+      <p class="eyebrow">01 / how to</p>
+      <h2 id="startTitle">How To</h2>
       <p class="section-lead" data-i18n="startLead">Python 3.10 o successivo. Il pacchetto base installa requests. Gli extra sono facoltativi.</p>
       <div class="start-grid">
         <div class="codeblock">
@@ -451,30 +450,8 @@ python3 -m pip install -e ".[all]"   # extra: google, musica, transcribe, trends
         </div>
       </div>
       <p class="note" data-i18n="envNote">Variabili opzionali per i provider gratuiti di common/llm/free_llm.it.py: OPENROUTER_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, AI_GATEWAY_API_KEY. OVHcloud può funzionare anche senza chiave, con limiti di frequenza.</p>
-    </div>
-  </section>
 
-  <section class="block" id="catalogo" aria-labelledby="catalogTitle">
-    <div class="wrap">
-      <p class="eyebrow">02 / catalog</p>
-      <h2 id="catalogTitle" data-i18n="catalogTitle">Catalogo degli script</h2>
-      <p class="section-lead" data-i18n="catalogLead">Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.</p>
-      <div class="toolbar">
-        <label class="sr" for="q" data-i18n="searchLabel">Cerca uno script</label>
-        <input class="search" id="q" type="search" autocomplete="off" placeholder="Cerca uno script…" data-i18n-ph="searchPh">
-      </div>
-      <div class="filters" id="filters" role="group" aria-label="Categorie" data-i18n-aria="filtersLabel"></div>
-      <p class="count" id="count" aria-live="polite"></p>
-      <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden data-i18n="empty">Nessuno script corrisponde al filtro.</p>
-      <p class="note" data-i18n="fiscoNote">Gli script della cartella common/fisco/ fanno solo simulazioni indicative. Non sono consulenza fiscale né contabile e non sostituiscono il parere di un commercialista. Verifica sempre con un professionista prima di prendere decisioni tributarie.</p>
-    </div>
-  </section>
-
-  <section class="block" id="agenti" aria-labelledby="agentsTitle">
-    <div class="wrap">
-      <p class="eyebrow">03 / agents</p>
-      <h2 id="agentsTitle" data-i18n="agentsTitle">Come usarli negli agenti AI</h2>
+      <h3 data-i18n="agentsTitle">Come usarli negli agenti AI</h3>
       <p class="section-lead" data-i18n="agentsLead">Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.</p>
       <ol class="pattern" aria-label="Pattern">
         <li>CLI</li><li class="arrow" aria-hidden="true">→</li>
@@ -524,9 +501,27 @@ export GROQ_API_KEY=...</code></pre>
     </div>
   </section>
 
+  <section class="block" id="catalogo" aria-labelledby="catalogTitle">
+    <div class="wrap">
+      <p class="eyebrow">02 / catalog</p>
+      <h2 id="catalogTitle" data-i18n="catalogTitle">Catalogo degli script</h2>
+      <p class="section-lead" data-i18n="catalogLead">Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.</p>
+      <div class="toolbar">
+        <label class="sr" for="q" data-i18n="searchLabel">Cerca uno script</label>
+        <input class="search" id="q" type="search" autocomplete="off" placeholder="Cerca uno script…" data-i18n-ph="searchPh">
+      </div>
+      <div class="filters" id="scriptPlatformFilters" role="group" aria-label="Filtri script" data-i18n-aria="scriptFiltersLabel"></div>
+      <div class="filters" id="filters" role="group" aria-label="Categorie" data-i18n-aria="filtersLabel"></div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="empty">Nessuno script corrisponde al filtro.</p>
+      <p class="note" data-i18n="fiscoNote">Gli script della cartella common/fisco/ fanno solo simulazioni indicative. Non sono consulenza fiscale né contabile e non sostituiscono il parere di un commercialista. Verifica sempre con un professionista prima di prendere decisioni tributarie.</p>
+    </div>
+  </section>
+
   <section class="block" id="skills" aria-labelledby="skillsTitle">
     <div class="wrap">
-      <p class="eyebrow">04 / skill, prompt e script</p>
+      <p class="eyebrow">03 / skill, prompt</p>
       <h2 id="skillsTitle" data-i18n="skillsTitle">Skill e istruzioni per agenti</h2>
       <p class="section-lead" data-i18n="skillsLead">Le skill qui sotto sono lette dai file SKILL.&lt;lingua&gt;.md del repository e mostrate nella lingua scelta: ogni voce porta la descrizione e il link alla guida completa.</p>
       <label class="sr" for="skillQ" data-i18n-aria="skillSearchLabel">Cerca una skill</label>
@@ -662,10 +657,10 @@ const SKILL = {
 
 const I18N = {
   en: {
-    skip: "Skip to content", navCatalog: "Catalog", navAgents: "Agents", navSkills: "Skills", navStart: "Quick start", navLabel: "Sections", navToggle: "Open menu", navClose: "Close menu", heroLead: "Open-source collection of reusable Python CLI scripts and skills, born from the OpenBot and Grok Bot projects to save tokens while keeping output quality high.",
+    skip: "Skip to content", navCatalog: "Catalog", navAgents: "Agents", navSkills: "Skills", navStart: "How To", navLabel: "Sections", navToggle: "Open menu", navClose: "Close menu", heroLead: "Open-source collection of reusable Python CLI scripts and skills, born from the OpenBot and Grok Bot projects to save tokens while keeping output quality high.",
     repoBtn: "View on GitHub", kofiBtn: "Support on Ko-fi", paypalBtn: "Support on PayPal", meta1: "No ads", meta2: "Official APIs only", meta3: "Compact JSON output", catalogTitle: "Script catalog", catalogLead: "Every script is standalone, runs from the command line in any folder, and contains no fixed paths, personal data or secrets. Filter by category or search by name.",
-    searchLabel: "Search a script", searchPh: "Search a script…", filtersLabel: "Categories", all: "All", empty: "No script matches this filter.", doc: "Docs",
-    agentsTitle: "How to use them in AI agents", agentsLead: "The pattern is always the same: the agent runs the script, reads stdout (often JSON), and never pastes API keys into the prompt.",
+    searchLabel: "Search a script", searchPh: "Search a script…", filtersLabel: "Categories", scriptFiltersLabel: "Script filters", all: "All", empty: "No script matches this filter.", doc: "Docs",
+    agentsTitle: "How to use in AI agents", agentsLead: "The pattern is always the same: the agent runs the script, reads stdout (often JSON), and never pastes API keys into the prompt.",
     patShort: "short output for the agent", step1t: "Ask for --help", step1: "Each CLI lists its options with --help. The agent can read that once, then call only the options it needs.",
     step2t: "Prefer JSON on stdout", step2: "Many scripts support --json or --format json. The output is short and structured, so it costs fewer tokens than a full page or log.",
     step3t: "Keys only from environment variables", step3: "API keys are read from the environment or from a local .env file excluded from git. They must not be written into the repository, the chat, or the prompt.",
@@ -684,10 +679,10 @@ const I18N = {
     count: (n, tot) => n + " of " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " languages", docAria: (id) => "Docs for " + id
   },
   it: {
-    skip: "Vai al contenuto", navCatalog: "Catalogo", navAgents: "Agenti", navSkills: "Skill", navStart: "Quick start", navLabel: "Sezioni", navToggle: "Apri il menù", navClose: "Chiudi il menù", heroLead: "Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
+    skip: "Vai al contenuto", navCatalog: "Catalogo", navAgents: "Agenti", navSkills: "Skill", navStart: "How To", navLabel: "Sezioni", navToggle: "Apri il menù", navClose: "Chiudi il menù", heroLead: "Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
     repoBtn: "Vedi su GitHub", kofiBtn: "Supporta su Ko-fi", paypalBtn: "Supporta su PayPal", meta1: "Zero pubblicità", meta2: "Solo API ufficiali", meta3: "Output JSON compatto", catalogTitle: "Catalogo degli script", catalogLead: "Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.",
-    searchLabel: "Cerca uno script", searchPh: "Cerca uno script…", filtersLabel: "Categorie", all: "Tutti", empty: "Nessuno script corrisponde al filtro.",
-    doc: "Guida", agentsTitle: "Come usarli negli agenti AI", agentsLead: "Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.",
+    searchLabel: "Cerca uno script", searchPh: "Cerca uno script…", filtersLabel: "Categorie", scriptFiltersLabel: "Filtri script", all: "Tutti", empty: "Nessuno script corrisponde al filtro.",
+    doc: "Guida", agentsTitle: "Come usarli in agenti AI", agentsLead: "Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.",
     patShort: "output breve per l'agente", step1t: "Chiedi --help", step1: "Ogni CLI espone i parametri con --help. L'agente può leggerli una volta e poi chiamare solo le opzioni necessarie.",
     step2t: "Preferisci JSON su stdout", step2: "Molti script hanno --json o --format json. L'output è breve e strutturato, quindi costa meno token di una pagina o di un log intero.",
     step3t: "Chiavi solo da variabili d'ambiente", step3: "Le API key si leggono dall'ambiente o da un file .env locale escluso da git. Non vanno scritte nel repository, nella chat o nel prompt.",
@@ -706,10 +701,10 @@ const I18N = {
     count: (n, tot) => n + " di " + tot + " script", skillCount: (n, langs) => n + " skill, " + langs + " lingue", docAria: (id) => "Guida completa di " + id
   },
   es: {
-    skip: "Ir al contenido", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "Inicio rápido", navLabel: "Secciones", navToggle: "Abrir menú", navClose: "Cerrar menú", heroLead: "Colección open source de scripts CLI de Python y skills reutilizables, nacida de los proyectos OpenBot y Grok Bot para ahorrar tokens manteniendo una alta calidad del resultado.",
+    skip: "Ir al contenido", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "How To", navLabel: "Secciones", navToggle: "Abrir menú", navClose: "Cerrar menú", heroLead: "Colección open source de scripts CLI de Python y skills reutilizables, nacida de los proyectos OpenBot y Grok Bot para ahorrar tokens manteniendo una alta calidad del resultado.",
     repoBtn: "Ver en GitHub", kofiBtn: "Apoya en Ko-fi", paypalBtn: "Apoya en PayPal", meta1: "Sin publicidad", meta2: "Solo API oficiales", meta3: "Salida JSON compacta", catalogTitle: "Catálogo de scripts", catalogLead: "Cada script es autónomo, se ejecuta desde la línea de comandos en cualquier carpeta y no contiene rutas fijas, datos personales ni secretos. Filtra por categoría o busca por nombre.",
-    searchLabel: "Buscar un script", searchPh: "Buscar un script…", filtersLabel: "Categorías", all: "Todos", empty: "Ningún script coincide con el filtro.",
-    doc: "Guía", agentsTitle: "Cómo usarlos en agentes de IA", agentsLead: "El patrón es siempre el mismo: el agente ejecuta el script, lee stdout (a menudo JSON) y nunca pega claves API en el prompt.",
+    searchLabel: "Buscar un script", searchPh: "Buscar un script…", filtersLabel: "Categorías", scriptFiltersLabel: "Filtros de scripts", all: "Todos", empty: "Ningún script coincide con el filtro.",
+    doc: "Guía", agentsTitle: "Cómo usar en agentes de IA", agentsLead: "El patrón es siempre el mismo: el agente ejecuta el script, lee stdout (a menudo JSON) y nunca pega claves API en el prompt.",
     patShort: "salida breve para el agente", step1t: "Pide --help", step1: "Cada CLI muestra sus parámetros con --help. El agente puede leerlos una vez y después usar solo las opciones que necesita.",
     step2t: "Prefiere JSON en stdout", step2: "Muchos scripts admiten --json o --format json. La salida es breve y estructurada, así que cuesta menos tokens que una página o un log completo.",
     step3t: "Claves solo desde variables de entorno", step3: "Las claves API se leen del entorno o de un archivo .env local excluido de git. No deben escribirse en el repositorio, en el chat ni en el prompt.",
@@ -728,11 +723,11 @@ const I18N = {
     count: (n, tot) => n + " de " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " idiomas", docAria: (id) => "Guía completa de " + id
   },
   fr: {
-    skip: "Aller au contenu", navCatalog: "Catalogue", navAgents: "Agents", navSkills: "Skills", navStart: "Démarrage rapide", navLabel: "Sections", navToggle: "Ouvrir le menu", navClose: "Fermer le menu", heroLead: "Collection open source de scripts CLI Python et de skills réutilisables, née des projets OpenBot et Grok Bot pour économiser des tokens tout en gardant une haute qualité de sortie.",
+    skip: "Aller au contenu", navCatalog: "Catalogue", navAgents: "Agents", navSkills: "Skills", navStart: "How To", navLabel: "Sections", navToggle: "Ouvrir le menu", navClose: "Fermer le menu", heroLead: "Collection open source de scripts CLI Python et de skills réutilisables, née des projets OpenBot et Grok Bot pour économiser des tokens tout en gardant une haute qualité de sortie.",
     repoBtn: "Voir sur GitHub", kofiBtn: "Soutenir sur Ko-fi", paypalBtn: "Soutenir sur PayPal", meta1: "Aucune publicité", meta2: "API officielles uniquement", meta3: "Sortie JSON compacte", catalogTitle: "Catalogue des scripts",
     catalogLead: "Chaque script est autonome, se lance en ligne de commande depuis n'importe quel dossier et ne contient ni chemins fixes, ni données personnelles, ni secrets. Filtrez par catégorie ou cherchez par nom.",
-    searchLabel: "Rechercher un script", searchPh: "Rechercher un script…", filtersLabel: "Catégories", all: "Tous", empty: "Aucun script ne correspond au filtre.",
-    doc: "Guide", agentsTitle: "Comment les utiliser dans les agents IA", agentsLead: "Le schéma est toujours le même : l'agent lance le script, lit stdout (souvent du JSON) et ne colle jamais de clés API dans le prompt.",
+    searchLabel: "Rechercher un script", searchPh: "Rechercher un script…", filtersLabel: "Catégories", scriptFiltersLabel: "Filtres de scripts", all: "Tous", empty: "Aucun script ne correspond au filtre.",
+    doc: "Guide", agentsTitle: "Comment utiliser dans les agents IA", agentsLead: "Le schéma est toujours le même : l'agent lance le script, lit stdout (souvent du JSON) et ne colle jamais de clés API dans le prompt.",
     patShort: "sortie courte pour l'agent", step1t: "Demandez --help", step1: "Chaque CLI liste ses paramètres avec --help. L'agent peut les lire une fois, puis n'utiliser que les options nécessaires.",
     step2t: "Préférez le JSON sur stdout", step2: "Beaucoup de scripts proposent --json ou --format json. La sortie est courte et structurée, elle coûte donc moins de tokens qu'une page ou un journal complet.",
     step3t: "Clés uniquement via les variables d'environnement", step3: "Les clés API sont lues dans l'environnement ou dans un fichier .env local exclu de git. Elles ne doivent être écrites ni dans le dépôt, ni dans le chat, ni dans le prompt.",
@@ -751,10 +746,10 @@ const I18N = {
     count: (n, tot) => n + " sur " + tot + " scripts", skillCount: (n, langs) => n + " skills, " + langs + " langues", docAria: (id) => "Guide complète de " + id
   },
   de: {
-    skip: "Zum Inhalt springen", navCatalog: "Katalog", navAgents: "Agenten", navSkills: "Skills", navStart: "Schnellstart", navLabel: "Abschnitte", navToggle: "Menü öffnen", navClose: "Menü schließen", heroLead: "Open-Source-Sammlung wiederverwendbarer Python-CLI-Skripte und Skills, entstanden aus den Projekten OpenBot und Grok Bot, um Tokens zu sparen und dabei eine hohe Ausgabequalität zu bewahren.",
+    skip: "Zum Inhalt springen", navCatalog: "Katalog", navAgents: "Agenten", navSkills: "Skills", navStart: "How To", navLabel: "Abschnitte", navToggle: "Menü öffnen", navClose: "Menü schließen", heroLead: "Open-Source-Sammlung wiederverwendbarer Python-CLI-Skripte und Skills, entstanden aus den Projekten OpenBot und Grok Bot, um Tokens zu sparen und dabei eine hohe Ausgabequalität zu bewahren.",
     repoBtn: "Auf GitHub ansehen", kofiBtn: "Auf Ko-fi unterstützen", paypalBtn: "Auf PayPal unterstützen", meta1: "Keine Werbung", meta2: "Nur offizielle APIs", meta3: "Kompakte JSON-Ausgabe", catalogTitle: "Skriptkatalog", catalogLead: "Jedes Skript ist eigenständig, läuft über die Kommandozeile aus jedem Ordner und enthält keine festen Pfade, personenbezogenen Daten oder Geheimnisse. Nach Kategorie filtern oder nach Namen suchen.",
-    searchLabel: "Skript suchen", searchPh: "Skript suchen…", filtersLabel: "Kategorien", all: "Alle", empty: "Kein Skript entspricht dem Filter.", doc: "Anleitung",
-    agentsTitle: "So nutzt du sie in KI-Agenten", agentsLead: "Das Muster ist immer gleich: Der Agent startet das Skript, liest stdout (oft JSON) und fügt niemals API-Schlüssel in den Prompt ein.",
+    searchLabel: "Skript suchen", searchPh: "Skript suchen…", filtersLabel: "Kategorien", scriptFiltersLabel: "Skript-Filter", all: "Alle", empty: "Kein Skript entspricht dem Filter.", doc: "Anleitung",
+    agentsTitle: "So nutzt du in KI-Agenten", agentsLead: "Das Muster ist immer gleich: Der Agent startet das Skript, liest stdout (oft JSON) und fügt niemals API-Schlüssel in den Prompt ein.",
     patShort: "kurze Ausgabe für den Agenten", step1t: "Nach --help fragen", step1: "Jede CLI zeigt ihre Parameter mit --help. Der Agent kann sie einmal lesen und danach nur die benötigten Optionen aufrufen.",
     step2t: "JSON auf stdout bevorzugen", step2: "Viele Skripte unterstützen --json oder --format json. Die Ausgabe ist kurz und strukturiert und kostet daher weniger Tokens als eine ganze Seite oder ein vollständiges Log.",
     step3t: "Schlüssel nur aus Umgebungsvariablen", step3: "API-Schlüssel werden aus der Umgebung oder aus einer lokalen, von git ausgeschlossenen .env-Datei gelesen. Sie gehören weder ins Repository noch in den Chat oder den Prompt.",
@@ -773,10 +768,10 @@ const I18N = {
     count: (n, tot) => n + " von " + tot + " Skripten", skillCount: (n, langs) => n + " Skills, " + langs + " Sprachen", docAria: (id) => "Komplette Anleitung für " + id
   },
   pt: {
-    skip: "Ir para o conteúdo", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "Início rápido", navLabel: "Secções", navToggle: "Abrir menu", navClose: "Fechar menu", heroLead: "Coleção open source de scripts CLI em Python e skills reutilizáveis, nascida dos projetos OpenBot e Grok Bot para poupar tokens mantendo uma alta qualidade do resultado.",
+    skip: "Ir para o conteúdo", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "How To", navLabel: "Secções", navToggle: "Abrir menu", navClose: "Fechar menu", heroLead: "Coleção open source de scripts CLI em Python e skills reutilizáveis, nascida dos projetos OpenBot e Grok Bot para poupar tokens mantendo uma alta qualidade do resultado.",
     repoBtn: "Ver no GitHub", kofiBtn: "Apoiar no Ko-fi", paypalBtn: "Apoiar no PayPal", meta1: "Sem publicidade", meta2: "Apenas API oficiais", meta3: "Saída JSON compacta", catalogTitle: "Catálogo de scripts", catalogLead: "Cada script é autónomo, executa-se na linha de comandos a partir de qualquer pasta e não contém caminhos fixos, dados pessoais nem segredos. Filtre por categoria ou pesquise por nome.",
-    searchLabel: "Pesquisar um script", searchPh: "Pesquisar um script…", filtersLabel: "Categorias", all: "Todos", empty: "Nenhum script corresponde ao filtro.",
-    doc: "Guia", agentsTitle: "Como usá-los em agentes de IA", agentsLead: "O padrão é sempre o mesmo: o agente executa o script, lê o stdout (muitas vezes JSON) e nunca cola chaves de API no prompt.",
+    searchLabel: "Pesquisar um script", searchPh: "Pesquisar um script…", filtersLabel: "Categorias", scriptFiltersLabel: "Filtros de scripts", all: "Todos", empty: "Nenhum script corresponde ao filtro.",
+    doc: "Guia", agentsTitle: "Como usar em agentes de IA", agentsLead: "O padrão é sempre o mesmo: o agente executa o script, lê o stdout (muitas vezes JSON) e nunca cola chaves de API no prompt.",
     patShort: "saída curta para o agente", step1t: "Peça --help", step1: "Cada CLI mostra os seus parâmetros com --help. O agente pode lê-los uma vez e depois usar apenas as opções de que precisa.",
     step2t: "Prefira JSON no stdout", step2: "Muitos scripts suportam --json ou --format json. A saída é curta e estruturada, por isso custa menos tokens do que uma página ou um log inteiro.",
     step3t: "Chaves apenas a partir de variáveis de ambiente", step3: "As chaves de API são lidas do ambiente ou de um ficheiro .env local excluído do git. Não devem ser escritas no repositório, no chat nem no prompt.",
@@ -800,6 +795,7 @@ const LANGS = ["en", "it", "es", "fr", "de", "pt"];
 const LANG_KEY = "openbot_lang";
 let lang = "en";
 let cat = "all";
+let scriptPlatform = "all";
 let skillGroup = "all";
 const GH_UNLOCK_KEY = "openbot_scripts_github_unlocked";
 function isGitHubUnlocked() { try { return localStorage.getItem(GH_UNLOCK_KEY) === "1"; } catch (e) { return false; } }
@@ -829,9 +825,42 @@ function unlockGitHub() {
 function initGitHubLock() { if (isGitHubUnlocked()) unlockGitHub(); else lockGitHub(); }
 const t = (k) => I18N[lang][k];
 
+function renderScriptPlatformFilters() {
+  const box = document.getElementById("scriptPlatformFilters");
+  if (!box) return;
+  box.innerHTML = "";
+  const byCat = (s) => cat === "all" || s.cat === cat;
+  const counts = {};
+  SCRIPTS.filter(byCat).forEach((s) => { const p = s.platform || "common"; counts[p] = (counts[p] || 0) + 1; });
+  const keys = ["grok", "openbot", "common"];
+  const entries = [{ key: "all", label: t("all"), n: SCRIPTS.filter(byCat).length }]
+    .concat(keys.map((key) => ({
+      key,
+      label: key === "grok" ? t("groupGrok") : key === "openbot" ? t("groupOpenbot") : t("groupCommon"),
+      n: counts[key] || 0
+    })));
+  entries.forEach((entry) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.scriptPlatform = entry.key;
+    b.setAttribute("aria-pressed", String(scriptPlatform === entry.key));
+    const label = document.createElement("span");
+    label.textContent = entry.label;
+    const n = document.createElement("span");
+    n.className = "n";
+    n.setAttribute("aria-hidden", "true");
+    n.textContent = entry.n;
+    b.append(label, n);
+    b.addEventListener("click", () => { scriptPlatform = entry.key; renderScriptPlatformFilters(); renderFilters(); renderGrid(); });
+    box.appendChild(b);
+  });
+}
+
 function renderFilters() {
   const box = document.getElementById("filters");
   box.innerHTML = "";
+  const byPlatform = (s) => scriptPlatform === "all" || (s.platform || "common") === scriptPlatform;
   ["all", ...Object.keys(CATS)].forEach((key) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -843,9 +872,9 @@ function renderFilters() {
     const n = document.createElement("span");
     n.className = "n";
     n.setAttribute("aria-hidden", "true");
-    n.textContent = key === "all" ? SCRIPTS.length : SCRIPTS.filter((s) => s.cat === key).length;
+    n.textContent = key === "all" ? SCRIPTS.filter(byPlatform).length : SCRIPTS.filter((s) => s.cat === key && byPlatform(s)).length;
     b.append(label, n);
-    b.addEventListener("click", () => { cat = key; renderFilters(); renderGrid(); });
+    b.addEventListener("click", () => { cat = key; renderFilters(); renderScriptPlatformFilters(); renderGrid(); });
     box.appendChild(b);
   });
 }
@@ -892,7 +921,8 @@ function renderGrid() {
     const localId = langPy(s.id);
     const baseId = s.id.replace(/\.it\.py$/, "");
     const hay = (s.id + " " + localId + " " + baseId + " " + LANGS.map((l) => s.desc[l]).join(" ")).toLowerCase();
-    return (cat === "all" || s.cat === cat) && (!q || hay.includes(q));
+    const platform = s.platform || "common";
+    return (cat === "all" || s.cat === cat) && (scriptPlatform === "all" || platform === scriptPlatform) && (!q || hay.includes(q));
   });
   items.forEach((s) => {
     const localId = langPy(s.id);
@@ -1043,7 +1073,7 @@ function renderSkills() {
       // Updated note per skill
       if (s.updated) {
         const updatedDate = new Date(s.updated);
-        const formatted = updatedDate.toLocaleDateString(LANG, { year: "numeric", month: "short", day: "numeric" });
+        const formatted = updatedDate.toLocaleDateString(lang, { year: "numeric", month: "short", day: "numeric" });
         const updatedNote = document.createElement("p");
         updatedNote.className = "entry-updated";
         updatedNote.textContent = t("skillUpdated")(formatted);
@@ -1099,6 +1129,7 @@ function applyLang(next) {
   if (sel) sel.value = lang;
   document.querySelector("#skill code").textContent = SKILL[lang];
   if (typeof syncNavLabels === "function") syncNavLabels();
+  renderScriptPlatformFilters();
   renderFilters();
   renderGrid();
   renderSkills();

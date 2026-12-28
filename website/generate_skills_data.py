@@ -147,6 +147,33 @@ def group_of(rel: str) -> str:
     return "openbot"
 
 
+# Deriva un ruolo dalla descrizione (inglese) e dallo slug. Regole deterministiche:
+# prima corrispondenza vince. Chiave neutra; le etichette localizzate stanno nel sito.
+ROLE_RULES = [
+    ("security",   ["vulnerab", "rls", "row level", "secret", "credential", "xss", "csrf", "injection", "hardening", "red team", "pentest", "security audit", "security review"]),
+    ("legal",      ["gdpr", "privacy policy", "legal notice", "compliance checklist", "cookie consent", "terms of service", "terms and conditions", "consent banner", "dsa", "normativa"]),
+    ("seo",        ["seo ", "seo,", "serp", "sitemap", "schema.org", "indexing", "meta tag", "backlink", "search console"]),
+    ("qa",         ["test", "qa ", "code review", "e2e", "playwright", "smoke test", "regression", "bug", "acceptance check", "fact-check", "fact check"]),
+    ("frontend",   ["frontend", " ui ", " ux ", "css", "html", "accessib", "a11y", "layout", "design", "figma", "landing page", "responsive"]),
+    ("backend",    ["backend", " api ", "database", " sql", "supabase", "vercel", "deploy", "infrastr", "server", "webhook", "endpoint", "cloudflare", "docker", "dns"]),
+    ("data",       ["analytic", "dashboard", "report", "duckdb", "csv", "metric", "kpi", "trend", "chart", "dataset"]),
+    ("content",    ["newsletter", "article", "blog post", "video", "music", "lyric", "social post", "youtube", "tiktok", "transcri", "translat", "copywriting"]),
+    ("automation", ["routine", "workflow", "cron", "automat", "orchestrat", "agent", "bot", "telegram", "schedule"]),
+    ("business",   ["business case", "monetiz", "pricing", "revenue", "growth", "sales funnel", "marketing", "go-to-market"]),
+]
+
+
+def derive_role(slug: str, description: str) -> str:
+    hay = f" {slug.replace('-', ' ')} {description.lower()} "
+    # normalize punctuation lightly
+    hay = hay.replace('(', ' ').replace(')', ' ').replace('/', ' ')
+    for role, keywords in ROLE_RULES:
+        for kw in keywords:
+            if kw in hay:
+                return role
+    return "general"
+
+
 def git_log_dates(repo: Path, path: Path) -> tuple[str, str]:
     """Restituisce (data_prima_commit, data_ultimo_commit) per un percorso.
     Usa solo la libreria standard: 'git log --format=%ai'.
@@ -205,6 +232,9 @@ def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
                 continue
             seen.add(slug)
             entry["group"] = group_of(entry["path"])
+            # ruolo derivato dalla descrizione inglese (fallback: prima disponibile) + slug
+            role_source = entry.get("en") or next((entry[l] for l in LANGS if l in entry), "")
+            entry["role"] = derive_role(slug, role_source)
             entries.append(entry)
 
     # Per ogni lingua solo la descrizione di quella lingua: il file resta
@@ -221,6 +251,8 @@ def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
                 item["created"] = s["created"]
             if "updated" in s:
                 item["updated"] = s["updated"]
+            if "role" in s:
+                item["role"] = s["role"]
             items.append(item)
         items.sort(key=lambda s: (GROUP_ORDER.get(s["group"], 9), s["slug"]))
         out[lang] = items

@@ -47,7 +47,13 @@ Install guide: https://github.com/imerioSp/openbot-scripts/blob/main/optimizatio
 
 ## OpenBot skills and routines
 
-The folder `optimization/openbot/scripts/` contains OpenBot-only routines (each with its `SKILL.it.md`, and `SKILL.en.md` where available). The index is `optimization/openbot/skill/README.md`.
+The folder `optimization/openbot/scripts/` contains OpenBot-only routines (each with its `SKILL.it.md`, and `SKILL.en.md` where available).
+
+The folder `optimization/openbot/skill/` contains 142 generic reusable skills of the OpenBot agents (clean copies: personal names and secrets removed; the originals stay in the agents' workspaces). Each skill lives in `<slug>/SKILL.it.md` with a guide in `docs/skill-<slug>.md` (purpose, when to use it, example). Two skills were skipped as duplicates already present in `optimization/grok/skills/`: `checklist-uscita-distrokid` and `produzione-brano-ai`.
+
+OpenBot skills index (full table of all 142 skills, path, what it does and when to use it): https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md
+
+OpenBot routine skills:
 
 - `activepieces-ottimizza-flussi` (`optimization/openbot/scripts/activepieces/SKILL.it.md`)
 - `agno-memory-integrazione` (`optimization/openbot/scripts/agno/SKILL.it.md`)

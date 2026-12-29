@@ -28,6 +28,13 @@ Output deterministico: lingue in ordine fisso, skill ordinate per gruppo e
 slug, JSON indentato di 2 spazi, UTF-8, newline finale. Eseguire due volte di
 fila produce lo stesso file byte per byte.
 
+Prima di scrivere, lo script valida tutte le lingue: ogni skill deve avere una
+descrizione per ognuna delle 6 lingue e nessuna lingua puo' restare vuota. In
+caso di errore non tocca il file esistente, stampa i problemi su stderr ed esce
+con codice 1. Le skill saltate (senza descrizione o con slug duplicato) sono
+elencate su stderr. La scrittura e' atomica: file temporaneo nella stessa
+cartella e poi os.replace sul file di destinazione.
+
 Uso
     python3 website/generate_skills_data.py
     python3 website/generate_skills_data.py --repo . --out website/skills-data.json
@@ -39,9 +46,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import stat
 import sys
+import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
 LANGS = ("it", "en", "fr", "es", "de", "pt")
 
@@ -205,9 +216,15 @@ def run_git(repo: Path, *args: str) -> str:
         return ""
 
 
-def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
+class CollectResult(NamedTuple):
+    data: dict[str, list[dict[str, str]]]
+    skipped: list[str]
+
+
+def collect(repo: Path) -> CollectResult:
     entries: list[dict[str, str]] = []
-    seen: set[str] = set()
+    seen: dict[str, str] = {}
+    skipped: list[str] = []
 
     for root, _group, prefix in ROOTS:
         base = repo / root
@@ -215,22 +232,38 @@ def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
             continue
         for skill_dir in sorted(p for p in base.iterdir() if p.is_dir()):
             slug = skill_dir.name
-            entry: dict[str, str] = {"slug": slug, "path": prefix + slug + "/"}
+            rel_path = prefix + slug + "/"
+            skill_files = [skill_dir / f"SKILL.{lang}.md" for lang in LANGS]
+            # Solo le cartelle con almeno un SKILL.<lang>.md sono skill: le
+            # altre (documentazione di script, template) non vanno segnalate.
+            if not any(f.is_file() for f in skill_files):
+                continue
+            entry: dict[str, str] = {"slug": slug, "path": rel_path}
             # Datei from git log
             entry["created"], entry["updated"] = git_log_dates(repo, skill_dir)
+            read_errors: list[str] = []
             for lang in LANGS:
                 file = skill_dir / f"SKILL.{lang}.md"
                 if not file.is_file():
                     continue
-                fm = frontmatter(read_lines(file))
+                try:
+                    fm = frontmatter(read_lines(file))
+                except (OSError, UnicodeDecodeError) as exc:
+                    read_errors.append(f"SKILL.{lang}.md: {exc}")
+                    continue
                 description = re.sub(r"\s+", " ", fm.get("description") or "").strip()
                 if description:
                     entry[lang] = description
-            if len(entry) <= 1:
-                continue  # nessuna descrizione: la skill non e' pubblicabile
-            if slug in seen:
+                else:
+                    read_errors.append(f"SKILL.{lang}.md: descrizione mancante")
+            if not any(lang in entry for lang in LANGS):  # nessuna descrizione pubblicabile
+                reason = "; ".join(read_errors) if read_errors else "nessuna descrizione"
+                skipped.append(f"{rel_path} (nessuna descrizione: {reason})")
                 continue
-            seen.add(slug)
+            if slug in seen:
+                skipped.append(f"{rel_path} (slug duplicato, gia' letto da {seen[slug]})")
+                continue
+            seen[slug] = rel_path
             entry["group"] = group_of(entry["path"])
             # ruolo derivato dalla descrizione inglese (fallback: prima disponibile) + slug
             role_source = entry.get("en") or next((entry[l] for l in LANGS if l in entry), "")
@@ -256,7 +289,53 @@ def collect(repo: Path) -> dict[str, list[dict[str, str]]]:
             items.append(item)
         items.sort(key=lambda s: (GROUP_ORDER.get(s["group"], 9), s["slug"]))
         out[lang] = items
-    return {"languages": list(LANGS), **out}
+    return CollectResult(data={"languages": list(LANGS), **out}, skipped=skipped)
+
+
+def validate(data: dict[str, list[dict[str, str]]]) -> list[str]:
+    """Controlla tutte le lingue prima della scrittura.
+
+    Segnala una lingua senza voci e ogni skill che non ha la descrizione in
+    tutte le lingue previste. Ritorna l'elenco dei problemi (vuoto se valido).
+    """
+    issues: list[str] = []
+    slugs_by_lang: dict[str, set[str]] = {}
+    for lang in LANGS:
+        items = data.get(lang) or []
+        if not items:
+            issues.append(f"lingua '{lang}': nessuna skill trovata")
+        slugs_by_lang[lang] = {item.get("slug", "") for item in items}
+    all_slugs = sorted(set().union(*slugs_by_lang.values())) if slugs_by_lang else []
+    for slug in all_slugs:
+        missing = [lang for lang in LANGS if slug not in slugs_by_lang[lang]]
+        if missing:
+            issues.append(f"skill '{slug}': descrizione mancante in " + ", ".join(missing))
+    return issues
+
+
+def atomic_write(path: Path, text: str) -> None:
+    """Scrive su un file temporaneo nella stessa cartella e poi sostituisce con os.replace."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        mode = stat.S_IMODE(path.stat().st_mode)
+    except OSError:
+        mode = None
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        if mode is not None:
+            os.chmod(tmp_path, mode)
+        os.replace(tmp_path, path)
+    except BaseException:
+        try:
+            tmp_path.unlink()
+        except OSError:
+            pass
+        raise
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -268,17 +347,22 @@ def main(argv: list[str] | None = None) -> int:
     repo = Path(args.repo).resolve()
     out_path = Path(args.out) if args.out else repo / "website" / "skills-data.json"
 
-    data = collect(repo)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
-    out_path.write_text(text, encoding="utf-8", newline="\n")
+    result = collect(repo)
+    for item in result.skipped:
+        print(f"Skill saltata: {item}", file=sys.stderr)
 
-    counts = {lang: len(data.get(lang, [])) for lang in LANGS}
-    print(f"{out_path}: " + ", ".join(f"{lang}={counts[lang]}" for lang in LANGS))
-    missing = [lang for lang in LANGS if not counts[lang]]
-    if missing:
-        print("Attenzione: nessuna skill per " + ", ".join(missing), file=sys.stderr)
+    issues = validate(result.data)
+    if issues:
+        for issue in issues:
+            print(f"Errore: {issue}", file=sys.stderr)
+        print(f"Validazione fallita ({len(issues)} problemi): {out_path} non modificato.", file=sys.stderr)
         return 1
+
+    text = json.dumps(result.data, ensure_ascii=False, indent=2, sort_keys=False) + "\n"
+    atomic_write(out_path, text)
+
+    counts = {lang: len(result.data.get(lang, [])) for lang in LANGS}
+    print(f"{out_path}: " + ", ".join(f"{lang}={counts[lang]}" for lang in LANGS))
     return 0
 
 

@@ -477,6 +477,15 @@
       "role": "automation"
     },
     {
+      "slug": "deploy-cloudflare-pages-direct",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
+      "it": "Pubblica un sito statico su Cloudflare Pages con direct upload (wrangler), da terminale o da GitHub Actions dopo un push. Usala quando il progetto Pages non è collegato al Git o serve un deploy manuale/automatico della cartella statica, con verifica e rollback.",
+      "created": "",
+      "updated": "",
+      "role": "backend"
+    },
+    {
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
@@ -628,6 +637,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "generazione-changelog-da-git-log",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
+      "it": "Genera una bozza di changelog leggendo la cronologia git (git log) tra due riferimenti (tag, commit o intervallo): raggruppa i commit per tipo, segnala breaking change e produce note di rilascio in Markdown pronte da rivedere. Usala quando va preparato un changelog o le note di una release.",
+      "created": "",
+      "updated": "",
+      "role": "general"
     },
     {
       "slug": "gestione-captcha-con-takeover-guidato",
@@ -1177,6 +1195,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "seo-audit",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/seo-audit/",
+      "it": "Audit SEO automatico di un sito: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, performance e stato su Google Search Console e Bing. Usala quando devi verificare o migliorare l'indicizzazione di un sito web.",
+      "created": "",
+      "updated": "",
+      "role": "seo"
     },
     {
       "slug": "slot-adsense-con-spazio-riservato",
@@ -1811,6 +1838,15 @@
       "role": "automation"
     },
     {
+      "slug": "deploy-cloudflare-pages-direct",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
+      "en": "Publish a static site to Cloudflare Pages with a direct upload (wrangler), from a terminal or from GitHub Actions after a push. Use when the Pages project is not connected to Git or you need a manual/automatic deploy of a ready static folder, with verification and rollback.",
+      "created": "",
+      "updated": "",
+      "role": "backend"
+    },
+    {
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
@@ -1962,6 +1998,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "generazione-changelog-da-git-log",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
+      "en": "Generate a changelog draft by reading git history (git log) between two refs (tags, commits, or a range): group commits by type, flag breaking changes, and produce release notes in Markdown ready for review. Use when a changelog or release notes need to be prepared.",
+      "created": "",
+      "updated": "",
+      "role": "general"
     },
     {
       "slug": "gestione-captcha-con-takeover-guidato",
@@ -2511,6 +2556,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "seo-audit",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/seo-audit/",
+      "en": "Automated SEO audit of a website: HTTP, robots, sitemap, meta tags, canonical, hreflang, JSON-LD, performance and status on Google Search Console and Bing. Use it when you need to verify or improve a website's indexing.",
+      "created": "",
+      "updated": "",
+      "role": "seo"
     },
     {
       "slug": "slot-adsense-con-spazio-riservato",
@@ -3145,6 +3199,15 @@
       "role": "automation"
     },
     {
+      "slug": "deploy-cloudflare-pages-direct",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
+      "fr": "Publie un site statique sur Cloudflare Pages par upload direct (wrangler), depuis un terminal ou via GitHub Actions après un push. À utiliser quand le projet Pages n'est pas relié à Git ou qu'il faut un déploiement manuel/automatique du dossier statique, avec vérification et rollback.",
+      "created": "",
+      "updated": "",
+      "role": "backend"
+    },
+    {
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
@@ -3296,6 +3359,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "generazione-changelog-da-git-log",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
+      "fr": "Génère un brouillon de changelog en lisant l'historique git (git log) entre deux références (tags, commits ou plage) : regroupe les commits par type, signale les breaking changes et produit des notes de version en Markdown prêtes à relire. À utiliser pour préparer un changelog ou des notes de release.",
+      "created": "",
+      "updated": "",
+      "role": "general"
     },
     {
       "slug": "gestione-captcha-con-takeover-guidato",
@@ -3845,6 +3917,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "seo-audit",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/seo-audit/",
+      "fr": "Audit SEO automatisé d'un site web : HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, performance et état sur Google Search Console et Bing. À utiliser quand il faut vérifier ou améliorer l'indexation d'un site web.",
+      "created": "",
+      "updated": "",
+      "role": "seo"
     },
     {
       "slug": "slot-adsense-con-spazio-riservato",
@@ -4479,6 +4560,15 @@
       "role": "automation"
     },
     {
+      "slug": "deploy-cloudflare-pages-direct",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
+      "es": "Publica un sitio estático en Cloudflare Pages con carga directa (wrangler), desde terminal o desde GitHub Actions después de un push. Úsala cuando el proyecto Pages no está conectado a Git o se necesita un deploy manual/automático de la carpeta estática, con verificación y rollback.",
+      "created": "",
+      "updated": "",
+      "role": "backend"
+    },
+    {
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
@@ -4630,6 +4720,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "generazione-changelog-da-git-log",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
+      "es": "Genera un borrador de changelog leyendo el historial de git (git log) entre dos referencias (tags, commits o rango): agrupa commits por tipo, marca breaking changes y produce notas de versión en Markdown listas para revisar. Úsala cuando haya que preparar un changelog o notas de lanzamiento.",
+      "created": "",
+      "updated": "",
+      "role": "general"
     },
     {
       "slug": "gestione-captcha-con-takeover-guidato",
@@ -5179,6 +5278,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "seo-audit",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/seo-audit/",
+      "es": "Auditoría SEO automática de un sitio web: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, rendimiento y estado en Google Search Console y Bing. Úsala cuando necesites verificar o mejorar la indexación de un sitio web.",
+      "created": "",
+      "updated": "",
+      "role": "seo"
     },
     {
       "slug": "slot-adsense-con-spazio-riservato",
@@ -5813,6 +5921,15 @@
       "role": "automation"
     },
     {
+      "slug": "deploy-cloudflare-pages-direct",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
+      "de": "Veröffentlicht eine statische Website auf Cloudflare Pages per Direkt-Upload (wrangler), im Terminal oder über GitHub Actions nach einem Push. Nutzen, wenn das Pages-Projekt nicht mit Git verbunden ist oder ein manueller/automatischer Deploy eines fertigen statischen Ordners nötig ist, mit Prüfung und Rollback.",
+      "created": "",
+      "updated": "",
+      "role": "backend"
+    },
+    {
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
@@ -5964,6 +6081,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "generazione-changelog-da-git-log",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
+      "de": "Erstellt einen Changelog-Entwurf aus der Git-Historie (git log) zwischen zwei Referenzen (Tags, Commits oder Bereich): gruppiert Commits nach Typ, markiert Breaking Changes und liefert Release Notes in Markdown zur Prüfung. Nutzen, wenn ein Changelog oder Release Notes vorbereitet werden sollen.",
+      "created": "",
+      "updated": "",
+      "role": "general"
     },
     {
       "slug": "gestione-captcha-con-takeover-guidato",
@@ -6513,6 +6639,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "seo-audit",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/seo-audit/",
+      "de": "Automatisierter SEO-Audit einer Website: HTTP, robots, sitemap, Meta-Tags, canonical, hreflang, JSON-LD, Performance und Status in der Google Search Console und bei Bing. Nutze ihn, wenn du die Indexierung einer Website prüfen oder verbessern willst.",
+      "created": "",
+      "updated": "",
+      "role": "seo"
     },
     {
       "slug": "slot-adsense-con-spazio-riservato",
@@ -7147,6 +7282,15 @@
       "role": "automation"
     },
     {
+      "slug": "deploy-cloudflare-pages-direct",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
+      "pt": "Publica um site estático no Cloudflare Pages com upload direto (wrangler), pelo terminal ou pelo GitHub Actions após um push. Usa quando o projeto Pages não está ligado ao Git ou precisas de um deploy manual/automático da pasta estática, com verificação e rollback.",
+      "created": "",
+      "updated": "",
+      "role": "backend"
+    },
+    {
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
@@ -7298,6 +7442,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "generazione-changelog-da-git-log",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
+      "pt": "Gera um rascunho de changelog lendo o histórico git (git log) entre duas referências (tags, commits ou intervalo): agrupa commits por tipo, sinaliza breaking changes e produz notas de versão em Markdown prontas para revisão. Use quando for preciso preparar um changelog ou notas de release.",
+      "created": "",
+      "updated": "",
+      "role": "general"
     },
     {
       "slug": "gestione-captcha-con-takeover-guidato",
@@ -7847,6 +8000,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "seo-audit",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/seo-audit/",
+      "pt": "Auditoria SEO automática de um site: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, desempenho e estado no Google Search Console e no Bing. Usa-a quando precisares verificar ou melhorar a indexação de um site web.",
+      "created": "",
+      "updated": "",
+      "role": "seo"
     },
     {
       "slug": "slot-adsense-con-spazio-riservato",

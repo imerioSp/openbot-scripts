@@ -97,7 +97,7 @@ Cada fila: script, qué hace, comando rápido de instalación/uso. Los detalles 
 
 ## 5. Catálogo de skills — descargar, instalar, usar
 
-148 skills reutilizables de OpenBot / Grok, cada una en `optimization/openbot/skill/<slug>/` (o `optimization/grok/skills/`). Cada carpeta de skill tiene `SKILL.<lang>.md` (6 idiomas) y una guía en `docs/skill-<slug>.md`. La documentación de los scripts en `optimization/openbot/scripts/<slug>/` usa `README.<lang>.md` (no son skills).
+151 skills reutilizables de OpenBot / Grok, cada una en `optimization/openbot/skill/<slug>/` (o `optimization/grok/skills/`). Cada carpeta de skill tiene `SKILL.<lang>.md` (6 idiomas) y una guía en `docs/skill-<slug>.md`. La documentación de los scripts en `optimization/openbot/scripts/<slug>/` usa `README.<lang>.md` (no son skills).
 
 Instala una skill:
 

@@ -8,10 +8,10 @@ Oltre ai consumi per giorno stampa l'affidabilita dei modelli sugli ultimi 30 gi
 (RELIABILITY_DAYS per cambiare la finestra):
     IA = 100 - %chiamate vuote - %turni falliti - 0.5 x %abbandoni
 """
+import argparse
 import json
 import os
 import sqlite3
-import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
@@ -27,8 +27,24 @@ def _default_db() -> str:
     return os.path.join(os.path.expanduser("~"), ".config", "OpenBot", "openbot.db")
 
 
-def main() -> None:
-    db = os.environ.get("OPENBOT_DB") or _default_db()
+def _build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="usage_report.py",
+        description="Report consumi agenti da openbot.db (solo lettura).",
+        epilog="Senza argomenti: totale di oggi e ieri (fuso Europe/Rome). Con due date: dal giorno 1 al giorno 2.",
+    )
+    p.add_argument("da", nargs="?", help="giorno iniziale YYYY-MM-DD (default: ieri)")
+    p.add_argument("a", nargs="?", help="giorno finale YYYY-MM-DD (default: oggi)")
+    p.add_argument(
+        "--db",
+        help="percorso di openbot.db (default: OPENBOT_DB o cartella di configurazione OpenBot)",
+    )
+    return p
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = _build_parser().parse_args(argv)
+    db = args.db or os.environ.get("OPENBOT_DB") or _default_db()
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     rows = list(con.execute("select * from agent_usage_records"))
@@ -36,9 +52,9 @@ def main() -> None:
         print("nessun record di utilizzo")
         return
 
-    if len(sys.argv) >= 3:
-        days = [datetime.strptime(sys.argv[1], "%Y-%m-%d").date(),
-                datetime.strptime(sys.argv[2], "%Y-%m-%d").date()]
+    if args.da and args.a:
+        days = [datetime.strptime(args.da, "%Y-%m-%d").date(),
+                datetime.strptime(args.a, "%Y-%m-%d").date()]
     else:
         today = datetime.now(ROME).date()
         days = [today, today - timedelta(days=1)]

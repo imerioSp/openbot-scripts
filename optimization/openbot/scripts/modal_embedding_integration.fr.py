@@ -45,7 +45,7 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", errors="replace")
+        body = e.read().decode("utf-8", errors="replace")[:200]
         raise RuntimeError(f"Erreur endpoint Modal {e.code} : {body}") from e
     return data["vectors"]
 

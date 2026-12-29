@@ -97,7 +97,7 @@ Jede Zeile: Skript, was es tut, schneller Installations-/Verwendungsbefehl. Voll
 
 ## 5. Skillkatalog — herunterladen, installieren, verwenden
 
-148 wiederverwendbare OpenBot/Grok-Skills, jeweils in `optimization/openbot/skill/<slug>/` (oder `optimization/grok/skills/`). Jeder Skill-Ordner hat `SKILL.<lang>.md` (6 Sprachen) und eine Anleitung in `docs/skill-<slug>.md`. Die Skript-Dokumentation in `optimization/openbot/scripts/<slug>/` nutzt `README.<lang>.md` (keine Skills).
+151 wiederverwendbare OpenBot/Grok-Skills, jeweils in `optimization/openbot/skill/<slug>/` (oder `optimization/grok/skills/`). Jeder Skill-Ordner hat `SKILL.<lang>.md` (6 Sprachen) und eine Anleitung in `docs/skill-<slug>.md`. Die Skript-Dokumentation in `optimization/openbot/scripts/<slug>/` nutzt `README.<lang>.md` (keine Skills).
 
 Einen Skill installieren:
 

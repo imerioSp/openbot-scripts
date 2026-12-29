@@ -289,7 +289,7 @@ def call_api(provider, endpoint, payload, api_key, timeout=120):
     except urllib.error.HTTPError as exc:
         detail = ""
         try:
-            err_body = exc.read().decode("utf-8", "replace")
+            err_body = exc.read().decode("utf-8", "replace")[:2000]
             parsed = json.loads(err_body)
             if isinstance(parsed, list) and parsed:
                 parsed = parsed[0]

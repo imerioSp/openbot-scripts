@@ -52,7 +52,7 @@ A pasta `optimization/openbot/scripts/` contém rotinas apenas para OpenBot (cad
 
 A pasta `optimization/openbot/skill/` contém 142 skills genéricas reutilizáveis dos agentes OpenBot (cópias limpas: nomes pessoais e segredos removidos; os originais permanecem nos espaços de trabalho dos agentes). Cada skill vive em `<slug>/README.it.md` com um guia em `docs/skill-<slug>.md` (objetivo, quando usar, exemplo). Duas skills foram ignoradas como duplicatas já presentes em `optimization/grok/skills/`: `checklist-uscita-distrokid` e `produzione-brano-ai`.
 
-Cada pasta de skill é multilíngue: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (148 pastas, 888 arquivos). O site lê os mesmos dados por meio de `website/skills-data.json`, gerado por `website/generate_skills_data.py` a partir desses arquivos.
+Cada pasta de skill é multilíngue: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (151 pastas, 906 arquivos). O site lê os mesmos dados por meio de `website/skills-data.json`, gerado por `website/generate_skills_data.py` a partir desses arquivos.
 
 Dados de skills legíveis por máquina (6 idiomas, slug, grupo, caminho, descrição): https://openbot-scripts.pages.dev/skills-data.json
 

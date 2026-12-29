@@ -50,6 +50,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | creazione-workflow-da-routine | `creazione-workflow-da-routine/SKILL.it.md` | Converte routine attive in workflow OpenBot. | Usala per migrare routine. |
 | cv-editing-in-canva | `cv-editing-in-canva/SKILL.it.md` | Modifica un CV esistente su Canva leggendo il design. | Usala per aggiornare CV. |
 | deploy-con-approvatori | `deploy-con-approvatori/SKILL.it.md` | Deploy con approvatori e verifica dei check. | Usala per rilasciare con review. |
+| deploy-cloudflare-pages-direct | `deploy-cloudflare-pages-direct/SKILL.it.md` | Pubblica un sito statico su Cloudflare Pages con direct upload (wrangler), manuale o automatico da GitHub Actions dopo push, con verifica e rollback. | Usala quando il progetto Pages non è collegato al Git. |
 | fact-checker | `fact-checker/SKILL.it.md` | Verifica fatti e affermazioni prima di pubblicarli. | Usala per controllore di fatti. |
 | gestione-captcha-takeover | `gestione-captcha-takeover/SKILL.it.md` | Gestisce i CAPTCHA con passaggio umano. | Usala nei flussi browser bloccati. |
 | kdp-metadata-preparation | `kdp-metadata-preparation/SKILL.it.md` | Prepara i metadati KDP per la pubblicazione. | Usala per uscite editoriali. |

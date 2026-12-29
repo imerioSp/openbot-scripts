@@ -123,10 +123,13 @@ def main(argv=None) -> int:
             raise TrendsError("pytrends non installato: pip install pytrends") from exc
         p = TrendReq(hl=args.language, tz=0, timeout=(10, 25))
         rows = []
+        groups_failed = 0
         groups = chunks(kws, kws[0])
         for i, g in enumerate(groups):
             df = fetch(p, g, args.timeframe, args.geo, args.property, args.retries)
-            if df is not None and not df.empty:
+            if df is None:
+                groups_failed += 1
+            elif not df.empty:
                 for kw in g:
                     if kw in df.columns and (kw != kws[0] or i == 0 or len(groups) == 1):
                         rows.append({"keyword": kw, "group": i + 1, **summarize(df, kw)})
@@ -139,6 +142,7 @@ def main(argv=None) -> int:
                     "geo": args.geo or "WW",
                     "property": args.property or "web",
                     "results": rows,
+                    "groups_failed": groups_failed,
                 },
                 indent=2,
                 ensure_ascii=False,
@@ -164,7 +168,12 @@ def main(argv=None) -> int:
             print(f"OK {args.output}: {len(rows)} keyword")
         else:
             print(text)
-        return 0 if rows else 1
+        # Convenzione CLI (docs/cli-conventions.md): 0 = esecuzione riuscita, anche
+        # con risultato legittimamente vuoto (gruppi recuperati ma senza dati);
+        # 1 = tutti i gruppi non recuperati (fallimento rete/API); 2 = uso/config.
+        if rows or groups_failed < len(groups):
+            return 0
+        return 1
     except TrendsError as exc:
         print(f"errore: {exc}", file=sys.stderr)
         return 2

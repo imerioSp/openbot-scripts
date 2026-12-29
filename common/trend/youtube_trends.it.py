@@ -191,7 +191,9 @@ def emit(rows: list[dict], fmt: str, output: str | None) -> None:
             raise TrendError(f"impossibile scrivere {output}: {exc.strerror or exc}") from exc
         print(f"OK {output}: {len(rows)} righe")
     else:
-        print(text)
+        # Convenzione CLI (docs/cli-conventions.md): mai stdout vuoto, anche
+        # con zero risultati in formato table.
+        print(text if text.strip() else "(nessun risultato)")
 
 
 def build_parser() -> argparse.ArgumentParser:

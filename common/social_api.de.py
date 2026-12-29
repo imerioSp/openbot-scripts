@@ -27,6 +27,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import importlib.util
+
 _openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.de.py")
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io

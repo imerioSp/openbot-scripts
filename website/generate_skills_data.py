@@ -78,12 +78,10 @@ def clean_quotes(value: str) -> str:
     value = value.strip()
     if value.startswith('"'):
         value = value[1:]
-        if value.endswith('"'):
-            value = value[:-1]
+        value = value.removesuffix('"')
     elif value.startswith("'"):
         value = value[1:]
-        if value.endswith("'"):
-            value = value[:-1]
+        value = value.removesuffix("'")
     return value.strip()
 
 
@@ -199,7 +197,7 @@ def git_log_dates(repo: Path, path: Path) -> tuple[str, str]:
         last = run_git(repo, "log", "--format=%ai", "--follow", "--", rel)
         last_date = last.strip().split()[0] if last else ""
         return first_date, last_date
-    except Exception:
+    except (OSError, ValueError):
         return "", ""
 
 
@@ -207,12 +205,12 @@ def run_git(repo: Path, *args: str) -> str:
     import subprocess  # allowed: stdlib, no external deps
     try:
         result = subprocess.run(
-            ["git", *args], cwd=str(repo), capture_output=True, text=True, timeout=30
+            ["git", *args], cwd=str(repo), capture_output=True, text=True, timeout=30, check=False
         )
         if result.returncode == 0 and result.stdout.strip():
             return result.stdout.strip()
         return ""
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         return ""
 
 

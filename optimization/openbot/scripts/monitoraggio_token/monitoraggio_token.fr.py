@@ -16,7 +16,7 @@ from datetime import datetime, timedelta
 
 # Chemins (OpenBot local working dir)
 AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR", "/data/OpenBot/Shared")
 DB_PATH = os.path.join(SHARED_DIR, "openbot.db")
 # MEM0_DB_PATH = os.path.join(SHARED_DIR, "mem0.db")  # facultatif
 

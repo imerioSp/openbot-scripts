@@ -8,6 +8,7 @@ En plus de la consommation par jour, affiche la fiabilité des modèles sur les 
 (RELIABILITY_DAYS pour changer la fenêtre) :
     IA = 100 - %appels vides - %tours échoués - 0.5 x %abandons
 """
+import argparse
 import json
 import os
 import sqlite3
@@ -27,8 +28,24 @@ def _default_db() -> str:
     return os.path.join(os.path.expanduser("~"), ".config", "OpenBot", "openbot.db")
 
 
-def main() -> None:
-    db = os.environ.get("OPENBOT_DB") or _default_db()
+def _build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="usage_report.py",
+        description="Rapport de consommation des agents depuis openbot.db (lecture seule).",
+        epilog="Sans argument : totaux d'aujourd'hui et d'hier (Europe/Rome). Avec deux dates : du jour 1 au jour 2.",
+    )
+    p.add_argument("da", nargs="?", help="jour de début AAAA-MM-JJ (défaut : hier)")
+    p.add_argument("a", nargs="?", help="jour de fin AAAA-MM-JJ (défaut : aujourd'hui)")
+    p.add_argument(
+        "--db",
+        help="chemin de openbot.db (défaut : OPENBOT_DB ou le dossier de configuration OpenBot)",
+    )
+    return p
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = _build_parser().parse_args(argv)
+    db = args.db or os.environ.get("OPENBOT_DB") or _default_db()
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     rows = list(con.execute("select * from agent_usage_records"))
@@ -36,9 +53,9 @@ def main() -> None:
         print("aucun enregistrement d'utilisation")
         return
 
-    if len(sys.argv) >= 3:
-        days = [datetime.strptime(sys.argv[1], "%Y-%m-%d").date(),
-                datetime.strptime(sys.argv[2], "%Y-%m-%d").date()]
+    if args.da and args.a:
+        days = [datetime.strptime(args.da, "%Y-%m-%d").date(),
+                datetime.strptime(args.a, "%Y-%m-%d").date()]
     else:
         today = datetime.now(ROME).date()
         days = [today, today - timedelta(days=1)]

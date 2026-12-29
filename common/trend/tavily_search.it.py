@@ -86,7 +86,7 @@ def call_api(endpoint, payload, api_key, timeout=60):
     except urllib.error.HTTPError as exc:
         detail = ""
         try:
-            parsed = json.loads(exc.read().decode("utf-8", "replace"))
+            parsed = json.loads(exc.read().decode("utf-8", "replace")[:2000])
             if isinstance(parsed, dict):
                 d = parsed.get("detail", parsed.get("error", ""))
                 detail = d.get("error", "") if isinstance(d, dict) else str(d)

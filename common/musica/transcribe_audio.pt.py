@@ -213,7 +213,7 @@ def transcribe_groq(
     except urllib.error.HTTPError as exc:
         detail = ""
         try:
-            parsed = json.loads(exc.read().decode("utf-8", "replace"))
+            parsed = json.loads(exc.read().decode("utf-8", "replace")[:2000])
             err = parsed.get("error", parsed) if isinstance(parsed, dict) else parsed
             detail = err.get("message", "") if isinstance(err, dict) else str(err)
         except Exception:  # noqa: BLE001 - corpo de erro não JSON

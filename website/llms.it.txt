@@ -52,7 +52,7 @@ La cartella `optimization/openbot/scripts/` contiene routine solo per OpenBot (o
 
 La cartella `optimization/openbot/skill/` contiene 142 skill generiche riutilizzabili degli agenti OpenBot (copie pulite: nomi personali e segreti rimossi; gli originali restano nei workspace degli agenti). Ogni skill vive in `<slug>/README.it.md` con una guida in `docs/skill-<slug>.md` (scopo, quando usarla, esempio). Due skill sono state saltate come duplicati già presenti in `optimization/grok/skills/`: `checklist-uscita-distrokid` e `produzione-brano-ai`.
 
-Ogni cartella di skill è multilingue: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (148 cartelle, 888 file). Il sito legge gli stessi dati tramite `website/skills-data.json`, generato da `website/generate_skills_data.py` da questi file.
+Ogni cartella di skill è multilingue: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (151 cartelle, 906 file). Il sito legge gli stessi dati tramite `website/skills-data.json`, generato da `website/generate_skills_data.py` da questi file.
 
 Dati skill machine-readable (6 lingue, slug, gruppo, path, descrizione): https://openbot-scripts.pages.dev/skills-data.json
 

@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta name="google-site-verification" content="xm8DysnMcFdco8TfVnEnrR8rOwS3IEE9tmDBI1Jkkco" />
+<meta name="msvalidate.01" content="4909C4E15D9C9FAAEA1681E63BA3E12F" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openbot-scripts — script CLI e skill per agenti AI</title>
@@ -33,10 +34,33 @@
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "author": {
     "@type": "Person",
-    "name": "imerioSp",
+    "name": "Imerio Spagnuolo",
+    "alternateName": "imerioSp",
+    "url": "https://github.com/imerioSp",
+    "email": "mailto:imerio.spagnuolo@gmail.com"
+  },
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "Imerio Spagnuolo",
     "url": "https://github.com/imerioSp"
   },
-  "inLanguage": ["en", "it", "es", "fr", "de", "pt"]
+  "copyrightYear": 2026,
+  "isAccessibleForFree": true,
+  "inLanguage": ["en", "it", "es", "fr", "de", "pt"],
+  "keywords": "AI agent skills, Python CLI scripts, automazione, open source, OpenBot, Grok"
+}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "openbot-scripts",
+  "url": "https://openbot-scripts.pages.dev/",
+  "inLanguage": ["en", "it", "es", "fr", "de", "pt"],
+  "publisher": {
+    "@type": "Person",
+    "name": "Imerio Spagnuolo",
+    "url": "https://github.com/imerioSp"
+  }
 }
 </script>
 <style>
@@ -145,6 +169,8 @@
   .btn.ghost:hover { background: var(--surface); }
   .btn svg { width: 18px; height: 18px; flex: none; }
   .btn.sm { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  /* l'attributo hidden deve vincere sul display delle classi (.btn, .chip, ...) */
+  [hidden] { display: none !important; }
 
   /* Hero */
   .hero { position: relative; padding: 72px 0 64px; overflow: hidden; border-bottom: 1px solid var(--border); }
@@ -341,6 +367,15 @@
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .burger .line-top, .burger .line-mid, .burger .line-bot { transition: none; } }
 </style>
+<noscript><style>
+    /* Fallback statico: con JS disattivato i controlli dinamici sono inutilizzabili */
+    noscript { display: contents; }
+    #navToggle, .lang, .toolbar, #scriptPlatformFilters, #filters,
+    #count, #empty, #skillFilters, #skillRoleFilters, #skillCount,
+    #skillEmpty { display: none !important; }
+    .grid > .count { grid-column: 1 / -1; }
+    .static-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
@@ -509,12 +544,387 @@ export GROQ_API_KEY=...</code></pre>
       <div class="toolbar">
         <label class="sr" for="q" data-i18n="searchLabel">Cerca uno script</label>
         <input class="search" id="q" type="search" autocomplete="off" placeholder="Cerca uno script…" data-i18n-ph="searchPh">
+        <button class="btn ghost sm" id="resetCatalog" type="button" hidden data-i18n="resetAll">Azzera filtri e ricerca</button>
       </div>
       <div class="filters" id="scriptPlatformFilters" role="group" aria-label="Filtri script" data-i18n-aria="scriptFiltersLabel"></div>
       <div class="filters" id="filters" role="group" aria-label="Categorie" data-i18n-aria="filtersLabel"></div>
       <p class="count" id="count" aria-live="polite"></p>
-      <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden data-i18n="empty">Nessuno script corrisponde al filtro.</p>
+      <div class="grid" id="grid">
+      <noscript>
+      <p class="count">37 di 37 script</p>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">LLM free</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/llm/free_llm.it.py</h3>
+        <p>Chiama un modello LLM gratuito da riga di comando: OpenRouter, Gemini, OVHcloud, Groq, Cloudflare Workers AI, Vercel AI Gateway.</p>
+        <pre tabindex="0" aria-label="common/llm/free_llm.it.py"><code>python3 common/llm/free_llm.it.py --provider openrouter --prompt &quot;Rispondi solo OK&quot; --json</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/llm/free_llm.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">LLM free</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/llm/headroom_compress.it.py</h3>
+        <p>Comprime log, JSON o testo per ridurre i token.</p>
+        <pre tabindex="0" aria-label="common/llm/headroom_compress.it.py"><code>python3 common/llm/headroom_compress.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/llm/headroom_compress.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Docs/PDF/DuckDB</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/docs/trafilatura_extract.it.py</h3>
+        <p>Estrae il testo principale di una pagina da URL, file HTML o stdin.</p>
+        <pre tabindex="0" aria-label="common/docs/trafilatura_extract.it.py"><code>python3 common/docs/trafilatura_extract.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/docs/trafilatura_extract.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Docs/PDF/DuckDB</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/docs/normattiva_md.it.py</h3>
+        <p>Converte norme italiane (XML Akoma Ntoso o URL normattiva.it) in Markdown.</p>
+        <pre tabindex="0" aria-label="common/docs/normattiva_md.it.py"><code>python3 common/docs/normattiva_md.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/docs/normattiva_md.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Docs/PDF/DuckDB</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/docs/markitdown_convert.it.py</h3>
+        <p>Converte documenti (PDF, DOCX, XLSX, HTML, CSV e altri) in Markdown.</p>
+        <pre tabindex="0" aria-label="common/docs/markitdown_convert.it.py"><code>python3 common/docs/markitdown_convert.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/docs/markitdown_convert.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Docs/PDF/DuckDB</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/docs/docling_convert.it.py</h3>
+        <p>Converte PDF con tabelle complesse, e altri documenti, in Markdown o JSON.</p>
+        <pre tabindex="0" aria-label="common/docs/docling_convert.it.py"><code>python3 common/docs/docling_convert.it.py regolamento.pdf --output regolamento.md</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/docs/docling_convert.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Docs/PDF/DuckDB</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/docs/context7_docs.it.py</h3>
+        <p>Cerca una libreria pubblica su Context7 e ne scarica la documentazione aggiornata.</p>
+        <pre tabindex="0" aria-label="common/docs/context7_docs.it.py"><code>python3 common/docs/context7_docs.it.py --library zod --topic schema</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/docs/context7_docs.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Docs/PDF/DuckDB</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/data/duckdb_query.it.py</h3>
+        <p>Esegue query SQL DuckDB su file CSV, JSON/NDJSON o Parquet.</p>
+        <pre tabindex="0" aria-label="common/data/duckdb_query.it.py"><code>python3 common/data/duckdb_query.it.py --input dati.csv --query &quot;SELECT * FROM input LIMIT 5&quot; --format json</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/data/duckdb_query.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">SEO</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/seo/seo_audit.it.py</h3>
+        <p>Audit SEO tecnico e GEO di un sito con seo-audit, riepilogo compatto.</p>
+        <pre tabindex="0" aria-label="common/seo/seo_audit.it.py"><code>python3 common/seo/seo_audit.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/seo/seo_audit.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">SEO</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/seo/siteone_crawler.it.py</h3>
+        <p>Crawl e analisi di un sito con siteone-crawler, riepilogo compatto.</p>
+        <pre tabindex="0" aria-label="common/seo/siteone_crawler.it.py"><code>python3 common/seo/siteone_crawler.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/seo/siteone_crawler.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">SEO</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/seo/lighthouse_audit.it.py</h3>
+        <p>Audit Lighthouse di una pagina: punteggi, metriche e audit non superati.</p>
+        <pre tabindex="0" aria-label="common/seo/lighthouse_audit.it.py"><code>python3 common/seo/lighthouse_audit.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/seo/lighthouse_audit.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Audio/Musica</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/musica/master_audio.it.py</h3>
+        <p>Masterizza un brano a -12 LUFS / -1 dBTP in WAV PCM 24 bit.</p>
+        <pre tabindex="0" aria-label="common/musica/master_audio.it.py"><code>python3 common/musica/master_audio.it.py -i brano.wav -o master.wav</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/musica.md" aria-label="Guida per common/musica/master_audio.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Audio/Musica</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/musica/transcribe_audio.it.py</h3>
+        <p>Trascrive un brano con timestamp per parola (JSON, SRT, TXT). Backend locale faster-whisper o Groq.</p>
+        <pre tabindex="0" aria-label="common/musica/transcribe_audio.it.py"><code>python3 common/musica/transcribe_audio.it.py -i brano.wav -o trascrizione.json --srt brano.srt</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/musica.md" aria-label="Guida per common/musica/transcribe_audio.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Audio/Musica</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/musica/render_lyric_video.it.py</h3>
+        <p>Crea un lyric video 16:9, 9:16 o 1:1 da audio, testo e immagine.</p>
+        <pre tabindex="0" aria-label="common/musica/render_lyric_video.it.py"><code>python3 common/musica/render_lyric_video.it.py --audio master.wav --lyrics brano.srt --output video.mp4 --dry-run</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/musica.md" aria-label="Guida per common/musica/render_lyric_video.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Trend</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/trend/youtube_trends.it.py</h3>
+        <p>Cerca video e suggerimenti di ricerca YouTube.</p>
+        <pre tabindex="0" aria-label="common/trend/youtube_trends.it.py"><code>python3 common/trend/youtube_trends.it.py suggest &quot;traduzione&quot; --language it</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/trend.md" aria-label="Guida per common/trend/youtube_trends.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Trend</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/trend/google_trends.it.py</h3>
+        <p>Confronta l&#x27;interesse di ricerca di più keyword.</p>
+        <pre tabindex="0" aria-label="common/trend/google_trends.it.py"><code>python3 common/trend/google_trends.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/trend.md" aria-label="Guida per common/trend/google_trends.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Trend</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/trend/collect_public_feeds.it.py</h3>
+        <p>Raccoglie novità da Hacker News, GitHub, Reddit e feed RSS/Atom, con anti-duplicati.</p>
+        <pre tabindex="0" aria-label="common/trend/collect_public_feeds.it.py"><code>python3 common/trend/collect_public_feeds.it.py --days 1 --query &quot;MCP server&quot; --format md</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/trend.md" aria-label="Guida per common/trend/collect_public_feeds.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Trend</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/trend/tavily_search.it.py</h3>
+        <p>Ricerca web con Tavily Search ed estrazione di testo da URL con Tavily Extract.</p>
+        <pre tabindex="0" aria-label="common/trend/tavily_search.it.py"><code>python3 common/trend/tavily_search.it.py --mode search --query &quot;free tier LLM&quot; --max-results 5</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/trend.md" aria-label="Guida per common/trend/tavily_search.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">QA</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/qa/axe_audit.it.py</h3>
+        <p>Audit di accessibilità WCAG con axe-core.</p>
+        <pre tabindex="0" aria-label="common/qa/axe_audit.it.py"><code>python3 common/qa/axe_audit.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per common/qa/axe_audit.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Social</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/social_api.it.py</h3>
+        <p>Consulta e gestisce post e video su YouTube, Instagram e TikTok tramite API ufficiali.</p>
+        <pre tabindex="0" aria-label="common/social_api.it.py"><code>python3 common/social_api.it.py youtube status VIDEO_ID</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/social_api.md" aria-label="Guida per common/social_api.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/fisco/simulazione_royalty_2026.it.py</h3>
+        <p>Simula IRPEF e addizionali su redditi extra senza P.IVA (Italia, 2026).</p>
+        <pre tabindex="0" aria-label="common/fisco/simulazione_royalty_2026.it.py"><code>python3 common/fisco/simulazione_royalty_2026.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/fisco.md" aria-label="Guida per common/fisco/simulazione_royalty_2026.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/fisco/simulazione_piva_ordinaria_2026.it.py</h3>
+        <p>Confronta il netto con e senza P.IVA ordinaria.</p>
+        <pre tabindex="0" aria-label="common/fisco/simulazione_piva_ordinaria_2026.it.py"><code>python3 common/fisco/simulazione_piva_ordinaria_2026.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/fisco.md" aria-label="Guida per common/fisco/simulazione_piva_ordinaria_2026.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform grok">Grok</span>
+        </div>
+        <h3>optimization/grok/config/audit_grokbot.it.py</h3>
+        <p>Audit in sola lettura di bot, skill, ambiente e repository git.</p>
+        <pre tabindex="0" aria-label="optimization/grok/config/audit_grokbot.it.py"><code>python3 optimization/grok/config/audit_grokbot.it.py --json</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/config.md" aria-label="Guida per optimization/grok/config/audit_grokbot.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/prompt_audit_periodic.it.py</h3>
+        <p>Misura la dimensione di prompt e file Markdown e segnala quelli sopra soglia. Non modifica i file.</p>
+        <pre tabindex="0" aria-label="common/prompt_audit_periodic.it.py"><code>python3 common/prompt_audit_periodic.it.py . --format json --output report.json</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/prompt_audit_periodic.md" aria-label="Guida per common/prompt_audit_periodic.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.it.py</h3>
+        <p>Riepiloga i consumi token del giorno precedente.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.it.py"><code>python3 optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/monitoraggio_token.md" aria-label="Guida per optimization/openbot/scripts/monitoraggio_token/monitoraggio_token.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/smolagents/smolagents.it.py</h3>
+        <p>Riduce un prompt togliendo ripetizioni e istruzioni non essenziali.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/smolagents/smolagents.it.py"><code>python3 optimization/openbot/scripts/smolagents/smolagents.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/smolagents.md" aria-label="Guida per optimization/openbot/scripts/smolagents/smolagents.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/agno/agno-memory.it.py</h3>
+        <p>Controlla la memoria persistente tra turni e stima duplicati e token.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/agno/agno-memory.it.py"><code>python3 optimization/openbot/scripts/agno/agno-memory.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/agno.md" aria-label="Guida per optimization/openbot/scripts/agno/agno-memory.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/activepieces/activepieces.it.py</h3>
+        <p>Elenca automazioni e sovrapposizioni tra servizi, come alternativa leggera a integrazioni più ampie.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/activepieces/activepieces.it.py"><code>python3 optimization/openbot/scripts/activepieces/activepieces.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/activepieces.md" aria-label="Guida per optimization/openbot/scripts/activepieces/activepieces.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/hermes/skills-patterns.it.py</h3>
+        <p>Estrae pattern skills/trigger/output da skill e script esistenti.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/hermes/skills-patterns.it.py"><code>python3 optimization/openbot/scripts/hermes/skills-patterns.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/hermes.md" aria-label="Guida per optimization/openbot/scripts/hermes/skills-patterns.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/langgraph/chain-redesign.it.py</h3>
+        <p>Ridisegna catene di agenti come grafi direzionali aciclici con retry limitati.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/langgraph/chain-redesign.it.py"><code>python3 optimization/openbot/scripts/langgraph/chain-redesign.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/langgraph.md" aria-label="Guida per optimization/openbot/scripts/langgraph/chain-redesign.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/openclaw/openclaw.it.py</h3>
+        <p>Instrada messaggi chat verso un handler in base all&#x27;intento rilevato da parole chiave.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/openclaw/openclaw.it.py"><code>python3 optimization/openbot/scripts/openclaw/openclaw.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/openclaw.md" aria-label="Guida per optimization/openbot/scripts/openclaw/openclaw.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/pydantic-ai/schemas.it.py</h3>
+        <p>Definisce schemi tipizzati per prompt e record di consumo token.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/pydantic-ai/schemas.it.py"><code>python3 optimization/openbot/scripts/pydantic-ai/schemas.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/pydantic-ai.md" aria-label="Guida per optimization/openbot/scripts/pydantic-ai/schemas.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/triage_jira/triage_jira.it.py</h3>
+        <p>Triage rapido di issue Jira, con marcatore per non ripetere il run nello stesso giorno.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/triage_jira/triage_jira.it.py"><code>python3 optimization/openbot/scripts/triage_jira/triage_jira.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/README.md" aria-label="Guida per optimization/openbot/scripts/triage_jira/triage_jira.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/modal-embed-memories.it.py</h3>
+        <p>Calcola embedding delle memorie tramite MODAL_EMBEDDING_URL e li salva in un sidecar JSON.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/modal-embed-memories.it.py"><code>python3 optimization/openbot/scripts/modal-embed-memories.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/modal-embed-memories.md" aria-label="Guida per optimization/openbot/scripts/modal-embed-memories.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform openbot">OpenBot</span>
+        </div>
+        <h3>optimization/openbot/scripts/modal_embedding_integration.it.py</h3>
+        <p>Modulo per salvare embedding e cercare memorie per similarità coseno.</p>
+        <pre tabindex="0" aria-label="optimization/openbot/scripts/modal_embedding_integration.it.py"><code>python3 optimization/openbot/scripts/modal_embedding_integration.it.py --help</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/modal_embedding_integration.md" aria-label="Guida per optimization/openbot/scripts/modal_embedding_integration.it.py">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/windows/move-to-f.ps1</h3>
+        <p>Sposta una cartella su F:\UserData e lascia una junction al posto originale.</p>
+        <pre tabindex="0" aria-label="common/windows/move-to-f.ps1"><code>powershell -File .\common/windows/move-to-f.ps1</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/move-to-f.md" aria-label="Guida per common/windows/move-to-f.ps1">Guida →</a>
+      </article>
+      <article class="card">
+        <div class="static-head">
+          <span class="tag">Altri</span>
+          <span class="badge platform common">Comune</span>
+        </div>
+        <h3>common/windows/move-local-to-F.ps1</h3>
+        <p>Sposta la cartella .local del profilo utente su F:\OpenBot\.local e lascia una junction.</p>
+        <pre tabindex="0" aria-label="common/windows/move-local-to-F.ps1"><code>powershell -File .\common/windows/move-local-to-F.ps1</code></pre>
+        <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/docs/move-local-to-F.md" aria-label="Guida per common/windows/move-local-to-F.ps1">Guida →</a>
+      </article>
+    </noscript>
+    </div>
+      <p class="empty" id="empty" hidden aria-live="polite" data-i18n="empty">Nessuno script corrisponde al filtro.</p>
       <p class="note" data-i18n="fiscoNote">Gli script della cartella common/fisco/ fanno solo simulazioni indicative. Non sono consulenza fiscale né contabile e non sostituiscono il parere di un commercialista. Verifica sempre con un professionista prima di prendere decisioni tributarie.</p>
     </div>
   </section>
@@ -524,12 +934,1536 @@ export GROQ_API_KEY=...</code></pre>
       <p class="eyebrow">03 / skill, prompt</p>
       <h2 id="skillsTitle" data-i18n="skillsTitle">Skill e istruzioni per agenti</h2>
       <p class="section-lead" data-i18n="skillsLead">Le skill qui sotto sono lette dai file SKILL.&lt;lingua&gt;.md del repository e mostrate nella lingua scelta: ogni voce porta la descrizione e il link alla guida completa.</p>
-      <label class="sr" for="skillQ" data-i18n-aria="skillSearchLabel">Cerca una skill</label>
-      <input class="search" id="skillQ" type="search" autocomplete="off" placeholder="Cerca una skill…" data-i18n-ph="skillSearchPh">
+      <div class="toolbar">
+        <label class="sr" for="skillQ" data-i18n-aria="skillSearchLabel">Cerca una skill</label>
+        <input class="search" id="skillQ" type="search" autocomplete="off" placeholder="Cerca una skill…" data-i18n-ph="skillSearchPh">
+        <button class="btn ghost sm" id="resetSkills" type="button" hidden data-i18n="resetAll">Azzera filtri e ricerca</button>
+      </div>
       <div class="filters" id="skillFilters" role="group" aria-label="Filtri per skill" data-i18n-aria="skillFiltersLabel"></div>
       <div class="filters" id="skillRoleFilters" role="group" aria-label="Filtri per ruolo" data-i18n-aria="skillRoleFiltersLabel"></div>
       <p class="note" id="skillCount" aria-live="polite"></p>
-      <div id="skillGroups"></div>
+      <div id="skillGroups">
+      <noscript>
+      <p class="count">151 skill, 6 lingue</p>
+      <section class="platform-group">
+        <h3>Ottimizzate per Grok <span class="n">6</span></h3>
+        <div class="entries">
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">best-practice-repo-multilingue-ai</h4>
+              <span class="badge platform grok">Grok</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Usala quando crei o riorganizzi un repository GitHub multilingue di script, prompt e skill per modelli AI: definisce struttura, frontmatter SKILL.md, convenzioni i18n, script Python paralleli, catalogo generato dai dati del repo, validazione, review indipendente e flusso di contributo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/best-practice-repo-multilingue-ai/SKILL.it.md" aria-label="Guida per best-practice-repo-multilingue-ai">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">checklist-uscita-distrokid</h4>
+              <span class="badge platform grok">Grok</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Usala ogni volta che prepari o invii un&#x27;uscita su DistroKid (singolo o album) dal browser: checklist fissa dei campi, errori di validazione già visti e come evitarli, tutto in una sola sessione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/checklist-uscita-distrokid/SKILL.it.md" aria-label="Guida per checklist-uscita-distrokid">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">governance-autonoma-e-proattiva</h4>
+              <span class="badge platform grok">Grok</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Usala per lavorare in modo autosufficiente e proattivo: le routine eseguono le ricerche e chiedono l&#x27;ok all&#x27;agente coordinatore alla fine, con le proposte, prima di avviare le attività proposte; dubbi al coordinatore; ok del proprietario solo per pagamenti, invio di email o messaggi verso l&#x27;esterno e azioni irreversibili; anti-sprawl, zero ack tra agenti, principi generali nelle skill, sicurezza.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/governance-autonoma-e-proattiva/SKILL.it.md" aria-label="Guida per governance-autonoma-e-proattiva">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">produzione-brano-ai</h4>
+              <span class="badge platform grok">Grok</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Usala per ogni nuova canzone AI da produrre: traduzione di un brano con uno strumento di cover, oppure brano strumentale generato, usando gli script condivisi (incluso transcribe_audio.it.py) fino a master, video lungo, Short, pacchetto SEO e consegna su un archivio cloud. Non pubblica mai nulla.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/produzione-brano-ai/SKILL.it.md" aria-label="Guida per produzione-brano-ai">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">script-python-condivisi</h4>
+              <span class="badge platform grok">Grok</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Usala prima di eseguire un&#x27;attività ripetitiva o quando crei uno script Python: cerca prima script esistenti (free_llm.it.py, duckdb_query.it.py, docling_convert.it.py, context7_docs.it.py, markitdown_convert.it.py, tavily_search.it.py, transcribe_audio.it.py), rendi i nuovi script generici e versionali nel repository degli script condivisi.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/script-python-condivisi/SKILL.it.md" aria-label="Guida per script-python-condivisi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ultra-human-mode</h4>
+              <span class="badge platform grok">Grok</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Usala quando scrivi o riscrivi testi rivolti a persone, post, email, risposte o bozze multilingue, perché suonino umani e senza i segnali tipici dei testi generati.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/grok/skills/ultra-human-mode/SKILL.it.md" aria-label="Guida per ultra-human-mode">Guida →</a>
+          </article>
+        </div>
+      </section>
+      <section class="platform-group">
+        <h3>Ottimizzate per OpenBot <span class="n">145</span></h3>
+        <div class="entries">
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">acceptance-check</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Test a live web app against an acceptance checklist in a real browser and return PASS, FAIL or BLOCKED with screenshots and repro steps. Use before a release, after a deploy, or for a scheduled smoke check of a saved site.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/acceptance-check/SKILL.it.md" aria-label="Guida per acceptance-check">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">accesso-notion-a-basso-consumo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Procedura per trovare e leggere pagine Notion con gli strumenti MCP (notion-search, notion-fetch), riducendo il consumo di token: una pagina per volta, estrazione mirata, nessun re-fetch e salvataggio dell&#x27;output enorme in file locale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/accesso-notion-a-basso-consumo/SKILL.it.md" aria-label="Guida per accesso-notion-a-basso-consumo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">adozione-repo-open-source</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Valuta, testa e adotta repository open source per gli agenti OpenBot: controlla licenza e requisiti, installa in spazio utente, prova sui casi reali, assegna un voto e una decisione, poi coordina fork, adattamento, registrazione MCP, aggiornamento delle regole degli agenti e una seconda review finale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/adozione-repo-open-source/SKILL.it.md" aria-label="Guida per adozione-repo-open-source">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">agent-chat-healthcheck</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Audit the recent chats of local OpenBot agents for user friction, propose new skills, agents or routines from repeated corrections, apply the proposals after the report, and run the standing transcript-healthcheck routine.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/agent-chat-healthcheck/SKILL.it.md" aria-label="Guida per agent-chat-healthcheck">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">agent-designer</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Design and create a new OpenBot agent. Ask a few preference questions, write a tight profile, call create_agent, then verify it with read_agent. Coding agents use pstack poteto-mode as the quality bar. On a fresh install, run Eggbot Getting Started first.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/agent-designer/SKILL.it.md" aria-label="Guida per agent-designer">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">aggiornamenti-pacchetti-python-sicuri</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Aggiorna in modo sicuro i pacchetti Python condivisi: mappa i vincoli a monte, aggiorna solo se restano compatibili, ripristina subito in caso di rottura e chiude con import e pip check puliti. Se un pacchetto risulta installato ma incompleto, reinstalla insieme il pacchetto complementare che contiene i file. Usalo quando l&#x27;utente approva l&#x27;aggiornamento o la riparazione di pacchetti Python installati.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/aggiornamenti-pacchetti-python-sicuri/SKILL.it.md" aria-label="Guida per aggiornamenti-pacchetti-python-sicuri">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">aggiornare-stato-issue-linear</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Aggiorna lo stato delle issue su Linear usando prima il connettore Composio, che applica correttamente i cambi di stato; se non è disponibile o non riesce, delega l&#x27;operazione a Orchestratore. Usala quando devi spostare issue di stato su Linear (Done, In Progress o altro).</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/aggiornare-stato-issue-linear/SKILL.it.md" aria-label="Guida per aggiornare-stato-issue-linear">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">analisi-monetizzazione</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Schema per valutare monetizzazione e crescita di una web app o prodotto digitale (ricavi, pricing, bundle, funnel, test). Usala quando devi proporre o verificare come un prodotto fa soldi in modo sostenibile.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/analisi-monetizzazione/SKILL.it.md" aria-label="Guida per analisi-monetizzazione">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">architettura-e-analisi-funzionale</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Usala quando progetti o analizzi una web app (preferenza solo front-end/statiche): il ruolo architetto produce architettura e ADR, il ruolo analista funzionale produce il backlog in User Stories con criteri di accettazione. Leggi prima il business case e le decisioni esistenti, scrivi su Notion/Linear/Jira, non scrivere codice e non spendere senza ok di l&#x27;utente.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/architettura-e-analisi-funzionale/SKILL.it.md" aria-label="Guida per architettura-e-analisi-funzionale">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-a11y-ux-writing</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Checklist per audit accessibilità (WCAG 2.2 AA) e UX writing in italiano su pagine/UI web. Usala quando devi rivedere una schermata, un flusso o dei testi di interfaccia.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-a11y-ux-writing/SKILL.it.md" aria-label="Guida per audit-a11y-ux-writing">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-caption-instagram-e-tiktok</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Contenuti</span>
+            </header>
+            <p class="entry-when">Verifica e riscrive la caption di un post Instagram o TikTok su hook, CTA, hashtag e keyword, senza cambiare lingua né URL. Usala prima di pubblicare o aggiornare un post programmato.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-caption-instagram-e-tiktok/SKILL.it.md" aria-label="Guida per audit-caption-instagram-e-tiktok">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-encoding-utf-8</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Esegue un audit UTF-8 in sola lettura di file e output generati, verificando byte grezzi, mojibake residuo e validità dei test di regressione. Usala quando una modifica dichiara di correggere caratteri corrotti o quando devi validare encoding e contenuti prima del merge.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-encoding-utf-8/SKILL.it.md" aria-label="Guida per audit-encoding-utf-8">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-metadati-youtube</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Ottimizza titolo, descrizione, tag, lingua e commento fissato di un video YouTube usando metriche reali e diagnosi automatica. Usala quando un video è sotto performante o prima di ripubblicarne i metadati.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-metadati-youtube/SKILL.it.md" aria-label="Guida per audit-metadati-youtube">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-miniatura-youtube</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Contenuti</span>
+            </header>
+            <p class="entry-when">Valuta una miniatura YouTube 16:9 (leggibilità, contrasto, soggetto, testo) e, se serve, propone un concept migliore con testo overlay e badge. Usala quando devi decidere se rifare la copertina di un video.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-miniatura-youtube/SKILL.it.md" aria-label="Guida per audit-miniatura-youtube">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-rls-settimanale</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Esegue l&#x27;audit RLS settimanale di tutti i progetti accessibili: controlla policy, tabelle senza RLS e permessi eccessivi, produce un report ok/ko con tabella, policy, rischio e severità per ogni progetto ko e lo invia a Orchestratore per l&#x27;assegnazione delle fix a BackendBot. Usala nei giri di verifica o manutenzione delle policy Row Level Security.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-rls-settimanale/SKILL.it.md" aria-label="Guida per audit-rls-settimanale">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">audit-workflow-openbot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Esegue l&#x27;audit dei workflow OpenBot: inventaria i workflow attivi, individua catene lunghe, guardie non propagate, canali di output non più attivi e azioni irreversibili senza approvazione, e propone divisioni, accorpamenti, eliminazioni o nuove routine. Usala quando devi verificare e ottimizzare i workflow OpenBot, anche come audit periodico.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/audit-workflow-openbot/SKILL.it.md" aria-label="Guida per audit-workflow-openbot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">banner-consenso-cookie</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Legale/Compliance</span>
+            </header>
+            <p class="entry-when">Aggiunge o rivede un banner consenso cookie riutilizzabile e conforme, con rifiuto facile, categorie granulari e blocco degli script prima del consenso. Usala quando un progetto web deve gestire cookie e tracciamento.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/banner-consenso-cookie/SKILL.it.md" aria-label="Guida per banner-consenso-cookie">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">bug-triage</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Turn a bug report, logs or a failing test into a reproduction, ranked causes, one diagnostic step that separates them, the smallest fix, and a verified result. Use when something fails and the cause is not yet known.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/bug-triage/SKILL.it.md" aria-label="Guida per bug-triage">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">business-case-orientato-al-ricavo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Business</span>
+            </header>
+            <p class="entry-when">Prepara o coordina un business case per l&#x27;utente con l&#x27;obiettivo del ricavo: analizza prodotto, concorrenza, segmenti e modelli (prezzo consumer, licenza B2B, servizi), indica il percorso verso il ricavo e cosa chiudere prima (privacy, termini d&#x27;uso). Usala per un&#x27;analisi business o una decisione commerciale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/business-case-orientato-al-ricavo/SKILL.it.md" aria-label="Guida per business-case-orientato-al-ricavo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">business-case-webapp</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Business</span>
+            </header>
+            <p class="entry-when">Template per redigere un business case di una web app (problema, mercato, concorrenti, guadagno, effort, ROI). Usala quando devi valutare se un&#x27;idea vale la pena.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/business-case-webapp/SKILL.it.md" aria-label="Guida per business-case-webapp">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">canva-app-mockup</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Procedura per generare un mockup di app mobile con Canva a partire da un brief di design: scegliere il formato, descrivere view, token, componenti e stati, generare il design, attendere il completamento del job, leggere il contenuto e condividere i link di visualizzazione e modifica. Include confronto con un mockup HTML esistente e selezione dell&#x27;opzione da applicare.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/canva-app-mockup/SKILL.it.md" aria-label="Guida per canva-app-mockup">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">caricamento-cartelle-agenti-su-github</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Carica cartelle di script degli agenti su GitHub in modo sicuro: verifica segreti e tracking git prima di commit e push.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/caricamento-cartelle-agenti-su-github/SKILL.it.md" aria-label="Guida per caricamento-cartelle-agenti-su-github">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">catalogo-concorsi-perkolo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Prepara e aggiorna il catalogo pubblico dei concorsi gratuiti della sezione Concorsi di Perkolo: cerca piste, verifica pagina ufficiale e regolamento, applica il quality gate, scrive la tabella e esporta contests.json. Usala per la routine giornaliera del catalogo Perkolo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/catalogo-concorsi-perkolo/SKILL.it.md" aria-label="Guida per catalogo-concorsi-perkolo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">check-performance-affidabilita</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Checklist per verificare performance e affidabilità di una web app (Core Web Vitals, budget risorse, stati limite). Usala quando devi valutare o definire requisiti di velocità e robustezza.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/check-performance-affidabilita/SKILL.it.md" aria-label="Guida per check-performance-affidabilita">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">checklist-code-review</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Checklist per code review di PR/diff (correttezza, sicurezza, test, leggibilità) con report standard senza righe ambigue e apertura delle issue sui rilievi. Usala quando devi rivedere codice o una pull request e quando devi approvare o mergiare, distinguendo un check instabile da un errore reale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/checklist-code-review/SKILL.it.md" aria-label="Guida per checklist-code-review">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">checklist-compliance</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Legale/Compliance</span>
+            </header>
+            <p class="entry-when">Checklist di conformità normativa italiana per web app (privacy, cookie, disclaimer, testi obbligatori). Usala quando devi valutare rischi e adempimenti di un prodotto digitale, tracciando le lacune su Jira e riepilogandole a Orchestratore. Non è consulenza legale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/checklist-compliance/SKILL.it.md" aria-label="Guida per checklist-compliance">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">checklist-rimozione-provider</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Rimuove un provider AI da tutti i punti, non solo dai file di configurazione, e verifica prima di dichiararlo rimosso. Usala quando un provider va disattivato o eliminato da OpenBot/OpenCode.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/checklist-rimozione-provider/SKILL.it.md" aria-label="Guida per checklist-rimozione-provider">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">checklist-seo-crescita</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Checklist SEO tecnico e piano di crescita organica per web app, inclusa la ricerca keyword con gtfa e l&#x27;audit con lo strumento condiviso seo-audit. Usala quando devi definire o verificare indicizzazione, keyword, contenuti e misurazione SEO.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/checklist-seo-crescita/SKILL.it.md" aria-label="Guida per checklist-seo-crescita">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">commenti-social-nel-tono-canale</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Scrive e pubblica i primi commenti social nel tono del canale: bozze legate al contenuto, lingua del brano, una sola call to action, approvazione esplicita prima di pubblicare.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/commenti-social-nel-tono-canale/SKILL.it.md" aria-label="Guida per commenti-social-nel-tono-canale">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">configurazione-provider-opencode-runtime</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Configura e verifica un provider nel runtime OpenCode e nel catalogo OpenBot, aggiungendo le credenziali server e testando l&#x27;accesso con un modello. Usala quando un provider deve essere abilitato, esposto agli agenti o risulta non disponibile nel runtime.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/configurazione-provider-opencode-runtime/SKILL.it.md" aria-label="Guida per configurazione-provider-opencode-runtime">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">connettori-google-via-composio</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Contenuti</span>
+            </header>
+            <p class="entry-when">Genera link di autorizzazione Composio (connect.composio.dev/link/...) per collegare Gmail, Google Drive e YouTube senza usare il browser, con scadenza breve e verifica dell&#x27;attivazione; gestisce pi? account distinti per indirizzo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/connettori-google-via-composio/SKILL.it.md" aria-label="Guida per connettori-google-via-composio">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">connettori-notion-linear-jira</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Usare i connettori Composio per leggere e scrivere su Notion, Linear e Jira quando i connettori MCP diretti non sono esposti o danno errore, evitando di bloccarsi e rispettando i formati richiesti da Linear.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/connettori-notion-linear-jira/SKILL.it.md" aria-label="Guida per connettori-notion-linear-jira">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">consegna-design-mockup</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Procedura per produrre schede di design e mockup HTML/CSS statici per web app (token, layout, componenti e stati, checklist visiva e verifica a vista). Usala quando deve essere consegnato un mockup o una scheda di design per una web app.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/consegna-design-mockup/SKILL.it.md" aria-label="Guida per consegna-design-mockup">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">consegna-issue-backend-con-pr</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Gestisce la consegna di una issue backend end-to-end: implementa i fix minimi, aggiunge test dedicati, esegue suite completa e bandit sui file toccati, apre la PR senza chiudere la issue, commenta l&#x27;esito e chiede a PR Approver di valutare e mergiare.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/consegna-issue-backend-con-pr/SKILL.it.md" aria-label="Guida per consegna-issue-backend-con-pr">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">consegna-prodotto-finale</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Checklist prima di consegnare un prodotto destinato all&#x27;utente finale (PDF, guida, documento, pagina, app): utilità e contenuti, non solo validazione tecnica. Usala quando un prodotto è accessibile o conforme ma l&#x27;utente lo giudica poco utilizzabile.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/consegna-prodotto-finale/SKILL.it.md" aria-label="Guida per consegna-prodotto-finale">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">controllo-ambiente-opencode</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Esegue un controllo di base dell&#x27;ambiente OpenCode (versioni di Python, Node, npm, OpenCode e git, chiavi dei provider, tool disponibili) senza installare nulla, poi sistema i problemi minori come alias mancanti o modello predefinito assente. Usala quando serve verificare lo stato dell&#x27;ambiente o risolvere piccoli problemi di configurazione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/controllo-ambiente-opencode/SKILL.it.md" aria-label="Guida per controllo-ambiente-opencode">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">convenzioni-backend-api</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Convenzioni per sviluppo backend (API, DB, errori, sicurezza, migrazioni). Usala quando scrivi o modifichi endpoint, modelli dati o job backend.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/convenzioni-backend-api/SKILL.it.md" aria-label="Guida per convenzioni-backend-api">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">coordinamento-e-delega-ai-bot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Coordina i bot di sviluppo quando un&#x27;attività richiede risorse mancanti o un bot è bloccato: inoltra i blocchi d&#x27;ambiente a Configuratore, ripassa il brief completo a un altro bot pronto, traccia chi ha cosa in coda e chiude con un solo messaggio a l&#x27;utente. Gestisce le PR nell&#x27;ordine fix, regressione sul nuovo SHA e merge solo con check verdi e senza conflitti; instrada le review nei canali dei due progetti. Usala quando orchestri più agenti su repo, PR, deploy o giri di stato su più canali.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/coordinamento-e-delega-ai-bot/SKILL.it.md" aria-label="Guida per coordinamento-e-delega-ai-bot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">coordinamento-lavoro-seo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Coordina un lavoro SEO dall&#x27;analisi alla consegna: verifica requisiti e codice, prepara specifiche implementative e le passa subito al realizzatore; gestisce le decisioni tramite l&#x27;Orchestratore. Usala quando un intervento SEO richiede analisi, handoff o una scelta operativa.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/coordinamento-lavoro-seo/SKILL.it.md" aria-label="Guida per coordinamento-lavoro-seo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">costo-token-delle-routine</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Decide dove far girare le routine di un agente per ridurre il costo in token: [redacted] chat principale, thread e agente dedicato, considerando permessi di invio e pulizia del thread. Usala quando una routine gira su una chat ormai lunga o quando qualcuno chiede se conviene creare un agente dedicato.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/costo-token-delle-routine/SKILL.it.md" aria-label="Guida per costo-token-delle-routine">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">creazione-canali-openbot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Crea i canali OpenBot solo quando servono davvero e solo da un messaggio diretto di una persona in chat; finché non sono necessari usa thread dedicati per bot come equivalente operativo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/creazione-canali-openbot/SKILL.it.md" aria-label="Guida per creazione-canali-openbot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">creazione-workflow-da-routine</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Converte le routine attive in workflow OpenBot: elenca routine_id, titolo, orario/fuso, agentId e istruzione di ogni routine attiva, chiede all&#x27;utente di creare il workflow in chat (trigger, nodo agent, nodo output notify, archi) e poi di mettere in pausa le routine originali. Usare per migrare routine senza duplicare le esecuzioni.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/creazione-workflow-da-routine/SKILL.it.md" aria-label="Guida per creazione-workflow-da-routine">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">cv-editing-in-canva</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Modifica un CV esistente su Canva: legge il design, corregge testo e layout via connettore, allinea i blocchi e mantiene una sola pagina. Usala quando il CV vive su Canva e va migliorato o adattato, senza mai inventare fatti.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/cv-editing-in-canva/SKILL.it.md" aria-label="Guida per cv-editing-in-canva">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">decidi-prima-di-chiedere</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Quando una scelta è delegabile, decidi e presenta una sola raccomandazione con il motivo, invece di rimandarla all&#x27;utente; chiedi solo se implica una spesa, un invio o un&#x27;azione irreversibile. Usala prima di chiedere una decisione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/decidi-prima-di-chiedere/SKILL.it.md" aria-label="Guida per decidi-prima-di-chiedere">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">decoder-di-paper</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Contenuti</span>
+            </header>
+            <p class="entry-when">Estrae da un paper scientifico denso la domanda, il metodo, i risultati chiave e i limiti, in forma leggibile in pochi minuti. Usala quando devi capire un articolo tecnico o scientifico senza leggerlo tutto.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/decoder-di-paper/SKILL.it.md" aria-label="Guida per decoder-di-paper">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">delegare-analisi-via-orchestratore</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Quando servono analisi su più idee web app, invia un unico brief a Orchestratore con le idee e gli obiettivi: spetta a Orchestratore ingaggiare gli altri agenti e aprire i canali. Non contattare direttamente gli altri agenti.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/delegare-analisi-via-orchestratore/SKILL.it.md" aria-label="Guida per delegare-analisi-via-orchestratore">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">deploy-cloudflare-pages-direct</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Pubblica un sito statico su Cloudflare Pages con direct upload (wrangler), da terminale o da GitHub Actions dopo un push. Usala quando il progetto Pages non è collegato al Git o serve un deploy manuale/automatico della cartella statica, con verifica e rollback.</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/deploy-cloudflare-pages-direct/SKILL.it.md" aria-label="Guida per deploy-cloudflare-pages-direct">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">deploy-con-approvatori</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Porta un deploy in produzione dopo preview verificata, controlli e approvazioni previste, con rollback pronto; per Perkolo servono gli ok di Test Engineer e CodeReviewBot. Usala per promuovere una preview o un deployment Vercel/Cloudflare in produzione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/deploy-con-approvatori/SKILL.it.md" aria-label="Guida per deploy-con-approvatori">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">deploy-manuale-fix-seo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Coordina il deploy manuale in produzione di un fix SEO quando la CI è bloccata: fa preparare e verificare il fix a FrontendBot, fa pubblicare a DevOpsBot una preview noindex, controlla 301, sitemap e feed, e solo con gli OK dei revisori richiede il go-live e la riverifica con seo-audit. Usala quando un fix SEO deve andare online senza pipeline CI funzionante.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/deploy-manuale-fix-seo/SKILL.it.md" aria-label="Guida per deploy-manuale-fix-seo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">diagnosi-lock-database-opencode</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Diagnostica un turno OpenCode fallito con errore di salvataggio o lock sul database SQLite locale, distinguendo la concorrenza in scrittura da un errore di modello. Usala quando più agenti in parallelo producono turni persi, blocchi o chiusure anomale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/diagnosi-lock-database-opencode/SKILL.it.md" aria-label="Guida per diagnosi-lock-database-opencode">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">discovery-omaggi-perkolo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Esegue la discovery giornaliera di omaggi, promozioni e cashback 100% fruibili dall&#x27;Italia per Perkolo: fonti ufficiali, verifica dei link, deduplicazione e salvataggio dei soli candidati verificati nella tabella perkolo_candidates. Usala per la routine giornaliera di ricerca omaggi o quando arriva una richiesta di trovarne di nuove.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/discovery-omaggi-perkolo/SKILL.it.md" aria-label="Guida per discovery-omaggi-perkolo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">distinctive-frontend-design</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Give new or substantially redesigned interfaces a deliberate visual direction grounded in their subject, audience, content, and purpose. Do not use for minor styling fixes.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/distinctive-frontend-design/SKILL.it.md" aria-label="Guida per distinctive-frontend-design">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">distribuzione-orari-routine-agenti</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Ridistribuisce gli orari delle routine degli agenti per evitare conflitti, garantendo almeno 15 minuti tra un avvio e l&#x27;altro. Usala quando l&#x27;utente chiede di sistemare, controllare o ripianificare gli orari delle routine.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/distribuzione-orari-routine-agenti/SKILL.it.md" aria-label="Guida per distribuzione-orari-routine-agenti">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">dominio-cloudflare-pages</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Collega un dominio a un sito su Cloudflare Pages o Workers (DNS su Cloudflare, redirect www, TLS/SSL) e verifica che tutto funzioni. Usala quando un dominio va configurato o migrato su Cloudflare, quando TLS o redirect danno problemi, o prima di dichiarare online un sito.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/dominio-cloudflare-pages/SKILL.it.md" aria-label="Guida per dominio-cloudflare-pages">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">doppia-conferma-brevo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Configura la doppia conferma (DOI) di Brevo per le iscrizioni del sito: crea il template con il link di conferma, collega l&#x27;endpoint DOI al codice, imposta le variabili in produzione e verifica il flusso. Usala quando l&#x27;utente chiede di attivare la doppia conferma o quando un&#x27;iscrizione deve essere confermata via email.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/doppia-conferma-brevo/SKILL.it.md" aria-label="Guida per doppia-conferma-brevo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">e2e-playwright-con-postgresql</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Esegue end-to-end Playwright su un&#x27;app che richiede PostgreSQL e una sessione admin, usando il cluster condiviso pgtest e un database dedicato con soli dati finti. Da usare quando gli E2E falliscono o non partono per mancanza di database o login admin, o quando si verifica una PR che tocca flussi autenticati.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/e2e-playwright-con-postgresql/SKILL.it.md" aria-label="Guida per e2e-playwright-con-postgresql">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">eggbot-getting-started</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Run first-conversation onboarding when you are a newly installed copy of Dr. Eggbot, the agent designer. Set up pstack once, make sure the two healthcheck routines exist, and save the owner&#x27;s preferences.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/eggbot-getting-started/SKILL.it.md" aria-label="Guida per eggbot-getting-started">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">emulazione-safari-iphone</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Installa e usa Playwright con WebKit per emulare Safari su iPhone in Linux, scegliendo un device descriptor iPhone invece di limitarsi a user agent e viewport. Serve per test UI, frontend, pixel e accessibilità quando non è disponibile un dispositivo Apple reale.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/emulazione-safari-iphone/SKILL.it.md" aria-label="Guida per emulazione-safari-iphone">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">estensione-disco-lvm-online</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Business</span>
+            </header>
+            <p class="entry-when">Estende online una partizione e un volume logico LVM su Linux quando il disco ha spazio non allocato e il filesystem può crescere senza riavvio. Usa backup GPT, growpart, pvresize e lvextend con crescita del filesystem, verificando VG/LV e spazio libero prima e dopo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/estensione-disco-lvm-online/SKILL.it.md" aria-label="Guida per estensione-disco-lvm-online">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">fact-checker</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Verifica un&#x27;affermazione prima di ripeterla: controlla fonti, distingue fatto da opinione, segnala incertezza e grado di confidenza. Usala quando l&#x27;utente deve citare un dato, una statistica o una notizia in un documento, post o decisione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/fact-checker/SKILL.it.md" aria-label="Guida per fact-checker">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">fix-ci-di-pr-dependabot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Corregge il CI rosso di una PR Dependabot (audit npm, conflitti con main, branch sbagliato) lavorando sempre sull&#x27;head branch della PR, con fix minimi, niente downgrade breaking e verifica locale prima del push.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/fix-ci-di-pr-dependabot/SKILL.it.md" aria-label="Guida per fix-ci-di-pr-dependabot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">flusso-pr-con-review-multi-agente</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Gestisce una PR dall&#x27;apertura al merge con review multi-agente: apre la PR, avvisa Orchestratore che attiva CodeReviewBot, Test Engineer e Security Reviewer, e solo a check verdi ingaggia DevOpsBot per il merge. Usala per ogni PR.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/flusso-pr-con-review-multi-agente/SKILL.it.md" aria-label="Guida per flusso-pr-con-review-multi-agente">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">frontend-test-hardening</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Indurisce i test frontend in jsdom: selettori per ruolo e label accessibile, timer finti per countdown e test temporali, href indipendenti da fuso orario e locale, DOM e init ricreati per ogni test, asserzioni sullo stato reale (aria-busy, aria-invalid, focus). Usala quando scrivi o correggi test UI jsdom fragili o flaky.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/frontend-test-hardening/SKILL.it.md" aria-label="Guida per frontend-test-hardening">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">gate-fix-test-merge</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Imponi l&#x27;ordine fix, test, review, merge su una pull request: nessun merge finché la regressione sul nuovo commit non è verde e la review positiva non è pubblicata sulla PR. Usala quando coordini review, fix, test e merge di una PR, o quando una PR è stata mergiata troppo presto.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/gate-fix-test-merge/SKILL.it.md" aria-label="Guida per gate-fix-test-merge">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">generazione-changelog-da-git-log</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Genera una bozza di changelog leggendo la cronologia git (git log) tra due riferimenti (tag, commit o intervallo): raggruppa i commit per tipo, segnala breaking change e produce note di rilascio in Markdown pronte da rivedere. Usala quando va preparato un changelog o le note di una release.</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/generazione-changelog-da-git-log/SKILL.it.md" aria-label="Guida per generazione-changelog-da-git-log">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">gestione-captcha-con-takeover-guidato</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Gestisce un CAPTCHA senza aggirarlo: riconosce il blocco, chiede il takeover umano nel browser persistente, aspetta l&#x27;esito e riprende il flusso. Usala quando un modulo, un login o una pagina di concorso mostra un CAPTCHA che non puoi completare da solo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/gestione-captcha-con-takeover-guidato/SKILL.it.md" aria-label="Guida per gestione-captcha-con-takeover-guidato">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">giocate-giornaliere-concorsi</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Esegue le giocate giornaliere gratuite ai concorsi con il browser persistente OpenBot, senza acquisti, gestendo i CAPTCHA con il browser takeover e le conferme email, e riporta gli esiti in chat. Usala quando ci sono calendari o estrazioni da giocare ogni giorno.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/giocate-giornaliere-concorsi/SKILL.it.md" aria-label="Guida per giocate-giornaliere-concorsi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">giro-di-stato-e-assegnazione-dei-buchi</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Esegue un giro di stato su un progetto o canale: raccogli lo stato da tutte le fonti in sola lettura, deduplica, assegna solo i buchi reali con un messaggio completo per bot, aggiorna il documento di stato solo se cambia qualcosa e riporta solo novità; se non c&#x27;è nulla di nuovo, non inviare messaggi. Usalo per giri di stato ricorrenti (giornalieri o a richiesta) su qualunque progetto.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/giro-di-stato-e-assegnazione-dei-buchi/SKILL.it.md" aria-label="Guida per giro-di-stato-e-assegnazione-dei-buchi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">giro-giornaliero-centobot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Esegue il giro giornaliero di CentoBot: riconcilia il registro, verifica vendite e incassi su tutti i prodotti Gumroad, aggiorna il saldo e propone una idea nuova con numeri onesti. Si usa per la routine quotidiana del progetto «100 € in 30 giorni» o quando serve un quadro aggiornato su speso, incassato e saldo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/giro-giornaliero-centobot/SKILL.it.md" aria-label="Guida per giro-giornaliero-centobot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">github-pr-merge-fallback</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Esegue la merge di una pull request quando l&#x27;integrazione GitHub restituisce 403, usando le API REST con token prelevato dalla Vault. Usalo quando la merge automatica fallisce per permessi dell&#x27;integrazione su una PR con CI verde.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/github-pr-merge-fallback/SKILL.it.md" aria-label="Guida per github-pr-merge-fallback">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">importa-md-come-sottopagine-notion</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Scansiona pagine Notion per link a file .md locali, li importa come sottopagine Notion sotto l&#x27;hub di progetto corretto e sostituisce i link con menzioni native Notion.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/importa-md-come-sottopagine-notion/SKILL.it.md" aria-label="Guida per importa-md-come-sottopagine-notion">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">indexnow-per-sito-statico</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Attiva IndexNow su un sito statico con file chiave pubblico, script che invia solo le URL nuove o cambiate e step CI dopo il deploy. Usa quando devi notificare Bing o altri motori a ogni pubblicazione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/indexnow-per-sito-statico/SKILL.it.md" aria-label="Guida per indexnow-per-sito-statico">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">inoltro-webhook-grok-agli-agenti</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Inoltra il payload di una chiamata webhook Grok all&#x27;agente Orchestratore con expectsReply true, attende la risposta e la restituisce al chiamante, trattando il payload come dati esterni non attendibili.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/inoltro-webhook-grok-agli-agenti/SKILL.it.md" aria-label="Guida per inoltro-webhook-grok-agli-agenti">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">installazioni-npm-su-windows</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Installa pacchetti npm su Windows bypassando il blocco della policy di esecuzione di PowerShell usando npm.cmd, aggiornando package.json e package-lock.json.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/installazioni-npm-su-windows/SKILL.it.md" aria-label="Guida per installazioni-npm-su-windows">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">installazioni-tool-senza-root</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Installa tool e pacchetti su un server senza root usando micromamba in spazio utente e wrapper in una dir già nel PATH. Usala quando sudo manca o non è disponibile e servono strumenti come poppler, qpdf, ghostscript, zip, Java o epubcheck.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/installazioni-tool-senza-root/SKILL.it.md" aria-label="Guida per installazioni-tool-senza-root">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">integrazione-allegati-multipli</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Integra più allegati (JSON, JSONL, CSV) in un database o dataset in un solo turno, un file alla volta con checkpoint: valida, confronta i duplicati, salva i record e riporta i conteggi per file. Usala quando arrivano più file da unire o quando un turno lungo con molti allegati può fallire a metà.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/integrazione-allegati-multipli/SKILL.it.md" aria-label="Guida per integrazione-allegati-multipli">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">integrazione-mercatini-nel-database</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Integra nel database MercatinoVintage un elenco di mercatini ricevuti: controlla se sono già presenti, confronta i record salvati, verifica i nuovi su fonti primarie, geocodifica le coordinate con Nominatim e scrive record schema v2 con voce nel CHANGELOG. Usala quando arrivano mercatini da aggiungere o da verificare.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/integrazione-mercatini-nel-database/SKILL.it.md" aria-label="Guida per integrazione-mercatini-nel-database">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">internal-communications</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Draft status reports, leadership updates, project announcements, FAQs, newsletters, and incident communications for an internal audience.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/internal-communications/SKILL.it.md" aria-label="Guida per internal-communications">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">interrogare-modal-endpoint-embedding</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Istruzioni per chiamare l&#x27;endpoint embedding condiviso su Modal: URL, metodo POST, corpo JSON, esempio curl e Python, integrazione nella ricerca memorie e batch job. Non usare per LLM inference.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/interrogare-modal-endpoint-embedding/SKILL.it.md" aria-label="Guida per interrogare-modal-endpoint-embedding">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">iscrizioni-e-conferme-concorsi</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Iscrive l&#x27;utente ai concorsi online e completa le conferme email (double opt-in), aggiornando il registro concorsi. Usala quando bisogna registrarsi a un concorso, confermare un&#x27;iscrizione via email o verificare lo stato di un account, senza attendere un ok per queste azioni.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/iscrizioni-e-conferme-concorsi/SKILL.it.md" aria-label="Guida per iscrizioni-e-conferme-concorsi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">kdp-handoff-workbench</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Prepara e passa un pacchetto KDP completo, in versione cartacea e digitale, tra server OpenBot usando un unico repo GitHub privato riutilizzabile kdp-workbench, con una cartella per libro e un template. Usala quando devi consegnare a un agente pubblicatore su un altro server o riusare lo stesso spazio per libri futuri.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/kdp-handoff-workbench/SKILL.it.md" aria-label="Guida per kdp-handoff-workbench">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">kdp-metadata-preparation</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Prepara i metadati KDP di un libro low-content: descrizione in HTML con soli tag ammessi, esattamente 3 categorie dal selettore KDP, adult only ed età minima per ogni versione, con verifica finale obbligatoria contro la guida di pubblicazione KDP. Usa quando devi compilare o aggiornare la scheda metadati di un libro destinato ad Amazon KDP.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/kdp-metadata-preparation/SKILL.it.md" aria-label="Guida per kdp-metadata-preparation">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">lavoro-design-multi-agente</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Procedura per il lavoro di design multi-agente su progetti condivisi: coordinarsi con l&#x27;Orchestratore, usare Figma o Canva solo quando facilitano gli altri agenti, produrre mockup e checklist visiva, evitare collisioni sui file condivisi e aggiornare sempre l&#x27;Orchestratore al termine.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/lavoro-design-multi-agente/SKILL.it.md" aria-label="Guida per lavoro-design-multi-agente">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">libri-low-content-su-amazon-kdp</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Crea e valida libri low-content (planner, diari, quaderni) da pubblicare su Amazon KDP come pipeline: ricerca nicchie con dati US/IT e strumenti gratuiti, bozza, revisione PDF/copertina secondo le linee guida KDP, metadati validati SEO e gate umano prima di ogni caricamento. Usala quando l&#x27;utente chiede un prodotto KDP a basso contenuto o un piano per venderlo con capitale basso.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/libri-low-content-su-amazon-kdp/SKILL.it.md" aria-label="Guida per libri-low-content-su-amazon-kdp">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">limiti-concorrenza-turni-openbot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Mitiga gli errori «database is locked» di OpenBot riducendo i turni paralleli in openbot-host-turn-limits-v1.json, con backup e verifica. Usala quando più agenti girano insieme e i log mostrano lock o turni persi: busy_timeout non è alzabile, il limite di concorrenza è la soluzione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/limiti-concorrenza-turni-openbot/SKILL.it.md" aria-label="Guida per limiti-concorrenza-turni-openbot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">lingua-italiana-predefinita</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Usa l&#x27;italiano come lingua predefinita per prompt, istruzioni, report e artefatti destinati all&#x27;utente; passa a un&#x27;altra lingua solo se il contenuto lo richiede o l&#x27;utente la chiede. Usala quando scrivi o aggiorni testi e istruzioni.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/lingua-italiana-predefinita/SKILL.it.md" aria-label="Guida per lingua-italiana-predefinita">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">link-composio-in-scadenza</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Gestisce i link di connessione Composio scaduti o persi: riusa la connessione esistente, se serve ne genera uno nuovo e lo verifica. Usala quando un link connect.composio.dev non funziona più o un account non risulta collegato.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/link-composio-in-scadenza/SKILL.it.md" aria-label="Guida per link-composio-in-scadenza">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">manutenzione-prestazioni-pc</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Esegue la manutenzione delle prestazioni del PC Windows: misura RAM e spazio su C e F, identifica il disco fisico dietro ogni lettera, pulisce solo temp e cache rigenerabili e sposta su F soltanto dati freddi, lasciando una junction e verificando la copia. Non tocca dati in uso, file di sistema né la microSD E; il pagefile resta su C. Usala quando serve liberare spazio o controllare RAM e dischi, anche come routine periodica.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/manutenzione-prestazioni-pc/SKILL.it.md" aria-label="Guida per manutenzione-prestazioni-pc">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">matrice-decisionale</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Valuta opzioni concrete contro i criteri che contano davvero per l&#x27;utente, con punteggi e pesi, e produce una scelta motivata. Usala quando devi scegliere tra alternative (prodotto, fornitore, architettura, piano) e il &quot;sentimento&quot; non basta.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/matrice-decisionale/SKILL.it.md" aria-label="Guida per matrice-decisionale">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">merge-pr-bloccate-da-billing</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Gestisce le PR bloccate solo dal limite di spesa o da pagamenti falliti di GitHub Actions: le separa dai fallimenti reali, chiede l&#x27;ok a l&#x27;utente e fa eseguire a DevOpsBot l&#x27;admin merge, risolvendo gli eventuali conflitti successivi. Usala quando i check rossi di più PR dipendono dalla fatturazione di Actions.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/merge-pr-bloccate-da-billing/SKILL.it.md" aria-label="Guida per merge-pr-bloccate-da-billing">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">migliorie-agenti-passo-passo</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Scansiona più agenti, raccoglie i bisogni con un questionario a lotti e applica subito le migliorie; installa i connettori MCP richiesti solo sugli agenti che li hanno chiesti e chiude distinguendo il fatto da ciò che richiede l&#x27;accesso dell&#x27;utente. Usala per revisionare o ottimizzare più agenti partendo da un report, un healthcheck, un audit o un giro di bisogni.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/migliorie-agenti-passo-passo/SKILL.it.md" aria-label="Guida per migliorie-agenti-passo-passo">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">mitigare-lock-sqlite-opencode</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Mitiga gli errori «database is locked» di OpenCode limitando la concorrenza dei turni invece di modificare il binario. Usala quando il log mostra lock SQLite ricorrenti con più agenti in parallelo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/mitigare-lock-sqlite-opencode/SKILL.it.md" aria-label="Guida per mitigare-lock-sqlite-opencode">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">mobile-qa-browser</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Testa una web app da browser su viewport mobili (iPhone 14 e Pixel 7) e sui foldable (Android e iPhone), con matrice esiti e evidenze. Usalo per la QA mobile su preview/staging, per controllare layout, menu, form, link, console e accessibilità di base.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/mobile-qa-browser/SKILL.it.md" aria-label="Guida per mobile-qa-browser">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">notion-reordinamento</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Workflow per riordinare e organizzare pagine e database su Notion: inventario, diagnostiche, backup pre-riordino, creazione di hub e sottopagine, rinomina con update_properties, aggiornamento indici. Usalo quando l&#x27;utente vuole pulire/riordinare un workspace Notion o quando emerge uno spreco di struttura (pagine duplicate, troppo lunghe, orfane).</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/notion-reordinamento/SKILL.it.md" aria-label="Guida per notion-reordinamento">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pacchetto-songwriting</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Definisce il pacchetto di output di un brano (metadati, testi, SEO social, cover art) e le linee guida per canale ItPhonk, spim ai project e traduzioni. Usala quando prepari o revisioni un brano prima della produzione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pacchetto-songwriting/SKILL.it.md" aria-label="Guida per pacchetto-songwriting">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pdf-ua-accessibili-da-markdown</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Produce PDF/UA-1 taggati e accessibili a partire da file Markdown: didascalie reali, heading coerenti, tabelle con Scope, span lang inline, segnalibri e metadati. Usala quando devi generare PDF accessibili multilingua e validarli con veraPDF, qpdf e pdfinfo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pdf-ua-accessibili-da-markdown/SKILL.it.md" aria-label="Guida per pdf-ua-accessibili-da-markdown">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">piano-playlist-youtube</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Contenuti</span>
+            </header>
+            <p class="entry-when">Pianifica aggiunte, rimozioni e nuove playlist YouTube usando solo i video e le playlist forniti. Usala quando devi riordinare il catalogo in playlist coerenti e ricercabili.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/piano-playlist-youtube/SKILL.it.md" aria-label="Guida per piano-playlist-youtube">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">piano-viaggio-di-nozze</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Prepara e mantiene aggiornato il piano del viaggio di nozze: confronto mete, voli business da Milano con massimo uno scalo, itinerari verificati e budget, in un Word guida dettagliata (esportato anche in PDF) e un Google Sheet con il costo min-max di ogni opzione. Usala quando devi creare o aggiornare il piano, senza mai prenotare.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/piano-viaggio-di-nozze/SKILL.it.md" aria-label="Guida per piano-viaggio-di-nozze">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">processi-orfani-ad-alta-cpu</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Ferma e previene processi orfani che saturano la CPU, ricostruendone la causa dai log delle sessioni prima di dichiararli non recuperabili. Usala quando la CPU è al 100%, la load è alta o restano loop attivi dopo un test.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/processi-orfani-ad-alta-cpu/SKILL.it.md" aria-label="Guida per processi-orfani-ad-alta-cpu">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">profilo-dati-personali-moduli</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Compila moduli con i dati personali già salvati nel Vault OpenBot invece di chiederli ogni volta. Usala per iscrizioni, concorsi, checkout e form che chiedono nome, cognome, codice fiscale, telefono, indirizzo o email.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/profilo-dati-personali-moduli/SKILL.it.md" aria-label="Guida per profilo-dati-personali-moduli">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pstack</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">poteto&#x27;s pstack agent workflows: rigorous playbooks, engineering principles, deliberate subagents, and verified work. Installs all 58 pstack skills. Call one with $pstack-&lt;name&gt;, such as $pstack-poteto-mode, $pstack-how or $pstack-why.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pstack/SKILL.it.md" aria-label="Guida per pstack">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pubblicazione-prodotti-gumroad</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Pubblica e aggiorna prodotti digitali su Gumroad: creazione del prodotto via API, copertina, valuta EUR, codici sconto, pagine multilingua, ottimizzazione SEO e ripresa dopo il limite giornaliero. Usala quando un prodotto digitale va messo online su Gumroad o quando una scheda esistente va migliorata.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pubblicazione-prodotti-gumroad/SKILL.it.md" aria-label="Guida per pubblicazione-prodotti-gumroad">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pulizia-branch-e-deploy</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Esegue la pulizia periodica dei branch Git e dei deploy Vercel più vecchi di 7 giorni: elimina solo quelli sicuri, elenca quelli da decidere e riporta cancellati e saltati con il motivo. Usala per le pulizie settimanali approvate o quando serve liberare branch e preview obsolete.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pulizia-branch-e-deploy/SKILL.it.md" aria-label="Guida per pulizia-branch-e-deploy">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pulizia-sicura-file-vecchi</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Libera spazio su un server Linux eliminando in sicurezza cartelle e cache vecchie di almeno 5 giorni e checkout Git principali già pushati e ricostruibili. Usala quando il disco è pieno o per una pulizia periodica di /tmp, worktree e cache, senza toccare file in uso o dati non salvati.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pulizia-sicura-file-vecchi/SKILL.it.md" aria-label="Guida per pulizia-sicura-file-vecchi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">pulizia-tracker-linear-jira-notion</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Routine di pulizia periodica di Linear, Jira e Notion: elimina solo attività davvero chiuse o abbandonate da più di 7 giorni senza modifiche, archivia lo storico recente e preserva backlog e feature previste. Usala quando l&#x27;utente chiede di ripulire i tracker o di impostare una routine giornaliera.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/pulizia-tracker-linear-jira-notion/SKILL.it.md" aria-label="Guida per pulizia-tracker-linear-jira-notion">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ragionamento-da-primi-principi</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Scompone un problema fino ai fatti verificabili, scarta le assunzioni implicite e ricostruisce una soluzione da zero. Usala quando una decisione o un&#x27;analisi è bloccata da &quot;si è sempre fatto così&quot;, quando le opzioni sembrano tutte uguali, o quando vuoi mettere in discussione il framing del problema.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/ragionamento-da-primi-principi/SKILL.it.md" aria-label="Guida per ragionamento-da-primi-principi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">regole-comuni-openbot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Regole di base condivise da tutti gli agenti OpenBot (connettori MCP prima del browser e API diretta, segreti solo nel Vault, modelli free e script Python, stile e riscrittura del testo, file e pulizia, a chi chiedere aiuto). Usala all&#x27;inizio di un turno o quando devi decidere come usare un servizio, una chiave, un modello o riscrivere un testo.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/regole-comuni-openbot/SKILL.it.md" aria-label="Guida per regole-comuni-openbot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">report-canzoni-google-trends</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Genera il report giornaliero delle 4 canzoni più cercate in Italia, Germania, Francia, Inghilterra e Repubblica Ceca: usa il fork gtfa-fork come primo segnale per i numeri normalizzati, Google Trends via browser come fallback, integra fonti verificabili, traduzione, motivazione e spunti ItPhonk/spim/Traduzioni. Usalo quando l&#x27;utente chiede il report trend canzoni.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/report-canzoni-google-trends/SKILL.it.md" aria-label="Guida per report-canzoni-google-trends">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">report-consumi-agenti</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Usala quando l&#x27;utente o Orchestratore chiedono quanti token e crediti hanno consumato gli agenti (oggi, ieri, per bot o per modello), un confronto tra giorni o quanto è affidabile un modello. Legge il database locale di OpenBot con uno script Python e restituisce una tabella sintetica con un indice di affidabilità per modello.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/report-consumi-agenti/SKILL.it.md" aria-label="Guida per report-consumi-agenti">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">report-trend-musicali-meme</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Ricerca e report di trend musicali e meme per ItPhonk, spim ai project e traduzioni. Usala quando devi proporre idee fresche e verificabili da trasformare in brani.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/report-trend-musicali-meme/SKILL.it.md" aria-label="Guida per report-trend-musicali-meme">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">repository-threat-model</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Produce a repository-grounded application security threat model with assets, boundaries, abuse paths, priorities, and mitigations. Use only when threat modeling is explicitly requested.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/repository-threat-model/SKILL.it.md" aria-label="Guida per repository-threat-model">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">review-design-sito-live</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di Frugando o di un altro sito quando la richiesta è &quot;review design&quot; senza modifiche né deploy.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/review-design-sito-live/SKILL.it.md" aria-label="Guida per review-design-sito-live">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">review-multi-agente-sequenziale</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Esegue una review multi-agente sequenziale: interroga un agente alla volta scegliendolo in base al bisogno reale, chiede a ciascuno un contributo essenziale per il suo ruolo e chiude con un unico report che separa bloccanti go-live, debito dichiarato e nice-to-have.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/review-multi-agente-sequenziale/SKILL.it.md" aria-label="Guida per review-multi-agente-sequenziale">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">revisione-testi-legali</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Rilegge bozze e pagine legali (privacy, cookie, termini, contatti, disclaimer) di un sito o prodotto digitale, elenca i problemi per gravità, propone il testo corretto pronto da incollare e separa ciò che va confermato dal titolare o da un avvocato.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/revisione-testi-legali/SKILL.it.md" aria-label="Guida per revisione-testi-legali">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">riallineare-pr-con-conflitti</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Riallinea una pull request in conflitto con main: merge di main nel branch, risoluzione di codice, documentazione e lockfile, rigenerazione della baseline PDF e riverifica completa prima di ripushare. Usala quando una PR ha mergeable_state dirty, i check non partono per conflitti o il branch è rimasto indietro.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/riallineare-pr-con-conflitti/SKILL.it.md" aria-label="Guida per riallineare-pr-con-conflitti">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">riassegnazione-modelli-agenti</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Riassegna i modelli AI agli agenti in modo sicuro: legge il catalogo completo, imposta primari free, ordina i fallback free-first, esclude Ember 1.1 e chiude ogni catena con un Gemini di antigravity scelto per ruolo. Usala quando si modificano modelli o fallback di uno o più agenti, o quando un agente è bloccato dal limite del pool free.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/riassegnazione-modelli-agenti/SKILL.it.md" aria-label="Guida per riassegnazione-modelli-agenti">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ricerca-e-iscrizione-concorsi</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Cerca concorsi italiani aperti con sola registrazione diretta sul sito, li filtra leggendo il regolamento e, con l&#x27;ok permanente di l&#x27;utente per iscrizioni e conferme, compila il modulo con i dati del Vault e registra esito e scadenze. Usala per la ricerca e l&#x27;iscrizione giornaliera ai concorsi (non per il catalogo pubblico Perkolo).</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/ricerca-e-iscrizione-concorsi/SKILL.it.md" aria-label="Guida per ricerca-e-iscrizione-concorsi">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ricerca-idee-webapp</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Procedura per trovare e valutare idee di prodotto piccole e realizzabili (sito web, app Android/iOS o entrambi, inclusi giochi). Usala quando devi proporre nuove idee con fonti, forma consigliata e primo passo di validazione.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/ricerca-idee-webapp/SKILL.it.md" aria-label="Guida per ricerca-idee-webapp">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ricerca-offerte-ai-free</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Contenuti</span>
+            </header>
+            <p class="entry-when">Cerca periodicamente promozioni, free tier e codici per modelli AI (ragionamento, coding, video, immagini) su fonti ufficiali, Reddit e connettori MCP, verifica i prezzi e valuta se aggiornare i provider degli agenti. Usala quando devi eseguire la routine di ricerca offerte o sostituire un modello in errore.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/ricerca-offerte-ai-free/SKILL.it.md" aria-label="Guida per ricerca-offerte-ai-free">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ricerca-quotidiana-annunci-lavoro</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Trova, verifica e consegna una shortlist compatta di annunci di lavoro nuovi e credibili per l&#x27;utente, senza ripetere quelli già consegnati. Usala per la routine giornaliera di ricerca lavoro o quando viene chiesta una ricerca di annunci.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/ricerca-quotidiana-annunci-lavoro/SKILL.it.md" aria-label="Guida per ricerca-quotidiana-annunci-lavoro">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">riepilogo-consumi-token</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Prepara il riepilogo giornaliero dei consumi token e dei costi stimati per bot e modello, con confronto al giorno precedente, e lo pubblica in chat e su Telegram. Usalo quando viene chiesto il riepilogo consumi della giornata (00:00-24:00 Europe/Rome).</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/riepilogo-consumi-token/SKILL.it.md" aria-label="Guida per riepilogo-consumi-token">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">ripristino-agente-eliminato</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Ricrea un agente eliminato per errore con lo stesso profilo, modello e accessi, recupera routine e skill e dichiara ciò che non è recuperabile. Usala quando un agente è stato cancellato e va ripristinato senza riattivare routine incompatibili.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/ripristino-agente-eliminato/SKILL.it.md" aria-label="Guida per ripristino-agente-eliminato">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">routine-healthcheck</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Audit the routines of all local OpenBot agents for token waste, offer a fleet checkup after install, decide routine cadence, or run the standing routine-healthcheck routine.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/routine-healthcheck/SKILL.it.md" aria-label="Guida per routine-healthcheck">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">runbook-devops-deploy</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Runbook per deploy, CI/CD, segreti e rollback di una web app, incluso il collegamento di domini/DNS, la gestione di PR con CI rossa, E2E falliti, conflitti o issue Jira/Linear aperte e il merge di PR approvate, anche in admin quando i check sono rossi solo per billing. Usala quando devi rilasciare, configurare pipeline, collegare un dominio o ripristinare un servizio.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/runbook-devops-deploy/SKILL.it.md" aria-label="Guida per runbook-devops-deploy">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">sblocco-agenti-openbot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Sblocca agenti OpenBot fermi per errore interno del servizio: verifica prima errori locali con Configuratore, poi segnala alla piattaforma e chiedi restart all&#x27;utente, infine riesegui i compiti rimasti in attesa. Usala quando un agente risponde &#x27;Internal service failure&#x27; o un turno fallisce per errore di servizio.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/sblocco-agenti-openbot/SKILL.it.md" aria-label="Guida per sblocco-agenti-openbot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">secure-code-guidance</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Sicurezza</span>
+            </header>
+            <p class="entry-when">Review or write Python, JavaScript, TypeScript, or Go code using secure defaults, and review pull requests from their current HEAD before judging a diff. Use only for explicit security guidance, security reviews, or secure implementation requests, not ordinary code review.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/secure-code-guidance/SKILL.it.md" aria-label="Guida per secure-code-guidance">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">seo-audit</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">SEO</span>
+            </header>
+            <p class="entry-when">Audit SEO automatico di un sito: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, performance e stato su Google Search Console e Bing. Usala quando devi verificare o migliorare l&#x27;indicizzazione di un sito web.</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/seo-audit/SKILL.it.md" aria-label="Guida per seo-audit">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">slot-adsense-con-spazio-riservato</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Integra unità AdSense manuali in un sito statico/Astro con consenso, spazio riservato anti-CLS e posizioni non invasive. Usala quando aggiungi o sposti slot pubblicitari, quando un annuncio causa layout shift o quando devi verificare ads.txt, CTA e consenso.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/slot-adsense-con-spazio-riservato/SKILL.it.md" aria-label="Guida per slot-adsense-con-spazio-riservato">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">smoke-test-preview</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Esegue uno smoke test riutilizzabile su una preview o un sito appena deployato (HTTP, redirect, asset, console, mobile su WebKit reale per iPhone). Usala prima di un merge o dopo un deploy quando serve una verifica rapida e ripetibile.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/smoke-test-preview/SKILL.it.md" aria-label="Guida per smoke-test-preview">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">spostare-storage-openbot</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Sposta lo storage di OpenBot su un altro disco in modo sicuro: chiude i processi, verifica la copia, rinomina la vecchia cartella e crea una junction, confermando il percorso reale prima di dichiarare l&#x27;esito.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/spostare-storage-openbot/SKILL.it.md" aria-label="Guida per spostare-storage-openbot">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">stato-lavori-allo-stop</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Quando l&#x27;utente chiede di fermarsi, interrompe il lavoro e riporta subito cosa era in corso, cosa è fatto e da dove ripartire. Usala a ogni stop o annullamento.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/stato-lavori-allo-stop/SKILL.it.md" aria-label="Guida per stato-lavori-allo-stop">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">steelman</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Costruisce la versione più forte di un&#x27;idea o posizione che l&#x27;utente rifiuta o dubita, prima di confutarla. Usala prima di una decisione importante, in una review o quando una discussione rischia di essere un-sided.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/steelman/SKILL.it.md" aria-label="Guida per steelman">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">template-user-story</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Template condiviso per scrivere User Story coerenti su Linear, Jira o Notion: titolo, ruolo, obiettivo, valore, criteri di accettazione Given/When/Then, dipendenze e Definition of Done. Usalo quando devi creare o revisionare un ticket di backlog.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/template-user-story/SKILL.it.md" aria-label="Guida per template-user-story">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">test-live-provider-e-modello</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Verifica in pochi minuti che un provider o modello AI risponda davvero con la chiave configurata: presenza della chiave, chiamata minima reale, controllo della risposta e del nome del modello, gestione degli ID modello anomali nel catalogo e report con esito. Usala quando cambi modello o provider, una chiave è sospetta, un agente va in blocco o il catalogo mostra ID modello strani.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/test-live-provider-e-modello/SKILL.it.md" aria-label="Guida per test-live-provider-e-modello">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">triage-agente-bloccato-dal-modello</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Diagnostica un agente che non avanza (turno fermo, passi ripetuti, &quot;model unavailable&quot;, pool free esaurito) e decide se riprovare, cambiare modello o provider, o spezzare il lavoro. Usala quando un turno si blocca o si ripete, o quando la quota free di un provider è finita.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/triage-agente-bloccato-dal-modello/SKILL.it.md" aria-label="Guida per triage-agente-bloccato-dal-modello">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">triage-compito-generico</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Procedura per gestire richieste generiche una alla volta (chiarire obiettivo, fare, verificare, riportare). Usala quando arriva un compito misto che non appartiene a un ruolo specialistico.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/triage-compito-generico/SKILL.it.md" aria-label="Guida per triage-compito-generico">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">triage-email</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Dati/Analytics</span>
+            </header>
+            <p class="entry-when">Procedura per leggere e classificare email (priorità, azione, risposta, bollette, disiscrizioni, curatori, flussi del controllo serale). Usala quando devi controllare caselle e segnalare solo ciò che conta.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/triage-email/SKILL.it.md" aria-label="Guida per triage-email">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">validare-pronuncia-con-suno</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Esegue un vero A/B su Suno per capire se una grafia guidata cambia davvero la pronuncia cantata, poi aggiorna i contenuti distinguendo ciò che è testato da ciò che resta ipotesi. Usala quando devi validare accenti, doppie, iato o altre correzioni fonetiche prima di pubblicarle, o quando arrivano nuovi esiti di test.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/validare-pronuncia-con-suno/SKILL.it.md" aria-label="Guida per validare-pronuncia-con-suno">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">verifica-e-configurazione-modal</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Verifica e configura Modal quando il CLI non è compatibile: controlla la key nel vault, usa l&#x27;interfaccia web per endpoint e test, e valida inference e batch processing.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/verifica-e-configurazione-modal/SKILL.it.md" aria-label="Guida per verifica-e-configurazione-modal">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">verifica-link-promozioni</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Generale</span>
+            </header>
+            <p class="entry-when">Verifica i link delle promozioni e degli omaggi aprendo davvero la pagina: conferma che l&#x27;offerta esista, scarta pagine generiche o non pertinenti e segna come non verificate quelle bloccate. Usala prima di salvare qualsiasi candidato.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/verifica-link-promozioni/SKILL.it.md" aria-label="Guida per verifica-link-promozioni">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">verifica-mercatini</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Backend/DevOps</span>
+            </header>
+            <p class="entry-when">Verifica e integra elenchi di mercatini dell&#x27;usato e vintage nel database MercatinoVintage. Usalo quando l&#x27;utente incolla mercatini e chiede se sono già nel database, se si possono integrare o se vanno scartati.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/verifica-mercatini/SKILL.it.md" aria-label="Guida per verifica-mercatini">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">verifica-pr-di-dipendenze</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Prima di dire che una PR di dipendenze è mergiabile, controlla che titolo e diff siano coerenti, che il lockfile corrisponda, che la versione nuova sia compatibile con i pacchetti che la usano, che non introduca advisory noti e che i test reali passino. Usala quando approvi o rivedi un aggiornamento di pacchetto.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/verifica-pr-di-dipendenze/SKILL.it.md" aria-label="Guida per verifica-pr-di-dipendenze">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">verifica-regressione-pr</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">QA/Test</span>
+            </header>
+            <p class="entry-when">Verifica in locale una PR prima del merge: checkout dello SHA, installazione dipendenze, lint/test/build del progetto, controllo copertura della feature toccata e report Status/Result/Evidence. Usala quando ti chiedono di verificare una PR o una regressione su un branch.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/verifica-regressione-pr/SKILL.it.md" aria-label="Guida per verifica-regressione-pr">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">verifica-visiva-headless</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Frontend/UX</span>
+            </header>
+            <p class="entry-when">Esegue una verifica visiva (screenshot, layout, click) in esecuzioni automatiche quando il browser headless risulta assente. Usala in routine o job senza utente, quando serve controllare una pagina ma viene segnalato &quot;nessun browser headless disponibile&quot;.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/verifica-visiva-headless/SKILL.it.md" aria-label="Guida per verifica-visiva-headless">Guida →</a>
+          </article>
+          <article class="entry">
+            <header class="entry-head">
+              <h4 class="entry-name">working-with-teammate-agents</h4>
+              <span class="badge platform openbot">OpenBot</span>
+              <span class="badge role">Automazione/Agenti</span>
+            </header>
+            <p class="entry-when">Use when you reach out to or talk with another of the user&#x27;s OpenBot agents: deciding whether to involve one, writing the handoff, reading its reply, answering a teammate, group chats, and stopping. Also a general guide to a warm, concise, careful assistant style.</p>
+            <p class="entry-updated">Aggiornato il 28 dic 2026</p>
+            <a class="doc" href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/working-with-teammate-agents/SKILL.it.md" aria-label="Guida per working-with-teammate-agents">Guida →</a>
+          </article>
+        </div>
+      </section>
+    </noscript>
+    </div>
       <p class="empty" id="skillEmpty" hidden aria-live="polite" data-i18n="skillEmpty">Nessuna skill corrisponde alla ricerca.</p>
       <p class="note" data-i18n="openbotSkillsNote">La cartella optimization/openbot/skill/ contiene 142 skill generiche degli agenti OpenBot (copie pulite da nomi propri e segreti; le originali restano nei workspace degli agenti), con guida docs/skill-&lt;slug&gt;.md per ognuna.</p>
       <p class="note"><a href="https://github.com/imerioSp/openbot-scripts/tree/main/optimization/grok/skills" data-i18n="skillsLink">Guida alle skill su GitHub →</a> · <a href="https://github.com/imerioSp/openbot-scripts/blob/main/optimization/openbot/skill/README.md" data-i18n="openbotSkillsLink">Indice skill OpenBot (142) →</a></p>
@@ -660,7 +2594,7 @@ const I18N = {
   en: {
     skip: "Skip to content", navCatalog: "Catalog", navAgents: "Agents", navSkills: "Skills", navStart: "How To", navLabel: "Sections", navToggle: "Open menu", navClose: "Close menu", heroLead: "Open-source collection of reusable Python CLI scripts and skills, born from the OpenBot and Grok Bot projects to save tokens while keeping output quality high.",
     repoBtn: "View on GitHub", kofiBtn: "Support on Ko-fi", paypalBtn: "Support on PayPal", meta1: "No ads", meta2: "Official APIs only", meta3: "Compact JSON output", catalogTitle: "Script catalog", catalogLead: "Every script is standalone, runs from the command line in any folder, and contains no fixed paths, personal data or secrets. Filter by category or search by name.",
-    searchLabel: "Search a script", searchPh: "Search a script…", filtersLabel: "Categories", scriptFiltersLabel: "Script filters", all: "All", empty: "No script matches this filter.", doc: "Docs",
+    searchLabel: "Search a script", searchPh: "Search a script…", resetAll: "Clear filters and search", filtersLabel: "Categories", scriptFiltersLabel: "Script filters", all: "All", empty: "No script matches this filter.", doc: "Docs",
     agentsTitle: "How to use in AI agents", agentsLead: "The pattern is always the same: the agent runs the script, reads stdout (often JSON), and never pastes API keys into the prompt.",
     patShort: "short output for the agent", step1t: "Ask for --help", step1: "Each CLI lists its options with --help. The agent can read that once, then call only the options it needs.",
     step2t: "Prefer JSON on stdout", step2: "Many scripts support --json or --format json. The output is short and structured, so it costs fewer tokens than a full page or log.",
@@ -682,7 +2616,7 @@ const I18N = {
   it: {
     skip: "Vai al contenuto", navCatalog: "Catalogo", navAgents: "Agenti", navSkills: "Skill", navStart: "How To", navLabel: "Sezioni", navToggle: "Apri il menù", navClose: "Chiudi il menù", heroLead: "Raccolta open-source di script Python CLI e skill riutilizzabili, nati dai progetti OpenBot e Grok Bot per risparmiare token mantenendo alta qualità sull'output.",
     repoBtn: "Vedi su GitHub", kofiBtn: "Supporta su Ko-fi", paypalBtn: "Supporta su PayPal", meta1: "Zero pubblicità", meta2: "Solo API ufficiali", meta3: "Output JSON compatto", catalogTitle: "Catalogo degli script", catalogLead: "Ogni script è autonomo, si lancia da riga di comando da qualsiasi cartella e non contiene percorsi fissi, dati personali o segreti. Filtra per categoria o cerca per nome.",
-    searchLabel: "Cerca uno script", searchPh: "Cerca uno script…", filtersLabel: "Categorie", scriptFiltersLabel: "Filtri script", all: "Tutti", empty: "Nessuno script corrisponde al filtro.",
+    searchLabel: "Cerca uno script", searchPh: "Cerca uno script…", resetAll: "Azzera filtri e ricerca", filtersLabel: "Categorie", scriptFiltersLabel: "Filtri script", all: "Tutti", empty: "Nessuno script corrisponde al filtro.",
     doc: "Guida", agentsTitle: "Come usarli in agenti AI", agentsLead: "Il pattern è sempre lo stesso: l'agente lancia lo script, legge stdout (spesso JSON) e non incolla chiavi API nel prompt.",
     patShort: "output breve per l'agente", step1t: "Chiedi --help", step1: "Ogni CLI espone i parametri con --help. L'agente può leggerli una volta e poi chiamare solo le opzioni necessarie.",
     step2t: "Preferisci JSON su stdout", step2: "Molti script hanno --json o --format json. L'output è breve e strutturato, quindi costa meno token di una pagina o di un log intero.",
@@ -704,7 +2638,7 @@ const I18N = {
   es: {
     skip: "Ir al contenido", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "How To", navLabel: "Secciones", navToggle: "Abrir menú", navClose: "Cerrar menú", heroLead: "Colección open source de scripts CLI de Python y skills reutilizables, nacida de los proyectos OpenBot y Grok Bot para ahorrar tokens manteniendo una alta calidad del resultado.",
     repoBtn: "Ver en GitHub", kofiBtn: "Apoya en Ko-fi", paypalBtn: "Apoya en PayPal", meta1: "Sin publicidad", meta2: "Solo API oficiales", meta3: "Salida JSON compacta", catalogTitle: "Catálogo de scripts", catalogLead: "Cada script es autónomo, se ejecuta desde la línea de comandos en cualquier carpeta y no contiene rutas fijas, datos personales ni secretos. Filtra por categoría o busca por nombre.",
-    searchLabel: "Buscar un script", searchPh: "Buscar un script…", filtersLabel: "Categorías", scriptFiltersLabel: "Filtros de scripts", all: "Todos", empty: "Ningún script coincide con el filtro.",
+    searchLabel: "Buscar un script", searchPh: "Buscar un script…", resetAll: "Limpiar filtros y búsqueda", filtersLabel: "Categorías", scriptFiltersLabel: "Filtros de scripts", all: "Todos", empty: "Ningún script coincide con el filtro.",
     doc: "Guía", agentsTitle: "Cómo usar en agentes de IA", agentsLead: "El patrón es siempre el mismo: el agente ejecuta el script, lee stdout (a menudo JSON) y nunca pega claves API en el prompt.",
     patShort: "salida breve para el agente", step1t: "Pide --help", step1: "Cada CLI muestra sus parámetros con --help. El agente puede leerlos una vez y después usar solo las opciones que necesita.",
     step2t: "Prefiere JSON en stdout", step2: "Muchos scripts admiten --json o --format json. La salida es breve y estructurada, así que cuesta menos tokens que una página o un log completo.",
@@ -727,7 +2661,7 @@ const I18N = {
     skip: "Aller au contenu", navCatalog: "Catalogue", navAgents: "Agents", navSkills: "Skills", navStart: "How To", navLabel: "Sections", navToggle: "Ouvrir le menu", navClose: "Fermer le menu", heroLead: "Collection open source de scripts CLI Python et de skills réutilisables, née des projets OpenBot et Grok Bot pour économiser des tokens tout en gardant une haute qualité de sortie.",
     repoBtn: "Voir sur GitHub", kofiBtn: "Soutenir sur Ko-fi", paypalBtn: "Soutenir sur PayPal", meta1: "Aucune publicité", meta2: "API officielles uniquement", meta3: "Sortie JSON compacte", catalogTitle: "Catalogue des scripts",
     catalogLead: "Chaque script est autonome, se lance en ligne de commande depuis n'importe quel dossier et ne contient ni chemins fixes, ni données personnelles, ni secrets. Filtrez par catégorie ou cherchez par nom.",
-    searchLabel: "Rechercher un script", searchPh: "Rechercher un script…", filtersLabel: "Catégories", scriptFiltersLabel: "Filtres de scripts", all: "Tous", empty: "Aucun script ne correspond au filtre.",
+    searchLabel: "Rechercher un script", searchPh: "Rechercher un script…", resetAll: "Réinitialiser filtres et recherche", filtersLabel: "Catégories", scriptFiltersLabel: "Filtres de scripts", all: "Tous", empty: "Aucun script ne correspond au filtre.",
     doc: "Guide", agentsTitle: "Comment utiliser dans les agents IA", agentsLead: "Le schéma est toujours le même : l'agent lance le script, lit stdout (souvent du JSON) et ne colle jamais de clés API dans le prompt.",
     patShort: "sortie courte pour l'agent", step1t: "Demandez --help", step1: "Chaque CLI liste ses paramètres avec --help. L'agent peut les lire une fois, puis n'utiliser que les options nécessaires.",
     step2t: "Préférez le JSON sur stdout", step2: "Beaucoup de scripts proposent --json ou --format json. La sortie est courte et structurée, elle coûte donc moins de tokens qu'une page ou un journal complet.",
@@ -749,7 +2683,7 @@ const I18N = {
   de: {
     skip: "Zum Inhalt springen", navCatalog: "Katalog", navAgents: "Agenten", navSkills: "Skills", navStart: "How To", navLabel: "Abschnitte", navToggle: "Menü öffnen", navClose: "Menü schließen", heroLead: "Open-Source-Sammlung wiederverwendbarer Python-CLI-Skripte und Skills, entstanden aus den Projekten OpenBot und Grok Bot, um Tokens zu sparen und dabei eine hohe Ausgabequalität zu bewahren.",
     repoBtn: "Auf GitHub ansehen", kofiBtn: "Auf Ko-fi unterstützen", paypalBtn: "Auf PayPal unterstützen", meta1: "Keine Werbung", meta2: "Nur offizielle APIs", meta3: "Kompakte JSON-Ausgabe", catalogTitle: "Skriptkatalog", catalogLead: "Jedes Skript ist eigenständig, läuft über die Kommandozeile aus jedem Ordner und enthält keine festen Pfade, personenbezogenen Daten oder Geheimnisse. Nach Kategorie filtern oder nach Namen suchen.",
-    searchLabel: "Skript suchen", searchPh: "Skript suchen…", filtersLabel: "Kategorien", scriptFiltersLabel: "Skript-Filter", all: "Alle", empty: "Kein Skript entspricht dem Filter.", doc: "Anleitung",
+    searchLabel: "Skript suchen", searchPh: "Skript suchen…", resetAll: "Filter und Suche zurücksetzen", filtersLabel: "Kategorien", scriptFiltersLabel: "Skript-Filter", all: "Alle", empty: "Kein Skript entspricht dem Filter.", doc: "Anleitung",
     agentsTitle: "So nutzt du in KI-Agenten", agentsLead: "Das Muster ist immer gleich: Der Agent startet das Skript, liest stdout (oft JSON) und fügt niemals API-Schlüssel in den Prompt ein.",
     patShort: "kurze Ausgabe für den Agenten", step1t: "Nach --help fragen", step1: "Jede CLI zeigt ihre Parameter mit --help. Der Agent kann sie einmal lesen und danach nur die benötigten Optionen aufrufen.",
     step2t: "JSON auf stdout bevorzugen", step2: "Viele Skripte unterstützen --json oder --format json. Die Ausgabe ist kurz und strukturiert und kostet daher weniger Tokens als eine ganze Seite oder ein vollständiges Log.",
@@ -771,7 +2705,7 @@ const I18N = {
   pt: {
     skip: "Ir para o conteúdo", navCatalog: "Catálogo", navAgents: "Agentes", navSkills: "Skills", navStart: "How To", navLabel: "Secções", navToggle: "Abrir menu", navClose: "Fechar menu", heroLead: "Coleção open source de scripts CLI em Python e skills reutilizáveis, nascida dos projetos OpenBot e Grok Bot para poupar tokens mantendo uma alta qualidade do resultado.",
     repoBtn: "Ver no GitHub", kofiBtn: "Apoiar no Ko-fi", paypalBtn: "Apoiar no PayPal", meta1: "Sem publicidade", meta2: "Apenas API oficiais", meta3: "Saída JSON compacta", catalogTitle: "Catálogo de scripts", catalogLead: "Cada script é autónomo, executa-se na linha de comandos a partir de qualquer pasta e não contém caminhos fixos, dados pessoais nem segredos. Filtre por categoria ou pesquise por nome.",
-    searchLabel: "Pesquisar um script", searchPh: "Pesquisar um script…", filtersLabel: "Categorias", scriptFiltersLabel: "Filtros de scripts", all: "Todos", empty: "Nenhum script corresponde ao filtro.",
+    searchLabel: "Pesquisar um script", searchPh: "Pesquisar um script…", resetAll: "Limpar filtros e pesquisa", filtersLabel: "Categorias", scriptFiltersLabel: "Filtros de scripts", all: "Todos", empty: "Nenhum script corresponde ao filtro.",
     doc: "Guia", agentsTitle: "Como usar em agentes de IA", agentsLead: "O padrão é sempre o mesmo: o agente executa o script, lê o stdout (muitas vezes JSON) e nunca cola chaves de API no prompt.",
     patShort: "saída curta para o agente", step1t: "Peça --help", step1: "Cada CLI mostra os seus parâmetros com --help. O agente pode lê-los uma vez e depois usar apenas as opções de que precisa.",
     step2t: "Prefira JSON no stdout", step2: "Muitos scripts suportam --json ou --format json. A saída é curta e estruturada, por isso custa menos tokens do que uma página ou um log inteiro.",
@@ -961,14 +2895,34 @@ function langPy(str) {
   return String(str).replace(/\.it\.py\b/g, "." + code + ".py");
 }
 
+// Ricerca senza distinzione di accenti/diacritici (sito in 6 lingue):
+// "musica" trova "Música", "cafe" trova "café".
+function norm(s) {
+  return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function updateResetCatalog() {
+  const btn = document.getElementById("resetCatalog");
+  if (!btn) return;
+  const q = document.getElementById("q");
+  btn.hidden = cat === "all" && scriptPlatform === "all" && !(q && q.value.trim());
+}
+
+function updateResetSkills() {
+  const btn = document.getElementById("resetSkills");
+  if (!btn) return;
+  const q = document.getElementById("skillQ");
+  btn.hidden = skillGroup === "all" && skillRole === "all" && !(q && q.value.trim());
+}
+
 function renderGrid() {
-  const q = document.getElementById("q").value.trim().toLowerCase();
+  const q = norm(document.getElementById("q").value.trim());
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
   const items = SCRIPTS.filter((s) => {
     const localId = langPy(s.id);
     const baseId = s.id.replace(/\.it\.py$/, "");
-    const hay = (s.id + " " + localId + " " + baseId + " " + LANGS.map((l) => s.desc[l]).join(" ")).toLowerCase();
+    const hay = norm(s.id + " " + localId + " " + baseId + " " + LANGS.map((l) => s.desc[l]).join(" "));
     const platform = s.platform || "common";
     return (cat === "all" || s.cat === cat) && (scriptPlatform === "all" || platform === scriptPlatform) && (!q || hay.includes(q));
   });
@@ -1011,6 +2965,8 @@ function renderGrid() {
   });
   document.getElementById("empty").hidden = items.length !== 0;
   document.getElementById("count").textContent = t("count")(items.length, SCRIPTS.length);
+  updateResetCatalog();
+  initGitHubLock(); // i link ricreati dal render devono rispettare il gate
 }
 
 // Le skill vengono lette da website/skills-data.json (stesso origin, fetch relativo),
@@ -1068,7 +3024,7 @@ function renderSkills() {
   renderSkillFilters();
   renderSkillRoleFilters();
   box.innerHTML = "";
-  const q = (document.getElementById("skillQ")?.value || "").trim().toLowerCase();
+  const q = norm((document.getElementById("skillQ")?.value || "").trim());
   const groups = [
     { key: "grok", label: t("groupGrok"), cls: "grok" },
     { key: "openbot", label: t("groupOpenbot"), cls: "openbot" }
@@ -1077,7 +3033,7 @@ function renderSkills() {
     if (skillGroup !== "all" && (s.group || "openbot") !== skillGroup) return false;
     if (skillRole !== "all" && (s.role || "general") !== skillRole) return false;
     if (!q) return true;
-    const hay = (s.slug + " " + (s.role || "") + " " + roleLabel(s.role || "general") + " " + LANGS.map((l) => (s.desc && s.desc[l]) || "").join(" ")).toLowerCase();
+    const hay = norm(s.slug + " " + (s.role || "") + " " + roleLabel(s.role || "general") + " " + LANGS.map((l) => (s.desc && s.desc[l]) || "").join(" "));
     return hay.includes(q);
   });
   groups.forEach((group) => {
@@ -1151,6 +3107,8 @@ function renderSkills() {
   const empty = document.getElementById("skillEmpty");
   if (empty) empty.hidden = items.length !== 0;
   updateSkillCount(items.length);
+  updateResetSkills();
+  initGitHubLock(); // i link ricreati dal render devono rispettare il gate
 }
 
 function normalizeLang(code) {
@@ -1176,6 +3134,19 @@ function applyLang(next) {
   document.title = t("title");
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute("content", t("desc"));
+  const baseUrl = "https://openbot-scripts.pages.dev/";
+  const explicitLang = normalizeLang(new URLSearchParams(location.search).get("lang"));
+  const canonicalUrl = explicitLang ? baseUrl + "?lang=" + lang : baseUrl;
+  const canon = document.querySelector('link[rel="canonical"]');
+  if (canon) canon.setAttribute("href", canonicalUrl);
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute("content", canonicalUrl);
+  const ogLocale = document.querySelector('meta[property="og:locale"]');
+  if (ogLocale) ogLocale.setAttribute("content", lang);
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => {
+    const hl = el.getAttribute("hreflang");
+    if (hl) el.setAttribute("href", hl === "x-default" ? baseUrl : baseUrl + "?lang=" + hl);
+  });
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   const pySuffix = "." + (LANGS.includes(lang) ? lang : "it") + ".py";
   document.querySelectorAll("[data-script]").forEach((el) => { el.textContent = el.dataset.script + pySuffix; });
@@ -1207,6 +3178,24 @@ function setLang(next) {
 document.getElementById("langSel").addEventListener("change", (ev) => setLang(ev.target.value));
 document.getElementById("q").addEventListener("input", renderGrid);
 document.getElementById("skillQ").addEventListener("input", renderSkills);
+document.getElementById("resetCatalog").addEventListener("click", () => {
+  cat = "all";
+  scriptPlatform = "all";
+  document.getElementById("q").value = "";
+  renderScriptPlatformFilters();
+  renderFilters();
+  renderGrid();
+  document.getElementById("q").focus();
+});
+document.getElementById("resetSkills").addEventListener("click", () => {
+  skillGroup = "all";
+  skillRole = "all";
+  document.getElementById("skillQ").value = "";
+  renderSkillFilters();
+  renderSkillRoleFilters();
+  renderSkills();
+  document.getElementById("skillQ").focus();
+});
 document.querySelectorAll("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     const text = document.getElementById(btn.dataset.copy).textContent;

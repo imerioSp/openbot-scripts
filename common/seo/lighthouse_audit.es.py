@@ -25,9 +25,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -82,8 +88,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_CHROME_FLAGS,
         help=f'flags para Chrome (predeterminado "{DEFAULT_CHROME_FLAGS}"; cadena vacía = ninguno)',
     )
-    p.add_argument("--max-failed", type=non_negative_int, default=15, help="audits no superados mostrados (predeterminado 15)")
-    p.add_argument("--format", choices=["text", "json", "raw"], default="text", help="formato de salida (predeterminado text)")
+    p.add_argument(
+        "--max-failed", type=non_negative_int, default=15, help="audits no superados mostrados (predeterminado 15)"
+    )
+    p.add_argument(
+        "--format", choices=["text", "json", "raw"], default="text", help="formato de salida (predeterminado text)"
+    )
     p.add_argument("--output", "-o", help="archivo de salida (predeterminado stdout)")
     p.add_argument("--timeout", type=positive_float, default=180, help="timeout total en segundos (predeterminado 180)")
     p.add_argument("--bin", help="ruta (o nombre) del ejecutable lighthouse")

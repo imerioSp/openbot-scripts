@@ -8,6 +8,7 @@ Zusätzlich zum Verbrauch pro Tag gibt es die Modell-Zuverlässigkeit der letzte
 (RELIABILITY_DAYS, um das Fenster zu ändern):
     IA = 100 - %leere Aufrufe - %fehlgeschlagene Turns - 0.5 x %Abbrüche
 """
+
 import argparse
 import json
 import os
@@ -53,8 +54,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.da and args.a:
-        days = [datetime.strptime(args.da, "%Y-%m-%d").date(),
-                datetime.strptime(args.a, "%Y-%m-%d").date()]
+        days = [datetime.strptime(args.da, "%Y-%m-%d").date(), datetime.strptime(args.a, "%Y-%m-%d").date()]
     else:
         today = datetime.now(ROME).date()
         days = [today, today - timedelta(days=1)]
@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> None:
         return datetime.fromisoformat(r["occurred_at"].replace("Z", "+00:00")).astimezone(ROME).date()
 
     for d in days:
-        agg = {}
+        agg: dict[tuple, dict] = {}
         for r in rows:
             if day_of(r) != d:
                 continue
@@ -88,8 +88,9 @@ def _aware(ts: str) -> datetime:
 
 def print_reliability(con: sqlite3.Connection) -> None:
     now = datetime.now(ROME)
-    cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0)
-              - timedelta(days=RELIABILITY_DAYS)).astimezone(timezone.utc)
+    cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=RELIABILITY_DAYS)).astimezone(
+        timezone.utc
+    )
 
     status = {r["turn_id"]: r["status"] for r in con.execute("select turn_id, status from projection_turns")}
     activity = defaultdict(list)
@@ -97,7 +98,9 @@ def print_reliability(con: sqlite3.Connection) -> None:
         if _aware(r["occurred_at"]) >= cutoff:
             activity[r["turn_id"]].append(r["model"])
 
-    stats = defaultdict(lambda: {"calls": 0, "empty": 0, "turns": 0, "failed": 0, "abandoned": 0})
+    stats: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"calls": 0, "empty": 0, "turns": 0, "failed": 0, "abandoned": 0}
+    )
     for r in con.execute("select model, tokens_json, occurred_at from agent_usage_records"):
         if _aware(r["occurred_at"]) < cutoff:
             continue
@@ -120,8 +123,12 @@ def print_reliability(con: sqlite3.Connection) -> None:
                 s["abandoned"] += 1
 
     print()
-    print(f"== Modell-Zuverlässigkeit (letzte {RELIABILITY_DAYS} Tage: vom {cutoff.astimezone(ROME).date()} bis {now.date()})")
-    print("   IA = 100 - %leere Aufrufe - %fehlgeschlagene Turns - 0.5 x %Abbrüche | hoch >=90, mittel 70-89, niedrig <70")
+    print(
+        f"== Modell-Zuverlässigkeit (letzte {RELIABILITY_DAYS} Tage: vom {cutoff.astimezone(ROME).date()} bis {now.date()})"
+    )
+    print(
+        "   IA = 100 - %leere Aufrufe - %fehlgeschlagene Turns - 0.5 x %Abbrüche | hoch >=90, mittel 70-89, niedrig <70"
+    )
     scored = []
     insufficient = []
     for model, s in stats.items():
@@ -136,10 +143,14 @@ def print_reliability(con: sqlite3.Connection) -> None:
         label = "HOCH" if ia >= 90 else ("MITTEL" if ia >= 70 else "NIEDRIG")
         scored.append((ia, model, label, s, p_empty, p_failed, p_abandoned))
     for ia, model, label, s, pe, pf, pa in sorted(scored):
-        print(f"  {model} | IA={ia} {label} | leer={pe:.0f}% | fehlgeschlagen={pf:.0f}% | Abbrüche={pa:.0f}% | Aufrufe={s['calls']} Turns={s['turns']}")
+        print(
+            f"  {model} | IA={ia} {label} | leer={pe:.0f}% | fehlgeschlagen={pf:.0f}% | Abbrüche={pa:.0f}% | Aufrufe={s['calls']} Turns={s['turns']}"
+        )
     if insufficient:
-        print(f"  unzureichende Daten (<{MIN_SAMPLE} Samples): "
-              + ", ".join(f"{m} ({n})" for m, n in sorted(insufficient)))
+        print(
+            f"  unzureichende Daten (<{MIN_SAMPLE} Samples): "
+            + ", ".join(f"{m} ({n})" for m, n in sorted(insufficient))
+        )
 
 
 if __name__ == "__main__":

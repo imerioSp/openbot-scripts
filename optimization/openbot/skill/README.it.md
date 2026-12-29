@@ -103,6 +103,20 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | steelman | `steelman/SKILL.it.md` | Costruisce la versione più forte di un'idea prima di confutarla. | Usala prima di decisioni importanti. |
 | template-user-story | `template-user-story/SKILL.it.md` | Template User Story per Linear, Jira o Notion. | Usala per ticket di backlog. |
 | test-live-provider-e-modello | `test-live-provider-e-modello/SKILL.it.md` | Verifica che un provider o modello risponda davvero. | Usala quando cambi modello o provider. |
+| codex-cli | `codex-cli/SKILL.it.md` | Uso di Codex CLI: login ChatGPT, task headless, sessioni. | Usala per task con Codex o per il login. |
+| freebuff-cli | `freebuff-cli/SKILL.it.md` | Uso di Freebuff CLI: login, task con pseudo-TTY, sessioni. | Usala per task con Freebuff o per il login. |
+| kiro-cli | `kiro-cli/SKILL.it.md` | Uso di Kiro CLI: login Builder ID, task headless, crediti. | Usala per task con Kiro o per il login. |
+| audit-a11y-ux-writing | `audit-a11y-ux-writing/SKILL.it.md` | Checklist audit accessibilità WCAG 2.2 AA e UX writing. | Usala per revisione di UI e testi. |
+| decoder-paper | `decoder-paper/SKILL.it.md` | Sintesi di paper scientifici: domanda, metodo, risultati, limiti. | Usala per capire un paper in fretta. |
+| flusso-canale-da-richiesta-singola | `flusso-canale-da-richiesta-singola/SKILL.it.md` | Modifica di un canale quando il turno parte da un solo messaggio utente. | Usala per richieste su canali. |
+| gestione-captcha-takeover | `gestione-captcha-takeover/SKILL.it.md` | CAPTCHA gestito con takeover umano, senza aggirarlo. | Usala quando compare un CAPTCHA. |
+| giro-sicurezza-multiprogetto | `giro-sicurezza-multiprogetto/SKILL.it.md` | Analisi di sicurezza su più progetti, uno alla volta. | Usala per giri di sicurezza multipli. |
+| import-md-notion-subpages | `import-md-notion-subpages/SKILL.it.md` | Importa file .md come sottopagine Notion. | Usala per importare markdown su Notion. |
+| login-antigravity-cli | `login-antigravity-cli/SKILL.it.md` | Login/ri-login headless di Antigravity CLI (agy). | Usala quando agy non è autenticato. |
+| omi-login | `omi-login/SKILL.it.md` | Login a Omi CLI con device code flow. | Usala per autenticare Omi. |
+| pause-repo-cron | `pause-repo-cron/SKILL.it.md` | Pausa o ripristino dei cron di workflow GitHub Actions. | Usala per sospendere cron di repo. |
+| riformattazione-doc-md-notion | `riformattazione-doc-md-notion/SKILL.it.md` | Riformattazione in blocco di doc md/Notion con script+modello. | Usala per uniformare molti documenti. |
+| adsense-slot | `adsense-slot/SKILL.it.md` | Slot AdSense con spazio riservato, consenso e anti-CLS. | Usala per aggiungere o verificare slot. |
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnostica un agente che non avanza o ripete. | Usala per turni bloccati. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Gestisce richieste generiche una alla volta. | Usala per compiti misti. |
 | triage-email | `triage-email/SKILL.it.md` | Legge e classifica email: priorità, azione, risposta. | Usala per il controllo caselle. |
@@ -114,6 +128,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifica in locale una PR prima del merge. | Usala per verificare regressioni. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Verifica visiva in esecuzioni automatiche senza browser headless. | Usala in routine senza utente. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Controlla PR di dipendenze prima di dichiararle mergiabili. | Usala per aggiornamenti pacchetti. |
+| generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Genera una bozza di changelog da git log tra due riferimenti, raggruppando i commit per tipo. | Usala per preparare changelog o note di release. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | Come comunicare e delegare tra agenti OpenBot. | Usala per handoff tra agenti. |
 
 Skill già presenti nel repo sotto `optimization/grok/skills/` (non duplicate): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.

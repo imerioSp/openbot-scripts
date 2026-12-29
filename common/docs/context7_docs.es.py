@@ -68,8 +68,12 @@ def build_parser() -> argparse.ArgumentParser:
     src.add_argument("--library-id", help="id de Context7 ya conocido (p. ej. /colinhacks/zod)")
     p.add_argument("--topic", "-t", default="", help="tema sobre el que centrar la documentación")
     p.add_argument("--tokens", type=positive_int, help="número indicativo de tokens de documentación")
-    p.add_argument("--search-only", action="store_true", help="mostrar solo los resultados de la búsqueda de biblioteca")
-    p.add_argument("--json", action="store_true", help="salida JSON (id elegido, resultados de búsqueda, documentación)")
+    p.add_argument(
+        "--search-only", action="store_true", help="mostrar solo los resultados de la búsqueda de biblioteca"
+    )
+    p.add_argument(
+        "--json", action="store_true", help="salida JSON (id elegido, resultados de búsqueda, documentación)"
+    )
     p.add_argument("--output", "-o", help="archivo de salida (predeterminado stdout)")
     p.add_argument("--timeout", type=float, default=30, help="timeout HTTP en segundos (predeterminado 30)")
     p.add_argument("--base-url", default=BASE_URL, help=argparse.SUPPRESS)
@@ -101,7 +105,9 @@ def http_get(url: str, timeout: float) -> str:
             return resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
         hint = (
-            " (límite de solicitudes alcanzado: inténtelo de nuevo más tarde o establezca CONTEXT7_API_KEY)" if exc.code == 429 else ""
+            " (límite de solicitudes alcanzado: inténtelo de nuevo más tarde o establezca CONTEXT7_API_KEY)"
+            if exc.code == 429
+            else ""
         )
         raise Context7Error(f"HTTP {exc.code}{hint} desde Context7")
     except urllib.error.URLError as exc:

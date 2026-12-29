@@ -214,9 +214,7 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     p.add_argument("--audio", required=True, help="audio file (wav, mp3, ...)")
-    p.add_argument(
-        "--lyrics", required=True, help="timed lyrics: .srt, .json (output of transcribe_audio.py) or .txt"
-    )
+    p.add_argument("--lyrics", required=True, help="timed lyrics: .srt, .json (output of transcribe_audio.py) or .txt")
     p.add_argument("--output", required=True, help="output MP4 file")
     p.add_argument("--image", help="background image (e.g. cover); if absent uses a solid color")
     p.add_argument("--background-color", default="101018", help="background color RRGGBB if there is no --image")
@@ -233,9 +231,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--title", help="title shown at the top")
     p.add_argument("--subtitle", help="subtitle under the title")
-    p.add_argument(
-        "--title-duration", type=float, default=0.0, help="seconds the title is visible (0 = whole video)"
-    )
+    p.add_argument("--title-duration", type=float, default=0.0, help="seconds the title is visible (0 = whole video)")
     p.add_argument("--font", default="DejaVu Sans", help="font name (must be installed or in --fonts-dir)")
     p.add_argument("--fonts-dir", help="folder with extra fonts")
     p.add_argument("--font-size", type=int, help="lyrics text size in pixels; default proportional")

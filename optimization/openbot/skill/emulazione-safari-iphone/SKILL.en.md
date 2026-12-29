@@ -27,9 +27,10 @@ const page = await context.newPage();
    - Python:
 ```py
 from playwright.sync_api import sync_playwright, devices
+
 with sync_playwright() as p:
     browser = p.webkit.launch()
-    context = browser.new_context(**devices['iPhone 15'])
+    context = browser.new_context(**devices["iPhone 15"])
 ```
    - Rule: always use `webkit` with descriptor, because Chromium with iPhone look does not reproduce Safari engine.
 

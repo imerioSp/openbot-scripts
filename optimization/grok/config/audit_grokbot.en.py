@@ -30,9 +30,15 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.en.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.en.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -493,9 +499,7 @@ def build_parser():
     )
     p.add_argument("--disk-path", action="append", default=None, help="path to measure the disk for (repeatable)")
     p.add_argument("--disk-warn-pct", type=float, default=85.0)
-    p.add_argument(
-        "--cache-dir", action="append", default=None, help="cache/temporary folder to measure (repeatable)"
-    )
+    p.add_argument("--cache-dir", action="append", default=None, help="cache/temporary folder to measure (repeatable)")
     p.add_argument("--cache-warn-mb", type=float, default=1024.0)
     p.add_argument("--cli", action="append", default=None, help="CLI to verify (repeatable)")
     p.add_argument("--required-cli", action="append", default=None, help="CLI whose absence is a warning (repeatable)")

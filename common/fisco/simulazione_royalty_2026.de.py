@@ -31,9 +31,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -186,7 +192,9 @@ def main(argv=None) -> int:
         with contextlib.redirect_stdout(buf):
             stampa(righe, args.add_regionale, args.add_comunale)
             if credito:
-                print(f"\nAusländische Steuer-Gutschrift (Quellensteuer {args.ritenuta_estera:.2f}% auf den Bruttobetrag):")
+                print(
+                    f"\nAusländische Steuer-Gutschrift (Quellensteuer {args.ritenuta_estera:.2f}% auf den Bruttobetrag):"
+                )
                 for c in credito:
                     print(
                         f"  Brutto {c['lordo']:.2f} | {ETICHETTE[c['classificazione']]} | {c['aliquota_irpef']:.0f}% | "

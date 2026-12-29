@@ -359,7 +359,10 @@ def build_parser():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument(
-        "--provider", choices=sorted(PROVIDERS), default="openrouter", help="zu verwendender Provider (Standard: openrouter)"
+        "--provider",
+        choices=sorted(PROVIDERS),
+        default="openrouter",
+        help="zu verwendender Provider (Standard: openrouter)",
     )
     p.add_argument("--model", help="alternatives Modell (Standard: das des Providers)")
     src = p.add_mutually_exclusive_group()
@@ -376,15 +379,15 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="gibt die rohe JSON-Antwort des Providers aus")
     p.add_argument("--output", help="schreibt das Ergebnis in eine Datei statt auf stdout")
     p.add_argument(
-        "--no-fallback", action="store_true", help="deaktiviert den automatischen Fallback bei HTTP 429/5xx oder leerer Antwort"
+        "--no-fallback",
+        action="store_true",
+        help="deaktiviert den automatischen Fallback bei HTTP 429/5xx oder leerer Antwort",
     )
     p.add_argument(
         "--fallback-models",
         help="kommagetrennte Liste von Fallback-Modellen, nach --model ausprobiert (ersetzt die Standardliste)",
     )
-    p.add_argument(
-        "--dry-run", action="store_true", help="zeigt Endpoint und Payload ohne API-Aufruf und ohne Secrets"
-    )
+    p.add_argument("--dry-run", action="store_true", help="zeigt Endpoint und Payload ohne API-Aufruf und ohne Secrets")
     return p
 
 

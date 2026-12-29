@@ -26,9 +26,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -64,9 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
         "2 invalid input/binary, 124 timeout.",
     )
     p.add_argument("urls", nargs="+", metavar="URL", help="one or more pages to analyze (http:// or https://)")
-    p.add_argument(
-        "--tags", default=DEFAULT_TAGS, help=f"rule tags, comma-separated (default {DEFAULT_TAGS})"
-    )
+    p.add_argument("--tags", default=DEFAULT_TAGS, help=f"rule tags, comma-separated (default {DEFAULT_TAGS})")
     p.add_argument("--rules", help="IDs of specific rules, comma-separated (replaces --tags)")
     p.add_argument("--disable-rules", help="IDs of rules to disable, comma-separated")
     p.add_argument("--include", help="CSS selector of included elements")
@@ -124,7 +128,6 @@ def discover_chrome() -> str | None:
 def _chrome_is_container_safe() -> bool:
     """True in Linux containers without system Chrome/Chromium in PATH (needs --no-sandbox)."""
     return os.name == "posix" and shutil.which("google-chrome") is None and shutil.which("chromium") is None
-
 
 
 def build_command(binary: str, args: argparse.Namespace, urls: list[str]) -> list[str]:

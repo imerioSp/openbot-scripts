@@ -73,7 +73,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--output", "-o", help="Ausgabedatei (Standard: stdout)")
     p.add_argument("--timeout", type=float, default=30, help="HTTP-Timeout in Sekunden (Standard 30)")
     p.add_argument("--base-url", default=BASE_URL, help=argparse.SUPPRESS)
-    p.add_argument("--dry-run", action="store_true", help="die URLs anzeigen, die aufgerufen würden, ohne sie aufzurufen")
+    p.add_argument(
+        "--dry-run", action="store_true", help="die URLs anzeigen, die aufgerufen würden, ohne sie aufzurufen"
+    )
     return p
 
 

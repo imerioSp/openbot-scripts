@@ -26,9 +26,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -73,14 +79,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--exclude", help="selector CSS de los elementos excluidos")
     p.add_argument("--load-delay", type=non_negative_int, help="espera tras la carga en ms")
     p.add_argument(
-        "--axe-timeout", type=positive_int, default=90, help="tiempo máximo de axe por página en segundos (por defecto 90)"
+        "--axe-timeout",
+        type=positive_int,
+        default=90,
+        help="tiempo máximo de axe por página en segundos (por defecto 90)",
     )
     p.add_argument("--chrome-options", help="opciones para Chrome headless (p. ej. --chrome-options=no-sandbox)")
     p.add_argument("--chromedriver-path", help="ruta del chromedriver a usar")
     p.add_argument("--chrome-path", help="ruta de Chrome/Chromium a usar")
     p.add_argument("--max-violations", type=non_negative_int, default=20, help="violaciones mostradas por página")
     p.add_argument("--fail-on-violations", action="store_true", help="exit 1 si hay violaciones")
-    p.add_argument("--format", choices=["text", "json", "raw"], default="text", help="formato de salida (por defecto text)")
+    p.add_argument(
+        "--format", choices=["text", "json", "raw"], default="text", help="formato de salida (por defecto text)"
+    )
     p.add_argument("--output", "-o", help="archivo de salida (por defecto stdout)")
     p.add_argument("--timeout", type=positive_float, default=180, help="timeout global en segundos (por defecto 180)")
     p.add_argument("--bin", help="ruta (o nombre) del ejecutable de axe")
@@ -125,7 +136,6 @@ def discover_chrome() -> str | None:
 def _chrome_is_container_safe() -> bool:
     """True en contenedores Linux sin Chrome/Chromium del sistema en el PATH (--no-sandbox necesario)."""
     return os.name == "posix" and shutil.which("google-chrome") is None and shutil.which("chromium") is None
-
 
 
 def build_command(binary: str, args: argparse.Namespace, urls: list[str]) -> list[str]:

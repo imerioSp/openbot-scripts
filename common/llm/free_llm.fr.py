@@ -354,7 +354,8 @@ def build_parser():
     p = argparse.ArgumentParser(
         prog="free_llm.py",
         description="Appelle un modèle LLM gratuit (OpenRouter, Gemini, OVHcloud, Groq, Cloudflare, Vercel) "
-        "depuis la ligne de commande. Clés API uniquement depuis les variables d'environnement. ATTENTION : " + PRIVACY_NOTE,
+        "depuis la ligne de commande. Clés API uniquement depuis les variables d'environnement. ATTENTION : "
+        + PRIVACY_NOTE,
         epilog=PRIVACY_NOTE,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -383,7 +384,9 @@ def build_parser():
         help="liste de modèles de fallback séparés par des virgules, essayés après --model (remplace celle par défaut)",
     )
     p.add_argument(
-        "--dry-run", action="store_true", help="affiche endpoint et payload sans appeler l'API et sans afficher les secrets"
+        "--dry-run",
+        action="store_true",
+        help="affiche endpoint et payload sans appeler l'API et sans afficher les secrets",
     )
     return p
 

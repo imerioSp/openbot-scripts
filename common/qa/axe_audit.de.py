@@ -26,9 +26,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -63,10 +69,10 @@ def build_parser() -> argparse.ArgumentParser:
         epilog="Exit-Code: 0 ok, 1 Tool-Fehler oder Verstöße bei --fail-on-violations, "
         "2 ungültige Eingabe/Binary, 124 Timeout.",
     )
-    p.add_argument("urls", nargs="+", metavar="URL", help="eine oder mehrere zu analysierende Seiten (http:// oder https://)")
     p.add_argument(
-        "--tags", default=DEFAULT_TAGS, help=f"Regel-Tags, kommagetrennt (Standard {DEFAULT_TAGS})"
+        "urls", nargs="+", metavar="URL", help="eine oder mehrere zu analysierende Seiten (http:// oder https://)"
     )
+    p.add_argument("--tags", default=DEFAULT_TAGS, help=f"Regel-Tags, kommagetrennt (Standard {DEFAULT_TAGS})")
     p.add_argument("--rules", help="IDs spezifischer Regeln, kommagetrennt (ersetzt --tags)")
     p.add_argument("--disable-rules", help="IDs zu deaktivierender Regeln, kommagetrennt")
     p.add_argument("--include", help="CSS-Selektor der eingeschlossenen Elemente")
@@ -124,7 +130,6 @@ def discover_chrome() -> str | None:
 def _chrome_is_container_safe() -> bool:
     """True in Linux-Containern ohne System-Chrome/Chromium im PATH (--no-sandbox nötig)."""
     return os.name == "posix" and shutil.which("google-chrome") is None and shutil.which("chromium") is None
-
 
 
 def build_command(binary: str, args: argparse.Namespace, urls: list[str]) -> list[str]:
@@ -214,7 +219,9 @@ def format_text(pages: list[dict[str, Any]]) -> str:
             target = f" z. B. {shorten(v['targets'][0], 100)}" if v["targets"] else ""
             lines.append(f"- {v['impact']} {v['id']}{wcag}: {v['help']} ({v['nodes']} Elemente){target}")
         if page["violations_omitted"]:
-            lines.append(f"... weitere {page['violations_omitted']} Verstöße (--max-violations oder --format raw verwenden)")
+            lines.append(
+                f"... weitere {page['violations_omitted']} Verstöße (--max-violations oder --format raw verwenden)"
+            )
     return "\n".join(lines)
 
 

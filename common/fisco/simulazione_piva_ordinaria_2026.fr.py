@@ -30,9 +30,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.fr.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.fr.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -129,9 +135,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="droit camereral annuel en EUR (scénarios d'entreprise / Commercianti uniquement)",
     )
     p.add_argument("--gs-aliquota", type=float, default=GS_ALIQUOTA * 100, help="taux Gestione Separata en %%")
-    p.add_argument(
-        "--com-aliquota", type=float, default=COM_ALIQUOTA * 100, help="taux Gestione Commercianti en %%"
-    )
+    p.add_argument("--com-aliquota", type=float, default=COM_ALIQUOTA * 100, help="taux Gestione Commercianti en %%")
     p.add_argument(
         "--com-minimale-reddito", type=float, default=COM_MINIMALE_REDDITO, help="revenu minimum Commercianti"
     )

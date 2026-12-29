@@ -8,6 +8,7 @@ In addition to usage per day, prints model reliability over the last 30 days
 (RELIABILITY_DAYS to change the window):
     IA = 100 - %empty_calls - %failed_turns - 0.5 x %abandonments
 """
+
 import argparse
 import json
 import os
@@ -53,8 +54,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.da and args.a:
-        days = [datetime.strptime(args.da, "%Y-%m-%d").date(),
-                datetime.strptime(args.a, "%Y-%m-%d").date()]
+        days = [datetime.strptime(args.da, "%Y-%m-%d").date(), datetime.strptime(args.a, "%Y-%m-%d").date()]
     else:
         today = datetime.now(ROME).date()
         days = [today, today - timedelta(days=1)]
@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> None:
         return datetime.fromisoformat(r["occurred_at"].replace("Z", "+00:00")).astimezone(ROME).date()
 
     for d in days:
-        agg = {}
+        agg: dict[tuple, dict] = {}
         for r in rows:
             if day_of(r) != d:
                 continue
@@ -88,8 +88,9 @@ def _aware(ts: str) -> datetime:
 
 def print_reliability(con: sqlite3.Connection) -> None:
     now = datetime.now(ROME)
-    cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0)
-              - timedelta(days=RELIABILITY_DAYS)).astimezone(timezone.utc)
+    cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=RELIABILITY_DAYS)).astimezone(
+        timezone.utc
+    )
 
     status = {r["turn_id"]: r["status"] for r in con.execute("select turn_id, status from projection_turns")}
     activity = defaultdict(list)
@@ -97,7 +98,9 @@ def print_reliability(con: sqlite3.Connection) -> None:
         if _aware(r["occurred_at"]) >= cutoff:
             activity[r["turn_id"]].append(r["model"])
 
-    stats = defaultdict(lambda: {"calls": 0, "empty": 0, "turns": 0, "failed": 0, "abandoned": 0})
+    stats: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"calls": 0, "empty": 0, "turns": 0, "failed": 0, "abandoned": 0}
+    )
     for r in con.execute("select model, tokens_json, occurred_at from agent_usage_records"):
         if _aware(r["occurred_at"]) < cutoff:
             continue
@@ -136,10 +139,13 @@ def print_reliability(con: sqlite3.Connection) -> None:
         label = "HIGH" if ia >= 90 else ("MEDIUM" if ia >= 70 else "LOW")
         scored.append((ia, model, label, s, p_empty, p_failed, p_abandoned))
     for ia, model, label, s, pe, pf, pa in sorted(scored):
-        print(f"  {model} | IA={ia} {label} | empty={pe:.0f}% | failed={pf:.0f}% | abandoned={pa:.0f}% | calls={s['calls']} turns={s['turns']}")
+        print(
+            f"  {model} | IA={ia} {label} | empty={pe:.0f}% | failed={pf:.0f}% | abandoned={pa:.0f}% | calls={s['calls']} turns={s['turns']}"
+        )
     if insufficient:
-        print(f"  insufficient data (<{MIN_SAMPLE} samples): "
-              + ", ".join(f"{m} ({n})" for m, n in sorted(insufficient)))
+        print(
+            f"  insufficient data (<{MIN_SAMPLE} samples): " + ", ".join(f"{m} ({n})" for m, n in sorted(insufficient))
+        )
 
 
 if __name__ == "__main__":

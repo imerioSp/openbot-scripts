@@ -103,6 +103,20 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | steelman | `steelman/SKILL.it.md` | Builds the strongest version of an idea before refuting it. | Use it before important decisions. |
 | template-user-story | `template-user-story/SKILL.it.md` | User Story template for Linear, Jira or Notion. | Use it for backlog tickets. |
 | test-live-provider-e-modello | `test-live-provider-e-modello/SKILL.it.md` | Verifies that a provider or model actually responds. | Use it when changing model or provider. |
+| codex-cli | `codex-cli/SKILL.it.md` | Codex CLI usage: ChatGPT login, headless tasks, sessions. | Use for Codex tasks or login. |
+| freebuff-cli | `freebuff-cli/SKILL.it.md` | Freebuff CLI usage: login, pseudo-TTY tasks, sessions. | Use for Freebuff tasks or login. |
+| kiro-cli | `kiro-cli/SKILL.it.md` | Kiro CLI usage: Builder ID login, headless tasks, credits. | Use for Kiro tasks or login. |
+| audit-a11y-ux-writing | `audit-a11y-ux-writing/SKILL.it.md` | WCAG 2.2 AA accessibility audit and UX writing checklist. | Use for UI and copy review. |
+| decoder-paper | `decoder-paper/SKILL.it.md` | Scientific paper synthesis: question, method, results, limits. | Use to grasp a paper fast. |
+| flusso-canale-da-richiesta-singola | `flusso-canale-da-richiesta-singola/SKILL.it.md` | Channel change when the turn must start from one user message. | Use for channel requests. |
+| gestione-captcha-takeover | `gestione-captcha-takeover/SKILL.it.md` | CAPTCHA handled with human takeover, never bypassed. | Use when a CAPTCHA appears. |
+| giro-sicurezza-multiprogetto | `giro-sicurezza-multiprogetto/SKILL.it.md` | Security review across several projects, one at a time. | Use for multi-project security rounds. |
+| import-md-notion-subpages | `import-md-notion-subpages/SKILL.it.md` | Imports .md files as Notion subpages. | Use to import markdown into Notion. |
+| login-antigravity-cli | `login-antigravity-cli/SKILL.it.md` | Headless login/re-login for Antigravity CLI (agy). | Use when agy is unauthenticated. |
+| omi-login | `omi-login/SKILL.it.md` | Login to Omi CLI via device code flow. | Use to authenticate Omi. |
+| pause-repo-cron | `pause-repo-cron/SKILL.it.md` | Pause or resume GitHub Actions cron triggers on repos. | Use to pause repo crons. |
+| riformattazione-doc-md-notion | `riformattazione-doc-md-notion/SKILL.it.md` | Bulk reformatting of md/Notion docs with script+model. | Use to uniform many documents. |
+| adsense-slot | `adsense-slot/SKILL.it.md` | AdSense slots with reserved space, consent, anti-CLS. | Use to add or verify ad slots. |
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnoses an agent that stalls or repeats. | Use it for blocked turns. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Handles generic requests one at a time. | Use it for mixed tasks. |
 | triage-email | `triage-email/SKILL.it.md` | Reads and classifies email: priority, action, reply. | Use it for the inbox check. |
@@ -114,6 +128,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifies a PR locally before the merge. | Use it to check for regressions. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Visual verification in automated runs without a headless browser. | Use it in routines without a user. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Checks dependency PRs before declaring them mergeable. | Use it for package updates. |
+| generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Generates a changelog draft from git log between two refs, grouping commits by type. | Use it to prepare changelog or release notes. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | How to communicate and delegate between OpenBot agents. | Use it for handoffs between agents. |
 
 Skills already present in the repo under `optimization/grok/skills/` (not duplicated): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.

@@ -1,0 +1,72 @@
+name: Deploy Cloudflare Pages (direct upload)
+
+# Pubblica website/ su Cloudflare Pages a ogni push su main (direct upload):
+# il collegamento Git di Pages non funziona per questo progetto, quindi il
+# deploy avviene con wrangler. Richiede i secrets CLOUDFLARE_API_TOKEN e
+# CLOUDFLARE_ACCOUNT_ID: senza, il job salta con un avviso (niente rosso).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "scripts/deploy-cloudflare-pages.sh"
+      - ".github/workflows/deploy-cloudflare-pages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verifica segreti Cloudflare
+        id: check
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::CLOUDFLARE_API_TOKEN/CLOUDFLARE_ACCOUNT_ID non configurati: deploy Cloudflare saltato."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Valida la cartella website
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          test -f website/index.html
+          test -f website/skills-data.json
+          python3 -c "import json; json.load(open('website/skills-data.json'))"
+
+      - name: Deploy direct upload su Cloudflare Pages
+        if: steps.check.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: openbot-scripts
+          PAGES_DIRECTORY: website
+          PAGES_BRANCH: main
+          COMMIT_HASH: ${{ github.sha }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || github.sha }}
+          COMMIT_DIRTY: "false"
+        run: ./scripts/deploy-cloudflare-pages.sh
+
+      - name: Verifica del sito live
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          url="https://openbot-scripts.pages.dev/"
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' "$url?check=$i" || echo 000)
+            if [ "$code" = "200" ]; then echo "OK $url ($code)"; exit 0; fi
+            echo "tentativo $i: HTTP $code"
+            sleep 10
+          done
+          echo "Il sito non risponde 200 dopo il deploy." >&2
+          exit 1

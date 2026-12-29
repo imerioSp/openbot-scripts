@@ -50,6 +50,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | creazione-workflow-da-routine | `creazione-workflow-da-routine/SKILL.it.md` | Converts active routines into OpenBot workflows. | Use it to migrate routines. |
 | cv-editing-in-canva | `cv-editing-in-canva/SKILL.it.md` | Edits an existing CV in Canva by reading the design. | Use it to update CVs. |
 | deploy-con-approvatori | `deploy-con-approvatori/SKILL.it.md` | Deployment with approvers and check verification. | Use it to release with review. |
+| deploy-cloudflare-pages-direct | `deploy-cloudflare-pages-direct/SKILL.it.md` | Publishes a static site to Cloudflare Pages by direct upload (wrangler), manually or via GitHub Actions after push, with verification and rollback. | Use it when the Pages project is not connected to Git. |
 | fact-checker | `fact-checker/SKILL.it.md` | Verifies facts and claims before publishing them. | Use it as a fact checker. |
 | gestione-captcha-takeover | `gestione-captcha-takeover/SKILL.it.md` | Handles CAPTCHAs with human takeover. | Use it in blocked browser flows. |
 | kdp-metadata-preparation | `kdp-metadata-preparation/SKILL.it.md` | Prepares KDP metadata for publication. | Use it for editorial releases. |

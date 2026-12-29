@@ -27,6 +27,7 @@ SCRIPTS = [
 
 def load_module(rel: str):
     spec = importlib.util.spec_from_file_location(Path(rel).stem + "_conv", ROOT / rel)
+    assert spec is not None and spec.loader is not None, f"spec non valida per {rel}"
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
@@ -120,6 +121,16 @@ class TestGoogleTrendsExitCode(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('"groups_failed": 1', out)
         self.assertIn('"results": []', out)
+
+    def test_table_vuoto_legittimo_stdout_non_vuoto(self):
+        df = types.SimpleNamespace(empty=True, columns=["python"])
+        self.mod.fetch = lambda *a, **k: df
+        self.mod.summarize = lambda df, kw: {}
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = self.mod.main(["--format", "table", "python"])
+        self.assertEqual(code, 0)
+        self.assertEqual(buf.getvalue().strip(), "(nessun risultato)")
 
 
 class TestYoutubeTrendsEmit(unittest.TestCase):

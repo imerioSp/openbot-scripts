@@ -167,7 +167,9 @@ def main(argv=None) -> int:
                 raise TrendsError(f"impossibile scrivere {args.output}: {exc.strerror or exc}") from exc
             print(f"OK {args.output}: {len(rows)} keyword")
         else:
-            print(text)
+            # Convenzione CLI (docs/cli-conventions.md): mai stdout vuoto,
+            # anche con zero risultati in formato table o csv.
+            print(text if text.strip() else "(nessun risultato)")
         # Convenzione CLI (docs/cli-conventions.md): 0 = esecuzione riuscita, anche
         # con risultato legittimamente vuoto (gruppi recuperati ma senza dati);
         # 1 = tutti i gruppi non recuperati (fallimento rete/API); 2 = uso/config.

@@ -28,7 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import importlib.util
 
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.pt.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.pt.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -647,8 +649,7 @@ def yt_schedule(ns: argparse.Namespace) -> list[dict]:
                 id=ns.video_id,
                 status="dry-run",
                 scheduled_at=at,
-                note="videos.update(part=status): o vídeo deve ser privado; "
-                "os demais campos de status são preservados",
+                note="videos.update(part=status): o vídeo deve ser privado; os demais campos de status são preservados",
             )
         ]
     service = yt_write_service()
@@ -1186,8 +1187,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--env-file", help="arquivo local KEY=VALUE com as credenciais (não versionar)")
     parser.add_argument(
         "--queue-file",
-        help="caminho da fila local (padrão: social_queue.json na pasta atual, "
-        "ou SOCIAL_QUEUE_FILE)",
+        help="caminho da fila local (padrão: social_queue.json na pasta atual, ou SOCIAL_QUEUE_FILE)",
     )
     platforms = parser.add_subparsers(dest="platform", required=True)
 

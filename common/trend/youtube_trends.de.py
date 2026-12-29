@@ -33,7 +33,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
 
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -203,9 +205,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--days", type=int, help="nur Videos aus den letzten N Tagen")
     s.add_argument("--region", help="ISO-Ländercode (z. B. IT, US, DE)")
     s.add_argument("--language", help="bevorzugte Sprache ISO 639-1 (z. B. it)")
-    s.add_argument(
-        "--duration", choices=["short", "medium", "long"], help="Dauer: short <4 Min, medium 4-20, long >20"
-    )
+    s.add_argument("--duration", choices=["short", "medium", "long"], help="Dauer: short <4 Min, medium 4-20, long >20")
     g = sub.add_parser("suggest", help="YouTube-Suchvorschläge zum Finden von Keywords")
     g.add_argument("queries", nargs="*", help="eine oder mehrere Abfragen")
     g.add_argument("--queries-file", help="Datei mit einer Abfrage pro Zeile")

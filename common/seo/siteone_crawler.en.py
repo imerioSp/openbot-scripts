@@ -26,7 +26,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
@@ -67,9 +69,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-depth", type=non_negative_int, help="maximum depth (0 = no limit)")
     p.add_argument("--single-page", action="store_true", help="analyze only the given page")
     p.add_argument("--workers", type=positive_int, default=2, help="maximum simultaneous requests (default 2)")
-    p.add_argument(
-        "--max-reqs-per-sec", type=positive_float, default=5, help="maximum requests per second (default 5)"
-    )
+    p.add_argument("--max-reqs-per-sec", type=positive_float, default=5, help="maximum requests per second (default 5)")
     p.add_argument(
         "--request-timeout", type=positive_int, default=10, help="timeout per request in seconds (default 10)"
     )
@@ -205,7 +205,9 @@ def main(argv: list[str] | None = None) -> int:
                 )
             if not report_path.is_file():
                 detail = tail_lines(proc.stderr) or tail_lines(proc.stdout)
-                return fail(PROG, f"siteone-crawler did not produce the JSON report\n{detail}".rstrip(), EXIT_TOOL_ERROR)
+                return fail(
+                    PROG, f"siteone-crawler did not produce the JSON report\n{detail}".rstrip(), EXIT_TOOL_ERROR
+                )
             try:
                 report = json.loads(report_path.read_text(encoding="utf-8", errors="replace"))
             except (OSError, ValueError) as exc:

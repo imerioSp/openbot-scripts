@@ -31,7 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
 
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.es.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.es.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -130,9 +132,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="derecho camereral anual en EUR (solo escenarios de empresa / Commercianti)",
     )
     p.add_argument("--gs-aliquota", type=float, default=GS_ALIQUOTA * 100, help="tipo Gestione Separata en %%")
-    p.add_argument(
-        "--com-aliquota", type=float, default=COM_ALIQUOTA * 100, help="tipo Gestione Commercianti en %%"
-    )
+    p.add_argument("--com-aliquota", type=float, default=COM_ALIQUOTA * 100, help="tipo Gestione Commercianti en %%")
     p.add_argument(
         "--com-minimale-reddito", type=float, default=COM_MINIMALE_REDDITO, help="ingreso mínimo Commercianti"
     )

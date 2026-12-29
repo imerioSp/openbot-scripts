@@ -274,7 +274,9 @@ def main(argv=None) -> int:
         if not args.overwrite:
             existing = [p for p in (args.output, args.srt, args.txt) if p and os.path.exists(p)]
             if existing:
-                raise TranscriptionError("Ausgabe existiert bereits: " + ", ".join(existing) + " (verwenden Sie --overwrite)")
+                raise TranscriptionError(
+                    "Ausgabe existiert bereits: " + ", ".join(existing) + " (verwenden Sie --overwrite)"
+                )
         prompt = args.initial_prompt
         if args.lyrics_file:
             if not os.path.isfile(args.lyrics_file):

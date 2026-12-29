@@ -44,7 +44,9 @@ def run(cmd: list[str], timeout: float | None = DEFAULT_TIMEOUT) -> subprocess.C
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=limit, check=False)
     except subprocess.TimeoutExpired as exc:
-        raise RenderError(f"{cmd[0]} hat das Timeout von {limit:g}s überschritten (erhöhen Sie es mit --timeout)") from exc
+        raise RenderError(
+            f"{cmd[0]} hat das Timeout von {limit:g}s überschritten (erhöhen Sie es mit --timeout)"
+        ) from exc
     except OSError as exc:
         raise RenderError(f"{cmd[0]} kann nicht ausgeführt werden: {exc}") from exc
 
@@ -121,7 +123,9 @@ def granularity_type(value: str) -> str:
         return v
     if v.isdigit() and int(v) >= 1:
         return str(int(v))
-    raise argparse.ArgumentTypeError(f"ungültiger Wert '{value}': verwenden Sie 'line', 'word' oder eine ganze Zahl >= 1")
+    raise argparse.ArgumentTypeError(
+        f"ungültiger Wert '{value}': verwenden Sie 'line', 'word' oder eine ganze Zahl >= 1"
+    )
 
 
 def load_lyrics(path: str, granularity: str, start: float, end: float) -> list[dict]:
@@ -215,7 +219,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--audio", required=True, help="Audiodatei (wav, mp3, ...)")
     p.add_argument(
-        "--lyrics", required=True, help="zeitgestempelter Songtext: .srt, .json (Ausgabe von transcribe_audio.py) oder .txt"
+        "--lyrics",
+        required=True,
+        help="zeitgestempelter Songtext: .srt, .json (Ausgabe von transcribe_audio.py) oder .txt",
     )
     p.add_argument("--output", required=True, help="Ausgabe-MP4-Datei")
     p.add_argument("--image", help="Hintergrundbild (z. B. Cover); wenn nicht vorhanden, einfarbige Fläche")
@@ -236,7 +242,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--title-duration", type=float, default=0.0, help="Sekunden Sichtbarkeit des Titels (0 = ganzes Video)"
     )
-    p.add_argument("--font", default="DejaVu Sans", help="Name der Schriftart (muss installiert sein oder in --fonts-dir)")
+    p.add_argument(
+        "--font", default="DejaVu Sans", help="Name der Schriftart (muss installiert sein oder in --fonts-dir)"
+    )
     p.add_argument("--fonts-dir", help="Ordner mit zusätzlichen Schriftarten")
     p.add_argument("--font-size", type=int, help="Textgröße der Zeilen in Pixel; Standard proportional")
     p.add_argument("--color", default="FFFFFF", help="Textfarbe RRGGBB")

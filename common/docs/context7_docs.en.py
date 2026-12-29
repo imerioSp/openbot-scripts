@@ -98,9 +98,7 @@ def http_get(url: str, timeout: float) -> str:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
-        hint = (
-            " (rate limit reached: try again later or set CONTEXT7_API_KEY)" if exc.code == 429 else ""
-        )
+        hint = " (rate limit reached: try again later or set CONTEXT7_API_KEY)" if exc.code == 429 else ""
         raise Context7Error(f"HTTP {exc.code}{hint} from Context7")
     except urllib.error.URLError as exc:
         raise Context7Error(f"network error: {exc.reason}")

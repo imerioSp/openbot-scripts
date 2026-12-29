@@ -49,7 +49,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
 
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.fr.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.fr.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -412,7 +414,9 @@ def build_parser():
     p.add_argument("--days", type=float, default=7, help="fenêtre temporelle en jours (défaut 7)")
     p.add_argument("--query", action="append", default=[], help="mot-clé (répétable) pour HN et Reddit")
     p.add_argument("--queries-file", help="fichier avec un mot-clé par ligne")
-    p.add_argument("--github-query", action="append", default=[], help="requête GitHub pour nouveaux dépôts (répétable)")
+    p.add_argument(
+        "--github-query", action="append", default=[], help="requête GitHub pour nouveaux dépôts (répétable)"
+    )
     p.add_argument("--subreddit", action="append", default=[], help="subreddit à lire (répétable)")
     p.add_argument(
         "--feed", action="append", default=[], help="URL de flux RSS/Atom (répétable) ; remplace les flux par défaut"
@@ -426,8 +430,12 @@ def build_parser():
     p.add_argument("--output", "-o", help="fichier de sortie (défaut : stdout)")
     p.add_argument("--format", choices=["json", "md", "csv"], default="json")
     p.add_argument("--timeout", type=float, default=15, help="timeout HTTP en secondes (défaut 15)")
-    p.add_argument("--dry-run", action="store_true", help="n'écrit pas le fichier d'état (affiche seulement ce qu'il ferait)")
-    p.add_argument("--workers", type=int, default=4, help="sources interrogées en parallèle (défaut 4 ; 1 = séquentiel)")
+    p.add_argument(
+        "--dry-run", action="store_true", help="n'écrit pas le fichier d'état (affiche seulement ce qu'il ferait)"
+    )
+    p.add_argument(
+        "--workers", type=int, default=4, help="sources interrogées en parallèle (défaut 4 ; 1 = séquentiel)"
+    )
     p.add_argument(
         "--state-max",
         type=int,

@@ -28,7 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import importlib.util
 
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.es.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.es.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -647,8 +649,7 @@ def yt_schedule(ns: argparse.Namespace) -> list[dict]:
                 id=ns.video_id,
                 status="dry-run",
                 scheduled_at=at,
-                note="videos.update(part=status): el vídeo debe ser privado; "
-                "los demás campos de estado se preservan",
+                note="videos.update(part=status): el vídeo debe ser privado; los demás campos de estado se preservan",
             )
         ]
     service = yt_write_service()
@@ -1179,15 +1180,16 @@ def build_parser() -> argparse.ArgumentParser:
         description="CLI para YouTube, Instagram y TikTok vía API oficiales (nada de scraping, Metricool ni Buffer).",
         epilog="Credenciales solo desde variables de entorno: ver README.md.",
     )
-    parser.add_argument("--format", choices=["json", "table"], default="json", help="formato de salida (por defecto json)")
+    parser.add_argument(
+        "--format", choices=["json", "table"], default="json", help="formato de salida (por defecto json)"
+    )
     parser.add_argument(
         "--notion", action="store_true", help="añade los campos mapeados sobre el data source Notion Metadati Video"
     )
     parser.add_argument("--env-file", help="archivo local KEY=VALUE con las credenciales (no versionar)")
     parser.add_argument(
         "--queue-file",
-        help="ruta de la cola local (por defecto: social_queue.json en la carpeta actual, "
-        "o SOCIAL_QUEUE_FILE)",
+        help="ruta de la cola local (por defecto: social_queue.json en la carpeta actual, o SOCIAL_QUEUE_FILE)",
     )
     platforms = parser.add_subparsers(dest="platform", required=True)
 

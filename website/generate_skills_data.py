@@ -128,7 +128,9 @@ def frontmatter(lines: list[str]) -> dict[str, str]:
         # valore tra virgolette su una riga sola: gia' chiuso
         if buf and clean_quotes(buf[0]):
             v = clean_quotes(buf[0])
-            continued = not (buf[0].strip().startswith(('"', "'")) and buf[0].strip().endswith(('"', "'")) and len(v) > 0)
+            continued = not (
+                buf[0].strip().startswith(('"', "'")) and buf[0].strip().endswith(('"', "'")) and len(v) > 0
+            )
         return True
 
     for line in lines[idx:end]:
@@ -159,23 +161,122 @@ def group_of(rel: str) -> str:
 # Deriva un ruolo dalla descrizione (inglese) e dallo slug. Regole deterministiche:
 # prima corrispondenza vince. Chiave neutra; le etichette localizzate stanno nel sito.
 ROLE_RULES = [
-    ("security",   ["vulnerab", "rls", "row level", "secret", "credential", "xss", "csrf", "injection", "hardening", "red team", "pentest", "security audit", "security review"]),
-    ("legal",      ["gdpr", "privacy policy", "legal notice", "compliance checklist", "cookie consent", "terms of service", "terms and conditions", "consent banner", "dsa", "normativa"]),
-    ("seo",        ["seo ", "seo,", "serp", "sitemap", "schema.org", "indexing", "meta tag", "backlink", "search console"]),
-    ("qa",         ["test", "qa ", "code review", "e2e", "playwright", "smoke test", "regression", "bug", "acceptance check", "fact-check", "fact check"]),
-    ("frontend",   ["frontend", " ui ", " ux ", "css", "html", "accessib", "a11y", "layout", "design", "figma", "landing page", "responsive"]),
-    ("backend",    ["backend", " api ", "database", " sql", "supabase", "vercel", "deploy", "infrastr", "server", "webhook", "endpoint", "cloudflare", "docker", "dns"]),
-    ("data",       ["analytic", "dashboard", "report", "duckdb", "csv", "metric", "kpi", "trend", "chart", "dataset"]),
-    ("content",    ["newsletter", "article", "blog post", "video", "music", "lyric", "social post", "youtube", "tiktok", "transcri", "translat", "copywriting"]),
+    (
+        "security",
+        [
+            "vulnerab",
+            "rls",
+            "row level",
+            "secret",
+            "credential",
+            "xss",
+            "csrf",
+            "injection",
+            "hardening",
+            "red team",
+            "pentest",
+            "security audit",
+            "security review",
+        ],
+    ),
+    (
+        "legal",
+        [
+            "gdpr",
+            "privacy policy",
+            "legal notice",
+            "compliance checklist",
+            "cookie consent",
+            "terms of service",
+            "terms and conditions",
+            "consent banner",
+            "dsa",
+            "normativa",
+        ],
+    ),
+    ("seo", ["seo ", "seo,", "serp", "sitemap", "schema.org", "indexing", "meta tag", "backlink", "search console"]),
+    (
+        "qa",
+        [
+            "test",
+            "qa ",
+            "code review",
+            "e2e",
+            "playwright",
+            "smoke test",
+            "regression",
+            "bug",
+            "acceptance check",
+            "fact-check",
+            "fact check",
+        ],
+    ),
+    (
+        "frontend",
+        [
+            "frontend",
+            " ui ",
+            " ux ",
+            "css",
+            "html",
+            "accessib",
+            "a11y",
+            "layout",
+            "design",
+            "figma",
+            "landing page",
+            "responsive",
+        ],
+    ),
+    (
+        "backend",
+        [
+            "backend",
+            " api ",
+            "database",
+            " sql",
+            "supabase",
+            "vercel",
+            "deploy",
+            "infrastr",
+            "server",
+            "webhook",
+            "endpoint",
+            "cloudflare",
+            "docker",
+            "dns",
+        ],
+    ),
+    ("data", ["analytic", "dashboard", "report", "duckdb", "csv", "metric", "kpi", "trend", "chart", "dataset"]),
+    (
+        "content",
+        [
+            "newsletter",
+            "article",
+            "blog post",
+            "video",
+            "music",
+            "lyric",
+            "social post",
+            "youtube",
+            "tiktok",
+            "transcri",
+            "translat",
+            "copywriting",
+        ],
+    ),
     ("automation", ["routine", "workflow", "cron", "automat", "orchestrat", "agent", "bot", "telegram", "schedule"]),
-    ("business",   ["business case", "monetiz", "pricing", "revenue", "growth", "sales funnel", "marketing", "go-to-market"]),
+    (
+        "business",
+        ["business case", "monetiz", "pricing", "revenue", "growth", "sales funnel", "marketing", "go-to-market"],
+    ),
 ]
 
 
 def derive_role(slug: str, description: str) -> str:
     hay = f" {slug.replace('-', ' ')} {description.lower()} "
     # normalize punctuation lightly
-    hay = hay.replace('(', ' ').replace(')', ' ').replace('/', ' ')
+    hay = hay.replace("(", " ").replace(")", " ").replace("/", " ")
     for role, keywords in ROLE_RULES:
         for kw in keywords:
             if kw in hay:
@@ -203,10 +304,9 @@ def git_log_dates(repo: Path, path: Path) -> tuple[str, str]:
 
 def run_git(repo: Path, *args: str) -> str:
     import subprocess  # allowed: stdlib, no external deps
+
     try:
-        result = subprocess.run(
-            ["git", *args], cwd=str(repo), capture_output=True, text=True, timeout=30, check=False
-        )
+        result = subprocess.run(["git", *args], cwd=str(repo), capture_output=True, text=True, timeout=30, check=False)
         if result.returncode == 0 and result.stdout.strip():
             return result.stdout.strip()
         return ""
@@ -339,7 +439,9 @@ def atomic_write(path: Path, text: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Genera website/skills-data.json dai SKILL.<lang>.md")
     parser.add_argument("--repo", default=".", help="Cartella del repository (default:cwd)")
-    parser.add_argument("--out", default=None, help="Path del JSON da scrivere (default: <repo>/website/skills-data.json)")
+    parser.add_argument(
+        "--out", default=None, help="Path del JSON da scrivere (default: <repo>/website/skills-data.json)"
+    )
     args = parser.parse_args(argv)
 
     repo = Path(args.repo).resolve()

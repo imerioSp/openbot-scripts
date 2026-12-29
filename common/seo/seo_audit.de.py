@@ -28,7 +28,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
@@ -65,7 +67,9 @@ def build_parser() -> argparse.ArgumentParser:
         epilog="Exit-Code: 0 ok, 1 Tool-Fehler (oder Findings mit --strict), 2 ungültige Eingabe/Binary, 124 Timeout.",
     )
     p.add_argument("url", help="URL der zu analysierenden Website (http:// oder https://)")
-    p.add_argument("--max-pages", type=positive_int, default=20, help="maximale Anzahl herunterzuladender Seiten (Standard 20)")
+    p.add_argument(
+        "--max-pages", type=positive_int, default=20, help="maximale Anzahl herunterzuladender Seiten (Standard 20)"
+    )
     p.add_argument("--concurrency", type=positive_int, default=2, help="parallele Anfragen (Standard 2)")
     p.add_argument(
         "--delay-ms", type=non_negative_int, default=250, help="minimale Pause zwischen Anfragen in ms (Standard 250)"
@@ -73,9 +77,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--request-timeout", type=positive_float, default=20, help="Timeout pro Anfrage in Sekunden (Standard 20)"
     )
-    p.add_argument(
-        "--links", type=non_negative_int, help="zu prüfende interne Links (0 = keine; Tool-Standard 50)"
-    )
+    p.add_argument("--links", type=non_negative_int, help="zu prüfende interne Links (0 = keine; Tool-Standard 50)")
     p.add_argument("--no-field-data", action="store_true", help="echte Core Web Vitals überspringen (CrUX/PageSpeed)")
     p.add_argument("--no-live-bots", action="store_true", help="Startseite nicht mit Crawler-User-Agents anfragen")
     p.add_argument(

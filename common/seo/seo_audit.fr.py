@@ -28,7 +28,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
@@ -77,7 +79,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--links", type=non_negative_int, help="liens internes à vérifier (0 = aucun ; défaut de l'outil 50)"
     )
     p.add_argument("--no-field-data", action="store_true", help="ignore les Core Web Vitals réels (CrUX/PageSpeed)")
-    p.add_argument("--no-live-bots", action="store_true", help="ne demande pas la home avec les user agents des crawlers")
+    p.add_argument(
+        "--no-live-bots", action="store_true", help="ne demande pas la home avec les user agents des crawlers"
+    )
     p.add_argument(
         "--fail-on",
         choices=["P1", "P2", "never"],
@@ -181,7 +185,9 @@ def main(argv: list[str] | None = None) -> int:
             gate_failed = proc.returncode == 1 and args.fail_on != "never"
             if proc.returncode != 0 and not gate_failed:
                 detail = tail_lines(proc.stderr) or tail_lines(proc.stdout)
-                return fail(PROG, f"seo-audit a quitté avec le code {proc.returncode}\n{detail}".rstrip(), EXIT_TOOL_ERROR)
+                return fail(
+                    PROG, f"seo-audit a quitté avec le code {proc.returncode}\n{detail}".rstrip(), EXIT_TOOL_ERROR
+                )
             if not report_path.is_file():
                 detail = tail_lines(proc.stderr) or tail_lines(proc.stdout)
                 return fail(PROG, f"seo-audit n'a pas produit le rapport JSON\n{detail}".rstrip(), EXIT_TOOL_ERROR)

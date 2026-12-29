@@ -238,11 +238,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--font", default="DejaVu Sans", help="nombre de la fuente (debe estar instalada o en --fonts-dir)")
     p.add_argument("--fonts-dir", help="carpeta con fuentes adicionales")
-    p.add_argument("--font-size", type=int, help="tamaño del texto de los versos en píxeles; predeterminado proporcional")
+    p.add_argument(
+        "--font-size", type=int, help="tamaño del texto de los versos en píxeles; predeterminado proporcional"
+    )
     p.add_argument("--color", default="FFFFFF", help="color del texto RRGGBB")
     p.add_argument("--outline-color", default="000000", help="color del borde del texto RRGGBB")
     p.add_argument(
-        "--margin-bottom", type=float, default=0.12, help="distancia de los versos del borde inferior (fracción del alto)"
+        "--margin-bottom",
+        type=float,
+        default=0.12,
+        help="distancia de los versos del borde inferior (fracción del alto)",
     )
     p.add_argument("--no-zoom", action="store_true", help="fondo estático, sin lento zoom")
     p.add_argument("--fps", type=int, default=30, help="fotogramas por segundo")

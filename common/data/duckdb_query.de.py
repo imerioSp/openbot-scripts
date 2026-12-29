@@ -34,11 +34,15 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -79,7 +83,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--format", "-f", choices=["table", "json", "csv"], default="table", help="Ausgabeformat (Standard: table)"
     )
     p.add_argument("--output", "-o", help="Ausgabedatei (Standard: stdout)")
-    p.add_argument("--dry-run", action="store_true", help="zeigt die Abfrage und die Ansicht, die erstellt würde, ohne sie auszuführen")
+    p.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="zeigt die Abfrage und die Ansicht, die erstellt würde, ohne sie auszuführen",
+    )
     return p
 
 
@@ -116,7 +124,9 @@ def parse_inputs(items: list[str]) -> list[tuple[str, Path, str]]:
         path = require_file(path_text).resolve()
         reader = READERS.get(path.suffix.lower())
         if reader is None:
-            raise WrapperError(f"nicht unterstütztes Format für {path.name} (verwende .csv, .tsv, .json, .ndjson, .parquet)")
+            raise WrapperError(
+                f"nicht unterstütztes Format für {path.name} (verwende .csv, .tsv, .json, .ndjson, .parquet)"
+            )
         views.append((name, path, reader))
     return views
 

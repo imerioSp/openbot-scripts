@@ -46,7 +46,9 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"Dateinamensmuster zum Einschließen (wiederholbar; Standard: {', '.join(DEFAULT_GLOBS)})",
     )
     p.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="Zeichenschwelle für eine Warnung")
-    p.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS, help="geschätzte Token-Schwelle für eine Warnung")
+    p.add_argument(
+        "--max-tokens", type=int, default=DEFAULT_MAX_TOKENS, help="geschätzte Token-Schwelle für eine Warnung"
+    )
     p.add_argument("--format", choices=["text", "json"], default="text", help="Ausgabeformat (Standard text)")
     p.add_argument("--output", "-o", help="Ausgabedatei (Standard stdout)")
     p.add_argument("--fail-on-warn", action="store_true", help="Exit 1, wenn Dateien über der Schwelle liegen")

@@ -144,10 +144,10 @@ def build_parser():
     p.add_argument("--urls", nargs="+", help="eine oder mehrere URLs (Modus extract), auch kommagetrennt")
     p.add_argument("--depth", choices=["basic", "advanced"], default="basic", help="Tiefe (Default: basic)")
     p.add_argument("--max-results", type=int, help="maximale Anzahl Suchergebnisse, 0-20 (Default: 5)")
+    p.add_argument("--topic", choices=["general", "news"], default="general", help="Suchkategorie (Default: general)")
     p.add_argument(
-        "--topic", choices=["general", "news"], default="general", help="Suchkategorie (Default: general)"
+        "--include-answer", action="store_true", help="Tavilys zusammengefasste Antwort einschließen (search)"
     )
-    p.add_argument("--include-answer", action="store_true", help="Tavilys zusammengefasste Antwort einschließen (search)")
     p.add_argument("--timeout", type=float, default=60, help="HTTP-Timeout in Sekunden (Default: 60)")
     p.add_argument("--json", action="store_true", help="die rohe JSON-Antwort ausgeben")
     p.add_argument("--output", help="Ergebnis in Datei schreiben statt auf stdout")

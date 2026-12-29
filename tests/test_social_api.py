@@ -10,7 +10,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 import importlib.util
 
 _s_spec = importlib.util.spec_from_file_location(
-    "social_api", Path(__file__).resolve().parents[1] / "common" / "social_api.it.py")
+    "social_api", Path(__file__).resolve().parents[1] / "common" / "social_api.it.py"
+)
 s = importlib.util.module_from_spec(_s_spec)
 sys.modules["social_api"] = s
 _s_spec.loader.exec_module(s)

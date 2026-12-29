@@ -8,6 +8,7 @@ Oltre ai consumi per giorno stampa l'affidabilita dei modelli sugli ultimi 30 gi
 (RELIABILITY_DAYS per cambiare la finestra):
     IA = 100 - %chiamate vuote - %turni falliti - 0.5 x %abbandoni
 """
+
 import argparse
 import json
 import os
@@ -53,8 +54,7 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     if args.da and args.a:
-        days = [datetime.strptime(args.da, "%Y-%m-%d").date(),
-                datetime.strptime(args.a, "%Y-%m-%d").date()]
+        days = [datetime.strptime(args.da, "%Y-%m-%d").date(), datetime.strptime(args.a, "%Y-%m-%d").date()]
     else:
         today = datetime.now(ROME).date()
         days = [today, today - timedelta(days=1)]
@@ -88,8 +88,9 @@ def _aware(ts: str) -> datetime:
 
 def print_reliability(con: sqlite3.Connection) -> None:
     now = datetime.now(ROME)
-    cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0)
-              - timedelta(days=RELIABILITY_DAYS)).astimezone(timezone.utc)
+    cutoff = (now.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=RELIABILITY_DAYS)).astimezone(
+        timezone.utc
+    )
 
     status = {r["turn_id"]: r["status"] for r in con.execute("select turn_id, status from projection_turns")}
     activity = defaultdict(list)
@@ -120,7 +121,9 @@ def print_reliability(con: sqlite3.Connection) -> None:
                 s["abandoned"] += 1
 
     print()
-    print(f"== Affidabilita modelli (ultimi {RELIABILITY_DAYS} giorni: dal {cutoff.astimezone(ROME).date()} al {now.date()})")
+    print(
+        f"== Affidabilita modelli (ultimi {RELIABILITY_DAYS} giorni: dal {cutoff.astimezone(ROME).date()} al {now.date()})"
+    )
     print("   IA = 100 - %chiamate vuote - %turni falliti - 0.5 x %abbandoni | alta >=90, media 70-89, bassa <70")
     scored = []
     insufficient = []
@@ -136,10 +139,14 @@ def print_reliability(con: sqlite3.Connection) -> None:
         label = "ALTA" if ia >= 90 else ("MEDIA" if ia >= 70 else "BASSA")
         scored.append((ia, model, label, s, p_empty, p_failed, p_abandoned))
     for ia, model, label, s, pe, pf, pa in sorted(scored):
-        print(f"  {model} | IA={ia} {label} | vuote={pe:.0f}% | falliti={pf:.0f}% | abbandoni={pa:.0f}% | chiamate={s['calls']} turni={s['turns']}")
+        print(
+            f"  {model} | IA={ia} {label} | vuote={pe:.0f}% | falliti={pf:.0f}% | abbandoni={pa:.0f}% | chiamate={s['calls']} turni={s['turns']}"
+        )
     if insufficient:
-        print(f"  dati insufficienti (<{MIN_SAMPLE} campioni): "
-              + ", ".join(f"{m} ({n})" for m, n in sorted(insufficient)))
+        print(
+            f"  dati insufficienti (<{MIN_SAMPLE} campioni): "
+            + ", ".join(f"{m} ({n})" for m, n in sorted(insufficient))
+        )
 
 
 if __name__ == "__main__":

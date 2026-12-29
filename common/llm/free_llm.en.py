@@ -382,7 +382,9 @@ def build_parser():
         help="comma-separated list of fallback models, tried after --model (replaces the default one)",
     )
     p.add_argument(
-        "--dry-run", action="store_true", help="show endpoint and payload without calling the API and without printing secrets"
+        "--dry-run",
+        action="store_true",
+        help="show endpoint and payload without calling the API and without printing secrets",
     )
     return p
 

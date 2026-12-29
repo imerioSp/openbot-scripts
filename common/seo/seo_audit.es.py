@@ -28,7 +28,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
@@ -68,16 +70,26 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-pages", type=positive_int, default=20, help="páginas máximas a descargar (predeterminado 20)")
     p.add_argument("--concurrency", type=positive_int, default=2, help="peticiones paralelas (predeterminado 2)")
     p.add_argument(
-        "--delay-ms", type=non_negative_int, default=250, help="pausa mínima entre peticiones en ms (predeterminado 250)"
+        "--delay-ms",
+        type=non_negative_int,
+        default=250,
+        help="pausa mínima entre peticiones en ms (predeterminado 250)",
     )
     p.add_argument(
-        "--request-timeout", type=positive_float, default=20, help="timeout por petición en segundos (predeterminado 20)"
+        "--request-timeout",
+        type=positive_float,
+        default=20,
+        help="timeout por petición en segundos (predeterminado 20)",
     )
     p.add_argument(
-        "--links", type=non_negative_int, help="enlaces internos a verificar (0 = ninguno; valor por defecto de la herramienta 50)"
+        "--links",
+        type=non_negative_int,
+        help="enlaces internos a verificar (0 = ninguno; valor por defecto de la herramienta 50)",
     )
     p.add_argument("--no-field-data", action="store_true", help="omite los Core Web Vitals reales (CrUX/PageSpeed)")
-    p.add_argument("--no-live-bots", action="store_true", help="no solicita la home con los user agents de los crawlers")
+    p.add_argument(
+        "--no-live-bots", action="store_true", help="no solicita la home con los user agents de los crawlers"
+    )
     p.add_argument(
         "--fail-on",
         choices=["P1", "P2", "never"],
@@ -86,7 +98,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--strict", action="store_true", help="devuelve 1 si seo-audit sale con 1 por --fail-on")
     p.add_argument("--max-findings", type=non_negative_int, default=15, help="findings mostrados (predeterminado 15)")
-    p.add_argument("--format", choices=["text", "json", "raw"], default="text", help="formato de salida (predeterminado text)")
+    p.add_argument(
+        "--format", choices=["text", "json", "raw"], default="text", help="formato de salida (predeterminado text)"
+    )
     p.add_argument("--output", "-o", help="archivo de salida (predeterminado stdout)")
     p.add_argument("--save-report", help="guarda también el informe JSON completo de seo-audit en este archivo")
     p.add_argument("--timeout", type=positive_float, default=300, help="timeout total en segundos (predeterminado 300)")

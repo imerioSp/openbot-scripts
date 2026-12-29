@@ -32,7 +32,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
 import importlib.util
 
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.pt.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.pt.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -182,7 +184,11 @@ def audit_agents(agents_dir: Path, settings_file: Path, rules: dict, known_skill
         for ref in SKILL_REF_RE.findall(desc):
             if known_skills and ref.lower() not in known_skills:
                 out["issues"].append(
-                    {"level": "info", "bot": name, "msg": f"cita uma skill não encontrada entre as skills de utilizador: {ref}"}
+                    {
+                        "level": "info",
+                        "bot": name,
+                        "msg": f"cita uma skill não encontrada entre as skills de utilizador: {ref}",
+                    }
                 )
 
     for n, lst in names.items():
@@ -337,7 +343,10 @@ def audit_env(args, user_tz):
             )
         if user_tz and user_tz != args.expected_timezone:
             out["issues"].append(
-                {"level": "warn", "msg": f"fuso do utilizador definido como {user_tz}, esperado {args.expected_timezone}"}
+                {
+                    "level": "warn",
+                    "msg": f"fuso do utilizador definido como {user_tz}, esperado {args.expected_timezone}",
+                }
             )
 
     disks = []
@@ -479,7 +488,9 @@ def build_parser():
     p.add_argument("--agents-dir", default=DEFAULT_AGENTS_DIR, help="pasta com <id>/profile.json")
     p.add_argument("--workflows-dir", default=DEFAULT_WORKFLOWS_DIR, help="pasta com <skill>/SKILL.md")
     p.add_argument(
-        "--settings-file", default=DEFAULT_SETTINGS_FILE, help="settings.json global (fuso do utilizador, barra lateral)"
+        "--settings-file",
+        default=DEFAULT_SETTINGS_FILE,
+        help="settings.json global (fuso do utilizador, barra lateral)",
     )
     p.add_argument(
         "--managed-skills-dir",

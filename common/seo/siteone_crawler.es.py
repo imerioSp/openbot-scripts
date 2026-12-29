@@ -26,7 +26,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.es.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
@@ -76,7 +78,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--device", choices=["desktop", "tablet", "mobile"], help="user agent del dispositivo")
     p.add_argument("--ignore", action="append", default=[], metavar="REGEX", help="ignora URLs (repetible)")
     p.add_argument("--max-findings", type=non_negative_int, default=15, help="problemas mostrados (predeterminado 15)")
-    p.add_argument("--format", choices=["text", "json", "raw"], default="text", help="formato de salida (predeterminado text)")
+    p.add_argument(
+        "--format", choices=["text", "json", "raw"], default="text", help="formato de salida (predeterminado text)"
+    )
     p.add_argument("--output", "-o", help="archivo de salida (predeterminado stdout)")
     p.add_argument("--save-report", help="guarda también el informe JSON completo del crawler en este archivo")
     p.add_argument("--timeout", type=positive_float, default=600, help="timeout total en segundos (predeterminado 600)")

@@ -122,8 +122,7 @@ def _read_with_ffmpeg(path: str, timeout: float | None = DEFAULT_TIMEOUT):
             )
         except subprocess.TimeoutExpired as exc:
             raise MasteringError(
-                f"ffmpeg exceeded the {limit:g}s timeout while decoding {path} "
-                "(use --timeout to increase it)"
+                f"ffmpeg exceeded the {limit:g}s timeout while decoding {path} (use --timeout to increase it)"
             ) from exc
         if r.returncode != 0:
             raise MasteringError(f"cannot decode {path}: {r.stderr.strip()[-300:]}")

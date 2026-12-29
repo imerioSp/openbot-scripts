@@ -26,7 +26,9 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
@@ -193,7 +195,9 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(report, dict) and isinstance(report.get("runtimeError"), dict):
             err = report["runtimeError"]
             if err.get("code") and err.get("code") != "NO_ERROR":
-                return fail(PROG, f"Lighthouse : {err.get('code')} : {shorten(err.get('message'), 300)}", EXIT_TOOL_ERROR)
+                return fail(
+                    PROG, f"Lighthouse : {err.get('code')} : {shorten(err.get('message'), 300)}", EXIT_TOOL_ERROR
+                )
         if proc.returncode != 0:
             detail = tail_lines(proc.stderr) or tail_lines(proc.stdout)
             return fail(PROG, f"lighthouse a quitté avec le code {proc.returncode}\n{detail}".rstrip(), EXIT_TOOL_ERROR)

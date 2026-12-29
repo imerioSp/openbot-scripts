@@ -143,9 +143,7 @@ def build_parser():
     p.add_argument("--urls", nargs="+", help="one or more URLs (extract mode), also comma-separated")
     p.add_argument("--depth", choices=["basic", "advanced"], default="basic", help="depth (default: basic)")
     p.add_argument("--max-results", type=int, help="maximum number of search results, 0-20 (default: 5)")
-    p.add_argument(
-        "--topic", choices=["general", "news"], default="general", help="search category (default: general)"
-    )
+    p.add_argument("--topic", choices=["general", "news"], default="general", help="search category (default: general)")
     p.add_argument("--include-answer", action="store_true", help="include Tavily's synthesized answer (search)")
     p.add_argument("--timeout", type=float, default=60, help="HTTP timeout in seconds (default: 60)")
     p.add_argument("--json", action="store_true", help="print the raw JSON response")

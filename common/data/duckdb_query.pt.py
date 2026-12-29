@@ -34,11 +34,15 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
 
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.pt.py")
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.pt.py"
+)
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
 _cli_wrap_spec.loader.exec_module(cli_wrap)
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.pt.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.pt.py"
+)
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -76,10 +80,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="regista FICHEIRO (CSV/JSON/Parquet) como vista; sem NOME usa 'input' (depois input1, input2...)",
     )
     p.add_argument(
-        "--format", "-f", choices=["table", "json", "csv"], default="table", help="formato de saída (predefinido: table)"
+        "--format",
+        "-f",
+        choices=["table", "json", "csv"],
+        default="table",
+        help="formato de saída (predefinido: table)",
     )
     p.add_argument("--output", "-o", help="ficheiro de saída (predefinido: stdout)")
-    p.add_argument("--dry-run", action="store_true", help="mostra a consulta e as vistas que seriam criadas sem as executar")
+    p.add_argument(
+        "--dry-run", action="store_true", help="mostra a consulta e as vistas que seriam criadas sem as executar"
+    )
     return p
 
 

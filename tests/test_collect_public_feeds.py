@@ -14,6 +14,8 @@ SCRIPT = ROOT / "common" / "trend" / "collect_public_feeds.it.py"
 spec = importlib.util.spec_from_file_location("collect_public_feeds", SCRIPT)
 assert spec is not None and spec.loader is not None
 cpf = importlib.util.module_from_spec(spec)
+assert spec is not None
+assert spec.loader is not None
 spec.loader.exec_module(cpf)
 
 RSS = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>

@@ -16,6 +16,8 @@ SCRIPT = ROOT / "common" / "musica" / "transcribe_audio.it.py"
 spec = importlib.util.spec_from_file_location("transcribe_audio", SCRIPT)
 assert spec is not None and spec.loader is not None
 ta = importlib.util.module_from_spec(spec)
+assert spec is not None
+assert spec.loader is not None
 spec.loader.exec_module(ta)
 
 FAKE = "gsk-fake-groq-key-111"

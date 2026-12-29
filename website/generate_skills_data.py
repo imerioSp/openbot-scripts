@@ -52,7 +52,7 @@ import stat
 import sys
 import tempfile
 from pathlib import Path
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 LANGS = ("it", "en", "fr", "es", "de", "pt")
 
@@ -315,7 +315,7 @@ def run_git(repo: Path, *args: str) -> str:
 
 
 class CollectResult(NamedTuple):
-    data: dict[str, list[dict[str, str]]]
+    data: dict[str, Any]
     skipped: list[str]
 
 
@@ -387,10 +387,10 @@ def collect(repo: Path) -> CollectResult:
             items.append(item)
         items.sort(key=lambda s: (GROUP_ORDER.get(s["group"], 9), s["slug"]))
         out[lang] = items
-    return CollectResult(data={"languages": list(LANGS), **out}, skipped=skipped)
+    return CollectResult(data={"languages": list(iter(LANGS)), **out}, skipped=skipped)
 
 
-def validate(data: dict[str, list[dict[str, str]]]) -> list[str]:
+def validate(data: dict[str, Any]) -> list[str]:
     """Controlla tutte le lingue prima della scrittura.
 
     Segnala una lingua senza voci e ogni skill che non ha la descrizione in

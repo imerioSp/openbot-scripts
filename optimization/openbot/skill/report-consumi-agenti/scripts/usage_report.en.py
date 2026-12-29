@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> None:
         return datetime.fromisoformat(r["occurred_at"].replace("Z", "+00:00")).astimezone(ROME).date()
 
     for d in days:
-        agg = {}
+        agg: dict[tuple, dict] = {}
         for r in rows:
             if day_of(r) != d:
                 continue
@@ -98,7 +98,9 @@ def print_reliability(con: sqlite3.Connection) -> None:
         if _aware(r["occurred_at"]) >= cutoff:
             activity[r["turn_id"]].append(r["model"])
 
-    stats = defaultdict(lambda: {"calls": 0, "empty": 0, "turns": 0, "failed": 0, "abandoned": 0})
+    stats: dict[str, dict[str, int]] = defaultdict(
+        lambda: {"calls": 0, "empty": 0, "turns": 0, "failed": 0, "abandoned": 0}
+    )
     for r in con.execute("select model, tokens_json, occurred_at from agent_usage_records"):
         if _aware(r["occurred_at"]) < cutoff:
             continue

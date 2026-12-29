@@ -26,8 +26,11 @@ sys.path.insert(0, str(ROOT / "common"))
 import importlib.util
 
 _cw_spec = importlib.util.spec_from_file_location("cli_wrap", ROOT / "common" / "cli_wrap.it.py")
+assert _cw_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cw_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cw_spec is not None
+assert _cw_spec.loader is not None
 _cw_spec.loader.exec_module(cli_wrap)
 
 WRAPPERS = {

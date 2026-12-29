@@ -28,10 +28,9 @@ SCRIPTS = [
 # (en usage, it/es uso, pt utilização, fr utilisation, es utilización, de verwendung).
 USAGE_WORDS = re.compile(r"\b(usage|uso|utilização|utilization|utilización|utilisation|verwendung)\b")
 
-# usage_report.it.py* non usa argparse: main() legge sys.argv in posizione, quindi
-# `--help` esegue il report invece di stampare l'uso; aggiungere argparse toccherebbe
-# la logica su 6 file, cosi' lo escludiamo dal test_help.
-NO_ARGPARSE = re.compile(r"(^|/)usage_report(\.[a-z]{2})?\.py$")
+# usage_report ora usa argparse (aggiornato dal test ambientale): il NO_ARGPARSE
+# resta vuoto per non escludere piu' script dal test_help in futuro.
+NO_ARGPARSE = re.compile(r"(?!x)x$")
 
 
 def run(script, *args, env=None):

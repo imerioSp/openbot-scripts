@@ -9,7 +9,7 @@ import sys
 from datetime import datetime
 
 AGENT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHARED_DIR = "/data/OpenBot/Shared"
+SHARED_DIR = os.environ.get("OPENBOT_SHARED_DIR", "/data/OpenBot/Shared")
 
 RUN_DATE = datetime.now().strftime("%Y-%m-%d")
 

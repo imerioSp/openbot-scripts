@@ -18,6 +18,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -84,6 +86,45 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--bin", help="Pfad (oder Name) der axe-Executable")
     p.add_argument("--dry-run", action="store_true", help="druckt den aufgelösten Befehl, ohne ihn auszuführen")
     return p
+
+
+def discover_chrome() -> str | None:
+    """Ein lokales Chrome/Chromium finden, wenn axe das Systemprogramm nicht findet.
+
+    Reihenfolge: Umgebungsvariable ``AXE_CHROME_PATH``, dann Browser in den Standard-Caches
+    ``$OPENBOT_SHARED_DIR/tools/chrome`` und ``~/.cache`` (puppeteer, ms-playwright).
+    Gibt den ersten Treffer zurück; ohne Treffer lässt der Wrapper axe das System-Chrome
+    benutzen (und es scheitert mit klarer Meldung in Containern ohne Browser).
+    """
+    override = os.environ.get("AXE_CHROME_PATH")
+    if override:
+        path = Path(override).expanduser()
+        if path.is_file():
+            return str(path)
+    shared = os.environ.get("OPENBOT_SHARED_DIR") or str(Path("/data/OpenBot/Shared"))
+    roots = [
+        Path(shared) / "tools" / "chrome",
+        Path.home() / ".cache",
+    ]
+    for root in roots:
+        if not root.is_dir():
+            continue
+        patterns = [
+            "chrome/linux-*/chrome-linux*/chrome",
+            "puppeteer/chrome/linux-*/chrome-linux*/chrome",
+            "ms-playwright/chromium-*/chrome-linux*/chrome",
+        ]
+        for pattern in patterns:
+            for chrome in sorted(root.glob(pattern)):
+                if chrome.is_file():
+                    return str(chrome)
+    return None
+
+
+def _chrome_is_container_safe() -> bool:
+    """True in Linux-Containern ohne System-Chrome/Chromium im PATH (--no-sandbox nötig)."""
+    return os.name == "posix" and shutil.which("google-chrome") is None and shutil.which("chromium") is None
+
 
 
 def build_command(binary: str, args: argparse.Namespace, urls: list[str]) -> list[str]:
@@ -184,10 +225,21 @@ def main(argv: list[str] | None = None) -> int:
         urls = [validate_url(u) for u in args.urls]
         binary = resolve_binary(TOOL, args.bin)
         cmd = build_command(binary, args, urls)
+        env = child_env()
+        # In Containern ohne System-Chrome findet axe einen Browser in den lokalen Caches
+        # (gemeinsames tools/chrome, puppeteer, ms-playwright) und läuft headless
+        # ohne Sandbox.
+        if not args.chrome_path:
+            chrome = discover_chrome()
+            if chrome:
+                cmd += ["--chrome-path", chrome]
+                env.setdefault("CHROME_TEST_PATH", chrome)
+        if not args.chrome_options and _chrome_is_container_safe():
+            cmd.append("--chrome-options=--headless=new,--no-sandbox,--disable-dev-shm-usage,--disable-gpu")
         if args.dry_run:
             print_dry_run(cmd)
             return 0
-        proc = run_tool(cmd, timeout=args.timeout, env=child_env())
+        proc = run_tool(cmd, timeout=args.timeout, env=env)
         if proc.returncode != 0:
             detail = tail_lines(proc.stderr) or tail_lines(proc.stdout)
             return fail(PROG, f"axe beendete sich mit Code {proc.returncode}\n{detail}".rstrip(), EXIT_TOOL_ERROR)

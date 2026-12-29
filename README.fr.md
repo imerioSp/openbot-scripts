@@ -97,7 +97,7 @@ Chaque ligne : script, ce qu'il fait, commande d'installation/utilisation rapide
 
 ## 5. Catalogue de compétences — télécharger, installer, utiliser
 
-148 compétences OpenBot / Grok réutilisables, chacune dans `optimization/openbot/skill/<slug>/` (ou `optimization/grok/skills/`). Chaque dossier de compétence contient `SKILL.<lang>.md` (6 langues) et un guide dans `docs/skill-<slug>.md`. La documentation des scripts dans `optimization/openbot/scripts/<slug>/` utilise `README.<lang>.md` (ce ne sont pas des compétences).
+151 compétences OpenBot / Grok réutilisables, chacune dans `optimization/openbot/skill/<slug>/` (ou `optimization/grok/skills/`). Chaque dossier de compétence contient `SKILL.<lang>.md` (6 langues) et un guide dans `docs/skill-<slug>.md`. La documentation des scripts dans `optimization/openbot/scripts/<slug>/` utilise `README.<lang>.md` (ce ne sont pas des compétences).
 
 Installer une compétence :
 

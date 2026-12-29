@@ -52,7 +52,7 @@ Le dossier `optimization/openbot/scripts/` contient des routines pour OpenBot un
 
 Le dossier `optimization/openbot/skill/` contient 142 skills génériques réutilisables des agents OpenBot (copies propres : noms personnels et secrets supprimés ; les originaux restent dans les espaces de travail des agents). Chaque skill vit dans `<slug>/README.it.md` avec un guide dans `docs/skill-<slug>.md` (objectif, quand l'utiliser, exemple). Deux skills ont été ignorées comme doublons déjà présents dans `optimization/grok/skills/` : `checklist-uscita-distrokid` et `produzione-brano-ai`.
 
-Chaque dossier de skill est multilingue : `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (148 dossiers, 888 fichiers). Le site lit les mêmes données via `website/skills-data.json`, généré par `website/generate_skills_data.py` à partir de ces fichiers.
+Chaque dossier de skill est multilingue : `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (151 dossiers, 906 fichiers). Le site lit les mêmes données via `website/skills-data.json`, généré par `website/generate_skills_data.py` à partir de ces fichiers.
 
 Données de skills lisibles par machine (6 langues, slug, groupe, chemin, description) : https://openbot-scripts.pages.dev/skills-data.json
 

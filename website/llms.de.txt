@@ -52,7 +52,7 @@ Der Ordner `optimization/openbot/scripts/` enthält nur für OpenBot bestimmte R
 
 Der Ordner `optimization/openbot/skill/` enthält 142 generische wiederverwendbare Skills der OpenBot-Agenten (saubere Kopien: persönliche Namen und Secrets entfernt; die Originale bleiben in den Arbeitsbereichen der Agenten). Jeder Skill lebt in `<slug>/README.it.md` mit einer Anleitung in `docs/skill-<slug>.md` (Zweck, wann verwenden, Beispiel). Zwei Skills wurden als Duplikate übersprungen, die bereits in `optimization/grok/skills/` vorhanden sind: `checklist-uscita-distrokid` und `produzione-brano-ai`.
 
-Jeder Skill-Ordner ist mehrsprachig: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (148 Ordner, 888 Dateien). Die Website liest dieselben Daten über `website/skills-data.json`, generiert von `website/generate_skills_data.py` aus diesen Dateien.
+Jeder Skill-Ordner ist mehrsprachig: `SKILL.it.md`, `SKILL.en.md`, `SKILL.fr.md`, `SKILL.es.md`, `SKILL.de.md`, `SKILL.pt.md` (151 Ordner, 906 Dateien). Die Website liest dieselben Daten über `website/skills-data.json`, generiert von `website/generate_skills_data.py` aus diesen Dateien.
 
 Maschinenlesbare Skill-Daten (6 Sprachen, Slug, Gruppe, Pfad, Beschreibung): https://openbot-scripts.pages.dev/skills-data.json
 

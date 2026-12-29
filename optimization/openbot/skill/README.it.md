@@ -114,6 +114,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifica in locale una PR prima del merge. | Usala per verificare regressioni. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Verifica visiva in esecuzioni automatiche senza browser headless. | Usala in routine senza utente. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Controlla PR di dipendenze prima di dichiararle mergiabili. | Usala per aggiornamenti pacchetti. |
+| generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Genera una bozza di changelog da git log tra due riferimenti, raggruppando i commit per tipo. | Usala per preparare changelog o note di release. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | Come comunicare e delegare tra agenti OpenBot. | Usala per handoff tra agenti. |
 
 Skill già presenti nel repo sotto `optimization/grok/skills/` (non duplicate): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.

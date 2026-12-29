@@ -114,6 +114,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifies a PR locally before the merge. | Use it to check for regressions. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Visual verification in automated runs without a headless browser. | Use it in routines without a user. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Checks dependency PRs before declaring them mergeable. | Use it for package updates. |
+| generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Generates a changelog draft from git log between two refs, grouping commits by type. | Use it to prepare changelog or release notes. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | How to communicate and delegate between OpenBot agents. | Use it for handoffs between agents. |
 
 Skills already present in the repo under `optimization/grok/skills/` (not duplicated): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.

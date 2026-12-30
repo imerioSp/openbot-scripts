@@ -104,12 +104,12 @@ class DryRunTests(unittest.TestCase):
         ]:
             with self.subTest(args=args):
                 r = run_cli(*args)
-                self.assertEqual(r.returncode, 1)
+                self.assertEqual(r.returncode, 2)
                 self.assertIn(msg, r.stderr)
 
     def test_missing_key(self):
         r = run_cli("--query", "q")
-        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.returncode, 2)
         self.assertIn("TAVILY_API_KEY", r.stderr)
 
 

@@ -130,6 +130,10 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Checks dependency PRs before declaring them mergeable. | Use it for package updates. |
 | generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Generates a changelog draft from git log between two refs, grouping commits by type. | Use it to prepare changelog or release notes. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | How to communicate and delegate between OpenBot agents. | Use it for handoffs between agents. |
+| scouting-skill-da-importare | `scouting-skill-da-importare/SKILL.it.md` | Scouts reusable skills, MCP and tools on GitHub, HN, dev.to and Reddit and proposes only non-duplicate candidates. | Use it in the periodic skill scouting routine. |
+| openrouter-free-come-fallback | `openrouter-free-come-fallback/SKILL.it.md` | Configures OpenRouter `:free` models as fallback through a local proxy and a custom UI provider, tested before use. | Use it to add free OpenRouter fallbacks. |
+| fix-lint-e-permessi-su-repo | `fix-lint-e-permessi-su-repo/SKILL.it.md` | Fixes lint (ruff, EXE001, mypy) on repos cloned with `core.fileMode false` using minimal, separated commits. | Use it when CI reports non-executable scripts or mypy warnings. |
+| proposte-canali-copia-incolla | `proposte-canali-copia-incolla/SKILL.it.md` | Presents channel instructions or changes as ready-to-copy text blocks, one per channel. | Use it whenever proposing channel titles, instructions or members. |
 
 Skills already present in the repo under `optimization/grok/skills/` (not duplicated): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.
 

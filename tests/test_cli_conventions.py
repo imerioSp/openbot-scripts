@@ -8,6 +8,7 @@ esplicito), fetch fallita (exit non-zero, stderr non vuoto), e regola
 import contextlib
 import importlib.util
 import io
+import os
 import subprocess
 import sys
 import types
@@ -147,6 +148,59 @@ class TestYoutubeTrendsEmit(unittest.TestCase):
         with contextlib.redirect_stdout(buf):
             mod.emit([], "json", None)
         self.assertEqual(buf.getvalue().strip(), "[]")
+
+
+class TestTavilySearchExitCode(unittest.TestCase):
+    """Convenzione exit code su tavily_search.it.py (nessuna rete)."""
+
+    def setUp(self):
+        self.mod = load_module("common/trend/tavily_search.it.py")
+
+    def _run_main(self, argv, *, secret=None, call_api=None):
+        # isola env e mocka rete
+        old = os.environ.get(self.mod.ENV_KEY)
+        if secret is None:
+            os.environ.pop(self.mod.ENV_KEY, None)
+        else:
+            os.environ[self.mod.ENV_KEY] = secret
+        if call_api is not None:
+            self.mod.call_api = call_api
+        buf_out, buf_err = io.StringIO(), io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf_out), contextlib.redirect_stderr(buf_err):
+                code = self.mod.main(argv)
+        finally:
+            if old is None:
+                os.environ.pop(self.mod.ENV_KEY, None)
+            else:
+                os.environ[self.mod.ENV_KEY] = old
+        return code, buf_out.getvalue(), buf_err.getvalue()
+
+    def test_chiave_mancante_exit_2(self):
+        code, _out, err = self._run_main(["--mode", "search", "--query", "test"])
+        self.assertEqual(code, 2)
+        self.assertIn("TAVILY_API_KEY", err)
+        self.assertEqual(_out, "")
+
+    def test_fetch_fallita_exit_1(self):
+        def boom(*a, **k):
+            raise self.mod.TavilyError("rete giu")
+
+        code, _out, err = self._run_main(["--mode", "search", "--query", "test"], secret="tvly-test", call_api=boom)
+        self.assertEqual(code, 1)
+        self.assertIn("rete giu", err)
+
+    def test_successo_risultato_vuoto_exit_0_output_non_vuoto(self):
+        def empty(*a, **k):
+            return {"results": [], "answer": "", "query": "test"}
+
+        code, out, err = self._run_main(
+            ["--mode", "search", "--query", "test", "--json"], secret="tvly-test", call_api=empty
+        )
+        self.assertEqual(code, 0)
+        self.assertTrue(out.strip(), "stdout vuoto: viola la convenzione CLI")
+        self.assertIn('"results": []', out)
+        self.assertEqual(err, "")
 
 
 if __name__ == "__main__":

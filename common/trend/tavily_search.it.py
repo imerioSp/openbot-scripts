@@ -33,7 +33,11 @@ USER_AGENT = "openbot-scripts/tavily_search"
 
 
 class TavilyError(Exception):
-    """Errore gestito: messaggio gia' ripulito dalla chiave."""
+    """Errore gestito (fetch/API): messaggio gia' ripulito dalla chiave."""
+
+
+class ConfigError(TavilyError):
+    """Errore di uso/configurazione (exit 2)."""
 
 
 def redact(text, secret):
@@ -44,9 +48,9 @@ def redact(text, secret):
 def build_payload(args):
     if args.mode == "search":
         if not args.query or not args.query.strip():
-            raise TavilyError("--query e' obbligatorio in modalita' search")
+            raise ConfigError("--query e' obbligatorio in modalita' search")
         if args.max_results is not None and not 0 <= args.max_results <= 20:
-            raise TavilyError("--max-results deve essere tra 0 e 20")
+            raise ConfigError("--max-results deve essere tra 0 e 20")
         payload = {
             "query": args.query.strip(),
             "search_depth": args.depth,
@@ -60,12 +64,12 @@ def build_payload(args):
     for item in args.urls or []:
         urls.extend(u.strip() for u in item.split(",") if u.strip())
     if not urls:
-        raise TavilyError("--urls e' obbligatorio in modalita' extract")
+        raise ConfigError("--urls e' obbligatorio in modalita' extract")
     if len(urls) > 20:
-        raise TavilyError("--urls accetta al massimo 20 URL per richiesta")
+        raise ConfigError("--urls accetta al massimo 20 URL per richiesta")
     bad = [u for u in urls if not u.startswith(("http://", "https://"))]
     if bad:
-        raise TavilyError("URL non validi (serve http:// o https://): " + ", ".join(bad))
+        raise ConfigError("URL non validi (serve http:// o https://): " + ", ".join(bad))
     return {"urls": urls, "extract_depth": args.depth}
 
 
@@ -178,7 +182,8 @@ def main(argv=None, stdout=None, stderr=None):
             stdout.write(json.dumps(preview, ensure_ascii=False, indent=2) + "\n")
             return 0
         if not secret:
-            raise TavilyError(f"variabile d'ambiente {ENV_KEY} non impostata")
+            stderr.write(f"errore: variabile d'ambiente {ENV_KEY} non impostata\n")
+            return 2
         data = call_api(endpoint, payload, secret, args.timeout)
         result = json.dumps(data, ensure_ascii=False, indent=2) + "\n" if args.json else format_text(args.mode, data)
         result = redact(result, secret)
@@ -190,7 +195,11 @@ def main(argv=None, stdout=None, stderr=None):
         else:
             stdout.write(result)
         return 0
+    except ConfigError as exc:
+        stderr.write(f"errore: {redact(exc, secret)}\n")
+        return 2
     except TavilyError as exc:
+        # fetch/API fallita -> exit 1 (convenzione: non-zero solo per fetch falliti)
         stderr.write(f"errore: {redact(exc, secret)}\n")
         return 1
     except OSError as exc:

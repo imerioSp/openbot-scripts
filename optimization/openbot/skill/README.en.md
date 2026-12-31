@@ -83,6 +83,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | repository-threat-model | `repository-threat-model/SKILL.it.md` | Application threat model grounded on the repository. | Use it only on explicit request. |
 | review-multi-agente-sequenziale | `review-multi-agente-sequenziale/SKILL.it.md` | Sequential multi-agent review with a single report. | Use it for linked reviews. |
 | review-design-sito-live | `review-design-sito-live/SKILL.it.md` | Periodic design and visual UX review on a live site. | Use it for reviews without changes. |
+| revisione-periodica-di-memorie-e-skill | `revisione-periodica-di-memorie-e-skill/SKILL.it.md` | Reviews and cleans memories and skills, fixing or removing stale items. | Use it for periodic memory/skill maintenance. |
 | revisione-testi-legali | `revisione-testi-legali/SKILL.it.md` | Rereads legal drafts and pages and proposes corrected text. | Use it for privacy, cookies, terms. |
 | riallineare-pr-con-conflitti | `riallineare-pr-con-conflitti/SKILL.it.md` | Realigns a PR in conflict with main and re-verifies it. | Use it with mergeable_state dirty. |
 | riassegnazione-modelli-agenti | `riassegnazione-modelli-agenti/SKILL.it.md` | Safely reassigns the agents' models and fallbacks. | Use it to change models. |
@@ -120,6 +121,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnoses an agent that stalls or repeats. | Use it for blocked turns. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Handles generic requests one at a time. | Use it for mixed tasks. |
 | triage-email | `triage-email/SKILL.it.md` | Reads and classifies email: priority, action, reply. | Use it for the inbox check. |
+| ux-writing-prodotto | `ux-writing-prodotto/SKILL.it.md` | Writes or reviews product microcopy and UI messages with code-based checks. | Use it for UI/product copy, not marketing. |
 | triage-jira-myp-veloce | `../scripts/triage_jira/README.it.md` | Fast triage of MYP Jira issues. | `openbot.run_routine triage-jira-myp-veloce`. |
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B on Suno for guided sung pronunciation. | Use it to validate accents. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifies and configures Modal when the CLI is not compatible. | Use it for Modal endpoints. |
@@ -130,6 +132,10 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Checks dependency PRs before declaring them mergeable. | Use it for package updates. |
 | generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Generates a changelog draft from git log between two refs, grouping commits by type. | Use it to prepare changelog or release notes. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | How to communicate and delegate between OpenBot agents. | Use it for handoffs between agents. |
+| scouting-skill-da-importare | `scouting-skill-da-importare/SKILL.it.md` | Scouts reusable skills, MCP and tools on GitHub, HN, dev.to and Reddit and proposes only non-duplicate candidates. | Use it in the periodic skill scouting routine. |
+| openrouter-free-come-fallback | `openrouter-free-come-fallback/SKILL.it.md` | Configures OpenRouter `:free` models as fallback through a local proxy and a custom UI provider, tested before use. | Use it to add free OpenRouter fallbacks. |
+| fix-lint-e-permessi-su-repo | `fix-lint-e-permessi-su-repo/SKILL.it.md` | Fixes lint (ruff, EXE001, mypy) on repos cloned with `core.fileMode false` using minimal, separated commits. | Use it when CI reports non-executable scripts or mypy warnings. |
+| proposte-canali-copia-incolla | `proposte-canali-copia-incolla/SKILL.it.md` | Presents channel instructions or changes as ready-to-copy text blocks, one per channel. | Use it whenever proposing channel titles, instructions or members. |
 
 Skills already present in the repo under `optimization/grok/skills/` (not duplicated): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.
 

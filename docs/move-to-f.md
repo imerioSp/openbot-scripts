@@ -12,7 +12,7 @@ Script PowerShell generico che sposta una cartella sorgente su `F:\UserData\<Nom
 ## Uso
 
 ```powershell
-.\common/windows/move-to-f.ps1 -Name opencode -Source "C:\Users\ispag\AppData\Local\share\opencode"
+.\common/windows/move-to-f.ps1 -Name opencode -Source "$env:LOCALAPPDATA\share\opencode"
 ```
 
 ### Comportamento

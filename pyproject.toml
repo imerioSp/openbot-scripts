@@ -29,6 +29,7 @@ transcribe = [
 trends = [
     "pytrends>=4.9",
     "pandas>=2.0",
+    "defusedxml>=0.7",
 ]
 dev = [
     "pytest>=8",
@@ -40,8 +41,8 @@ all = [
 ]
 
 [tool.setuptools]
-# I moduli CLI vivono in common/ e optimization/. I test e gli script si eseguono per path.
-# Moduli condivisi: common/openbot_io.py, common/cli_wrap.py
+# I moduli CLI vivono in common/ e optimization/ (con shim di retrocompatibilita' ai percorsi legacy).
+# Moduli condivisi: common/openbot_io.it.py, common/cli_wrap.it.py (shim: cli_wrap.py)
 
 [tool.ruff]
 line-length = 120
@@ -49,6 +50,29 @@ target-version = "py310"
 
 [tool.ruff.lint]
 # BLE001: catture generiche volute sulle fonti esterne (una fonte che fallisce viene saltata e segnalata).
+select = ["E4", "E7", "E9", "F", "B", "S", "PERF"]
+ignore = [
+    # Import dinamici di common/openbot_io e common/cli_wrap dopo sys.path.insert
+    "E402",
+    # Stile preesistente (lambda locali / nomi brevi in comprehension)
+    "E731",
+    "E741",
+    # assert usati per type narrowing di importlib.util.spec_from_file_location e nei test
+    "S101",
+    # urllib.request.urlopen usato su endpoint HTTP/HTTPS validati
+    "S310",
+    # subprocess.run con lista di argomenti (senza shell=True) per wrapper CLI e tool di sistema
+    "S603",
+    "S607",
+    # try/except in loop intenzionali per isolare errori per singola fonte/elemento
+    "PERF203",
+    # cicli espliciti preferiti per leggibilita' su trasformazioni multi-step
+    "PERF401",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S105", "S106", "S108", "S608"]
+"common/data/duckdb_query.*.py" = ["S608"]
 
 [tool.mypy]
 ignore_missing_imports = true

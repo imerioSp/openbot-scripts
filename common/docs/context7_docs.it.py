@@ -49,7 +49,7 @@ def positive_int(value: str) -> int:
     try:
         n = int(value)
     except ValueError:
-        raise argparse.ArgumentTypeError(f"numero intero atteso: {value}")
+        raise argparse.ArgumentTypeError(f"numero intero atteso: {value}") from None
     if n <= 0:
         raise argparse.ArgumentTypeError("deve essere maggiore di zero")
     return n
@@ -101,18 +101,18 @@ def http_get(url: str, timeout: float) -> str:
         hint = (
             " (limite di richieste raggiunto: riprova piu' tardi o imposta CONTEXT7_API_KEY)" if exc.code == 429 else ""
         )
-        raise Context7Error(f"HTTP {exc.code}{hint} da Context7")
+        raise Context7Error(f"HTTP {exc.code}{hint} da Context7") from None
     except urllib.error.URLError as exc:
-        raise Context7Error(f"errore di rete: {exc.reason}")
+        raise Context7Error(f"errore di rete: {exc.reason}") from None
     except TimeoutError:
-        raise Context7Error(f"timeout dopo {timeout:g} s")
+        raise Context7Error(f"timeout dopo {timeout:g} s") from None
 
 
 def parse_results(raw: str) -> list[dict]:
     try:
         data = json.loads(raw)
     except ValueError:
-        raise Context7Error("risposta di ricerca non JSON da Context7")
+        raise Context7Error("risposta di ricerca non JSON da Context7") from None
     results = data.get("results") if isinstance(data, dict) else data
     if not isinstance(results, list):
         raise Context7Error("formato di ricerca inatteso da Context7")

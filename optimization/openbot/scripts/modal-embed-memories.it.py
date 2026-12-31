@@ -101,7 +101,7 @@ def main(input_path):
 
         if len(batch_texts) >= BATCH_SIZE:
             vectors = embed_texts(batch_texts)
-            for mid_i, vec in zip(batch_ids, vectors):
+            for mid_i, vec in zip(batch_ids, vectors, strict=True):
                 sidecar[mid_i] = {"vector": vec, "dimension": len(vec)}
                 nuovi += 1
             save_sidecar(MEMORY_SIDECAR, sidecar)
@@ -111,7 +111,7 @@ def main(input_path):
 
     if batch_texts:
         vectors = embed_texts(batch_texts)
-        for mid_i, vec in zip(batch_ids, vectors):
+        for mid_i, vec in zip(batch_ids, vectors, strict=True):
             sidecar[mid_i] = {"vector": vec, "dimension": len(vec)}
             nuovi += 1
         save_sidecar(MEMORY_SIDECAR, sidecar)

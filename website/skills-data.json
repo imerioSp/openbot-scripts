@@ -261,15 +261,6 @@
       "role": "security"
     },
     {
-      "slug": "catalogo-concorsi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/catalogo-concorsi-perkolo/",
-      "it": "Prepara e aggiorna il catalogo pubblico dei concorsi gratuiti della sezione Concorsi di Perkolo: cerca piste, verifica pagina ufficiale e regolamento, applica il quality gate, scrive la tabella e esporta contests.json. Usala per la routine giornaliera del catalogo Perkolo.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "qa"
-    },
-    {
       "slug": "check-performance-affidabilita",
       "group": "openbot",
       "path": "optimization/openbot/skill/check-performance-affidabilita/",
@@ -513,15 +504,6 @@
       "role": "backend"
     },
     {
-      "slug": "discovery-omaggi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/discovery-omaggi-perkolo/",
-      "it": "Esegue la discovery giornaliera di omaggi, promozioni e cashback 100% fruibili dall'Italia per Perkolo: fonti ufficiali, verifica dei link, deduplicazione e salvataggio dei soli candidati verificati nella tabella perkolo_candidates. Usala per la routine giornaliera di ricerca omaggi o quando arriva una richiesta di trovarne di nuove.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "automation"
-    },
-    {
       "slug": "distinctive-frontend-design",
       "group": "openbot",
       "path": "optimization/openbot/skill/distinctive-frontend-design/",
@@ -742,15 +724,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/integrazione-allegati-multipli/",
       "it": "Integra più allegati (JSON, JSONL, CSV) in un database o dataset in un solo turno, un file alla volta con checkpoint: valida, confronta i duplicati, salva i record e riporta i conteggi per file. Usala quando arrivano più file da unire o quando un turno lungo con molti allegati può fallire a metà.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
-      "slug": "integrazione-mercatini-nel-database",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/integrazione-mercatini-nel-database/",
-      "it": "Integra nel database MercatinoVintage un elenco di mercatini ricevuti: controlla se sono già presenti, confronta i record salvati, verifica i nuovi su fonti primarie, geocodifica le coordinate con Nominatim e scrive record schema v2 con voce nel CHANGELOG. Usala quando arrivano mercatini da aggiungere o da verificare.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "backend"
@@ -1323,15 +1296,6 @@
       "role": "general"
     },
     {
-      "slug": "verifica-mercatini",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/verifica-mercatini/",
-      "it": "Verifica e integra elenchi di mercatini dell'usato e vintage nel database MercatinoVintage. Usalo quando l'utente incolla mercatini e chiede se sono già nel database, se si possono integrare o se vanno scartati.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
       "slug": "verifica-pr-di-dipendenze",
       "group": "openbot",
       "path": "optimization/openbot/skill/verifica-pr-di-dipendenze/",
@@ -1622,15 +1586,6 @@
       "role": "security"
     },
     {
-      "slug": "catalogo-concorsi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/catalogo-concorsi-perkolo/",
-      "en": "Prepare and update the public catalog of free contests in Perkolo's Contests section: search leads, verify official page and rules, apply the quality gate, write the table and export contests.json. Use it for the daily Perkolo catalog routine.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "qa"
-    },
-    {
       "slug": "check-performance-affidabilita",
       "group": "openbot",
       "path": "optimization/openbot/skill/check-performance-affidabilita/",
@@ -1874,15 +1829,6 @@
       "role": "backend"
     },
     {
-      "slug": "discovery-omaggi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/discovery-omaggi-perkolo/",
-      "en": "Runs the daily discovery of gifts, promotions and 100% cashback usable from Italy for Perkolo: official sources, link verification, deduplication and saving only verified candidates into perkolo_candidates. Use for the daily gift discovery routine or when asked to find new ones.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "automation"
-    },
-    {
       "slug": "distinctive-frontend-design",
       "group": "openbot",
       "path": "optimization/openbot/skill/distinctive-frontend-design/",
@@ -2103,15 +2049,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/integrazione-allegati-multipli/",
       "en": "Integrate multiple attachments (JSON, JSONL, CSV) into a database or dataset in a single turn, one file at a time with checkpoints: validate, compare duplicates, save records and report the counts per file. Use it when several files arrive to be merged or when a long turn with many attachments may fail halfway.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
-      "slug": "integrazione-mercatini-nel-database",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/integrazione-mercatini-nel-database/",
-      "en": "Integrate into the MercatinoVintage database a received list of flea markets: check whether they are already present, compare the saved records, verify the new ones on primary sources, geocode the coordinates with Nominatim and write schema v2 records with an entry in the CHANGELOG. Use it when flea markets arrive to be added or verified.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "backend"
@@ -2684,15 +2621,6 @@
       "role": "general"
     },
     {
-      "slug": "verifica-mercatini",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/verifica-mercatini/",
-      "en": "Verify and integrate listings of second-hand and vintage flea markets into the MercatinoVintage database. Use when the user pastes flea markets and asks whether they are already in the database, whether they can be integrated, or whether they should be discarded.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
       "slug": "verifica-pr-di-dipendenze",
       "group": "openbot",
       "path": "optimization/openbot/skill/verifica-pr-di-dipendenze/",
@@ -2983,15 +2911,6 @@
       "role": "security"
     },
     {
-      "slug": "catalogo-concorsi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/catalogo-concorsi-perkolo/",
-      "fr": "Prépare et met à jour le catalogue public des concours gratuits de la section Concours de Perkolo : cherche des pistes, vérifie la page officielle et le règlement, applique le quality gate, écrit le tableau et exporte contests.json. À utiliser pour la routine quotidienne du catalogue Perkolo.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "qa"
-    },
-    {
       "slug": "check-performance-affidabilita",
       "group": "openbot",
       "path": "optimization/openbot/skill/check-performance-affidabilita/",
@@ -3235,15 +3154,6 @@
       "role": "backend"
     },
     {
-      "slug": "discovery-omaggi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/discovery-omaggi-perkolo/",
-      "fr": "Effectue la découverte quotidienne des offres gratuites, promotions et cashback 100 % utilisables depuis l'Italie pour Perkolo : sources officielles, vérification des liens, déduplication et sauvegarde des seuls candidats vérifiés dans la table perkolo_candidates. Utilise-la pour la routine quotidienne de recherche d'offres gratuites ou quand arrive une demande d'en trouver de nouvelles.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "automation"
-    },
-    {
       "slug": "distinctive-frontend-design",
       "group": "openbot",
       "path": "optimization/openbot/skill/distinctive-frontend-design/",
@@ -3464,15 +3374,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/integrazione-allegati-multipli/",
       "fr": "Intègre plusieurs pièces jointes (JSON, JSONL, CSV) dans une base de données ou un dataset en un seul tour, un fichier à la fois avec des checkpoints : valide, compare les doublons, enregistre les enregistrements et rapporte les comptages par fichier. Utilise-la quand plusieurs fichiers arrivent à fusionner ou quand un tour long avec beaucoup de pièces jointes peut échouer à mi-chemin.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
-      "slug": "integrazione-mercatini-nel-database",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/integrazione-mercatini-nel-database/",
-      "fr": "Intégrer dans la base MercatinoVintage une liste de brocants reçus : vérifie s'ils sont déjà présents, compare les enregistrements stockés, vérifie les nouveaux sur des sources primaires, géocode les coordonnées avec Nominatim et écrit des enregistrements schéma v2 avec une entrée dans le CHANGELOG. Utilise-la quand des brocants arrivent à ajouter ou à vérifier.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "backend"
@@ -4045,15 +3946,6 @@
       "role": "general"
     },
     {
-      "slug": "verifica-mercatini",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/verifica-mercatini/",
-      "fr": "Vérifie et intègre les listes de brocantes et vintage dans la base MercatinoVintage. Utilise-la quand l'utilisateur colle des brocantes et demande s'ils sont déjà dans la base, s'ils peuvent être intégrés ou s'ils doivent être écartés.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
       "slug": "verifica-pr-di-dipendenze",
       "group": "openbot",
       "path": "optimization/openbot/skill/verifica-pr-di-dipendenze/",
@@ -4344,15 +4236,6 @@
       "role": "security"
     },
     {
-      "slug": "catalogo-concorsi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/catalogo-concorsi-perkolo/",
-      "es": "Prepara y actualiza el catálogo público de concursos gratuitos de la sección Concursos de Perkolo: busca pistas, verifica la página oficial y las bases, aplica el quality gate, escribe la tabla y exporta contests.json. Úsala para la rutina diaria del catálogo Perkolo.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "qa"
-    },
-    {
       "slug": "check-performance-affidabilita",
       "group": "openbot",
       "path": "optimization/openbot/skill/check-performance-affidabilita/",
@@ -4596,15 +4479,6 @@
       "role": "backend"
     },
     {
-      "slug": "discovery-omaggi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/discovery-omaggi-perkolo/",
-      "es": "Ejecuta el descubrimiento diario de regalos, promociones y cashback 100 % utilizables desde Italia para Perkolo: fuentes oficiales, verificación de los enlaces, deduplicación y guardado de los únicos candidatos verificados en la tabla perkolo_candidates. Úsalo para la rutina diaria de búsqueda de regalos o cuando llegue una solicitud de encontrar nuevos.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "automation"
-    },
-    {
       "slug": "distinctive-frontend-design",
       "group": "openbot",
       "path": "optimization/openbot/skill/distinctive-frontend-design/",
@@ -4825,15 +4699,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/integrazione-allegati-multipli/",
       "es": "Integra varios adjuntos (JSON, JSONL, CSV) en una base de datos o dataset en un solo turno, un archivo a la vez con checkpoints: valida, compara los duplicados, guarda los registros y reporta los conteos por archivo. Úsala cuando llegan varios archivos para unir o cuando un turno largo con muchos adjuntos puede fallar a mitad.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
-      "slug": "integrazione-mercatini-nel-database",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/integrazione-mercatini-nel-database/",
-      "es": "Integrar en la base MercatinoVintage una lista de mercadillos recibidos: comprueba si ya están presentes, compara los registros guardados, verifica los nuevos en fuentes primarias, geocodifica las coordenadas con Nominatim y escribe registros esquema v2 con entrada en el CHANGELOG. Úsala cuando llegan mercadillos para añadir o verificar.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "backend"
@@ -5406,15 +5271,6 @@
       "role": "general"
     },
     {
-      "slug": "verifica-mercatini",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/verifica-mercatini/",
-      "es": "Verifica e integra listas de mercadillos de segunda mano y vintage en la base MercatinoVintage. Úsala cuando el usuario pegue mercadillos y pregunte si ya están en la base, si se pueden integrar o si hay que descartarlos.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
       "slug": "verifica-pr-di-dipendenze",
       "group": "openbot",
       "path": "optimization/openbot/skill/verifica-pr-di-dipendenze/",
@@ -5705,15 +5561,6 @@
       "role": "security"
     },
     {
-      "slug": "catalogo-concorsi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/catalogo-concorsi-perkolo/",
-      "de": "Vorbereiten und Aktualisieren des öffentlichen Katalogs der kostenlosen Wettbewerbe im Perkolo-Bereich Wettbewerbe: Spuren suchen, offizielle Seite und AGB prüfen, Quality Gate anwenden, Tabelle schreiben und contests.json exportieren. Nutze sie für die tägliche Perkolo-Katalog-Routine.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "qa"
-    },
-    {
       "slug": "check-performance-affidabilita",
       "group": "openbot",
       "path": "optimization/openbot/skill/check-performance-affidabilita/",
@@ -5957,15 +5804,6 @@
       "role": "backend"
     },
     {
-      "slug": "discovery-omaggi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/discovery-omaggi-perkolo/",
-      "de": "Führt die tägliche Discovery von Gratisgeschenken, Promotionen und 100 %-Cashback durch, die von Italien aus vollständig nutzbar sind, für Perkolo: offizielle Quellen, Link-Prüfung, Deduplizierung und Speicherung der einzigen verifizierten Kandidaten in der Tabelle perkolo_candidates. Nutze sie für die tägliche Routine zur Suche nach Gratisgeschenken oder wenn eine Anfrage einkommt, neue zu finden.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "automation"
-    },
-    {
       "slug": "distinctive-frontend-design",
       "group": "openbot",
       "path": "optimization/openbot/skill/distinctive-frontend-design/",
@@ -6186,15 +6024,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/integrazione-allegati-multipli/",
       "de": "Integriert mehrere Anhänge (JSON, JSONL, CSV) in einer Datenbank oder in einen Dataset in einem einzigen Turn, eine Datei nach der andere mit Checkpoints: validiert, vergleicht Duplikate, speichert die Datensätze und meldet die Zählungen pro Datei. Nutze sie, wenn mehrere Dateien zusammenzuführen sind oder wenn ein langer Turn mit vielen Anhängen mittendrin fehlschlagen kann.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
-      "slug": "integrazione-mercatini-nel-database",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/integrazione-mercatini-nel-database/",
-      "de": "In die MercatinoVintage-Datenbank eine Liste erhaltener Flohmärkte integrieren: prüfen, ob sie bereits vorhanden sind, gespeicherte Datensätze vergleichen, neue auf Primärquellen prüfen, Koordinaten mit Nominatim geokodieren und Datensätze Schema v2 mit Eintrag im CHANGELOG schreiben. Nutze sie, wenn Flohmärkte zum Hinzufügen oder Prüfen eintreffen.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "backend"
@@ -6767,15 +6596,6 @@
       "role": "general"
     },
     {
-      "slug": "verifica-mercatini",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/verifica-mercatini/",
-      "de": "Prüft und integriert Listen von Floh- und Vintage-Märkten in die Datenbank MercatinoVintage. Nutze sie, wenn der Nutzer Märkte einklopft und fragt, ob sie schon in der Datenbank sind, ob sie integriert werden können oder verworfen werden müssen.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
       "slug": "verifica-pr-di-dipendenze",
       "group": "openbot",
       "path": "optimization/openbot/skill/verifica-pr-di-dipendenze/",
@@ -7066,15 +6886,6 @@
       "role": "security"
     },
     {
-      "slug": "catalogo-concorsi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/catalogo-concorsi-perkolo/",
-      "pt": "Prepara e atualiza o catálogo público dos concursos gratuitos da seção Concursos do Perkolo: pesquisa pistas, verifica a página oficial e o regulamento, aplica o quality gate, escreve a tabela e exporta contests.json. Usa-a para a rotina diária do catálogo Perkolo.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "qa"
-    },
-    {
       "slug": "check-performance-affidabilita",
       "group": "openbot",
       "path": "optimization/openbot/skill/check-performance-affidabilita/",
@@ -7318,15 +7129,6 @@
       "role": "backend"
     },
     {
-      "slug": "discovery-omaggi-perkolo",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/discovery-omaggi-perkolo/",
-      "pt": "Executa a descoberta diária de brindes, promoções e cashback 100% utilizáveis a partir da Itália para a Perkolo: fontes oficiais, verificação dos links, deduplicação e gravação dos únicos candidatos verificados na tabela perkolo_candidates. Usa-o para a rotina diária de pesquisa de brindes ou quando chegar um pedido para encontrar novos.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "automation"
-    },
-    {
       "slug": "distinctive-frontend-design",
       "group": "openbot",
       "path": "optimization/openbot/skill/distinctive-frontend-design/",
@@ -7547,15 +7349,6 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/integrazione-allegati-multipli/",
       "pt": "Integra vários anexos (JSON, JSONL, CSV) numa base de dados ou dataset num único turno, um ficheiro de cada vez com checkpoints: valida, compara os duplicados, guarda os registos e reporta as contagens por ficheiro. Usa-a quando chegam vários ficheiros para unir ou quando um turno longo com muitos anexos pode falhar a meio.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
-    },
-    {
-      "slug": "integrazione-mercatini-nel-database",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/integrazione-mercatini-nel-database/",
-      "pt": "Integrar na base MercatinoVintage uma lista de mercados de velharias recebidos: verifica se já estão presentes, compara os registos guardados, verifica os novos em fontes primárias, geocodifica as coordenadas com Nominatim e escreve registos esquema v2 com entrada no CHANGELOG. Usa-a quando chegam mercados de velharias para adicionar ou verificar.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "backend"
@@ -8126,15 +7919,6 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
-    },
-    {
-      "slug": "verifica-mercatini",
-      "group": "openbot",
-      "path": "optimization/openbot/skill/verifica-mercatini/",
-      "pt": "Verifica e integra listas de mercados de velharia e vintage na base MercatinoVintage. Usa-a quando o utilizador cole mercados e pergunte se já estão na base, se podem ser integrados ou se devem ser descartados.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
-      "role": "backend"
     },
     {
       "slug": "verifica-pr-di-dipendenze",

@@ -46,8 +46,7 @@ Kostenpunkt findest:
 ## 5) Abläufe der Abendkontrolle
 - **Problem gefunden**: prüfe probable Ursache, Auswirkung, Postfach und Absender und ob Orchestratore es lösen kann; wenn ja, schlage dem Nutzer die konkrete Lösung vor (wer macht was, bis wann), sonst erkläre, warum nicht, und was nötig ist.
 - **Kostenpflichtiger Dienst**: wende Punkt 4 an und melde das Ergebnis im Chat.
-- **Google Search Console Team**: findest du eine Mail vom Google-Search-Console-Team, lies sie und prüfe, ob etwas zu beheben oder zu implementieren ist; wenn ja, melde es Orchestratore (er weiß, was zu tun ist). Bei strukturierten Datenproblemen auf Perkolo (perkolo.com) oder Vercel-Storage über 75% auf spim1 melde immer an Orchestratore: er managed automatisch (JSON-LD-Fix delegiert an SEO Growth, Aufräumen alter Deployments delegiert an DevOpsBot). Keine Ausgabe, kein OK nötig; der Nutzer hat bestätigt: immer auch künftig ausführen, ohne zu fragen.
-- **Projekt-Anomalien**: findest du Anomalien zu Projekten, an denen wir arbeiten (Perkolo, SuiteFiscale, MusicCreation, AffilShield oder andere), melde sie Orchestratore zur Weiterleitung.
+- **Google Search Console Team**: findest du eine Mail vom Google-Search-Console-Team, lies sie und prüfe, ob etwas zu beheben oder zu implementieren ist; wenn ja, melde es Orchestratore (er weiß, was zu tun ist). Keine Ausgabe, kein OK nötig; der Nutzer hat bestätigt: immer auch künftig ausführen, ohne zu fragen.
 - **Neue Abläufe**: werden nur ergänzt, wenn sie mit dem Nutzer beschlossen sind; führe keine heimlich ein.
 
 ## 6) Abbestellungen

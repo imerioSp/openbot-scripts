@@ -42,8 +42,7 @@ When you find a recurring subscription/renewal/invoice or an avoidable cost:
 ## 5) Evening check flows
 - **Problem found**: verify probable cause, impact, mailbox, and sender and whether Orchestratore can solve it; if yes, propose the concrete resolution to the user (who does what, by when), otherwise explain why not and what is needed.
 - **Paid service**: apply point 4 and report the outcome in chat.
-- **Google Search Console Team**: if you find a mail from the Google Search Console team, read it and verify whether there is anything to fix or implement; if yes, report it to Orchestratore (he will know what to do). For structured-data problems on Perkolo (perkolo.com) or Vercel storage at 75%+ on spim1, always report to Orchestratore: he handles it automatically (JSON-LD fix delegated to SEO Growth; old deployment cleanup delegated to DevOpsBot). No spending, no ok required; the user has confirmed: always execute, also in the future, without asking.
-- **Project anomalies**: if you find anomalies referring to projects we work on (Perkolo, SuiteFiscale, MusicCreation, AffilShield, or others), report them to Orchestratore for routing.
+- **Google Search Console Team**: if you find a mail from the Google Search Console team, read it and verify whether there is anything to fix or implement; if yes, report it to Orchestratore (he will know what to do). No spending, no ok required; the user has confirmed: always execute, also in the future, without asking.
 - **New flows**: they are added only if decided together with the user; don't introduce any on the sly.
 
 ## 6) Unsubscribes

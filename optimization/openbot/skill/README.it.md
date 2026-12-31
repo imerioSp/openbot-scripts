@@ -83,6 +83,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | repository-threat-model | `repository-threat-model/SKILL.it.md` | Threat model applicativo grounded sul repository. | Usala solo su richiesta esplicita. |
 | review-multi-agente-sequenziale | `review-multi-agente-sequenziale/SKILL.it.md` | Review multi-agente sequenziale con report unico. | Usala per review collegate. |
 | review-design-sito-live | `review-design-sito-live/SKILL.it.md` | Review periodica design e UX visiva su sito live. | Usala per review senza modifiche. |
+| revisione-periodica-di-memorie-e-skill | `revisione-periodica-di-memorie-e-skill/SKILL.it.md` | Rivede e pulisce memorie e skill, correggendo o rimuovendo voci superate. | Usala per la manutenzione periodica di memorie/skill. |
 | revisione-testi-legali | `revisione-testi-legali/SKILL.it.md` | Rilegge bozze e pagine legali e propone testo corretto. | Usala per privacy, cookie, termini. |
 | riallineare-pr-con-conflitti | `riallineare-pr-con-conflitti/SKILL.it.md` | Riallinea una PR in conflitto con main e riverifica. | Usala con mergeable_state dirty. |
 | riassegnazione-modelli-agenti | `riassegnazione-modelli-agenti/SKILL.it.md` | Riassegna modelli e fallback degli agenti in sicurezza. | Usala per cambiare modelli. |
@@ -120,6 +121,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnostica un agente che non avanza o ripete. | Usala per turni bloccati. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Gestisce richieste generiche una alla volta. | Usala per compiti misti. |
 | triage-email | `triage-email/SKILL.it.md` | Legge e classifica email: priorità, azione, risposta. | Usala per il controllo caselle. |
+| ux-writing-prodotto | `ux-writing-prodotto/SKILL.it.md` | Scrive o rivede microcopy e messaggi UI di prodotto con verifiche sul codice. | Usala per testi di interfaccia/prodotto, non marketing. |
 | triage-jira-myp-veloce | `../scripts/triage_jira/README.it.md` | Triage rapido issue Jira MYP. | `openbot.run_routine triage-jira-myp-veloce`. |
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B su Suno per la pronuncia cantata guidata. | Usala per validare accenti. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifica e configura Modal quando il CLI non è compatibile. | Usala per endpoint Modal. |

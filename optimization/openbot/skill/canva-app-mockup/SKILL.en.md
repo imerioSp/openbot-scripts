@@ -32,7 +32,7 @@ When the user asks to use Canva for the redesign of a web app and wants to see b
 - Comparison with the alternative
 - Skill saved for future reuse
 
-## Concrete example (Kuromasu)
+## Concrete example (il progetto)
 - Brief: 9 pages 1080x1920, Home, Levels, Game, Settings, drawer, hint sheet, level end, IT/EN
 - Palette: light #f6f1e7 paper, dark #141619 graphite, high contrast #fff/#000, accent #9e2b25
 - Cell states: empty, marked, black, error, focus, hover, disabled

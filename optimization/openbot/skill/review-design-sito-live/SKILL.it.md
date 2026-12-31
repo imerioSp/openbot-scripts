@@ -1,7 +1,7 @@
 ---
 name: review-design-sito-live
-description: Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di Frugando o di un altro sito quando la richiesta è "review design" senza modifiche né deploy.
-example-prompt: "Review periodica di design di Frugando: cerca in Linear se il problema esiste già, altrimenti apri una issue dettagliata."
+description: Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di il progetto o di un altro sito quando la richiesta è "review design" senza modifiche né deploy.
+example-prompt: "Review periodica di design di il progetto: cerca in Linear se il problema esiste già, altrimenti apri una issue dettagliata."
 ---
 
 # Review design di un sito live
@@ -23,7 +23,7 @@ Obiettivo: trovare problemi reali di design/UX visiva su un sito pubblicato e tr
    - gerarchia visiva e colori: contrasto, tipi che usano colori semantici sbagliati;
    - link e breadcrumb: destinazione coerente con l'etichetta.
 3. Distingui un problema di design da un problema di dati/deploy: se il sito mostra dati vecchi, verifica se dipende dalla pubblicazione e rimanda alla issue esistente invece di aprirne una nuova di design.
-4. Cerca in Linear (progetto del sito, es. MercatinoVintage) per parole chiave del problema, anche con sinonimi; controlla titoli e descrizioni delle issue aperte e chiuse di recente.
+4. Cerca in Linear (progetto del sito, es. il progetto) per parole chiave del problema, anche con sinonimi; controlla titoli e descrizioni delle issue aperte e chiuse di recente.
 5. Per ogni problema nuovo apri una issue con: dove (pagina e punto), criterio, evidenza (testo/misura osservata), impatto, fix suggerito (token, valori, layout, stati), verifica (come controllare a vista). Un problema per issue.
 6. Chiudi con un riepilogo breve: issue aperte con titolo e un numero, altri rilievi già noti, cosa non hai potuto verificare e perché.
 

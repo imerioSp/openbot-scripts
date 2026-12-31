@@ -480,7 +480,7 @@
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
-      "it": "Porta un deploy in produzione dopo preview verificata, controlli e approvazioni previste, con rollback pronto; per Perkolo servono gli ok di Test Engineer e CodeReviewBot. Usala per promuovere una preview o un deployment Vercel/Cloudflare in produzione.",
+      "it": "Porta un deploy in produzione dopo preview verificata, controlli e approvazioni previste, con rollback pronto; per il progetto servono gli ok di Test Engineer e CodeReviewBot. Usala per promuovere una preview o un deployment Vercel/Cloudflare in produzione.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -1038,7 +1038,7 @@
       "slug": "review-design-sito-live",
       "group": "openbot",
       "path": "optimization/openbot/skill/review-design-sito-live/",
-      "it": "Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di Frugando o di un altro sito quando la richiesta è \"review design\" senza modifiche né deploy.",
+      "it": "Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di il progetto o di un altro sito quando la richiesta è \"review design\" senza modifiche né deploy.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "frontend"
@@ -1083,7 +1083,7 @@
       "slug": "ricerca-e-iscrizione-concorsi",
       "group": "openbot",
       "path": "optimization/openbot/skill/ricerca-e-iscrizione-concorsi/",
-      "it": "Cerca concorsi italiani aperti con sola registrazione diretta sul sito, li filtra leggendo il regolamento e, con l'ok permanente di l'utente per iscrizioni e conferme, compila il modulo con i dati del Vault e registra esito e scadenze. Usala per la ricerca e l'iscrizione giornaliera ai concorsi (non per il catalogo pubblico Perkolo).",
+      "it": "Cerca concorsi italiani aperti con sola registrazione diretta sul sito, li filtra leggendo il regolamento e, con l'ok permanente di l'utente per iscrizioni e conferme, compila il modulo con i dati del Vault e registra esito e scadenze. Usala per la ricerca e l'iscrizione giornaliera ai concorsi (non per il catalogo pubblico il progetto).",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -1805,7 +1805,7 @@
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
-      "en": "Promote a deploy to production after a verified preview, checks and required approvals, with rollback ready; for Perkolo, Test Engineer and CodeReviewBot approvals are required. Use to promote a preview or a Vercel/Cloudflare deployment to production.",
+      "en": "Promote a deploy to production after a verified preview, checks and required approvals, with rollback ready; for il progetto, Test Engineer and CodeReviewBot approvals are required. Use to promote a preview or a Vercel/Cloudflare deployment to production.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -2363,7 +2363,7 @@
       "slug": "review-design-sito-live",
       "group": "openbot",
       "path": "optimization/openbot/skill/review-design-sito-live/",
-      "en": "Periodic review of design and visual UX on a live site, with deduplication on Linear and detailed issues (where, criterion, evidence, impact, fix, verification). Use it for recurring reviews of Frugando or another site when the request is \"design review\" without changes or deploy.",
+      "en": "Periodic review of design and visual UX on a live site, with deduplication on Linear and detailed issues (where, criterion, evidence, impact, fix, verification). Use it for recurring reviews of il progetto or another site when the request is \"design review\" without changes or deploy.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "frontend"
@@ -2408,7 +2408,7 @@
       "slug": "ricerca-e-iscrizione-concorsi",
       "group": "openbot",
       "path": "optimization/openbot/skill/ricerca-e-iscrizione-concorsi/",
-      "en": "Searches for open Italian public contests with direct registration only on the organizer's site, filters them by reading the rules, and, with the user's permanent ok for registrations and confirmations, fills the form with data from the Vault and records outcome and deadlines. Use it for daily public contest search and registration (not for the public Perkolo catalog).",
+      "en": "Searches for open Italian public contests with direct registration only on the organizer's site, filters them by reading the rules, and, with the user's permanent ok for registrations and confirmations, fills the form with data from the Vault and records outcome and deadlines. Use it for daily public contest search and registration (not for the public il progetto catalog).",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -3130,7 +3130,7 @@
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
-      "fr": "Porte un déploiement en production après preview vérifiée, contrôles et approbations prévues, avec rollback prêt ; pour Perkolo il faut les ok de Test Engineer et CodeReviewBot. Utilise-la pour promouvoir une preview ou un deployment Vercel/Cloudflare en production.",
+      "fr": "Porte un déploiement en production après preview vérifiée, contrôles et approbations prévues, avec rollback prêt ; pour il progetto il faut les ok de Test Engineer et CodeReviewBot. Utilise-la pour promouvoir une preview ou un deployment Vercel/Cloudflare en production.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -3688,7 +3688,7 @@
       "slug": "review-design-sito-live",
       "group": "openbot",
       "path": "optimization/openbot/skill/review-design-sito-live/",
-      "fr": "Revue périodique du design et de l'UX visuelle d'un site live, avec déduplication sur Linear et des issues détaillées (où, critère, preuve, impact, fix, vérification). Utilise-la pour les revues récurrentes de Frugando ou d'un autre site quand la demande est « review design » sans modification ni deploy.",
+      "fr": "Revue périodique du design et de l'UX visuelle d'un site live, avec déduplication sur Linear et des issues détaillées (où, critère, preuve, impact, fix, vérification). Utilise-la pour les revues récurrentes de il progetto ou d'un autre site quand la demande est « review design » sans modification ni deploy.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "frontend"
@@ -3733,7 +3733,7 @@
       "slug": "ricerca-e-iscrizione-concorsi",
       "group": "openbot",
       "path": "optimization/openbot/skill/ricerca-e-iscrizione-concorsi/",
-      "fr": "Cherche des concours italiens ouverts avec inscription directe uniquement sur le site, les filtre en lisant le règlement et, avec l'accord permanent de l'utilisateur pour les inscriptions et confirmations, remplit le formulaire avec les données du Vault et enregistre le résultat et les échéances. Utilise-la pour la recherche et l'inscription quotidiennes aux concours (pas pour le catalogue public Perkolo).",
+      "fr": "Cherche des concours italiens ouverts avec inscription directe uniquement sur le site, les filtre en lisant le règlement et, avec l'accord permanent de l'utilisateur pour les inscriptions et confirmations, remplit le formulaire avec les données du Vault et enregistre le résultat et les échéances. Utilise-la pour la recherche et l'inscription quotidiennes aux concours (pas pour le catalogue public il progetto).",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -4455,7 +4455,7 @@
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
-      "es": "Lleva un despliegue a producción tras preview verificada, controles y aprobaciones previstas, con rollback listo; para Perkolo se necesitan los ok de Test Engineer y CodeReviewBot. Úsala para promover una preview o un deployment de Vercel/Cloudflare a producción.",
+      "es": "Lleva un despliegue a producción tras preview verificada, controles y aprobaciones previstas, con rollback listo; para il progetto se necesitan los ok de Test Engineer y CodeReviewBot. Úsala para promover una preview o un deployment de Vercel/Cloudflare a producción.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -5013,7 +5013,7 @@
       "slug": "review-design-sito-live",
       "group": "openbot",
       "path": "optimization/openbot/skill/review-design-sito-live/",
-      "es": "Revisión periódica de diseño y UX visual de un sitio live, con deduplicación en Linear e issues detalladas (dónde, criterio, evidencia, impacto, fix, verificación). Úsala para las revisiones recurrentes de Frugando o de otro sitio cuando la petición es «review design» sin cambios ni deploy.",
+      "es": "Revisión periódica de diseño y UX visual de un sitio live, con deduplicación en Linear e issues detalladas (dónde, criterio, evidencia, impacto, fix, verificación). Úsala para las revisiones recurrentes de il progetto o de otro sitio cuando la petición es «review design» sin cambios ni deploy.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "frontend"
@@ -5058,7 +5058,7 @@
       "slug": "ricerca-e-iscrizione-concorsi",
       "group": "openbot",
       "path": "optimization/openbot/skill/ricerca-e-iscrizione-concorsi/",
-      "es": "Busca concursos italianos abiertos con inscripción directa solo en el sitio, los filtra leyendo el reglamento y, con el ok permanente del usuario para inscripciones y confirmaciones, rellena el formulario con los datos del Vault y registra resultado y plazos. Úsala para la búsqueda e inscripción diaria a concursos (no para el catálogo público Perkolo).",
+      "es": "Busca concursos italianos abiertos con inscripción directa solo en el sitio, los filtra leyendo el reglamento y, con el ok permanente del usuario para inscripciones y confirmaciones, rellena el formulario con los datos del Vault y registra resultado y plazos. Úsala para la búsqueda e inscripción diaria a concursos (no para el catálogo público il progetto).",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -5780,7 +5780,7 @@
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
-      "de": "Bringt ein Deployment nach verifizierter Preview, Checks und vorgesehenen Genehmigungen in Produktion, mit bereitstehendem Rollback; für Perkolo werden die ok von Test Engineer und CodeReviewBot benötigt. Nutze sie, um eine Preview oder ein Vercel/Cloudflare-Deployment in Produktion zu heben.",
+      "de": "Bringt ein Deployment nach verifizierter Preview, Checks und vorgesehenen Genehmigungen in Produktion, mit bereitstehendem Rollback; für il progetto werden die ok von Test Engineer und CodeReviewBot benötigt. Nutze sie, um eine Preview oder ein Vercel/Cloudflare-Deployment in Produktion zu heben.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -6338,7 +6338,7 @@
       "slug": "review-design-sito-live",
       "group": "openbot",
       "path": "optimization/openbot/skill/review-design-sito-live/",
-      "de": "Regelmäßige Review von Design und visueller UX einer live-Website, mit Deduplizierung auf Linear und detaillierten Issues (Wo, Kriterium, Evidenz, Impact, Fix, Verifikation). Nutze sie für wiederkehrende Reviews von Frugando oder einer anderen Website, wenn die Anfrage «review design» ohne Änderungen und ohne Deploy lautet.",
+      "de": "Regelmäßige Review von Design und visueller UX einer live-Website, mit Deduplizierung auf Linear und detaillierten Issues (Wo, Kriterium, Evidenz, Impact, Fix, Verifikation). Nutze sie für wiederkehrende Reviews von il progetto oder einer anderen Website, wenn die Anfrage «review design» ohne Änderungen und ohne Deploy lautet.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "frontend"
@@ -6383,7 +6383,7 @@
       "slug": "ricerca-e-iscrizione-concorsi",
       "group": "openbot",
       "path": "optimization/openbot/skill/ricerca-e-iscrizione-concorsi/",
-      "de": "Sucht offene italienische Wettbewerbe (Concorsi) mit nur direkter Registrierung auf der Website, filtert sie durch Lesen der Bestimmungen und füllt mit dem ständigen OK des Nutzers für Anmeldungen und Bestätigungen das Formular mit den Vault-Daten aus und erfasst Ergebnis und Fristen. Nutze sie für die tägliche Suche und Anmeldung bei Wettbewerben (nicht für den öffentlichen Katalog Perkolo).",
+      "de": "Sucht offene italienische Wettbewerbe (Concorsi) mit nur direkter Registrierung auf der Website, filtert sie durch Lesen der Bestimmungen und füllt mit dem ständigen OK des Nutzers für Anmeldungen und Bestätigungen das Formular mit den Vault-Daten aus und erfasst Ergebnis und Fristen. Nutze sie für die tägliche Suche und Anmeldung bei Wettbewerben (nicht für den öffentlichen Katalog il progetto).",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -7105,7 +7105,7 @@
       "slug": "deploy-con-approvatori",
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-con-approvatori/",
-      "pt": "Leva um deploy para produção após preview verificada, controlos e aprovações previstas, com rollback pronto; para a Perkolo são necessários os ok de Test Engineer e CodeReviewBot. Usa-a para promover uma preview ou um deployment Vercel/Cloudflare para produção.",
+      "pt": "Leva um deploy para produção após preview verificada, controlos e aprovações previstas, com rollback pronto; para a il progetto são necessários os ok de Test Engineer e CodeReviewBot. Usa-a para promover uma preview ou um deployment Vercel/Cloudflare para produção.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
@@ -7663,7 +7663,7 @@
       "slug": "review-design-sito-live",
       "group": "openbot",
       "path": "optimization/openbot/skill/review-design-sito-live/",
-      "pt": "Revisão periódica de design e UX visual de um site live, com deduplicação no Linear e issues detalhadas (onde, critério, evidência, impacto, fix, verificação). Usa-a para as revisões recorrentes do Frugando ou de outro site quando o pedido é «review design» sem alterações nem deploy.",
+      "pt": "Revisão periódica de design e UX visual de um site live, com deduplicação no Linear e issues detalhadas (onde, critério, evidência, impacto, fix, verificação). Usa-a para as revisões recorrentes do il progetto ou de outro site quando o pedido é «review design» sem alterações nem deploy.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "frontend"
@@ -7708,7 +7708,7 @@
       "slug": "ricerca-e-iscrizione-concorsi",
       "group": "openbot",
       "path": "optimization/openbot/skill/ricerca-e-iscrizione-concorsi/",
-      "pt": "Procura concursos italianos abertos com inscrição direta apenas no site, filtra-os lendo o regulamento e, com o ok permanente do utilizador para inscrições e confirmações, preenche o formulário com os dados do Vault e regista resultado e prazos. Usa-a para a pesquisa e inscrição diária em concursos (não para o catálogo público Perkolo).",
+      "pt": "Procura concursos italianos abertos com inscrição direta apenas no site, filtra-os lendo o regulamento e, com o ok permanente do utilizador para inscrições e confirmações, preenche o formulário com os dados do Vault e regista resultado e prazos. Usa-a para a pesquisa e inscrição diária em concursos (não para o catálogo público il progetto).",
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"

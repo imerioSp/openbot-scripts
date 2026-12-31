@@ -1,7 +1,7 @@
 ---
 name: Déploiement avec approbateurs
 description: Porte un déploiement en production après preview vérifiée, contrôles
-  et approbations prévues, avec rollback prêt ; pour Perkolo il faut les ok de
+  et approbations prévues, avec rollback prêt ; pour il progetto il faut les ok de
   Test Engineer et CodeReviewBot. Utilise-la pour promouvoir une preview ou un
   deployment Vercel/Cloudflare en production.
 ---
@@ -20,7 +20,7 @@ description: Porte un déploiement en production après preview vérifiée, cont
 
 ## Approbation
 - Prépare un récapitulatif (aussi avec `openbot.ask_ui`) contenant : ce qui part en production, SHA, URL de la preview, risques, plan de rollback et recommandation. Règle : inclus toujours le plan de rollback, car il faut une issue immédiate si la production se dégrade.
-- Pour les déploiements Perkolo, collecte les ok explicites de Test Engineer et CodeReviewBot après des checks verts ou, si la CI est bloquée par des causes externes, après build local vérifié et smoke test de la preview. Sans les deux ok, arrête-toi et rapporte le blocage.
+- Pour les déploiements il progetto, collecte les ok explicites de Test Engineer et CodeReviewBot après des checks verts ou, si la CI est bloquée par des causes externes, après build local vérifié et smoke test de la preview. Sans les deux ok, arrête-toi et rapporte le blocage.
 - Une approbation ne vaut que pour ce déploiement. Si le SHA change, collecte de nouveau les approbations requises, car un nouvel artefact peut introduire des régressions différentes.
 - Quand la preview, les contrôles (ou la vérification locale en cas de blocage CI externe) et les approbations prévues sont en ordre, procède sans attendre une autre confirmation de l'utilisateur ni le déblocage externe. Règle : ne demande pas de confirmations supplémentaires, car les approbations requises et le plan de rollback sont déjà le gate prévu.
 - Dans une routine, procède uniquement si les approbations requises sont déjà présentes dans le contexte de la routine ; sinon rapporte et arrête-toi, car la routine ne peut pas remplacer un gate manquant.

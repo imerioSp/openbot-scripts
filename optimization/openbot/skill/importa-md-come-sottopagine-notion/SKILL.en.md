@@ -21,4 +21,4 @@ When there are `.md` files in `/data/OpenBot/Shared/` linked from Notion pages a
 6. Verify that no local `.md` link remains, except those excluded by plan.
 
 ## Exclusions
-Files excluded by plan (e.g. `kuromasu-pre-analisi-2026-12-26.md`) must not be imported and their links remain.
+Files excluded by plan (e.g. `progetto-pre-analisi-2026-12-26.md`) must not be imported and their links remain.

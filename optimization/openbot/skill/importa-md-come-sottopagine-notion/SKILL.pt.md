@@ -19,4 +19,4 @@ Quando existem ficheiros `.md` em `/data/OpenBot/Shared/` linked a partir de pá
 6. Verifica se não fica nenhum link `.md` local, exceto os excluídos pelo plano.
 
 ## Exclusões
-Os ficheiros excluídos pelo plano (ex. `kuromasu-pre-analisi-2026-12-26.md`) não devem ser importados e os seus links ficam como estão.
+Os ficheiros excluídos pelo plano (ex. `progetto-pre-analisi-2026-12-26.md`) não devem ser importados e os seus links ficam como estão.

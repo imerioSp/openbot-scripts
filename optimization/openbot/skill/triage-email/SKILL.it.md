@@ -43,7 +43,7 @@ Quando trovi un abbonamento/rinnovo/fattura ricorrente o un costo evitabile:
 - **Problema trovato**: verifica causa probabile, impatto, casella e mittente e se Orchestratore può risolverlo; se sì, proponi a l'utente la risoluzione concreta (chi fa cosa, entro quando), altrimenti spiega perché no e cosa serve.
 - **Servizio a pagamento**: applica il punto 4 e riporta l'esito in chat.
 - **Google Search Console Team**: se trovi una mail dal team di Google Search Console, leggila e verifica se c'è qualcosa da sistemare o implementare; se sì, segnalalo ad Orchestratore (lui saprà cosa fare).
-- **Anomalie progetti**: se trovi anomalie riferite a progetti su cui lavoriamo (Perkolo, SuiteFiscale, MusicCreation, AffilShield o altri), segnalale a Orchestratore per lo smistamento.
+- **Anomalie progetti**: se trovi anomalie riferite a progetti su cui lavoriamo (il progetto, il progetto, il progetto, il progetto o altri), segnalale a Orchestratore per lo smistamento.
 - **Nuovi flussi**: si aggiungono solo se decisi insieme a l'utente; non introdurne di nascosto.
 
 ## 6) Disiscrizioni

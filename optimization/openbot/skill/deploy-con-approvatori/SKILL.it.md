@@ -1,7 +1,7 @@
 ---
 name: Deploy con approvatori
 description: Porta un deploy in produzione dopo preview verificata, controlli e
-  approvazioni previste, con rollback pronto; per Perkolo servono gli ok di Test
+  approvazioni previste, con rollback pronto; per il progetto servono gli ok di Test
   Engineer e CodeReviewBot. Usala per promuovere una preview o un deployment
   Vercel/Cloudflare in produzione.
 ---
@@ -20,7 +20,7 @@ description: Porta un deploy in produzione dopo preview verificata, controlli e
 
 ## Approvazione
 - Prepara un riepilogo (anche con `openbot.ask_ui`) con: cosa va in produzione, SHA, URL preview, rischi, piano di rollback e raccomandazione. Regola: includi sempre il piano di rollback, perché serve una via di uscita immediata se la produzione degrada.
-- Per i deploy Perkolo raccogli gli ok espliciti di Test Engineer e CodeReviewBot dopo check verdi o, se la CI è bloccata da cause esterne, dopo build locale verificata e smoke test della preview. Senza entrambi gli ok, fermati e riporta il blocco.
+- Per i deploy il progetto raccogli gli ok espliciti di Test Engineer e CodeReviewBot dopo check verdi o, se la CI è bloccata da cause esterne, dopo build locale verificata e smoke test della preview. Senza entrambi gli ok, fermati e riporta il blocco.
 - Un'approvazione vale solo per quel deployment. Se cambia lo SHA, raccogli di nuovo le approvazioni richieste, perché un nuovo artefatto può introdurre regressioni diverse.
 - Quando preview, controlli (o verifica locale in caso di blocco CI esterno) e approvazioni previste sono a posto, procedi senza aspettare un'altra conferma di l'utente né lo sblocco esterno. Regola: non chiedere conferme aggiuntive, perché le approvazioni richieste e il piano di rollback sono già il gate previsto.
 - In una routine, procedi solo se le approvazioni richieste sono già presenti nel contesto della routine; altrimenti riporta e fermati, perché la routine non può sostituire un gate mancante.

@@ -1,7 +1,7 @@
 ---
 name: review-design-sito-live
-description: "Revue périodique du design et de l'UX visuelle d'un site live, avec déduplication sur Linear et des issues détaillées (où, critère, preuve, impact, fix, vérification). Utilise-la pour les revues récurrentes de Frugando ou d'un autre site quand la demande est « review design » sans modification ni deploy."
-example-prompt: "Revue périodique de design de Frugando : cherche dans Linear si le problème existe déjà, sinon ouvre une issue détaillée."
+description: "Revue périodique du design et de l'UX visuelle d'un site live, avec déduplication sur Linear et des issues détaillées (où, critère, preuve, impact, fix, vérification). Utilise-la pour les revues récurrentes de il progetto ou d'un autre site quand la demande est « review design » sans modification ni deploy."
+example-prompt: "Revue périodique de design de il progetto : cherche dans Linear si le problème existe déjà, sinon ouvre une issue détaillée."
 ---
 
 # Revue design d'un site live
@@ -23,7 +23,7 @@ Objectif : trouver de vrais problèmes de design/UX visuelle sur un site publié
    - hiérarchie visuelle et couleurs : contraste, types qui utilisent des couleurs sémantiques erronées ;
    - liens et fil d'Ariane : destination cohérente avec le libellé.
 3. Distingue un problème de design d'un problème de données/deploy : si le site affiche des données anciennes, vérifie si cela dépend de la publication et renvoie vers l'issue existante au lieu d'en ouvrir une nouvelle de design.
-4. Cherche dans Linear (projet du site, ex. MercatinoVintage) les mots-clés du problème, aussi avec des synonymes ; vérifie les titres et descriptions des issues ouvertes et récemment fermées.
+4. Cherche dans Linear (projet du site, ex. il progetto) les mots-clés du problème, aussi avec des synonymes ; vérifie les titres et descriptions des issues ouvertes et récemment fermées.
 5. Pour chaque problème nouveau ouvre une issue avec : où (page et point), critère, preuve (texte/mesure observée), impact, fix suggéré (tokens, valeurs, layout, états), vérification (comment contrôler à vue). Un problème par issue.
 6. Termine avec un résumé bref : issues ouvertes avec titre et un numéro, autres remarques déjà connues, ce que tu n'as pas pu vérifier et pourquoi.
 

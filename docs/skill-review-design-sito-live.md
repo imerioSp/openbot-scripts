@@ -1,6 +1,6 @@
 # review-design-sito-live
 
-Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di Frugando 
+Review periodica di design e UX visiva su un sito live, con deduplicazione su Linear e issue dettagliate (dove, criterio, evidenza, impatto, fix, verifica). Usala per le review ricorrenti di il progetto 
 
 ## Scopo
 

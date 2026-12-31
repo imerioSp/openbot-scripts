@@ -1,7 +1,8 @@
 ---
 name: Scouting skill da importare
 description: Cerca su Reddit, Hacker News, dev.to, GitHub e web skill/risorse importabili in OpenBot utili ai nostri agenti, le valuta con criteri di sicurezza e costi, evita i duplicati con un log condiviso e propone solo i candidati migliori. Usala nella routine giornaliera di scouting skill o a richiesta quando serve una skill nuova per un agente.
-example-prompt: Esegui la routine di scouting skill: cerca nuove skill importabili in OpenBot su Reddit/HN/dev.to/GitHub, valuta i candidati e proponi solo le novità rispetto al log.
+example-prompt: >-
+  Esegui la routine di scouting skill: cerca nuove skill importabili in OpenBot su Reddit/HN/dev.to/GitHub, valuta i candidati e proponi solo le novità rispetto al log.
 ---
 
 # Scouting skill da importare in OpenBot

@@ -90,6 +90,15 @@
       "role": "qa"
     },
     {
+      "slug": "adsense-slot",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/adsense-slot/",
+      "it": "Integra unità AdSense manuali in un sito statico/Astro con consenso, spazio riservato anti-CLS e posizioni non invasive. Usala quando aggiungi o sposti slot pubblicitari, quando un annuncio causa layout shift o quando devi verificare ads.txt, CTA e consenso.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "agent-chat-healthcheck",
       "group": "openbot",
       "path": "optimization/openbot/skill/agent-chat-healthcheck/",
@@ -306,6 +315,15 @@
       "role": "seo"
     },
     {
+      "slug": "codex-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/codex-cli/",
+      "it": "Come usare Codex CLI (/data/.local/bin/codex v0.180.0) su questo server: verifica e ripristino del login ChatGPT con codice dispositivo, interrogazione headless dei task con codex exec, gestione delle sessioni e verifica dell'esito. Usala quando devi eseguire un task con Codex CLI, ripristinare l'accesso o gestire le sessioni.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "commenti-social-nel-tono-canale",
       "group": "openbot",
       "path": "optimization/openbot/skill/commenti-social-nel-tono-canale/",
@@ -459,6 +477,15 @@
       "role": "content"
     },
     {
+      "slug": "decoder-paper",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/decoder-paper/",
+      "it": "Estrae da un paper scientifico denso la domanda, il metodo, i risultati chiave e i limiti, in forma leggibile in pochi minuti. Usala quando devi capire un articolo tecnico o scientifico senza leggerlo tutto.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "delegare-analisi-via-orchestratore",
       "group": "openbot",
       "path": "optimization/openbot/skill/delegare-analisi-via-orchestratore/",
@@ -472,8 +499,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
       "it": "Pubblica un sito statico su Cloudflare Pages con direct upload (wrangler), da terminale o da GitHub Actions dopo un push. Usala quando il progetto Pages non è collegato al Git o serve un deploy manuale/automatico della cartella statica, con verifica e rollback.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -562,8 +589,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/emulazione-safari-iphone/",
       "it": "Installa e usa Playwright con WebKit per emulare Safari su iPhone in Linux, scegliendo un device descriptor iPhone invece di limitarsi a user agent e viewport. Serve per test UI, frontend, pixel e accessibilità quando non è disponibile un dispositivo Apple reale.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "qa"
     },
     {
@@ -594,6 +621,24 @@
       "role": "automation"
     },
     {
+      "slug": "fix-lint-e-permessi-su-repo",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/fix-lint-e-permessi-su-repo/",
+      "it": "Corregge errori di lint (ruff, EXE001, mypy) su repo clonati con core.fileMode false, ripristinando i bit esecutivi via git index e applicando fix minimi. Usa quando la CI segnala script non eseguibili o warning mypy ripetuti su un branch di audit.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "data"
+    },
+    {
+      "slug": "flusso-canale-da-richiesta-singola",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/flusso-canale-da-richiesta-singola/",
+      "it": "Procedura per modificare un canale (messaggio, pin, impostazioni) quando i tool di canale esigono che il turno parta da un solo messaggio dell'utente. Usala quando una richiesta tocca un canale e il turno contiene anche messaggi di agenti.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "data"
+    },
+    {
       "slug": "flusso-pr-con-review-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/flusso-pr-con-review-multi-agente/",
@@ -601,6 +646,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "freebuff-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/freebuff-cli/",
+      "it": "Come usare Freebuff CLI (/data/tools/node/bin/freebuff v0.2.39) su questo server: verifica e ripristino del login con freebuff login + link nel browser, esecuzione di task pilotando la TUI interattiva con una pseudo-TTY Python (nessun flag -p, nessuna pipe in input), lettura dell'esito dai file di sessione, gestione delle sessioni con --continue e verifica dell'esito. Usala quando devi eseguire un task con Freebuff, ripristinare l'accesso o gestire le sessioni.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "frontend-test-hardening",
@@ -625,8 +679,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
       "it": "Genera una bozza di changelog leggendo la cronologia git (git log) tra due riferimenti (tag, commit o intervallo): raggruppa i commit per tipo, segnala breaking change e produce note di rilascio in Markdown pronte da rivedere. Usala quando va preparato un changelog o le note di una release.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "general"
     },
     {
@@ -637,6 +691,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "gestione-captcha-takeover",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/gestione-captcha-takeover/",
+      "it": "Gestisce un CAPTCHA senza aggirarlo: riconosce il blocco, chiede il takeover umano nel browser persistente, aspetta l'esito e riprende il flusso. Usala quando un modulo, un login o una pagina di concorso mostra un CAPTCHA che non puoi completare da solo.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "giocate-giornaliere-concorsi",
@@ -666,12 +729,30 @@
       "role": "automation"
     },
     {
+      "slug": "giro-sicurezza-multiprogetto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/giro-sicurezza-multiprogetto/",
+      "it": "Esegue un giro di analisi di sicurezza su più progetti, uno alla volta, con checkpoint e report salvato dopo ogni progetto. Usala quando un workflow o l'utente chiede analisi di sicurezza per una lista di progetti.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
       "slug": "github-pr-merge-fallback",
       "group": "openbot",
       "path": "optimization/openbot/skill/github-pr-merge-fallback/",
       "it": "Esegue la merge di una pull request quando l'integrazione GitHub restituisce 403, usando le API REST con token prelevato dalla Vault. Usalo quando la merge automatica fallisce per permessi dell'integrazione su una PR con CI verde.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
+      "role": "automation"
+    },
+    {
+      "slug": "import-md-notion-subpages",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/import-md-notion-subpages/",
+      "it": "Scansiona pagine Notion per link a file .md locali, li importa come sottopagine Notion sotto l'hub di progetto corretto e sostituisce i link con menzioni native Notion.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "automation"
     },
     {
@@ -774,6 +855,15 @@
       "role": "frontend"
     },
     {
+      "slug": "kiro-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/kiro-cli/",
+      "it": "Come usare Kiro CLI (kiro-cli v3.14.0, account Builder ID gratuito) su questo server: verifica e ripristino del login, esecuzione headless dei task, scelta del modello per consumare meno crediti, gestione delle sessioni e verifica dell'esito. Usala quando devi eseguire un task con Kiro CLI, ripristinare l'accesso o gestire le sessioni.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -817,6 +907,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
+    },
+    {
+      "slug": "login-antigravity-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/login-antigravity-cli/",
+      "it": "Procedura di login/ri-login headless e verifica di Antigravity CLI (agy) per l'account Google AI Pro. Usala quando agy non è autenticato, la chiamata fallisce per autenticazione, o prima di dichiarare che il login è ok.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
     },
     {
       "slug": "manutenzione-prestazioni-pc",
@@ -882,6 +981,24 @@
       "role": "backend"
     },
     {
+      "slug": "omi-login",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/omi-login/",
+      "it": "Esegue il login a Omi CLI tramite device code flow. Usare quando l'utente chiede di autenticarsi o connettersi a Omi CLI.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
+      "slug": "openrouter-free-come-fallback",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/openrouter-free-come-fallback/",
+      "it": "Configura i modelli gratuiti di OpenRouter come fallback in OpenCode tramite un proxy locale che riscrive /v1 in /api/v1 e un provider personalizzato nell'interfaccia, senza modificare il runtime né spendere nulla.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "backend"
+    },
+    {
       "slug": "pacchetto-songwriting",
       "group": "openbot",
       "path": "optimization/openbot/skill/pacchetto-songwriting/",
@@ -889,6 +1006,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "seo"
+    },
+    {
+      "slug": "pause-repo-cron",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/pause-repo-cron/",
+      "it": "Mette in pausa o ripristina i trigger schedulati (cron `schedule`) dei workflow GitHub Actions su uno o più repo, completando commit, push e PR dove serve, in un solo giro. Usala quando l'utente chiede di sospendere o riattivare i cron di un repo.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "pdf-ua-accessibili-da-markdown",
@@ -934,6 +1060,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "proposte-canali-copia-incolla",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/proposte-canali-copia-incolla/",
+      "it": "Presenta istruzioni o modifiche per i canali come blocchi di testo pronti da copiare e incollare in chat, uno per canale, senza passaggi intermedi né richieste di conferma. Da usare ogni volta che si propongono titoli, istruzioni o membri di canali all'utente.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "general"
     },
     {
       "slug": "pstack",
@@ -1012,8 +1147,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/report-consumi-agenti/",
       "it": "Usala quando l'utente o Orchestratore chiedono quanti token e crediti hanno consumato gli agenti (oggi, ieri, per bot o per modello), un confronto tra giorni o quanto è affidabile un modello. Legge il database locale di OpenBot con uno script Python e restituisce una tabella sintetica con un indice di affidabilità per modello.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -1051,6 +1186,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "revisione-periodica-di-memorie-e-skill",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/revisione-periodica-di-memorie-e-skill/",
+      "it": "Ripara le memorie e le skill di un agente o di una flotta: elenca, corregge i fatti sbagliati, rimuove ciò che è superato o duplicato, unisce le voci vicine quando il limite è vicino, crea solo una skill per un lavoro ripetibile che manca e disattiva quelle non più usate. Usala in una revisione periodica automatica o a richiesta.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "automation"
     },
     {
       "slug": "revisione-testi-legali",
@@ -1125,6 +1269,15 @@
       "role": "automation"
     },
     {
+      "slug": "riformattazione-doc-md-notion",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/riformattazione-doc-md-notion/",
+      "it": "Riformatta in blocco documenti Markdown e pagine Notion con una pipeline script+modello, risparmiando token: lo script fa la struttura, il modello solo la prosa. Usala quando serve uniformare molti documenti esistenti.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "ripristino-agente-eliminato",
       "group": "openbot",
       "path": "optimization/openbot/skill/ripristino-agente-eliminato/",
@@ -1161,6 +1314,15 @@
       "role": "data"
     },
     {
+      "slug": "scouting-skill-da-importare",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/scouting-skill-da-importare/",
+      "it": "Cerca su Reddit, Hacker News, dev.to, GitHub e web skill/risorse importabili in OpenBot utili ai nostri agenti, le valuta con criteri di sicurezza e costi, evita i duplicati con un log condiviso e propone solo i candidati migliori. Usala nella routine giornaliera di scouting skill o a richiesta quando serve una skill nuova per un agente.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "qa"
+    },
+    {
       "slug": "secure-code-guidance",
       "group": "openbot",
       "path": "optimization/openbot/skill/secure-code-guidance/",
@@ -1174,8 +1336,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/seo-audit/",
       "it": "Audit SEO automatico di un sito: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, performance e stato su Google Search Console e Bing. Usala quando devi verificare o migliorare l'indicizzazione di un sito web.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "seo"
     },
     {
@@ -1267,6 +1429,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "ux-writing-prodotto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/ux-writing-prodotto/",
+      "it": "Scrive o rivede i testi dentro un prodotto: etichette, titoli, stati vuoti, caricamento ed errore, onboarding, avvisi di sistema, messaggi di API e agenti, email transazionali, testi alternativi e nomi accessibili. Verifica ogni frase sul codice e controlla lunghezza, glossario e segnaposto con un linter. Usala quando la richiesta tocca testi di interfaccia o messaggi di prodotto. Non per pagine marketing o per pipeline di traduzione.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "frontend"
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -1413,6 +1584,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "adsense-slot",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/adsense-slot/",
+      "en": "Integrates manual AdSense units in a static/Astro site with consent, anti-CLS reserved space and non-invasive positions. Use when adding or moving ad slots, when an ad causes CLS, or when you need to verify ads.txt, CTA and consent.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "agent-chat-healthcheck",
@@ -1631,6 +1811,15 @@
       "role": "seo"
     },
     {
+      "slug": "codex-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/codex-cli/",
+      "en": "Codex CLI assistance: installation, command to start a coding session, prompt and task management, integration with OpenCode and result output.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "commenti-social-nel-tono-canale",
       "group": "openbot",
       "path": "optimization/openbot/skill/commenti-social-nel-tono-canale/",
@@ -1784,6 +1973,15 @@
       "role": "content"
     },
     {
+      "slug": "decoder-paper",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/decoder-paper/",
+      "en": "Paper decoding and scientific analysis: extraction of key points, results verification, methodology checks and annotations for future research.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "delegare-analisi-via-orchestratore",
       "group": "openbot",
       "path": "optimization/openbot/skill/delegare-analisi-via-orchestratore/",
@@ -1797,8 +1995,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
       "en": "Publish a static site to Cloudflare Pages with a direct upload (wrangler), from a terminal or from GitHub Actions after a push. Use when the Pages project is not connected to Git or you need a manual/automatic deploy of a ready static folder, with verification and rollback.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -1887,8 +2085,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/emulazione-safari-iphone/",
       "en": "Install and use Playwright with WebKit to emulate Safari on iPhone on Linux, choosing an iPhone device descriptor instead of just user agent and viewport. For UI, frontend, pixel and accessibility testing when no real Apple device is available.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "qa"
     },
     {
@@ -1919,6 +2117,24 @@
       "role": "automation"
     },
     {
+      "slug": "fix-lint-e-permessi-su-repo",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/fix-lint-e-permessi-su-repo/",
+      "en": "Fixes lint errors (ruff, EXE001, mypy) on repos cloned with core.fileMode false, restoring executable bits via git index and applying minimal fixes. Use when CI reports non-executable scripts or repeated mypy warnings on an audit branch.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "data"
+    },
+    {
+      "slug": "flusso-canale-da-richiesta-singola",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/flusso-canale-da-richiesta-singola/",
+      "en": "Handles one-channel reporting at a time: procedures for reporting problematic channels, documentation of actions taken and follow-up with the coordinator, maintaining full traceability.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "data"
+    },
+    {
       "slug": "flusso-pr-con-review-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/flusso-pr-con-review-multi-agente/",
@@ -1926,6 +2142,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "freebuff-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/freebuff-cli/",
+      "en": "Tool for managing free operations with various LLM providers: free model configuration, consumption monitoring and remaining quota tracking, alerts when approaching limits.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "frontend-test-hardening",
@@ -1950,8 +2175,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
       "en": "Generate a changelog draft by reading git history (git log) between two refs (tags, commits, or a range): group commits by type, flag breaking changes, and produce release notes in Markdown ready for review. Use when a changelog or release notes need to be prepared.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "general"
     },
     {
@@ -1962,6 +2187,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "gestione-captcha-takeover",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/gestione-captcha-takeover/",
+      "en": "Procedure for handling captchas during automatic routine execution: captcha solving services, fallback when the service fails and occurrence logging.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "giocate-giornaliere-concorsi",
@@ -1991,12 +2225,30 @@
       "role": "automation"
     },
     {
+      "slug": "giro-sicurezza-multiprogetto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/giro-sicurezza-multiprogetto/",
+      "en": "Weekly security audit of all accessible projects: checks policies, tables without RLS and excessive permissions, produces an ok/ko report with table, policies, risk and severity per ko project.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
       "slug": "github-pr-merge-fallback",
       "group": "openbot",
       "path": "optimization/openbot/skill/github-pr-merge-fallback/",
       "en": "Merges a pull request when the GitHub integration returns 403, using REST APIs with a token taken from the Vault. Use it when automatic merge fails due to integration permissions on a PR with green CI.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
+      "role": "automation"
+    },
+    {
+      "slug": "import-md-notion-subpages",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/import-md-notion-subpages/",
+      "en": "Imports Notion pages with subpages from Markdown files: parallel page reading, targeted content extraction, huge output saved to local file and agent rules update.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "automation"
     },
     {
@@ -2099,6 +2351,15 @@
       "role": "frontend"
     },
     {
+      "slug": "kiro-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/kiro-cli/",
+      "en": "Kiro CLI assistance: installation, command to start a coding session, prompt and task management, integration with OpenCode and result output.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -2142,6 +2403,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
+    },
+    {
+      "slug": "login-antigravity-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/login-antigravity-cli/",
+      "en": "Antigravity CLI login procedure: authentication via Vault secrets, session token management and successful access verification.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
     },
     {
       "slug": "manutenzione-prestazioni-pc",
@@ -2207,6 +2477,24 @@
       "role": "backend"
     },
     {
+      "slug": "omi-login",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/omi-login/",
+      "en": "OpenBot agent login procedure: using MCP tools (openbot_browser.list_logins, submit_secret) to access the site, without saving credentials in memory.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
+      "slug": "openrouter-free-come-fallback",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/openrouter-free-come-fallback/",
+      "en": "Configure free OpenRouter models as fallback in OpenCode via a local proxy that rewrites /v1 to /api/v1 and a custom provider in the interface, without modifying the runtime or spending anything.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "backend"
+    },
+    {
       "slug": "pacchetto-songwriting",
       "group": "openbot",
       "path": "optimization/openbot/skill/pacchetto-songwriting/",
@@ -2214,6 +2502,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "seo"
+    },
+    {
+      "slug": "pause-repo-cron",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/pause-repo-cron/",
+      "en": "Temporary pause of a cron job on a repository: identifying the cron job, temporary suspension and controlled restart at a later time.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "pdf-ua-accessibili-da-markdown",
@@ -2259,6 +2556,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "proposte-canali-copia-incolla",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/proposte-canali-copia-incolla/",
+      "en": "Presenta instrucciones o modificaciones para los canales como bloques de texto listos para copiar y pegar en chat, uno por canal, sin pasos intermedios ni solicitud de confirmación. Usa cada vez que propones títulos, instrucciones o miembros de canales al usuario.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "general"
     },
     {
       "slug": "pstack",
@@ -2337,8 +2643,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/report-consumi-agenti/",
       "en": "Use it when the user or Orchestrator ask how many tokens and credits agents have consumed (today, yesterday, per bot or per model), a comparison between days, or how reliable a model is. Reads the local OpenBot database with a Python script and returns a concise table with a reliability index per model.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -2376,6 +2682,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "revisione-periodica-di-memorie-e-skill",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/revisione-periodica-di-memorie-e-skill/",
+      "en": "Review an agent's or fleet's memories and skills: list entries, correct inaccurate facts, remove outdated or duplicate items, merge related entries when nearing the limit, create a skill only for a recurring missing workflow, and disable unused skills. Use for scheduled or requested reviews.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "automation"
     },
     {
       "slug": "revisione-testi-legali",
@@ -2450,6 +2765,15 @@
       "role": "automation"
     },
     {
+      "slug": "riformattazione-doc-md-notion",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/riformattazione-doc-md-notion/",
+      "en": "Reformats Markdown documents for Notion: structure conversion, frontmatter adjustment, preserving hyperlinks and heading format adaptation.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "ripristino-agente-eliminato",
       "group": "openbot",
       "path": "optimization/openbot/skill/ripristino-agente-eliminato/",
@@ -2486,6 +2810,15 @@
       "role": "data"
     },
     {
+      "slug": "scouting-skill-da-importare",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/scouting-skill-da-importare/",
+      "en": "Skill to search and evaluate new skills to import into OpenBot agents: repository analysis, license and requirement verification, real-world testing, voting and decision, fork adaptation, registration MCP, agent rules update and final review.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "qa"
+    },
+    {
       "slug": "secure-code-guidance",
       "group": "openbot",
       "path": "optimization/openbot/skill/secure-code-guidance/",
@@ -2499,8 +2832,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/seo-audit/",
       "en": "Automated SEO audit of a website: HTTP, robots, sitemap, meta tags, canonical, hreflang, JSON-LD, performance and status on Google Search Console and Bing. Use it when you need to verify or improve a website's indexing.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "seo"
     },
     {
@@ -2592,6 +2925,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "ux-writing-prodotto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/ux-writing-prodotto/",
+      "en": "Write or revise text inside a product: labels, titles, empty states, loading and error messages, onboarding, system notices, API and agent messages, transactional emails, alt text, and accessible names. Check each phrase against the code and validate length, glossary terms, and placeholders with a linter. Use for product UI copy and messages, not marketing pages or translation pipelines.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "frontend"
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -2738,6 +3080,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "adsense-slot",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/adsense-slot/",
+      "fr": "Intégrer des unités AdSense manuelles sur un site statique/Astro avec consentement, espace réservé anti-CLS et positions non invasives. À utiliser pour ajouter ou déplacer des slots publicitaires, lorsqu'une annonce provoque un CLS, ou lorsqu'il faut vérifier ads.txt, CTA et consentement.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "agent-chat-healthcheck",
@@ -2956,6 +3307,15 @@
       "role": "seo"
     },
     {
+      "slug": "codex-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/codex-cli/",
+      "fr": "Assistance Codex CLI : installation, commande pour démarrer une session de coding, gestion des prompts et des tâches de coding, intégration avec OpenCode et affichage des résultats.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "commenti-social-nel-tono-canale",
       "group": "openbot",
       "path": "optimization/openbot/skill/commenti-social-nel-tono-canale/",
@@ -3109,6 +3469,15 @@
       "role": "content"
     },
     {
+      "slug": "decoder-paper",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/decoder-paper/",
+      "fr": "Décodage et analyse de papers scientifiques : extraction des points clés, synthèse des résultats, vérification des méthodologies et annotations pour une recherche ultérieure.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "delegare-analisi-via-orchestratore",
       "group": "openbot",
       "path": "optimization/openbot/skill/delegare-analisi-via-orchestratore/",
@@ -3122,8 +3491,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
       "fr": "Publie un site statique sur Cloudflare Pages par upload direct (wrangler), depuis un terminal ou via GitHub Actions après un push. À utiliser quand le projet Pages n'est pas relié à Git ou qu'il faut un déploiement manuel/automatique du dossier statique, avec vérification et rollback.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -3212,8 +3581,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/emulazione-safari-iphone/",
       "fr": "Installe et utilise Playwright avec WebKit pour émuler Safari sur iPhone sous Linux, en choisissant un device descriptor iPhone plutôt que de se limiter à l'user agent et à la viewport. Utile pour les tests UI, frontend, pixel et accessibilité lorsqu'aucun appareil Apple réel n'est disponible.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "qa"
     },
     {
@@ -3244,6 +3613,24 @@
       "role": "automation"
     },
     {
+      "slug": "fix-lint-e-permessi-su-repo",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/fix-lint-e-permessi-su-repo/",
+      "fr": "Corrige les erreurs de lint (ruff, EXE001, mypy) sur des dépôts clonés avec core.fileMode false, en restaurant les bits exécutables via git index et en appliquant des corrections minimales. À utiliser quand le CI signale des scripts non exécutables ou des avertissements mypy répétés sur une branche d'audit.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "data"
+    },
+    {
+      "slug": "flusso-canale-da-richiesta-singola",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/flusso-canale-da-richiesta-singola/",
+      "fr": "Gère le rapport d'un canal à la fois : procédures pour signaler des canaux problématiques, documentation des actions entreprises et suivi avec le coordinateur, traçabilité complète.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "data"
+    },
+    {
       "slug": "flusso-pr-con-review-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/flusso-pr-con-review-multi-agente/",
@@ -3251,6 +3638,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "freebuff-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/freebuff-cli/",
+      "fr": "Outil de gestion des opérations gratuites avec divers fournisseurs LLM : configuration des modèles gratuits, suivi de la consommation et des quotas restants, alertes lorsqu'on approche les limites.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "frontend-test-hardening",
@@ -3275,8 +3671,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
       "fr": "Génère un brouillon de changelog en lisant l'historique git (git log) entre deux références (tags, commits ou plage) : regroupe les commits par type, signale les breaking changes et produit des notes de version en Markdown prêtes à relire. À utiliser pour préparer un changelog ou des notes de release.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "general"
     },
     {
@@ -3287,6 +3683,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "gestione-captcha-takeover",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/gestione-captcha-takeover/",
+      "fr": "Procédure de gestion des captchas lors de l'exécution de routines automatiques : utilisation de services de résolution de captchas, fallback en cas d'échec du service et journalisation des occurrences.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "giocate-giornaliere-concorsi",
@@ -3316,12 +3721,30 @@
       "role": "automation"
     },
     {
+      "slug": "giro-sicurezza-multiprogetto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/giro-sicurezza-multiprogetto/",
+      "fr": "Audit de sécurité hebdomadaire de tous les projets accessibles : vérifie les policies, les tables sans RLS et les permissions excessives, produit un rapport ok/ko avec tableau, policies, risque et gravité par projet ko.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
       "slug": "github-pr-merge-fallback",
       "group": "openbot",
       "path": "optimization/openbot/skill/github-pr-merge-fallback/",
       "fr": "Effectue la fusion d'une pull request quand l'intégration GitHub renvoie 403, en utilisant les API REST avec un token récupéré depuis la Vault. Utilise-la quand la fusion automatique échoue à cause des permissions de l'intégration sur une PR avec un CI vert.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
+      "role": "automation"
+    },
+    {
+      "slug": "import-md-notion-subpages",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/import-md-notion-subpages/",
+      "fr": "Importe les pages Notion avec sous-pages depuis des fichiers Markdown : lecture parallèle des pages, extraction ciblée des contenus, sauvegarde de l'output énorme en fichier local et mise à jour des règles des agents.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "automation"
     },
     {
@@ -3424,6 +3847,15 @@
       "role": "frontend"
     },
     {
+      "slug": "kiro-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/kiro-cli/",
+      "fr": "Assistance Kiro CLI : installation, commande pour démarrer une session de coding, gestion des prompts et des tâches de coding, intégration avec OpenCode et affichage des résultats.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -3467,6 +3899,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
+    },
+    {
+      "slug": "login-antigravity-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/login-antigravity-cli/",
+      "fr": "Procédure de connexion antigravity CLI : authentification via les secrets Vault, gestion du jeton de session et vérification de la connexion réussie.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
     },
     {
       "slug": "manutenzione-prestazioni-pc",
@@ -3532,6 +3973,24 @@
       "role": "backend"
     },
     {
+      "slug": "omi-login",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/omi-login/",
+      "fr": "Procédure de connexion agent OpenBot : utilisation des outils MCP (openbot_browser.list_logins, submit_secret) pour accéder au site, sans sauvegarder les credentials en mémoire.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
+      "slug": "openrouter-free-come-fallback",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/openrouter-free-come-fallback/",
+      "fr": "Configurez les modèles gratuits OpenRouter comme fallback dans OpenCode via un proxy local qui réécrit /v1 en /api/v1 et un provider personnalisé dans l'interface, sans modifier le runtime ni dépenser rien.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "backend"
+    },
+    {
       "slug": "pacchetto-songwriting",
       "group": "openbot",
       "path": "optimization/openbot/skill/pacchetto-songwriting/",
@@ -3539,6 +3998,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "seo"
+    },
+    {
+      "slug": "pause-repo-cron",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/pause-repo-cron/",
+      "fr": "Mise en pause temporaire d'un job cron sur un repository : identification du job cron, suspension temporaire et redémarrage contrôlé à un moment ultérieur.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "pdf-ua-accessibili-da-markdown",
@@ -3584,6 +4052,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "proposte-canali-copia-incolla",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/proposte-canali-copia-incolla/",
+      "fr": "Présente des instructions ou modifications pour les canaux sous forme de blocs de texte prêts à copier et coller dans le chat, un par canal, sans étapes intermédiaires ni demande de confirmation. À utiliser à chaque fois que vous proposez des titres, des instructions ou des membres de canaux à l'utilisateur.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "general"
     },
     {
       "slug": "pstack",
@@ -3662,8 +4139,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/report-consumi-agenti/",
       "fr": "Utilise-la quand l'utilisateur ou l'Orchestrateur demandent combien de tokens et crédits les agents ont consommé (aujourd'hui, hier, par bot ou par modèle), une comparaison entre jours ou la fiabilité d'un modèle. Lit la base de données locale d'OpenBot avec un script Python et rend un tableau synthétique avec un indice de fiabilité par modèle.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -3701,6 +4178,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "revisione-periodica-di-memorie-e-skill",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/revisione-periodica-di-memorie-e-skill/",
+      "fr": "Passez en revue les mémoires et les compétences d'un agent ou d'une flotte : listez-les, corrigez les faits inexacts, supprimez les éléments obsolètes ou en double, fusionnez les entrées proches à l'approche de la limite, ne créez une compétence que pour un processus récurrent manquant et désactivez les compétences inutilisées. À utiliser lors d'une revue périodique ou à la demande.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "automation"
     },
     {
       "slug": "revisione-testi-legali",
@@ -3775,6 +4261,15 @@
       "role": "automation"
     },
     {
+      "slug": "riformattazione-doc-md-notion",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/riformattazione-doc-md-notion/",
+      "fr": "Redéfinit les documents Markdown pour Notion : conversion des structures, ajustement du frontmatter, préservation des liens hypertextes et adaptation du format heading.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "ripristino-agente-eliminato",
       "group": "openbot",
       "path": "optimization/openbot/skill/ripristino-agente-eliminato/",
@@ -3811,6 +4306,15 @@
       "role": "data"
     },
     {
+      "slug": "scouting-skill-da-importare",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/scouting-skill-da-importare/",
+      "fr": "Compétence permettant de rechercher et d'évaluer de nouvelles compétences à importer dans les agents OpenBot : analyse du dépôt, vérification de la licence et des exigences, tests dans des situations réelles, vote et décision, adaptation du fork, enregistrement MCP, mise à jour des règles de l'agent et revue finale.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "qa"
+    },
+    {
       "slug": "secure-code-guidance",
       "group": "openbot",
       "path": "optimization/openbot/skill/secure-code-guidance/",
@@ -3824,8 +4328,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/seo-audit/",
       "fr": "Audit SEO automatisé d'un site web : HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, performance et état sur Google Search Console et Bing. À utiliser quand il faut vérifier ou améliorer l'indexation d'un site web.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "seo"
     },
     {
@@ -3917,6 +4421,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "ux-writing-prodotto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/ux-writing-prodotto/",
+      "fr": "Rédigez ou révisez les textes d'un produit : libellés, titres, états vides, messages de chargement et d'erreur, onboarding, avis système, messages d'API et d'agents, e-mails transactionnels, textes alternatifs et noms accessibles. Vérifiez chaque phrase dans le code, puis contrôlez sa longueur, le glossaire et les variables avec un linter. Pour les textes d'interface et messages produit, pas pour le marketing ni les pipelines de traduction.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "frontend"
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -4063,6 +4576,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "adsense-slot",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/adsense-slot/",
+      "es": "Integra unidades AdSense manuales en un sitio estático/Astro con consentimiento, espacio reserved anti-CLS y posiciones no invasivas. Úsalo al agregar o mover slots publicitarios, cuando un anuncio causa CLS, o cuando necesites verificar ads.txt, CTA y consentimiento.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "agent-chat-healthcheck",
@@ -4281,6 +4803,15 @@
       "role": "seo"
     },
     {
+      "slug": "codex-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/codex-cli/",
+      "es": "Asistencia para codex CLI : instalación, comando para iniciar una sesión de coding, gestión de prompts y tareas de coding, integración con OpenCode y salida de resultados.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "commenti-social-nel-tono-canale",
       "group": "openbot",
       "path": "optimization/openbot/skill/commenti-social-nel-tono-canale/",
@@ -4434,6 +4965,15 @@
       "role": "content"
     },
     {
+      "slug": "decoder-paper",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/decoder-paper/",
+      "es": "Decodificación y análisis de papers científicos: extracción de los puntos clave, síntesis de resultados, verificación de metodologías y anotaciones para investigación futura.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "delegare-analisi-via-orchestratore",
       "group": "openbot",
       "path": "optimization/openbot/skill/delegare-analisi-via-orchestratore/",
@@ -4447,8 +4987,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
       "es": "Publica un sitio estático en Cloudflare Pages con carga directa (wrangler), desde terminal o desde GitHub Actions después de un push. Úsala cuando el proyecto Pages no está conectado a Git o se necesita un deploy manual/automático de la carpeta estática, con verificación y rollback.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -4537,8 +5077,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/emulazione-safari-iphone/",
       "es": "Instala y usa Playwright con WebKit para emular Safari en iPhone en Linux, eligiendo un device descriptor de iPhone en lugar de limitarse a user agent y viewport. Sirve para test de UI, frontend, píxel y accesibilidad cuando no hay disponible un dispositivo Apple real.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "qa"
     },
     {
@@ -4569,6 +5109,24 @@
       "role": "automation"
     },
     {
+      "slug": "fix-lint-e-permessi-su-repo",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/fix-lint-e-permessi-su-repo/",
+      "es": "Corrige errores de lint (ruff, EXE001, mypy) en repos clonados con core.fileMode false, restaurando los bits ejecutables mediante git index y aplicando fix minimos. Usa cuando la CI indica scripts no ejecutables o warning mypy repetidos en un branch de auditoría.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "data"
+    },
+    {
+      "slug": "flusso-canale-da-richiesta-singola",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/flusso-canale-da-richiesta-singola/",
+      "es": "Maneja el reporte de un canal a la vez : procedimientos para reportar canales problemáticos, documentación de las acciones tomadas y seguimiento con el coordinador, manteniendo rastreabilidad completa.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "data"
+    },
+    {
       "slug": "flusso-pr-con-review-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/flusso-pr-con-review-multi-agente/",
@@ -4576,6 +5134,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "freebuff-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/freebuff-cli/",
+      "es": "Herramienta para gestionar operaciones gratuitas con diversos proveedores LLM : configuración de modelos gratuitos, monitoreo de consumo y seguimiento de los quotas restantes, alertas cuando se acercan los límites.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "frontend-test-hardening",
@@ -4600,8 +5167,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
       "es": "Genera un borrador de changelog leyendo el historial de git (git log) entre dos referencias (tags, commits o rango): agrupa commits por tipo, marca breaking changes y produce notas de versión en Markdown listas para revisar. Úsala cuando haya que preparar un changelog o notas de lanzamiento.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "general"
     },
     {
@@ -4612,6 +5179,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "gestione-captcha-takeover",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/gestione-captcha-takeover/",
+      "es": "Procedimiento para manejar captchas durante la ejecución de rutinas automáticas : uso de servicios de resolución de captchas, fallback cuando el servicio falla y registro de ocurrencias.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "giocate-giornaliere-concorsi",
@@ -4641,12 +5217,30 @@
       "role": "automation"
     },
     {
+      "slug": "giro-sicurezza-multiprogetto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/giro-sicurezza-multiprogetto/",
+      "es": "Auditoría de seguridad semanal de todos los proyectos accesibles : verifica policies, tables sin RLS y permisos excesivos, produce un informe ok/ko con tabla, policies, riesgo y gravedad por proyecto ko.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
       "slug": "github-pr-merge-fallback",
       "group": "openbot",
       "path": "optimization/openbot/skill/github-pr-merge-fallback/",
       "es": "Ejecuta la merge de una pull request cuando la integración GitHub devuelve 403, usando las API REST con token obtenido de la Vault. Úsala cuando el merge automático falla por permisos de la integración en una PR con CI verde.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
+      "role": "automation"
+    },
+    {
+      "slug": "import-md-notion-subpages",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/import-md-notion-subpages/",
+      "es": "Importa páginas Notion con subpages desde archivos Markdown : lectura paralela de páginas, extracción dirigida de contenidos, salida masiva guardada en archivo local y actualización de las reglas de los agentes.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "automation"
     },
     {
@@ -4749,6 +5343,15 @@
       "role": "frontend"
     },
     {
+      "slug": "kiro-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/kiro-cli/",
+      "es": "Asistencia para kiro CLI : instalación, comando para iniciar una sesión de coding, gestión de prompts y tareas de coding, integración con OpenCode y salida de resultados.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -4792,6 +5395,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
+    },
+    {
+      "slug": "login-antigravity-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/login-antigravity-cli/",
+      "es": "Procedura de login antigravity CLI : autenticación mediante secretos Vault, gestión del token de sesión y verificación de acceso exitoso.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
     },
     {
       "slug": "manutenzione-prestazioni-pc",
@@ -4857,6 +5469,24 @@
       "role": "backend"
     },
     {
+      "slug": "omi-login",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/omi-login/",
+      "es": "Procedura de login agente OpenBot : uso de las herramientas MCP (openbot_browser.list_logins, submit_secret) para acceder al sitio, sin guardar las credenciales en memoria.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
+      "slug": "openrouter-free-come-fallback",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/openrouter-free-come-fallback/",
+      "es": "Configure los modelos gratuitos de OpenRouter como fallback en OpenCode mediante un proxy local que reescribe /v1 a /api/v1 y un proveedor personalizado en la interfaz, sin modificar el runtime ni gastar nada.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "backend"
+    },
+    {
       "slug": "pacchetto-songwriting",
       "group": "openbot",
       "path": "optimization/openbot/skill/pacchetto-songwriting/",
@@ -4864,6 +5494,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "seo"
+    },
+    {
+      "slug": "pause-repo-cron",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/pause-repo-cron/",
+      "es": "Pausa temporal de un job cron en un repository : identificación del job cron, suspensión temporal y reinicio controlado en un momento posterior.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "pdf-ua-accessibili-da-markdown",
@@ -4909,6 +5548,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "proposte-canali-copia-incolla",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/proposte-canali-copia-incolla/",
+      "es": "Presenta instrucciones o modificaciones para los canales como bloques de texto listos para copiar y pegar en chat, uno por canal, sin pasos intermedios ni solicitud de confirmación. Usa cada vez que propones títulos, instrucciones o miembros de canales al usuario.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "general"
     },
     {
       "slug": "pstack",
@@ -4987,8 +5635,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/report-consumi-agenti/",
       "es": "Úsala cuando el usuario u Orchestrator preguntan cuántos tokens y créditos han consumido los agentes (hoy, ayer, por bot o por modelo), una comparación entre días o cuán fiable es un modelo. Lee la base de datos local de OpenBot con un script Python y devuelve una tabla sintética con un índice de fiabilidad por modelo.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -5026,6 +5674,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "revisione-periodica-di-memorie-e-skill",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/revisione-periodica-di-memorie-e-skill/",
+      "es": "Revisa las memorias y habilidades de un agente o una flota: enumera las entradas, corrige los datos inexactos, elimina lo obsoleto o duplicado, combina entradas relacionadas cuando se acerque el límite, crea una habilidad solo para un flujo de trabajo recurrente que falte y desactiva las habilidades que ya no se usan. Úsala en revisiones periódicas o cuando se soliciten.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "automation"
     },
     {
       "slug": "revisione-testi-legali",
@@ -5100,6 +5757,15 @@
       "role": "automation"
     },
     {
+      "slug": "riformattazione-doc-md-notion",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/riformattazione-doc-md-notion/",
+      "es": "Reformatea documentos Markdown para Notion : conversión de estructuras, ajuste del frontmatter, preservación de enlaces hipertexto y adaptación del formato heading.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "ripristino-agente-eliminato",
       "group": "openbot",
       "path": "optimization/openbot/skill/ripristino-agente-eliminato/",
@@ -5136,6 +5802,15 @@
       "role": "data"
     },
     {
+      "slug": "scouting-skill-da-importare",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/scouting-skill-da-importare/",
+      "es": "Habilidad para buscar y evaluar nuevas habilidades que se importarán en agentes OpenBot: análisis del repositorio, verificación de licencia y requisitos, pruebas en casos reales, votación y decisión, adaptación del fork, registro MCP, actualización de reglas de agente y revisión final.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "qa"
+    },
+    {
       "slug": "secure-code-guidance",
       "group": "openbot",
       "path": "optimization/openbot/skill/secure-code-guidance/",
@@ -5149,8 +5824,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/seo-audit/",
       "es": "Auditoría SEO automática de un sitio web: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, rendimiento y estado en Google Search Console y Bing. Úsala cuando necesites verificar o mejorar la indexación de un sitio web.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "seo"
     },
     {
@@ -5242,6 +5917,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "ux-writing-prodotto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/ux-writing-prodotto/",
+      "es": "Escribe o revisa textos dentro de un producto: etiquetas, títulos, estados vacíos, mensajes de carga y error, onboarding, avisos del sistema, mensajes de API y agentes, correos transaccionales, textos alternativos y nombres accesibles. Comprueba cada frase en el código y valida su longitud, el glosario y los marcadores con un linter. Úsala para textos de interfaz y mensajes de producto, no para marketing ni procesos de traducción.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "frontend"
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -5388,6 +6072,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "adsense-slot",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/adsense-slot/",
+      "de": "Integriert manuelle AdSense-Einheiten in eine statische/Astro-Website mit Zustimmung, anti-CLS-reservierten Plätzen und nicht invasiven Positionen. Verwenden Sie es, wenn Sie Anzeigen hinzufügen oder verschieben, wenn ein Anzeige CLS verursacht, oder wenn Sie ads.txt, CTA und Zustimmung überprüfen müssen.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "agent-chat-healthcheck",
@@ -5606,6 +6299,15 @@
       "role": "seo"
     },
     {
+      "slug": "codex-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/codex-cli/",
+      "de": "Codex CLI-Unterstützung: Installation, Befehl zum Starten einer Coding-Sitzung, Prompt- und Aufgabenverwaltung, Integration in OpenCode und Ausgabeergebnisse.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "commenti-social-nel-tono-canale",
       "group": "openbot",
       "path": "optimization/openbot/skill/commenti-social-nel-tono-canale/",
@@ -5759,6 +6461,15 @@
       "role": "content"
     },
     {
+      "slug": "decoder-paper",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/decoder-paper/",
+      "de": "Paper-Decodierung und -analyse: Extraktion der Schlüsselpunkte, Ergebnisüberprüfung, Methodik-Checks und Anmerkungen für zukünftige Forschung.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "delegare-analisi-via-orchestratore",
       "group": "openbot",
       "path": "optimization/openbot/skill/delegare-analisi-via-orchestratore/",
@@ -5772,8 +6483,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
       "de": "Veröffentlicht eine statische Website auf Cloudflare Pages per Direkt-Upload (wrangler), im Terminal oder über GitHub Actions nach einem Push. Nutzen, wenn das Pages-Projekt nicht mit Git verbunden ist oder ein manueller/automatischer Deploy eines fertigen statischen Ordners nötig ist, mit Prüfung und Rollback.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -5862,8 +6573,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/emulazione-safari-iphone/",
       "de": "Installiert und nutzt Playwright mit WebKit, um Safari auf dem iPhone unter Linux zu emulieren, und wählt dabei einen iPhone-Device-Descriptor statt sich auf User Agent und Viewport zu beschränken. Nötig für UI-Tests, Frontend, Pixel und Barrierefreiheit, wenn kein echtes Apple-Gerät verfügbar ist.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "qa"
     },
     {
@@ -5894,6 +6605,24 @@
       "role": "automation"
     },
     {
+      "slug": "fix-lint-e-permessi-su-repo",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/fix-lint-e-permessi-su-repo/",
+      "de": "Corrige les erreurs de lint (ruff, EXE001, mypy) sur des dépôts clonés avec core.fileMode false, en restaurant les bits exécutables via git index et en appliquant des corrections minimales. À utiliser quand le CI signale des scripts non exécutables ou des avertissements mypy répétés sur une branche d'audit.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "data"
+    },
+    {
+      "slug": "flusso-canale-da-richiesta-singola",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/flusso-canale-da-richiesta-singola/",
+      "de": "Abwicklung eines Kanalberichts nach dem anderen: Verfahren zur Meldung problematischer Kanäle, Dokumentation ergriffener Maßnahmen und Nachfolge mit dem Koordinator, mitvollständige Nachvollziehbarkeit.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "data"
+    },
+    {
       "slug": "flusso-pr-con-review-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/flusso-pr-con-review-multi-agente/",
@@ -5901,6 +6630,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "freebuff-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/freebuff-cli/",
+      "de": "Tool zur Verwaltung freier Operationen mit verschiedenen LLM-Anbietern: Konfiguration kostenloser Modelle, Verbrauchsüberwachung und remaining Quota Tracking, Warnungen bei Annäherung an Limits.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "frontend-test-hardening",
@@ -5925,8 +6663,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
       "de": "Erstellt einen Changelog-Entwurf aus der Git-Historie (git log) zwischen zwei Referenzen (Tags, Commits oder Bereich): gruppiert Commits nach Typ, markiert Breaking Changes und liefert Release Notes in Markdown zur Prüfung. Nutzen, wenn ein Changelog oder Release Notes vorbereitet werden sollen.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "general"
     },
     {
@@ -5937,6 +6675,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "gestione-captcha-takeover",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/gestione-captcha-takeover/",
+      "de": "Vorgehensweise zur Behandlung von Captchas während der automatischen Routineausführung: Verwendung von Captcha-Lösungsdiensten, Fallback bei Service-Ausfall und Protokollierung von Auftretensfällen.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "giocate-giornaliere-concorsi",
@@ -5966,12 +6713,30 @@
       "role": "automation"
     },
     {
+      "slug": "giro-sicurezza-multiprogetto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/giro-sicurezza-multiprogetto/",
+      "de": "Wöchentliche Sicherheitsüberwachung aller zugreifbaren Projekte: Überprüfung von Policies, Tables ohne RLS und übermäßige Berechtigungen, Erstellung eines ok/ko-Berichts mit Tabelle, Policies, Risiko und Schwere pro ko-Projekt.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
       "slug": "github-pr-merge-fallback",
       "group": "openbot",
       "path": "optimization/openbot/skill/github-pr-merge-fallback/",
       "de": "Führt den Merge einer Pull Request durch, wenn die GitHub-Integration 403 zurückgibt, mit den REST-APIs und einem Token aus der Vault. Nutze sie, wenn der automatische Merge wegen der Integrationsrechte auf einer PR mit grünem CI fehlschlägt.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
+      "role": "automation"
+    },
+    {
+      "slug": "import-md-notion-subpages",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/import-md-notion-subpages/",
+      "de": "Importiert Notion-Seiten mit Unterseiten aus Markdown-Dateien: paralleles Lesen der Seiten, gezielte Inhaltsextraktion, große Ausgabe wird in lokaler Datei gespeichert und Regeln der Agenten werden aktualisiert.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "automation"
     },
     {
@@ -6074,6 +6839,15 @@
       "role": "frontend"
     },
     {
+      "slug": "kiro-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/kiro-cli/",
+      "de": "Kiro CLI-Unterstützung: Installation, Befehl zum Starten einer Coding-Sitzung, Prompt- und Aufgabenverwaltung, Integration in OpenCode und Ausgabeergebnisse.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -6117,6 +6891,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
+    },
+    {
+      "slug": "login-antigravity-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/login-antigravity-cli/",
+      "de": "Antigravity CLI-Anmeldeverfahren: Authentifizierung über Vault-Geheimnisse, Verwaltung des Sitzungstokens und erfolgreiche Überprüfung des Zugangs.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
     },
     {
       "slug": "manutenzione-prestazioni-pc",
@@ -6182,6 +6965,24 @@
       "role": "backend"
     },
     {
+      "slug": "omi-login",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/omi-login/",
+      "de": "OpenBot-Agent-Anmeldeverfahren: Nutzung der MCP-Tools (openbot_browser.list_logins, submit_secret) zum Zugriff auf die Website, ohne Credentials im Speicher zu speichern.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
+      "slug": "openrouter-free-come-fallback",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/openrouter-free-come-fallback/",
+      "de": "Konfigurieren Sie kostenlose OpenRouter-Modelle als Fallback in OpenCode über einen lokalen Proxy, der /v1 in /api/v1 umschreibt und einen benutzerdefinierten Provider in der Oberfläche, ohne das Runtime zu ändern oder Kosten zu verursachen.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "backend"
+    },
+    {
       "slug": "pacchetto-songwriting",
       "group": "openbot",
       "path": "optimization/openbot/skill/pacchetto-songwriting/",
@@ -6189,6 +6990,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "seo"
+    },
+    {
+      "slug": "pause-repo-cron",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/pause-repo-cron/",
+      "de": "Temporäre Pause eines Cron-Jobs auf einem Repository: Identifizierung des Cron-Jobs, temporäre Unterbrechung und kontrollierter Neustart zu einem späteren Zeitpunkt.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "pdf-ua-accessibili-da-markdown",
@@ -6234,6 +7044,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "proposte-canali-copia-incolla",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/proposte-canali-copia-incolla/",
+      "de": "Präsentiere Anweisungen oder Änderungen für Kanäle als Textblöcke, bereit zum Kopieren und Einfügen in den Chat, pro Kanal, ohne Zwischenschritte oder Bestätigungsanfragen. Zum Einsatz, wenn du Titel, Anweisungen oder Kanälmitglieder an den Nutzer vorschlägst.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "general"
     },
     {
       "slug": "pstack",
@@ -6312,8 +7131,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/report-consumi-agenti/",
       "de": "Nutze sie, wenn der Nutzer oder Orchestrator fragen, wie viele Tokens und Credits die Agenten verbraucht haben (heute, gestern, pro Bot oder pro Modell), einen Vergleich zwischen Tagen oder wie verlässlich ein Modell ist. Liest die lokale OpenBot-Datenbank mit einem Python-Skript und gibt eine synthetische Tabelle mit einem Zuverlässigkeitsindex pro Modell zurück.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -6351,6 +7170,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "revisione-periodica-di-memorie-e-skill",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/revisione-periodica-di-memorie-e-skill/",
+      "de": "Prüfe die Erinnerungen und Skills eines Agenten oder eines Agententeams: Liste Einträge auf, korrigiere falsche Fakten, entferne veraltete oder doppelte Inhalte, fasse ähnliche Einträge bei knappem Speicher zusammen, erstelle einen Skill nur für einen fehlenden wiederkehrenden Ablauf und deaktiviere ungenutzte Skills. Für regelmäßige oder angeforderte Prüfungen.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "automation"
     },
     {
       "slug": "revisione-testi-legali",
@@ -6425,6 +7253,15 @@
       "role": "automation"
     },
     {
+      "slug": "riformattazione-doc-md-notion",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/riformattazione-doc-md-notion/",
+      "de": "Formatiert Markdown-Dokumente für Notion: Strukturumwandlung, Frontmatter-Anpassung, Erhaltung von Hyperlinks und Anpassung des Headings-Formats.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "ripristino-agente-eliminato",
       "group": "openbot",
       "path": "optimization/openbot/skill/ripristino-agente-eliminato/",
@@ -6461,6 +7298,15 @@
       "role": "data"
     },
     {
+      "slug": "scouting-skill-da-importare",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/scouting-skill-da-importare/",
+      "de": "Skill zum Suchen und Bewerten neuer Skills, die in OpenBot-Agenten importiert werden: Repository-Analyse, Lizenz- und Anforderungenstests, Tests in echten Szenarien, Abstimmungsentscheidung, Fork-Anpassung, MCP-Registrierung, Agenten-Regelaktualisierung und finale Überprüfung.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "qa"
+    },
+    {
       "slug": "secure-code-guidance",
       "group": "openbot",
       "path": "optimization/openbot/skill/secure-code-guidance/",
@@ -6474,8 +7320,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/seo-audit/",
       "de": "Automatisierter SEO-Audit einer Website: HTTP, robots, sitemap, Meta-Tags, canonical, hreflang, JSON-LD, Performance und Status in der Google Search Console und bei Bing. Nutze ihn, wenn du die Indexierung einer Website prüfen oder verbessern willst.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "seo"
     },
     {
@@ -6567,6 +7413,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "ux-writing-prodotto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/ux-writing-prodotto/",
+      "de": "Schreibe oder überarbeite Texte innerhalb eines Produkts: Beschriftungen, Titel, leere Zustände, Lade- und Fehlermeldungen, Onboarding, Systemhinweise, API- und Agentennachrichten, transaktionale E-Mails, Alternativtexte und barrierefreie Namen. Prüfe jede Formulierung anhand des Codes und validiere Länge, Glossarbegriffe und Platzhalter mit einem Linter. Für UI-Texte und Produktnachrichten, nicht für Marketingseiten oder Übersetzungsabläufe.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "frontend"
     },
     {
       "slug": "validare-pronuncia-con-suno",
@@ -6713,6 +7568,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "adsense-slot",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/adsense-slot/",
+      "pt": "Integra unidades AdSense manuais em um site estático/Astro com consentimento, espaço reservado anti-CLS e posições não invasivas. Use ao adicionar ou mover slots de anúncio, quando um anúncio causa CLS, ou quando precisar verificar ads.txt, CTA e consentimento.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "agent-chat-healthcheck",
@@ -6931,6 +7795,15 @@
       "role": "seo"
     },
     {
+      "slug": "codex-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/codex-cli/",
+      "pt": "Assistência CLI codex: instalação, comando para iniciar uma sessão de coding, gerenciamento de prompts e tarefas de coding, integração com OpenCode e saída de resultados.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "commenti-social-nel-tono-canale",
       "group": "openbot",
       "path": "optimization/openbot/skill/commenti-social-nel-tono-canale/",
@@ -7084,6 +7957,15 @@
       "role": "content"
     },
     {
+      "slug": "decoder-paper",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/decoder-paper/",
+      "pt": "Decodificação e análise de papers científicos: extração dos pontos-chave, síntese de resultados, verificação de metodologias e anotações para pesquisa futura.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "delegare-analisi-via-orchestratore",
       "group": "openbot",
       "path": "optimization/openbot/skill/delegare-analisi-via-orchestratore/",
@@ -7097,8 +7979,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/deploy-cloudflare-pages-direct/",
       "pt": "Publica um site estático no Cloudflare Pages com upload direto (wrangler), pelo terminal ou pelo GitHub Actions após um push. Usa quando o projeto Pages não está ligado ao Git ou precisas de um deploy manual/automático da pasta estática, com verificação e rollback.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -7187,8 +8069,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/emulazione-safari-iphone/",
       "pt": "Instala e usa o Playwright com WebKit para emular o Safari no iPhone no Linux, escolhendo um device descriptor de iPhone em vez de se limitar ao user agent e ao viewport. Serve para testes de UI, frontend, pixel e acessibilidade quando não há um dispositivo Apple real disponível.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "qa"
     },
     {
@@ -7219,6 +8101,24 @@
       "role": "automation"
     },
     {
+      "slug": "fix-lint-e-permessi-su-repo",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/fix-lint-e-permessi-su-repo/",
+      "pt": "Corrige erros de lint (ruff, EXE001, mypy) em repositórios clonados com core.fileMode false, restaurando bits executivos via git index e aplicando correções mínimas. Use quando a CI indicar scripts não executáveis ou warnings mypy repetidos em um branch de auditoria.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "data"
+    },
+    {
+      "slug": "flusso-canale-da-richiesta-singola",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/flusso-canale-da-richiesta-singola/",
+      "pt": "Lida com o relato de um canal de cada vez: procedimentos para reportar canais problemáticos, documentação das ações realizadas e acompanhamento com o coordenador, mantendo rastreabilidade completa.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "data"
+    },
+    {
       "slug": "flusso-pr-con-review-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/flusso-pr-con-review-multi-agente/",
@@ -7226,6 +8126,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "security"
+    },
+    {
+      "slug": "freebuff-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/freebuff-cli/",
+      "pt": "Ferramenta para gerenciar operações gratuitas com diversos provedores LLM: configuração de modelos gratuitos, monitoramento de consumo e rastro de quotas restantes, alertas quando se aproximam dos limites.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
     },
     {
       "slug": "frontend-test-hardening",
@@ -7250,8 +8159,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/generazione-changelog-da-git-log/",
       "pt": "Gera um rascunho de changelog lendo o histórico git (git log) entre duas referências (tags, commits ou intervalo): agrupa commits por tipo, sinaliza breaking changes e produz notas de versão em Markdown prontas para revisão. Use quando for preciso preparar um changelog ou notas de release.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "general"
     },
     {
@@ -7262,6 +8171,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "gestione-captcha-takeover",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/gestione-captcha-takeover/",
+      "pt": "Procedimento para tratar captchas durante a execução de rotinas automáticas: uso de serviços de resolução de captchas, fallback quando o serviço falha e registro de ocorrências.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "giocate-giornaliere-concorsi",
@@ -7291,12 +8209,30 @@
       "role": "automation"
     },
     {
+      "slug": "giro-sicurezza-multiprogetto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/giro-sicurezza-multiprogetto/",
+      "pt": "Auditoria de segurança semanal de todos os projetos acessíveis: verifica policies, tables sem RLS e permissos excessivos, produz um relatório ok/ko com tabela, policies, risco e severidade por projeto ko.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
       "slug": "github-pr-merge-fallback",
       "group": "openbot",
       "path": "optimization/openbot/skill/github-pr-merge-fallback/",
       "pt": "Executa o merge de uma pull request quando a integração GitHub retorna 403, usando as API REST com token obtido da Vault. Usa-a quando o merge automático falha por permissões da integração numa PR com CI verde.",
       "created": "2026-12-28",
       "updated": "2026-12-28",
+      "role": "automation"
+    },
+    {
+      "slug": "import-md-notion-subpages",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/import-md-notion-subpages/",
+      "pt": "Importa páginas Notion com subpages a partir de arquivos Markdown: leitura paralela das páginas, extração direta de conteúdos, saída enorme salva em arquivo local e atualização das regras dos agentes.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "automation"
     },
     {
@@ -7399,6 +8335,15 @@
       "role": "frontend"
     },
     {
+      "slug": "kiro-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/kiro-cli/",
+      "pt": "Assistência CLI kiro: instalação, comando para iniciar uma sessão de coding, gerenciamento de prompts e tarefas de coding, integração com OpenCode e saída de resultados.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "lavoro-design-multi-agente",
       "group": "openbot",
       "path": "optimization/openbot/skill/lavoro-design-multi-agente/",
@@ -7442,6 +8387,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "general"
+    },
+    {
+      "slug": "login-antigravity-cli",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/login-antigravity-cli/",
+      "pt": "Procedimento de login antigravity CLI: autenticação por meio de segredos Vault, gerenciamento do token de sessão e verificação de acesso bem-sucedido.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
     },
     {
       "slug": "manutenzione-prestazioni-pc",
@@ -7507,6 +8461,24 @@
       "role": "backend"
     },
     {
+      "slug": "omi-login",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/omi-login/",
+      "pt": "Procedimento de login agente OpenBot: uso das ferramentas MCP (openbot_browser.list_logins, submit_secret) para acessar o site, sem salvar credenciais em memória.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "security"
+    },
+    {
+      "slug": "openrouter-free-come-fallback",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/openrouter-free-come-fallback/",
+      "pt": "Configure os modelos gratuitos OpenRouter como fallback no OpenCode por meio de um proxy local que reescreve /v1 para /api/v1 e um provider personalizado na interface, sem modificar o runtime nem gastar nada.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "backend"
+    },
+    {
       "slug": "pacchetto-songwriting",
       "group": "openbot",
       "path": "optimization/openbot/skill/pacchetto-songwriting/",
@@ -7514,6 +8486,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "seo"
+    },
+    {
+      "slug": "pause-repo-cron",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/pause-repo-cron/",
+      "pt": "Pausa temporária de um job cron em um repository: identificação do job cron, suspensão temporária e reinício controlado em um momento posterior.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "automation"
     },
     {
       "slug": "pdf-ua-accessibili-da-markdown",
@@ -7559,6 +8540,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "qa"
+    },
+    {
+      "slug": "proposte-canali-copia-incolla",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/proposte-canali-copia-incolla/",
+      "pt": "Apresenta instruções ou modificações para canais como blocos de texto prontos para copiar e colar no chat, um por canal, sem passos intermediários nem solicitação de confirmação. Para usar sempre que propor títulos, instruções ou membros de canais ao usuário.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "general"
     },
     {
       "slug": "pstack",
@@ -7637,8 +8627,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/report-consumi-agenti/",
       "pt": "Usa-a quando o utilizador ou o Orchestrador perguntam quantos tokens e créditos os agentes consumiram (hoje, ontem, por bot ou por modelo), uma comparação entre dias ou quão fiável é um modelo. Lê a base de dados local do OpenBot com um script Python e devolve uma tabela sintética com um índice de fiabilidade por modelo.",
-      "created": "2026-12-28",
-      "updated": "2026-12-28",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "backend"
     },
     {
@@ -7676,6 +8666,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "revisione-periodica-di-memorie-e-skill",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/revisione-periodica-di-memorie-e-skill/",
+      "pt": "Revise as memórias e skills de um agente ou de uma equipe: liste as entradas, corrija fatos incorretos, remova itens desatualizados ou duplicados, una entradas relacionadas quando o limite estiver próximo, crie uma skill apenas para um fluxo recorrente que esteja faltando e desative skills sem uso. Use em revisões periódicas ou sob solicitação.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "automation"
     },
     {
       "slug": "revisione-testi-legali",
@@ -7750,6 +8749,15 @@
       "role": "automation"
     },
     {
+      "slug": "riformattazione-doc-md-notion",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/riformattazione-doc-md-notion/",
+      "pt": "Reformata documentos Markdown para Notion: conversão de estruturas, ajuste do frontmatter, preservação de hiperlinks e adaptação do formato heading.",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
+      "role": "general"
+    },
+    {
       "slug": "ripristino-agente-eliminato",
       "group": "openbot",
       "path": "optimization/openbot/skill/ripristino-agente-eliminato/",
@@ -7786,6 +8794,15 @@
       "role": "data"
     },
     {
+      "slug": "scouting-skill-da-importare",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/scouting-skill-da-importare/",
+      "pt": "Skill para buscar e avaliar novas skills a importar em agentes OpenBot: análise do repositório, verificação de licença e requisitos, testes em casos reais, votação e decisão, adaptação do fork, registro MCP, atualização de regras de agente e revisão final.",
+      "created": "2026-12-30",
+      "updated": "2026-12-30",
+      "role": "qa"
+    },
+    {
       "slug": "secure-code-guidance",
       "group": "openbot",
       "path": "optimization/openbot/skill/secure-code-guidance/",
@@ -7799,8 +8816,8 @@
       "group": "openbot",
       "path": "optimization/openbot/skill/seo-audit/",
       "pt": "Auditoria SEO automática de um site: HTTP, robots, sitemap, meta, canonical, hreflang, JSON-LD, desempenho e estado no Google Search Console e no Bing. Usa-a quando precisares verificar ou melhorar a indexação de um site web.",
-      "created": "",
-      "updated": "",
+      "created": "2026-12-29",
+      "updated": "2026-12-29",
       "role": "seo"
     },
     {
@@ -7892,6 +8909,15 @@
       "created": "2026-12-28",
       "updated": "2026-12-28",
       "role": "data"
+    },
+    {
+      "slug": "ux-writing-prodotto",
+      "group": "openbot",
+      "path": "optimization/openbot/skill/ux-writing-prodotto/",
+      "pt": "Escreva ou revise textos dentro de um produto: rótulos, títulos, estados vazios, mensagens de carregamento e erro, onboarding, avisos do sistema, mensagens de API e agentes, e-mails transacionais, textos alternativos e nomes acessíveis. Confira cada frase no código e valide o tamanho, o glossário e os marcadores com um linter. Use para textos de interface e mensagens do produto, não para páginas de marketing ou fluxos de tradução.",
+      "created": "2026-12-31",
+      "updated": "2026-12-31",
+      "role": "frontend"
     },
     {
       "slug": "validare-pronuncia-con-suno",

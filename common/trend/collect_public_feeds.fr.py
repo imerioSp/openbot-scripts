@@ -27,7 +27,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+
+try:
+    from defusedxml import ElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET  # noqa: S405
 from pathlib import Path
 
 ALL_SOURCES = ["hn", "github", "reddit", "rss"]
@@ -315,7 +319,7 @@ def _text(el):
 
 def parse_feed(raw):
     """Renvoie une liste (titre, url, date, description) depuis RSS 2.0 ou Atom."""
-    root = ET.fromstring(raw)
+    root = ET.fromstring(raw)  # noqa: S314
     res = []
     tag = lambda e: e.tag.split("}")[-1]
     for node in root.iter():

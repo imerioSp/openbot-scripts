@@ -117,6 +117,10 @@ python3 <script> <args>          # run it
 
 Scripts read secrets only from environment variables or a local `.env` (never from the repo). Exit codes: 0 ok, 1 error, 2 invalid args, 124 timeout.
 
+### Legacy compatibility shims
+
+For backwards compatibility with existing skills and automations, thin wrapper shims are provided at the original paths (`cli_wrap.py`, `llm/free_llm.py`, `trend/tavily_search.py`, `docs/context7_docs.py`, `data/duckdb_query.py`, `musica/master_audio.py`, `config/audit_grokbot.py`). They delegate directly to the canonical `.it.py` modules under `common/` and `optimization/`.
+
 ## 7. How to use a skill
 
 1. Copy the skill folder `optimization/openbot/skill/<slug>/` (or `optimization/grok/skills/<slug>/`) into your agent workspace.

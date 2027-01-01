@@ -158,10 +158,10 @@ def format_table(columns: list[str], rows: list[tuple[Any, ...]]) -> str:
     widths = [len(c) for c in columns]
     text_rows = [[cell(v) for v in row] for row in rows]
     for row in text_rows:
-        widths = [max(w, len(v)) for w, v in zip(widths, row)]
+        widths = [max(w, len(v)) for w, v in zip(widths, row, strict=True)]
     sep = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
-    lines = [sep, "| " + " | ".join(c.ljust(w) for c, w in zip(columns, widths)) + " |", sep]
-    lines += ["| " + " | ".join(v.ljust(w) for v, w in zip(row, widths)) + " |" for row in text_rows]
+    lines = [sep, "| " + " | ".join(c.ljust(w) for c, w in zip(columns, widths, strict=True)) + " |", sep]
+    lines += ["| " + " | ".join(v.ljust(w) for v, w in zip(row, widths, strict=True)) + " |" for row in text_rows]
     lines += [sep, f"{len(rows)} Zeilen"]
     return "\n".join(lines) + "\n"
 
@@ -169,7 +169,9 @@ def format_table(columns: list[str], rows: list[tuple[Any, ...]]) -> str:
 def format_result(columns: list[str], rows: list[tuple[Any, ...]], fmt: str) -> str:
     if fmt == "json":
         return json.dumps(
-            [dict(zip(columns, (to_jsonable(v) for v in row))) for row in rows], ensure_ascii=False, indent=2
+            [dict(zip(columns, (to_jsonable(v) for v in row), strict=True)) for row in rows],
+            ensure_ascii=False,
+            indent=2,
         )
     if fmt == "csv":
         buf = io.StringIO()
@@ -199,8 +201,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         try:
             import duckdb
-        except ImportError:
-            raise WrapperError("Paket 'duckdb' nicht installiert: python3 -m pip install duckdb")
+        except ImportError as exc:
+            raise WrapperError("Paket 'duckdb' nicht installiert: python3 -m pip install duckdb") from exc
         con = duckdb.connect(database=":memory:")
         try:
             for stmt in statements:

@@ -165,7 +165,7 @@ def read_prompt(args, stdin=None):
             with open(args.prompt_file, encoding="utf-8") as fh:
                 return fh.read()
         except OSError as exc:
-            raise LLMError(f"impossível ler --prompt-file: {exc.strerror}")
+            raise LLMError(f"impossível ler --prompt-file: {exc.strerror}") from exc
     if args.prompt is not None and args.prompt != "-":
         return args.prompt
     if args.prompt == "-" or not stdin.isatty():
@@ -272,7 +272,7 @@ def extract_text(provider, data):
             raise LLMError("resposta do Gemini vazia (finishReason={})".format(cands[0]["finishReason"]))
         return text
     except (KeyError, IndexError, TypeError, AttributeError):
-        raise LLMError("formato de resposta inesperado do provider")
+        raise LLMError("formato de resposta inesperado do provider") from None
 
 
 def call_api(provider, endpoint, payload, api_key, timeout=120):
@@ -311,15 +311,17 @@ def call_api(provider, endpoint, payload, api_key, timeout=120):
             hint = " (limite de pedidos/cota atingido: tente mais tarde)"
         elif exc.code == 404:
             hint = " (modelo não encontrado: verifique --model)"
-        raise LLMError(redact(f"HTTP {exc.code}{hint}: {detail}", [api_key] + env_secrets()).strip(), exc.code)
+        raise LLMError(
+            redact(f"HTTP {exc.code}{hint}: {detail}", [api_key] + env_secrets()).strip(), exc.code
+        ) from None
     except urllib.error.URLError as exc:
-        raise LLMError(redact(f"erro de rede: {exc.reason}", [api_key] + env_secrets()))
+        raise LLMError(redact(f"erro de rede: {exc.reason}", [api_key] + env_secrets())) from None
     except TimeoutError:
-        raise LLMError(f"timeout após {timeout} s")
+        raise LLMError(f"timeout após {timeout} s") from None
     try:
         return json.loads(raw)
     except ValueError:
-        raise LLMError("resposta não JSON do provider")
+        raise LLMError("resposta não JSON do provider") from None
 
 
 def get_api_key(provider):

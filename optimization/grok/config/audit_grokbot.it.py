@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -49,7 +50,7 @@ DEFAULT_WORKFLOWS_DIR = os.environ.get("AUDIT_WORKFLOWS_DIR") or os.path.join(_A
 DEFAULT_SETTINGS_FILE = os.environ.get("AUDIT_SETTINGS_FILE") or os.path.join(_AGENT_DATA, "settings.json")
 DEFAULT_WORKSPACE = os.environ.get("AUDIT_WORKSPACE") or os.getcwd()
 DEFAULT_CLIS = ["python3", "node", "npm", "git", "gh", "ffmpeg", "ffprobe", "opencode", "uv", "curl", "jq"]
-DEFAULT_CACHE_DIRS = ["/tmp", "~/.cache", "/var/tmp"]
+DEFAULT_CACHE_DIRS = [tempfile.gettempdir(), "~/.cache"]
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 SKILL_REF_RE = re.compile(r"skill\s+[`\u00ab\"']?([a-z0-9]+(?:-[a-z0-9]+)+)", re.IGNORECASE)
@@ -280,7 +281,7 @@ def audit_skills(workflows_dir: Path, managed_names: set):
         fm_match = FRONTMATTER_RE.match(text)
         body = text[fm_match.end() :] if fm is not None and fm_match is not None else text
         item["_body"] = body
-    for h, lst in seen.items():
+    for lst in seen.values():
         if len(lst) > 1:
             out["issues"].append({"level": "warn", "msg": f"skill duplicate (stesso contenuto): {', '.join(lst)}"})
     all_known = names | managed_names

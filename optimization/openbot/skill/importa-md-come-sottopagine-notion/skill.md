@@ -15,4 +15,4 @@ Quando ci sono file `.md` in `/data/OpenBot/Shared/` linkati da pagine Notion e 
 6. Verifica che nessun link `.md` locale rimanga, tranne quelli esclusi per piano.
 
 ## Esclusioni
-I file esclusi per piano (es. `kuromasu-pre-analisi-2026-12-26.md`) non vanno importati e i loro link restano.
+I file esclusi per piano (es. `progetto-pre-analisi-2026-12-26.md`) non vanno importati e i loro link restano.

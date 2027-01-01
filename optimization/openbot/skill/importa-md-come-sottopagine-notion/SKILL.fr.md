@@ -19,4 +19,4 @@ Quand il y a des fichiers `.md` dans `/data/OpenBot/Shared/` référencés depui
 6. Vérifie qu'aucun lien `.md` local ne subsiste, sauf ceux exclus par le plan.
 
 ## Exclusions
-Les fichiers exclus par le plan (ex. `kuromasu-pre-analisi-2026-12-26.md`) ne doivent pas être importés et leurs liens restent tels quels.
+Les fichiers exclus par le plan (ex. `progetto-pre-analisi-2026-12-26.md`) ne doivent pas être importés et leurs liens restent tels quels.

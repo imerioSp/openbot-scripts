@@ -28,7 +28,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | business-case-webapp | `business-case-webapp/SKILL.it.md` | Web app business case template: problem, market, ROI. | Use it to assess whether an idea is worth pursuing. |
 | canva-app-mockup | `canva-app-mockup/SKILL.it.md` | Mobile app mockups in Canva from a design brief. | Use it to generate visual mockups. |
 | caricamento-cartelle-agenti-su-github | `caricamento-cartelle-agenti-su-github/SKILL.it.md` | Uploads script folders to GitHub safely: checks secrets and tracking. | Use it before publishing scripts. |
-| catalogo-concorsi-perkolo | `catalogo-concorsi-perkolo/SKILL.it.md` | Public catalog of free contests: verification, quality gate, export. | Use it for the catalog routine. |
+| catalogo-concorsi-progetto | `catalogo-concorsi-progetto/SKILL.it.md` | Public catalog of free contests: verification, quality gate, export. | Use it for the catalog routine. |
 | check-performance-affidabilita | `check-performance-affidabilita/SKILL.it.md` | Web app performance and reliability checklist (Core Web Vitals, budgets). | Use it for speed and robustness requirements. |
 | checklist-code-review | `checklist-code-review/SKILL.it.md` | Code review checklist for PRs/diffs with a standard report. | Use it to review code or merges. |
 | checklist-compliance | `checklist-compliance/SKILL.it.md` | Italian regulatory compliance for web apps: privacy, cookies, disclaimers. | Use it for risks and compliance duties. |
@@ -126,7 +126,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B on Suno for guided sung pronunciation. | Use it to validate accents. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifies and configures Modal when the CLI is not compatible. | Use it for Modal endpoints. |
 | verifica-link-promozioni | `verifica-link-promozioni/SKILL.it.md` | Verification by actually opening the offers and freebies pages. | Use it before saving candidates. |
-| verifica-mercatini | `verifica-mercatini/SKILL.it.md` | Merges flea market listings into the MercatinoVintage database. | Use it to verify listings. |
+| verifica-mercatini | `verifica-mercatini/SKILL.it.md` | Merges flea market listings into the il progetto database. | Use it to verify listings. |
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifies a PR locally before the merge. | Use it to check for regressions. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Visual verification in automated runs without a headless browser. | Use it in routines without a user. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Checks dependency PRs before declaring them mergeable. | Use it for package updates. |

@@ -19,4 +19,4 @@ Wenn Dateien `.md` in `/data/OpenBot/Shared/` existieren, die von Notion-Seiten 
 6. Prüfe, dass kein lokaler `.md`-Link übrig bleibt, außer den laut Plan ausgeschlossenen.
 
 ## Ausnahmen
-Die laut Plan ausgeschlossenen Dateien (z. B. `kuromasu-pre-analisi-2026-12-26.md`) dürfen nicht importiert werden, und ihre Links bleiben bestehen.
+Die laut Plan ausgeschlossenen Dateien (z. B. `progetto-pre-analisi-2026-12-26.md`) dürfen nicht importiert werden, und ihre Links bleiben bestehen.

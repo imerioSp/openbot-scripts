@@ -1,7 +1,7 @@
 ---
 name: Notion-Zugriff mit geringem Verbrauch
 description: "Procedure zum Finden und Lesen von Notion-Seiten mit den MCP-Tools (notion-search, notion-fetch) bei reduziertem Token-Verbrauch: eine Seite pro Schritt, gezielte Extraktion, kein re-fetch und Speichern der enormen Ausgabe in einer lokalen Datei."
-example-prompt: Lies die Notion-Seite 'Kuromasu (Kurodoko) — Detailanalyse und Business Case' nur mit den MCP-Tools, ohne den Browser zu verwenden.
+example-prompt: Lies die Notion-Seite 'il progetto (Kurodoko) — Detailanalyse und Business Case' nur mit den MCP-Tools, ohne den Browser zu verwenden.
 ---
 
 # Notion-Zugriff mit geringem Verbrauch

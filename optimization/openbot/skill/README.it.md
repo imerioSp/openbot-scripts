@@ -28,7 +28,6 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | business-case-webapp | `business-case-webapp/SKILL.it.md` | Template business case web app: problema, mercato, ROI. | Usala per valutare se un'idea vale la pena. |
 | canva-app-mockup | `canva-app-mockup/SKILL.it.md` | Mockup di app mobile con Canva da un brief di design. | Usala per generare mockup visuali. |
 | caricamento-cartelle-agenti-su-github | `caricamento-cartelle-agenti-su-github/SKILL.it.md` | Carica cartelle di script su GitHub in sicurezza: verifica segreti e tracking. | Usala prima di pubblicare script. |
-| catalogo-concorsi-perkolo | `catalogo-concorsi-perkolo/SKILL.it.md` | Catalogo pubblico concorsi gratuiti: verifica, quality gate, export. | Usala per la routine del catalogo. |
 | check-performance-affidabilita | `check-performance-affidabilita/SKILL.it.md` | Checklist performance e affidabilità web app (Core Web Vitals, budget). | Usala per requisiti di velocità e robustezza. |
 | checklist-code-review | `checklist-code-review/SKILL.it.md` | Checklist code review di PR/diff con report standard. | Usala per rivedere codice o merge. |
 | checklist-compliance | `checklist-compliance/SKILL.it.md` | Conformità normativa italiana per web app: privacy, cookie, disclaimer. | Usala per rischi e adempimenti. |
@@ -126,7 +125,6 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B su Suno per la pronuncia cantata guidata. | Usala per validare accenti. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifica e configura Modal quando il CLI non è compatibile. | Usala per endpoint Modal. |
 | verifica-link-promozioni | `verifica-link-promozioni/SKILL.it.md` | Verifica aprendo davvero le pagine di offerte e omaggi. | Usala prima di salvare candidati. |
-| verifica-mercatini | `verifica-mercatini/SKILL.it.md` | Integra elenchi mercatini nel database MercatinoVintage. | Usala per verificare elenchi. |
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifica in locale una PR prima del merge. | Usala per verificare regressioni. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Verifica visiva in esecuzioni automatiche senza browser headless. | Usala in routine senza utente. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Controlla PR di dipendenze prima di dichiararle mergiabili. | Usala per aggiornamenti pacchetti. |

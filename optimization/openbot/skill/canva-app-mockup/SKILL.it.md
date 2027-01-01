@@ -32,7 +32,7 @@ Quando l'utente chiede di usare Canva per il redesign di una web app e vuole ved
 - Confronto con l'alternativa
 - Skill salvata per riuso futuro
 
-## Esempio concreto (Kuromasu)
+## Esempio concreto (il progetto)
 - Brief: 9 pagine 1080x1920, Home, Livelli, Gioco, Impostazioni, drawer, hint sheet, fine livello, IT/EN
 - Palette: chiaro #f6f1e7 carta, scuro #141619 grafite, alto contrasto #fff/#000, accent #9e2b25
 - Stati cella: vuota, segnata, nera, errore, focus, hover, disattiva

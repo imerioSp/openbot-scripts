@@ -19,7 +19,7 @@ description: "Verifica os links das promoções e dos agrados abrindo realmente 
 9. Se a promo estiver presente e válida, construir o record Offer + CashbackDetails (`cashback_details` aninhado) usando só os dados lidos na página.
 10. Campo não verificável → `null` + `confidence` low; nunca inventes dados, preços ou links. `notes_flags` aceites: `price_to_verify`, `manual_review`, `shipping_risk_low`, `source_unverified`, `trial_renewal`.
 11. Antes de guardar, procura no DB partilhado OpenBot o mesmo `source_id`, a URL canónica ou marca+título+tipo; se existir, salta, ou atualiza só com melhores dados verificados, para que uma segunda run não crie duplicados.
-12. Guarda na tabela Perkolo de candidatos se existir, senão cria só `perkolo_candidates` com os campos do record mais `candidate_id`, `source_id`, `run_id`, `saved_at`. Não modifiques nem apagues outras tabelas.
+12. Guarda na tabela il progetto de candidatos se existir, senão cria só `progetto_candidates` com os campos do record mais `candidate_id`, `source_id`, `run_id`, `saved_at`. Não modifiques nem apagues outras tabelas.
 13. Não preenchas os campos atribuídos pelo batch: `id`, `slug`, `status`, `published_at`, `archived_at`, `created_at`, `updated_at`.
 14. Não escrevas `data/offers.json`, não publiques e não modifiques o site.
 

@@ -1,6 +1,6 @@
 ---
 name: Public contest search and registration
-description: Searches for open Italian public contests with direct registration only on the organizer's site, filters them by reading the rules, and, with the user's permanent ok for registrations and confirmations, fills the form with data from the Vault and records outcome and deadlines. Use it for daily public contest search and registration (not for the public Perkolo catalog).
+description: Searches for open Italian public contests with direct registration only on the organizer's site, filters them by reading the rules, and, with the user's permanent ok for registrations and confirmations, fills the form with data from the Vault and records outcome and deadlines. Use it for daily public contest search and registration (not for the public il progetto catalog).
 ---
 
 # Public contest search and registration

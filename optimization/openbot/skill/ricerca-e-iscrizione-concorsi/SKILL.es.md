@@ -1,6 +1,6 @@
 ---
 name: Ricerca e iscrizione concorsi
-description: Busca concursos italianos abiertos con inscripción directa solo en el sitio, los filtra leyendo el reglamento y, con el ok permanente del usuario para inscripciones y confirmaciones, rellena el formulario con los datos del Vault y registra resultado y plazos. Úsala para la búsqueda e inscripción diaria a concursos (no para el catálogo público Perkolo).
+description: Busca concursos italianos abiertos con inscripción directa solo en el sitio, los filtra leyendo el reglamento y, con el ok permanente del usuario para inscripciones y confirmaciones, rellena el formulario con los datos del Vault y registra resultado y plazos. Úsala para la búsqueda e inscripción diaria a concursos (no para el catálogo público il progetto).
 ---
 
 # Búsqueda e inscripción a concursos

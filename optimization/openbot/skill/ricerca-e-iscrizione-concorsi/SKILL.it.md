@@ -1,6 +1,6 @@
 ---
 name: Ricerca e iscrizione concorsi
-description: Cerca concorsi italiani aperti con sola registrazione diretta sul sito, li filtra leggendo il regolamento e, con l'ok permanente di l'utente per iscrizioni e conferme, compila il modulo con i dati del Vault e registra esito e scadenze. Usala per la ricerca e l'iscrizione giornaliera ai concorsi (non per il catalogo pubblico Perkolo).
+description: Cerca concorsi italiani aperti con sola registrazione diretta sul sito, li filtra leggendo il regolamento e, con l'ok permanente di l'utente per iscrizioni e conferme, compila il modulo con i dati del Vault e registra esito e scadenze. Usala per la ricerca e l'iscrizione giornaliera ai concorsi (non per il catalogo pubblico il progetto).
 ---
 
 # Ricerca e iscrizione concorsi

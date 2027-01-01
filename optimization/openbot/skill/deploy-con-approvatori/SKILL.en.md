@@ -1,6 +1,6 @@
 ---
 name: "Deploy with approvers"
-description: "Promote a deploy to production after a verified preview, checks and required approvals, with rollback ready; for Perkolo, Test Engineer and CodeReviewBot approvals are required. Use to promote a preview or a Vercel/Cloudflare deployment to production."
+description: "Promote a deploy to production after a verified preview, checks and required approvals, with rollback ready; for il progetto, Test Engineer and CodeReviewBot approvals are required. Use to promote a preview or a Vercel/Cloudflare deployment to production."
 ---
 
 # Deploy with approvers
@@ -17,7 +17,7 @@ description: "Promote a deploy to production after a verified preview, checks an
 
 ## Approval
 - Prepare a summary (also with `openbot.ask_ui`) with: what goes to production, SHA, preview URL, risks, rollback plan and recommendation. Rule: always include the rollback plan, because an immediate exit path is needed if production degrades.
-- For Perkolo deploys collect explicit OK from Test Engineer and CodeReviewBot after green checks or, if CI is blocked by external causes, after verified local build and preview smoke test. Without both OKs, stop and report the block.
+- For il progetto deploys collect explicit OK from Test Engineer and CodeReviewBot after green checks or, if CI is blocked by external causes, after verified local build and preview smoke test. Without both OKs, stop and report the block.
 - An approval is valid only for that deployment. If the SHA changes, collect approvals again, because a new artifact may introduce different regressions.
 - When preview, checks (or local verification in case of external CI block) and required approvals are in place, proceed without waiting for another user confirmation or external unblock. Rule: do not ask for additional confirmations, because required approvals and rollback plan are already the intended gate.
 - In a routine, proceed only if required approvals are already present in routine context; otherwise report and stop, because the routine cannot substitute a missing gate.

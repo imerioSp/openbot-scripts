@@ -1,7 +1,7 @@
 ---
 name: Low-consumption Notion access
 description: "Procedure to find and read Notion pages with MCP tools (notion-search, notion-fetch), reducing token consumption: one page at a time, targeted extraction, no re-fetch, and saving huge output to a local file."
-example-prompt: Read the Notion page 'Kuromasu (Kurodoko) — Detailed analysis and business case' using only MCP tools, without using the browser.
+example-prompt: Read the Notion page 'il progetto (Kurodoko) — Detailed analysis and business case' using only MCP tools, without using the browser.
 ---
 
 # Low-consumption Notion access

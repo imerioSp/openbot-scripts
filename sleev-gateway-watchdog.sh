@@ -1,1 +1,19 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaAojIHNsZWV2LWdhdGV3YXktd2F0Y2hkb2cuc2gg4oCUIGtlZXBzIHRoZSBTbGVldiBnYXRld2F5IGFsaXZlIG9uIHNlcnZlcnMgd2l0aG91dAojIGEgc2VydmljZSBtYW5hZ2VyLiBUaGUgZ2F0ZXdheSBzdG9wcyBhZnRlciB+NSBtaW4gd2l0aG91dCB0cmFmZmljOyB0aGlzIGxvb3AKIyBwaW5ncyBpdCBldmVyeSA2MCBzIHNvIGl0IHN0YXlzIHVwLCBhbmQgcmVzdGFydHMgaXQgaWYgaXQgZ29lcyBkb3duLgojIFJ1biBkZXRhY2hlZDogc2V0c2lkIG5vaHVwIGJhc2ggc2xlZXYtZ2F0ZXdheS13YXRjaGRvZy5zaCA+L3RtcC9vcGVuY29kZS9zbGVldi13YXRjaGRvZy5sb2cgMj4mMSAmCiMgU3RvcDogcGtpbGwgLWYgc2xlZXYtZ2F0ZXdheS13YXRjaGRvZy5zaAoKUE9SVD0iJHtQT1JUOi0xNzMyMX0iCmV4cG9ydCBQQVRIPSIvZGF0YS90b29scy9ub2RlL2JpbjovZGF0YS8ubG9jYWwvYmluOiRQQVRIIgoKd2hpbGUgdHJ1ZTsgZG8KICBjb2RlPSQoY3VybCAtcyAtbyAvZGV2L251bGwgLXcgJyV7aHR0cF9jb2RlfScgImh0dHA6Ly8xMjcuMC4wLjE6JHtQT1JUfS8iIDI+L2Rldi9udWxsKQogIGlmIFsgIiRjb2RlIiAhPSAiNDAwIiBdICYmIFsgIiRjb2RlIiAhPSAiMjAwIiBdOyB0aGVuCiAgICBlY2hvICIkKGRhdGUgLXUgKyVGVCVUWikgZ2F0ZXdheSBkb3duIChodHRwICR7Y29kZTotbm9uZX0pLCByZXN0YXJ0aW5nIgogICAgc2xlZXYgZ2F0ZXdheSBzdGFydCA+L2Rldi9udWxsIDI+JjEKICAgIHNsZWVwIDMKICBmaQogIHNsZWVwIDYwCmRvbmUK
+#!/usr/bin/env bash
+# sleev-gateway-watchdog.sh — keeps the Sleev gateway alive on servers without
+# a service manager. The gateway stops after ~5 min without traffic; this loop
+# pings it every 60 s so it stays up, and restarts it if it goes down.
+# Run detached: setsid nohup bash sleev-gateway-watchdog.sh >/tmp/opencode/sleev-watchdog.log 2>&1 &
+# Stop: pkill -f sleev-gateway-watchdog.sh
+
+PORT="${PORT:-17321}"
+export PATH="/data/tools/node/bin:/data/.local/bin:$PATH"
+
+while true; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:${PORT}/" 2>/dev/null)
+  if [ "$code" != "400" ] && [ "$code" != "200" ]; then
+    echo "$(date -u +%FT%TZ) gateway down (http ${code:-none}), restarting"
+    sleev gateway start >/dev/null 2>&1
+    sleep 3
+  fi
+  sleep 60
+done

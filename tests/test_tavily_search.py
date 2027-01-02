@@ -17,6 +17,8 @@ SCRIPT = ROOT / "common" / "trend" / "tavily_search.it.py"
 spec = importlib.util.spec_from_file_location("tavily_search", SCRIPT)
 assert spec is not None and spec.loader is not None
 tavily = importlib.util.module_from_spec(spec)
+assert spec is not None
+assert spec.loader is not None
 spec.loader.exec_module(tavily)
 
 FAKE = "tvly-fake-key-000"
@@ -102,12 +104,12 @@ class DryRunTests(unittest.TestCase):
         ]:
             with self.subTest(args=args):
                 r = run_cli(*args)
-                self.assertEqual(r.returncode, 1)
+                self.assertEqual(r.returncode, 2)
                 self.assertIn(msg, r.stderr)
 
     def test_missing_key(self):
         r = run_cli("--query", "q")
-        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.returncode, 2)
         self.assertIn("TAVILY_API_KEY", r.stderr)
 
 

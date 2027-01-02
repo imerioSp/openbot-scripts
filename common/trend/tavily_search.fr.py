@@ -36,6 +36,10 @@ class TavilyError(Exception):
     """Erreur gérée : message déjà nettoyé de la clé."""
 
 
+class ConfigError(TavilyError):
+    """Erreur d'utilisation/configuration (exit 2)."""
+
+
 def redact(text, secret):
     text = str(text)
     return text.replace(secret, "[REDACTED]") if secret else text
@@ -44,9 +48,9 @@ def redact(text, secret):
 def build_payload(args):
     if args.mode == "search":
         if not args.query or not args.query.strip():
-            raise TavilyError("--query est obligatoire en mode search")
+            raise ConfigError("--query est obligatoire en mode search")
         if args.max_results is not None and not 0 <= args.max_results <= 20:
-            raise TavilyError("--max-results doit être entre 0 et 20")
+            raise ConfigError("--max-results doit être entre 0 et 20")
         payload = {
             "query": args.query.strip(),
             "search_depth": args.depth,
@@ -60,12 +64,12 @@ def build_payload(args):
     for item in args.urls or []:
         urls.extend(u.strip() for u in item.split(",") if u.strip())
     if not urls:
-        raise TavilyError("--urls est obligatoire en mode extract")
+        raise ConfigError("--urls est obligatoire en mode extract")
     if len(urls) > 20:
-        raise TavilyError("--urls accepte au maximum 20 URL par requête")
+        raise ConfigError("--urls accepte au maximum 20 URL par requête")
     bad = [u for u in urls if not u.startswith(("http://", "https://"))]
     if bad:
-        raise TavilyError("URL non valides (http:// ou https:// requis) : " + ", ".join(bad))
+        raise ConfigError("URL non valides (http:// ou https:// requis) : " + ", ".join(bad))
     return {"urls": urls, "extract_depth": args.depth}
 
 
@@ -178,7 +182,7 @@ def main(argv=None, stdout=None, stderr=None):
             stdout.write(json.dumps(preview, ensure_ascii=False, indent=2) + "\n")
             return 0
         if not secret:
-            raise TavilyError(f"variable d'environnement {ENV_KEY} non définie")
+            raise ConfigError(f"variable d'environnement {ENV_KEY} non définie")
         data = call_api(endpoint, payload, secret, args.timeout)
         result = json.dumps(data, ensure_ascii=False, indent=2) + "\n" if args.json else format_text(args.mode, data)
         result = redact(result, secret)
@@ -190,6 +194,10 @@ def main(argv=None, stdout=None, stderr=None):
         else:
             stdout.write(result)
         return 0
+    except ConfigError as exc:
+        stderr.write(f"erreur : {redact(exc, secret)}\n")
+        return 2
+
     except TavilyError as exc:
         stderr.write(f"erreur : {redact(exc, secret)}\n")
         return 1

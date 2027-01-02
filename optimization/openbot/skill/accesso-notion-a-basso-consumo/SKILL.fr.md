@@ -1,7 +1,7 @@
 ---
 name: Accès Notion à faible consommation
 description: "Procédure pour trouver et lire des pages Notion avec les outils MCP (notion-search, notion-fetch), en réduisant la consommation de tokens : une page à la fois, extraction ciblée, aucun re-fetch et sauvegarde de la sortie énorme dans un fichier local."
-example-prompt: Lis la page Notion « Kuromasu (Kurodoko) — Analyse détaillée et business case » en utilisant uniquement les outils MCP, sans utiliser le navigateur.
+example-prompt: Lis la page Notion « il progetto (Kurodoko) — Analyse détaillée et business case » en utilisant uniquement les outils MCP, sans utiliser le navigateur.
 ---
 
 # Accès Notion à faible consommation

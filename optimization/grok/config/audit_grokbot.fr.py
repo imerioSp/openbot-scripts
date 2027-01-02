@@ -24,15 +24,22 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.fr.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.fr.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -44,7 +51,7 @@ DEFAULT_WORKFLOWS_DIR = os.environ.get("AUDIT_WORKFLOWS_DIR") or os.path.join(_A
 DEFAULT_SETTINGS_FILE = os.environ.get("AUDIT_SETTINGS_FILE") or os.path.join(_AGENT_DATA, "settings.json")
 DEFAULT_WORKSPACE = os.environ.get("AUDIT_WORKSPACE") or os.getcwd()
 DEFAULT_CLIS = ["python3", "node", "npm", "git", "gh", "ffmpeg", "ffprobe", "opencode", "uv", "curl", "jq"]
-DEFAULT_CACHE_DIRS = ["/tmp", "~/.cache", "/var/tmp"]
+DEFAULT_CACHE_DIRS = [tempfile.gettempdir(), "~/.cache"]
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 SKILL_REF_RE = re.compile(r"skill\s+[`\u00ab\"']?([a-z0-9]+(?:-[a-z0-9]+)+)", re.IGNORECASE)
@@ -180,7 +187,11 @@ def audit_agents(agents_dir: Path, settings_file: Path, rules: dict, known_skill
         for ref in SKILL_REF_RE.findall(desc):
             if known_skills and ref.lower() not in known_skills:
                 out["issues"].append(
-                    {"level": "info", "bot": name, "msg": f"cite une skill introuvable parmi les skills utilisateur : {ref}"}
+                    {
+                        "level": "info",
+                        "bot": name,
+                        "msg": f"cite une skill introuvable parmi les skills utilisateur : {ref}",
+                    }
                 )
 
     for n, lst in names.items():
@@ -275,7 +286,7 @@ def audit_skills(workflows_dir: Path, managed_names: set):
         fm_match = FRONTMATTER_RE.match(text)
         body = text[fm_match.end() :] if fm is not None and fm_match is not None else text
         item["_body"] = body
-    for h, lst in seen.items():
+    for lst in seen.values():
         if len(lst) > 1:
             out["issues"].append({"level": "warn", "msg": f"skills dupliquées (même contenu) : {', '.join(lst)}"})
     all_known = names | managed_names
@@ -411,7 +422,9 @@ def audit_repos(workspace: Path):
         }
         out["repos"].append(repo)
         if dirty:
-            out["issues"].append({"level": "warn", "msg": f"dépôt {repo['repo']} avec {dirty} modifications non enregistrées"})
+            out["issues"].append(
+                {"level": "warn", "msg": f"dépôt {repo['repo']} avec {dirty} modifications non enregistrées"}
+            )
         if ahead:
             out["issues"].append({"level": "info", "msg": f"dépôt {repo['repo']} avec {ahead} commits non publiés"})
     out["repo_count"] = len(out["repos"])
@@ -473,11 +486,15 @@ def render_text(rep):
 
 
 def build_parser():
-    p = argparse.ArgumentParser(description="Audit en lecture seule des bots, skills, de l'environnement et des dépôts.")
+    p = argparse.ArgumentParser(
+        description="Audit en lecture seule des bots, skills, de l'environnement et des dépôts."
+    )
     p.add_argument("--agents-dir", default=DEFAULT_AGENTS_DIR, help="dossier contenant <id>/profile.json")
     p.add_argument("--workflows-dir", default=DEFAULT_WORKFLOWS_DIR, help="dossier contenant <skill>/SKILL.md")
     p.add_argument(
-        "--settings-file", default=DEFAULT_SETTINGS_FILE, help="settings.json global (fuseau utilisateur, barre latérale)"
+        "--settings-file",
+        default=DEFAULT_SETTINGS_FILE,
+        help="settings.json global (fuseau utilisateur, barre latérale)",
     )
     p.add_argument(
         "--managed-skills-dir",
@@ -487,19 +504,21 @@ def build_parser():
     )
     p.add_argument("--workspace", default=DEFAULT_WORKSPACE, help="dossier contenant les dépôts git à contrôler")
     p.add_argument("--expected-timezone", default="Europe/Rome", help="fuseau attendu ('' pour ne pas vérifier)")
-    p.add_argument("--language-availability", default="18:00", help="texte de disponibilité attendu dans les descriptions")
+    p.add_argument(
+        "--language-availability", default="18:00", help="texte de disponibilité attendu dans les descriptions"
+    )
     p.add_argument("--min-description", type=int, default=80, help="longueur minimum utile de la description")
     p.add_argument(
         "--obsolete-marker", action="append", default=None, help="texte indiquant un bot obsolète/fusionné (répétable)"
     )
     p.add_argument("--disk-path", action="append", default=None, help="chemin dont mesurer le disque (répétable)")
     p.add_argument("--disk-warn-pct", type=float, default=85.0)
-    p.add_argument(
-        "--cache-dir", action="append", default=None, help="dossier cache/temporaire à mesurer (répétable)"
-    )
+    p.add_argument("--cache-dir", action="append", default=None, help="dossier cache/temporaire à mesurer (répétable)")
     p.add_argument("--cache-warn-mb", type=float, default=1024.0)
     p.add_argument("--cli", action="append", default=None, help="CLI à vérifier (répétable)")
-    p.add_argument("--required-cli", action="append", default=None, help="CLI dont l'absence est un avertissement (répétable)")
+    p.add_argument(
+        "--required-cli", action="append", default=None, help="CLI dont l'absence est un avertissement (répétable)"
+    )
     p.add_argument("--skip-gh-auth", action="store_true", help="ne pas vérifier gh auth status")
     p.add_argument("--skip-repos", action="store_true")
     p.add_argument("--json", action="store_true", help="sortie JSON")

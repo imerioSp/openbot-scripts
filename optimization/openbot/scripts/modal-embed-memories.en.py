@@ -20,9 +20,15 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _HERE)
 sys.path.insert(0, os.path.join(_HERE, "..", "..", "..", "common"))
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", os.path.join(_HERE, "..", "..", "..", "common") + "/openbot_io.en.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", os.path.join(_HERE, "..", "..", "..", "common") + "/openbot_io.en.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text
 
@@ -95,7 +101,7 @@ def main(input_path):
 
         if len(batch_texts) >= BATCH_SIZE:
             vectors = embed_texts(batch_texts)
-            for mid_i, vec in zip(batch_ids, vectors):
+            for mid_i, vec in zip(batch_ids, vectors, strict=True):
                 sidecar[mid_i] = {"vector": vec, "dimension": len(vec)}
                 nuovi += 1
             save_sidecar(MEMORY_SIDECAR, sidecar)
@@ -105,7 +111,7 @@ def main(input_path):
 
     if batch_texts:
         vectors = embed_texts(batch_texts)
-        for mid_i, vec in zip(batch_ids, vectors):
+        for mid_i, vec in zip(batch_ids, vectors, strict=True):
             sidecar[mid_i] = {"vector": vec, "dimension": len(vec)}
             nuovi += 1
         save_sidecar(MEMORY_SIDECAR, sidecar)

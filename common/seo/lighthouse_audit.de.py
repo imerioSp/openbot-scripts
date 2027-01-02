@@ -25,9 +25,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.de.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -82,7 +88,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_CHROME_FLAGS,
         help=f'Flags für Chrome (Standard "{DEFAULT_CHROME_FLAGS}"; leerer String = keine)',
     )
-    p.add_argument("--max-failed", type=non_negative_int, default=15, help="angezeigte nicht bestandene Audits (Standard 15)")
+    p.add_argument(
+        "--max-failed", type=non_negative_int, default=15, help="angezeigte nicht bestandene Audits (Standard 15)"
+    )
     p.add_argument("--format", choices=["text", "json", "raw"], default="text", help="Ausgabeformat (Standard text)")
     p.add_argument("--output", "-o", help="Ausgabedatei (Standard stdout)")
     p.add_argument("--timeout", type=positive_float, default=180, help="Gesamt-Timeout in Sekunden (Standard 180)")

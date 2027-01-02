@@ -185,7 +185,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="techo de true peak en dBTP (p. ej. -2 para premaster de vídeo)",
     )
     p.add_argument(
-        "--sample-rate", type=int, default=None, help="remuestrea la salida (p. ej. 48000); predeterminado: tasa de entrada"
+        "--sample-rate",
+        type=int,
+        default=None,
+        help="remuestrea la salida (p. ej. 48000); predeterminado: tasa de entrada",
     )
     p.add_argument("--enhance", action="store_true", help="aplica EQ + compresión ligera antes del mastering")
     p.add_argument("--report", help="guarda las medidas antes/después en este archivo JSON")

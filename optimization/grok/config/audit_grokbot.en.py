@@ -24,15 +24,22 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.en.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.en.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -43,7 +50,7 @@ DEFAULT_WORKFLOWS_DIR = os.environ.get("AUDIT_WORKFLOWS_DIR") or os.path.join(_A
 DEFAULT_SETTINGS_FILE = os.environ.get("AUDIT_SETTINGS_FILE") or os.path.join(_AGENT_DATA, "settings.json")
 DEFAULT_WORKSPACE = os.environ.get("AUDIT_WORKSPACE") or os.getcwd()
 DEFAULT_CLIS = ["python3", "node", "npm", "git", "gh", "ffmpeg", "ffprobe", "opencode", "uv", "curl", "jq"]
-DEFAULT_CACHE_DIRS = ["/tmp", "~/.cache", "/var/tmp"]
+DEFAULT_CACHE_DIRS = [tempfile.gettempdir(), "~/.cache"]
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 SKILL_REF_RE = re.compile(r"skill\s+[`\u00ab\"']?([a-z0-9]+(?:-[a-z0-9]+)+)", re.IGNORECASE)
@@ -274,7 +281,7 @@ def audit_skills(workflows_dir: Path, managed_names: set):
         fm_match = FRONTMATTER_RE.match(text)
         body = text[fm_match.end() :] if fm is not None and fm_match is not None else text
         item["_body"] = body
-    for h, lst in seen.items():
+    for lst in seen.values():
         if len(lst) > 1:
             out["issues"].append({"level": "warn", "msg": f"duplicate skills (same content): {', '.join(lst)}"})
     all_known = names | managed_names
@@ -493,9 +500,7 @@ def build_parser():
     )
     p.add_argument("--disk-path", action="append", default=None, help="path to measure the disk for (repeatable)")
     p.add_argument("--disk-warn-pct", type=float, default=85.0)
-    p.add_argument(
-        "--cache-dir", action="append", default=None, help="cache/temporary folder to measure (repeatable)"
-    )
+    p.add_argument("--cache-dir", action="append", default=None, help="cache/temporary folder to measure (repeatable)")
     p.add_argument("--cache-warn-mb", type=float, default=1024.0)
     p.add_argument("--cli", action="append", default=None, help="CLI to verify (repeatable)")
     p.add_argument("--required-cli", action="append", default=None, help="CLI whose absence is a warning (repeatable)")

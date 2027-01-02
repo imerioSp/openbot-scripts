@@ -27,9 +27,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -72,9 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--request-timeout", type=positive_float, default=20, help="timeout per request in seconds (default 20)"
     )
-    p.add_argument(
-        "--links", type=non_negative_int, help="internal links to check (0 = none; tool default 50)"
-    )
+    p.add_argument("--links", type=non_negative_int, help="internal links to check (0 = none; tool default 50)")
     p.add_argument("--no-field-data", action="store_true", help="skip real Core Web Vitals (CrUX/PageSpeed)")
     p.add_argument("--no-live-bots", action="store_true", help="do not request the home page with crawler user agents")
     p.add_argument(

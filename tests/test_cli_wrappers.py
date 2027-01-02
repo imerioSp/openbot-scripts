@@ -26,8 +26,11 @@ sys.path.insert(0, str(ROOT / "common"))
 import importlib.util
 
 _cw_spec = importlib.util.spec_from_file_location("cli_wrap", ROOT / "common" / "cli_wrap.it.py")
+assert _cw_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cw_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cw_spec is not None
+assert _cw_spec.loader is not None
 _cw_spec.loader.exec_module(cli_wrap)
 
 WRAPPERS = {
@@ -626,6 +629,8 @@ class RealSmokeTests(WrapperTestCase):
     @unittest.skipUnless(tool_available("axe"), "axe non installato")
     def test_axe_local_site(self):
         r = self.run_wrapper("common/qa/axe_audit.it.py", self.base + "/", "--format", "json")
+        if r.returncode != 0 and "This version of ChromeDriver only supports Chrome version" in r.stderr:
+            self.skipTest(f"ChromeDriver/Chromium mismatch nell'ambiente: {r.stderr.strip().splitlines()[-1]}")
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(r.stdout)
         ids = [v["id"] for v in data["pages"][0]["violations"]]

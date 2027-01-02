@@ -2,7 +2,7 @@
 name: Deployment mit Genehmigungen
 description: Bringt ein Deployment nach verifizierter Preview, Checks und
   vorgesehenen Genehmigungen in Produktion, mit bereitstehendem Rollback; für
-  Perkolo werden die ok von Test Engineer und CodeReviewBot benötigt. Nutze sie,
+  il progetto werden die ok von Test Engineer und CodeReviewBot benötigt. Nutze sie,
   um eine Preview oder ein Vercel/Cloudflare-Deployment in Produktion zu heben.
 ---
 
@@ -20,7 +20,7 @@ description: Bringt ein Deployment nach verifizierter Preview, Checks und
 
 ## Genehmigung
 - Bereite eine Zusammenfassung vor (auch mit `openbot.ask_ui`) mit: was in Produktion geht, SHA, Preview-URL, Risiken, Rollback-Plan und Empfehlung. Regel: nimm immer den Rollback-Plan auf, denn es braucht einen sofortigen Ausweg, wenn die Produktion degradiert.
-- Bei Perkolo-Deployments sammle die expliziten ok von Test Engineer und CodeReviewBot nach grünen Checks oder, wenn die CI durch externe Ursachen blockiert ist, nach verifiziertem lokalem Build und Smoke Test der Preview. Ohne beide ok: halt an und melde den Block.
+- Bei il progetto-Deployments sammle die expliziten ok von Test Engineer und CodeReviewBot nach grünen Checks oder, wenn die CI durch externe Ursachen blockiert ist, nach verifiziertem lokalem Build und Smoke Test der Preview. Ohne beide ok: halt an und melde den Block.
 - Eine Genehmigung gilt nur für dieses Deployment. Ändert sich der SHA, sammle die nötigen Genehmigungen erneut, denn ein neues Artefakt kann andere Regressionen einführen.
 - Wenn Preview, Checks (oder lokale Verifikation bei externem CI-Block) und die vorgesehenen Genehmigungen in Ordnung sind, fahre fort, ohne auf eine weitere Bestätigung des Nutzers oder die externe Freigabe zu warten. Regel: frage keine zusätzlichen Bestätigungen, denn die nötigen Genehmigungen und der Rollback-Plan sind schon das vorgesehene Gate.
 - In einer Routine fahre nur fort, wenn die nötigen Genehmigungen bereits im Routinekontext vorhanden sind; sonst melde und halt an, denn die Routine kann kein fehlendes Gate ersetzen.

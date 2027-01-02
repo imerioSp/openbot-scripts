@@ -1,6 +1,6 @@
 ---
 name: Ricerca e iscrizione concorsi
-description: Sucht offene italienische Wettbewerbe (Concorsi) mit nur direkter Registrierung auf der Website, filtert sie durch Lesen der Bestimmungen und füllt mit dem ständigen OK des Nutzers für Anmeldungen und Bestätigungen das Formular mit den Vault-Daten aus und erfasst Ergebnis und Fristen. Nutze sie für die tägliche Suche und Anmeldung bei Wettbewerben (nicht für den öffentlichen Katalog Perkolo).
+description: Sucht offene italienische Wettbewerbe (Concorsi) mit nur direkter Registrierung auf der Website, filtert sie durch Lesen der Bestimmungen und füllt mit dem ständigen OK des Nutzers für Anmeldungen und Bestätigungen das Formular mit den Vault-Daten aus und erfasst Ergebnis und Fristen. Nutze sie für die tägliche Suche und Anmeldung bei Wettbewerben (nicht für den öffentlichen Katalog il progetto).
 ---
 
 # Suche und Anmeldung bei Wettbewerben

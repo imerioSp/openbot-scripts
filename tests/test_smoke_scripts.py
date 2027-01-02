@@ -60,7 +60,6 @@ class SmokeTests(unittest.TestCase):
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertRegex(r.stdout.lower(), USAGE_WORDS)
 
-
     def test_trend_help_subcommands(self):
         for cmd in ("search", "suggest"):
             r = run("common/trend/youtube_trends.it.py", cmd, "--help")

@@ -28,7 +28,6 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | business-case-webapp | `business-case-webapp/SKILL.it.md` | Template business case web app: problema, mercato, ROI. | Usala per valutare se un'idea vale la pena. |
 | canva-app-mockup | `canva-app-mockup/SKILL.it.md` | Mockup di app mobile con Canva da un brief di design. | Usala per generare mockup visuali. |
 | caricamento-cartelle-agenti-su-github | `caricamento-cartelle-agenti-su-github/SKILL.it.md` | Carica cartelle di script su GitHub in sicurezza: verifica segreti e tracking. | Usala prima di pubblicare script. |
-| catalogo-concorsi-perkolo | `catalogo-concorsi-perkolo/SKILL.it.md` | Catalogo pubblico concorsi gratuiti: verifica, quality gate, export. | Usala per la routine del catalogo. |
 | check-performance-affidabilita | `check-performance-affidabilita/SKILL.it.md` | Checklist performance e affidabilità web app (Core Web Vitals, budget). | Usala per requisiti di velocità e robustezza. |
 | checklist-code-review | `checklist-code-review/SKILL.it.md` | Checklist code review di PR/diff con report standard. | Usala per rivedere codice o merge. |
 | checklist-compliance | `checklist-compliance/SKILL.it.md` | Conformità normativa italiana per web app: privacy, cookie, disclaimer. | Usala per rischi e adempimenti. |
@@ -83,6 +82,7 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | repository-threat-model | `repository-threat-model/SKILL.it.md` | Threat model applicativo grounded sul repository. | Usala solo su richiesta esplicita. |
 | review-multi-agente-sequenziale | `review-multi-agente-sequenziale/SKILL.it.md` | Review multi-agente sequenziale con report unico. | Usala per review collegate. |
 | review-design-sito-live | `review-design-sito-live/SKILL.it.md` | Review periodica design e UX visiva su sito live. | Usala per review senza modifiche. |
+| revisione-periodica-di-memorie-e-skill | `revisione-periodica-di-memorie-e-skill/SKILL.it.md` | Rivede e pulisce memorie e skill, correggendo o rimuovendo voci superate. | Usala per la manutenzione periodica di memorie/skill. |
 | revisione-testi-legali | `revisione-testi-legali/SKILL.it.md` | Rilegge bozze e pagine legali e propone testo corretto. | Usala per privacy, cookie, termini. |
 | riallineare-pr-con-conflitti | `riallineare-pr-con-conflitti/SKILL.it.md` | Riallinea una PR in conflitto con main e riverifica. | Usala con mergeable_state dirty. |
 | riassegnazione-modelli-agenti | `riassegnazione-modelli-agenti/SKILL.it.md` | Riassegna modelli e fallback degli agenti in sicurezza. | Usala per cambiare modelli. |
@@ -103,18 +103,37 @@ Le skill legate a uno script specifico (routine con Python) restano in `../scrip
 | steelman | `steelman/SKILL.it.md` | Costruisce la versione più forte di un'idea prima di confutarla. | Usala prima di decisioni importanti. |
 | template-user-story | `template-user-story/SKILL.it.md` | Template User Story per Linear, Jira o Notion. | Usala per ticket di backlog. |
 | test-live-provider-e-modello | `test-live-provider-e-modello/SKILL.it.md` | Verifica che un provider o modello risponda davvero. | Usala quando cambi modello o provider. |
+| codex-cli | `codex-cli/SKILL.it.md` | Uso di Codex CLI: login ChatGPT, task headless, sessioni. | Usala per task con Codex o per il login. |
+| freebuff-cli | `freebuff-cli/SKILL.it.md` | Uso di Freebuff CLI: login, task con pseudo-TTY, sessioni. | Usala per task con Freebuff o per il login. |
+| kiro-cli | `kiro-cli/SKILL.it.md` | Uso di Kiro CLI: login Builder ID, task headless, crediti. | Usala per task con Kiro o per il login. |
+| audit-a11y-ux-writing | `audit-a11y-ux-writing/SKILL.it.md` | Checklist audit accessibilità WCAG 2.2 AA e UX writing. | Usala per revisione di UI e testi. |
+| decoder-paper | `decoder-paper/SKILL.it.md` | Sintesi di paper scientifici: domanda, metodo, risultati, limiti. | Usala per capire un paper in fretta. |
+| flusso-canale-da-richiesta-singola | `flusso-canale-da-richiesta-singola/SKILL.it.md` | Modifica di un canale quando il turno parte da un solo messaggio utente. | Usala per richieste su canali. |
+| gestione-captcha-takeover | `gestione-captcha-takeover/SKILL.it.md` | CAPTCHA gestito con takeover umano, senza aggirarlo. | Usala quando compare un CAPTCHA. |
+| giro-sicurezza-multiprogetto | `giro-sicurezza-multiprogetto/SKILL.it.md` | Analisi di sicurezza su più progetti, uno alla volta. | Usala per giri di sicurezza multipli. |
+| import-md-notion-subpages | `import-md-notion-subpages/SKILL.it.md` | Importa file .md come sottopagine Notion. | Usala per importare markdown su Notion. |
+| login-antigravity-cli | `login-antigravity-cli/SKILL.it.md` | Login/ri-login headless di Antigravity CLI (agy). | Usala quando agy non è autenticato. |
+| omi-login | `omi-login/SKILL.it.md` | Login a Omi CLI con device code flow. | Usala per autenticare Omi. |
+| pause-repo-cron | `pause-repo-cron/SKILL.it.md` | Pausa o ripristino dei cron di workflow GitHub Actions. | Usala per sospendere cron di repo. |
+| riformattazione-doc-md-notion | `riformattazione-doc-md-notion/SKILL.it.md` | Riformattazione in blocco di doc md/Notion con script+modello. | Usala per uniformare molti documenti. |
+| adsense-slot | `adsense-slot/SKILL.it.md` | Slot AdSense con spazio riservato, consenso e anti-CLS. | Usala per aggiungere o verificare slot. |
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnostica un agente che non avanza o ripete. | Usala per turni bloccati. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Gestisce richieste generiche una alla volta. | Usala per compiti misti. |
 | triage-email | `triage-email/SKILL.it.md` | Legge e classifica email: priorità, azione, risposta. | Usala per il controllo caselle. |
+| ux-writing-prodotto | `ux-writing-prodotto/SKILL.it.md` | Scrive o rivede microcopy e messaggi UI di prodotto con verifiche sul codice. | Usala per testi di interfaccia/prodotto, non marketing. |
 | triage-jira-myp-veloce | `../scripts/triage_jira/README.it.md` | Triage rapido issue Jira MYP. | `openbot.run_routine triage-jira-myp-veloce`. |
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B su Suno per la pronuncia cantata guidata. | Usala per validare accenti. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifica e configura Modal quando il CLI non è compatibile. | Usala per endpoint Modal. |
 | verifica-link-promozioni | `verifica-link-promozioni/SKILL.it.md` | Verifica aprendo davvero le pagine di offerte e omaggi. | Usala prima di salvare candidati. |
-| verifica-mercatini | `verifica-mercatini/SKILL.it.md` | Integra elenchi mercatini nel database MercatinoVintage. | Usala per verificare elenchi. |
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifica in locale una PR prima del merge. | Usala per verificare regressioni. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Verifica visiva in esecuzioni automatiche senza browser headless. | Usala in routine senza utente. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Controlla PR di dipendenze prima di dichiararle mergiabili. | Usala per aggiornamenti pacchetti. |
+| generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Genera una bozza di changelog da git log tra due riferimenti, raggruppando i commit per tipo. | Usala per preparare changelog o note di release. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | Come comunicare e delegare tra agenti OpenBot. | Usala per handoff tra agenti. |
+| scouting-skill-da-importare | `scouting-skill-da-importare/SKILL.it.md` | Cerca su GitHub, HN, dev.to e Reddit skill, MCP e tool riusabili e propone solo candidati non duplicati. | Usala nella routine periodica di scouting skill. |
+| openrouter-free-come-fallback | `openrouter-free-come-fallback/SKILL.it.md` | Configura i modelli `:free` di OpenRouter come fallback tramite proxy locale e provider personalizzato da UI, testati prima. | Usala per aggiungere fallback free di OpenRouter. |
+| fix-lint-e-permessi-su-repo | `fix-lint-e-permessi-su-repo/SKILL.it.md` | Corregge lint (ruff, EXE001, mypy) su repo clonati con `core.fileMode false` con commit minimi e separati. | Usala quando la CI segnala script non eseguibili o warning mypy. |
+| proposte-canali-copia-incolla | `proposte-canali-copia-incolla/SKILL.it.md` | Presenta istruzioni o modifiche di canali come blocchi di testo copia-incolla, uno per canale. | Usala ogni volta che proponi titoli, istruzioni o membri di canali. |
 
 Skill già presenti nel repo sotto `optimization/grok/skills/` (non duplicate): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.
 

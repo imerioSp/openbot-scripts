@@ -26,15 +26,22 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.es.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.es.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -46,7 +53,7 @@ DEFAULT_WORKFLOWS_DIR = os.environ.get("AUDIT_WORKFLOWS_DIR") or os.path.join(_A
 DEFAULT_SETTINGS_FILE = os.environ.get("AUDIT_SETTINGS_FILE") or os.path.join(_AGENT_DATA, "settings.json")
 DEFAULT_WORKSPACE = os.environ.get("AUDIT_WORKSPACE") or os.getcwd()
 DEFAULT_CLIS = ["python3", "node", "npm", "git", "gh", "ffmpeg", "ffprobe", "opencode", "uv", "curl", "jq"]
-DEFAULT_CACHE_DIRS = ["/tmp", "~/.cache", "/var/tmp"]
+DEFAULT_CACHE_DIRS = [tempfile.gettempdir(), "~/.cache"]
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 SKILL_REF_RE = re.compile(r"skill\s+[`\u00ab\"']?([a-z0-9]+(?:-[a-z0-9]+)+)", re.IGNORECASE)
@@ -182,7 +189,11 @@ def audit_agents(agents_dir: Path, settings_file: Path, rules: dict, known_skill
         for ref in SKILL_REF_RE.findall(desc):
             if known_skills and ref.lower() not in known_skills:
                 out["issues"].append(
-                    {"level": "info", "bot": name, "msg": f"cita una skill no encontrada entre las skills de usuario: {ref}"}
+                    {
+                        "level": "info",
+                        "bot": name,
+                        "msg": f"cita una skill no encontrada entre las skills de usuario: {ref}",
+                    }
                 )
 
     for n, lst in names.items():
@@ -277,7 +288,7 @@ def audit_skills(workflows_dir: Path, managed_names: set):
         fm_match = FRONTMATTER_RE.match(text)
         body = text[fm_match.end() :] if fm is not None and fm_match is not None else text
         item["_body"] = body
-    for h, lst in seen.items():
+    for lst in seen.values():
         if len(lst) > 1:
             out["issues"].append({"level": "warn", "msg": f"skills duplicadas (mismo contenido): {', '.join(lst)}"})
     all_known = names | managed_names
@@ -337,7 +348,10 @@ def audit_env(args, user_tz):
             )
         if user_tz and user_tz != args.expected_timezone:
             out["issues"].append(
-                {"level": "warn", "msg": f"zona horaria del usuario configurada {user_tz}, esperada {args.expected_timezone}"}
+                {
+                    "level": "warn",
+                    "msg": f"zona horaria del usuario configurada {user_tz}, esperada {args.expected_timezone}",
+                }
             )
 
     disks = []
@@ -432,7 +446,9 @@ def render_text(rep):
             for k in ("lingua_italiana", "fuso", "disponibilita", "script_condivisi", "anti_catene", "modelli_free")
         )
         L.append(f"  {b['name']:<20} {b['id']}  desc={b['description_len']:>5}  [{marks}]")
-    L.append("  leyenda [ ]: italiano, zona horaria, disponibilidad, scripts compartidos, anti-cadenas, modelos gratuitos")
+    L.append(
+        "  leyenda [ ]: italiano, zona horaria, disponibilidad, scripts compartidos, anti-cadenas, modelos gratuitos"
+    )
     if a.get("sidebar"):
         L.append(f"  secciones: {a['sidebar'].get('sections')}  fijados: {a['sidebar'].get('pinned')}")
         if a["sidebar"].get("not_in_sections_or_pinned"):
@@ -479,7 +495,9 @@ def build_parser():
     p.add_argument("--agents-dir", default=DEFAULT_AGENTS_DIR, help="carpeta con <id>/profile.json")
     p.add_argument("--workflows-dir", default=DEFAULT_WORKFLOWS_DIR, help="carpeta con <skill>/SKILL.md")
     p.add_argument(
-        "--settings-file", default=DEFAULT_SETTINGS_FILE, help="settings.json global (zona horaria del usuario, barra lateral)"
+        "--settings-file",
+        default=DEFAULT_SETTINGS_FILE,
+        help="settings.json global (zona horaria del usuario, barra lateral)",
     )
     p.add_argument(
         "--managed-skills-dir",
@@ -489,16 +507,19 @@ def build_parser():
     )
     p.add_argument("--workspace", default=DEFAULT_WORKSPACE, help="carpeta con los repositorios git a revisar")
     p.add_argument("--expected-timezone", default="Europe/Rome", help="zona horaria esperada ('' para no revisar)")
-    p.add_argument("--language-availability", default="18:00", help="texto de disponibilidad esperado en las descripciones")
+    p.add_argument(
+        "--language-availability", default="18:00", help="texto de disponibilidad esperado en las descripciones"
+    )
     p.add_argument("--min-description", type=int, default=80, help="longitud mínima útil de la descripción")
     p.add_argument(
-        "--obsolete-marker", action="append", default=None, help="texto que indica un bot obsoleto/fusionado (repetible)"
+        "--obsolete-marker",
+        action="append",
+        default=None,
+        help="texto que indica un bot obsoleto/fusionado (repetible)",
     )
     p.add_argument("--disk-path", action="append", default=None, help="ruta de la que medir el disco (repetible)")
     p.add_argument("--disk-warn-pct", type=float, default=85.0)
-    p.add_argument(
-        "--cache-dir", action="append", default=None, help="carpeta de caché/temporal a medir (repetible)"
-    )
+    p.add_argument("--cache-dir", action="append", default=None, help="carpeta de caché/temporal a medir (repetible)")
     p.add_argument("--cache-warn-mb", type=float, default=1024.0)
     p.add_argument("--cli", action="append", default=None, help="CLI a verificar (repetible)")
     p.add_argument("--required-cli", action="append", default=None, help="CLI cuya ausencia es un aviso (repetible)")

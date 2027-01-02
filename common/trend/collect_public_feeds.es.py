@@ -27,7 +27,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+
+try:
+    from defusedxml import ElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET  # noqa: S405
 from pathlib import Path
 
 ALL_SOURCES = ["hn", "github", "reddit", "rss"]
@@ -48,9 +52,15 @@ MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # límite de lectura por respuesta HTTP (
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.es.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.es.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text, csv_safe_row, write_output
 
@@ -309,7 +319,7 @@ def _text(el):
 
 def parse_feed(raw):
     """Devuelve una lista (título, url, fecha, descripción) de RSS 2.0 o Atom."""
-    root = ET.fromstring(raw)
+    root = ET.fromstring(raw)  # noqa: S314
     res = []
     tag = lambda e: e.tag.split("}")[-1]
     for node in root.iter():
@@ -411,14 +421,25 @@ def build_parser():
     p.add_argument("--days", type=float, default=7, help="ventana temporal en días (predeterminado 7)")
     p.add_argument("--query", action="append", default=[], help="palabra clave (repetible) para HN y Reddit")
     p.add_argument("--queries-file", help="archivo con una palabra clave por línea")
-    p.add_argument("--github-query", action="append", default=[], help="consulta de GitHub para nuevos repositorios (repetible)")
+    p.add_argument(
+        "--github-query", action="append", default=[], help="consulta de GitHub para nuevos repositorios (repetible)"
+    )
     p.add_argument("--subreddit", action="append", default=[], help="subreddit a leer (repetible)")
     p.add_argument(
-        "--feed", action="append", default=[], help="URL de feed RSS/Atom (repetible); sustituye a los feeds predeterminados"
+        "--feed",
+        action="append",
+        default=[],
+        help="URL de feed RSS/Atom (repetible); sustituye a los feeds predeterminados",
     )
-    p.add_argument("--limit", type=int, default=25, help="máximo de resultados por solicitud a cada fuente (predeterminado 25)")
-    p.add_argument("--max-items", type=int, default=200, help="número máximo de elementos en la salida (predeterminado 200)")
-    p.add_argument("--min-score", type=int, default=0, help="puntuación mínima para HN/Reddit/GitHub (predeterminado 0)")
+    p.add_argument(
+        "--limit", type=int, default=25, help="máximo de resultados por solicitud a cada fuente (predeterminado 25)"
+    )
+    p.add_argument(
+        "--max-items", type=int, default=200, help="número máximo de elementos en la salida (predeterminado 200)"
+    )
+    p.add_argument(
+        "--min-score", type=int, default=0, help="puntuación mínima para HN/Reddit/GitHub (predeterminado 0)"
+    )
     p.add_argument("--state-file", help="archivo JSON con los enlaces ya señalados (anti-duplicados)")
     p.add_argument("--update-state", action="store_true", help="añade al estado los enlaces devueltos")
     p.add_argument("--include-seen", action="store_true", help="no excluye los enlaces ya presentes en el estado")
@@ -426,7 +447,9 @@ def build_parser():
     p.add_argument("--format", choices=["json", "md", "csv"], default="json")
     p.add_argument("--timeout", type=float, default=15, help="timeout HTTP en segundos (predeterminado 15)")
     p.add_argument("--dry-run", action="store_true", help="no escribe el archivo de estado (solo muestra lo que haría)")
-    p.add_argument("--workers", type=int, default=4, help="fuentes consultadas en paralelo (predeterminado 4; 1 = secuencial)")
+    p.add_argument(
+        "--workers", type=int, default=4, help="fuentes consultadas en paralelo (predeterminado 4; 1 = secuencial)"
+    )
     p.add_argument(
         "--state-max",
         type=int,

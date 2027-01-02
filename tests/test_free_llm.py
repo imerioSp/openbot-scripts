@@ -17,6 +17,8 @@ SCRIPT = ROOT / "common" / "llm" / "free_llm.it.py"
 spec = importlib.util.spec_from_file_location("free_llm", SCRIPT)
 assert spec is not None and spec.loader is not None
 free_llm = importlib.util.module_from_spec(spec)
+assert spec is not None
+assert spec.loader is not None
 spec.loader.exec_module(free_llm)
 
 FAKE_OR = "fake-openrouter-key-123"

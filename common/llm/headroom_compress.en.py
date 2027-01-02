@@ -38,9 +38,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.en.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -258,8 +264,7 @@ def main(argv: list[str] | None = None) -> int:
             emit(body, args.output)
             if args.stats:
                 print(
-                    f"headroom: tokens {before} -> {after} (saved {stats['saved_percent']}%), "
-                    f"mode {stats['mode']}",
+                    f"headroom: tokens {before} -> {after} (saved {stats['saved_percent']}%), mode {stats['mode']}",
                     file=sys.stderr,
                 )
         return 0

@@ -51,7 +51,7 @@ def positive_int(value: str) -> int:
     try:
         n = int(value)
     except ValueError:
-        raise argparse.ArgumentTypeError(f"inteiro esperado: {value}")
+        raise argparse.ArgumentTypeError(f"inteiro esperado: {value}") from None
     if n <= 0:
         raise argparse.ArgumentTypeError("deve ser maior que zero")
     return n
@@ -69,7 +69,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--topic", "-t", default="", help="tema sobre o qual focar a documentação")
     p.add_argument("--tokens", type=positive_int, help="número indicativo de tokens de documentação")
     p.add_argument("--search-only", action="store_true", help="mostrar apenas os resultados da pesquisa de biblioteca")
-    p.add_argument("--json", action="store_true", help="saída JSON (id escolhido, resultados da pesquisa, documentação)")
+    p.add_argument(
+        "--json", action="store_true", help="saída JSON (id escolhido, resultados da pesquisa, documentação)"
+    )
     p.add_argument("--output", "-o", help="arquivo de saída (padrão stdout)")
     p.add_argument("--timeout", type=float, default=30, help="timeout HTTP em segundos (padrão 30)")
     p.add_argument("--base-url", default=BASE_URL, help=argparse.SUPPRESS)
@@ -101,20 +103,22 @@ def http_get(url: str, timeout: float) -> str:
             return resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as exc:
         hint = (
-            " (limite de pedidos atingido: tente novamente mais tarde ou defina CONTEXT7_API_KEY)" if exc.code == 429 else ""
+            " (limite de pedidos atingido: tente novamente mais tarde ou defina CONTEXT7_API_KEY)"
+            if exc.code == 429
+            else ""
         )
-        raise Context7Error(f"HTTP {exc.code}{hint} do Context7")
+        raise Context7Error(f"HTTP {exc.code}{hint} do Context7") from None
     except urllib.error.URLError as exc:
-        raise Context7Error(f"erro de rede: {exc.reason}")
+        raise Context7Error(f"erro de rede: {exc.reason}") from None
     except TimeoutError:
-        raise Context7Error(f"timeout após {timeout:g} s")
+        raise Context7Error(f"timeout após {timeout:g} s") from None
 
 
 def parse_results(raw: str) -> list[dict]:
     try:
         data = json.loads(raw)
     except ValueError:
-        raise Context7Error("resposta de pesquisa não JSON do Context7")
+        raise Context7Error("resposta de pesquisa não JSON do Context7") from None
     results = data.get("results") if isinstance(data, dict) else data
     if not isinstance(results, list):
         raise Context7Error("formato de pesquisa inesperado do Context7")

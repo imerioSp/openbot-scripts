@@ -17,7 +17,7 @@ description: "Verify promotion and freebie links by actually opening the page: c
 9. If the promo is present and valid, build the Offer + CashbackDetails record (`cashback_details` nested) using only data read from the page.
 10. Unverifiable field → `null` + low `confidence`; never invent data, prices or links. Allowed `notes_flags`: `price_to_verify`, `manual_review`, `shipping_risk_low`, `source_unverified`, `trial_renewal`.
 11. Before saving, search the shared OpenBot DB for the same `source_id`, canonical URL or brand+title+type; if it exists, skip, or update only with better verified data, so a second run creates no duplicates.
-12. Save in the Perkolo candidates table if it exists, otherwise create only `perkolo_candidates` with the record fields plus `candidate_id`, `source_id`, `run_id`, `saved_at`. Do not modify or delete other tables.
+12. Save in the il progetto candidates table if it exists, otherwise create only `progetto_candidates` with the record fields plus `candidate_id`, `source_id`, `run_id`, `saved_at`. Do not modify or delete other tables.
 13. Do not set batch-assigned fields: `id`, `slug`, `status`, `published_at`, `archived_at`, `created_at`, `updated_at`.
 14. Do not write `data/offers.json`, do not publish and do not modify the site.
 

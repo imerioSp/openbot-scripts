@@ -27,9 +27,15 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.de.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.de.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text
 
@@ -1180,13 +1186,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--format", choices=["json", "table"], default="json", help="Output-Format (Standard: json)")
     parser.add_argument(
-        "--notion", action="store_true", help="fügt die auf die Notion-Datenquelle Metadati Video gemappten Felder hinzu"
+        "--notion",
+        action="store_true",
+        help="fügt die auf die Notion-Datenquelle Metadati Video gemappten Felder hinzu",
     )
     parser.add_argument("--env-file", help="lokale KEY=VALUE-Datei mit den Zugangsdaten (nicht versionieren)")
     parser.add_argument(
         "--queue-file",
-        help="Pfad der lokalen Warteschlange (Standard: social_queue.json im aktuellen Ordner, "
-        "oder SOCIAL_QUEUE_FILE)",
+        help="Pfad der lokalen Warteschlange (Standard: social_queue.json im aktuellen Ordner, oder SOCIAL_QUEUE_FILE)",
     )
     platforms = parser.add_subparsers(dest="platform", required=True)
 

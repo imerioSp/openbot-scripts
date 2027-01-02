@@ -52,7 +52,7 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 
 def cosine_similarity(a: list[float], b: list[float]) -> float:
     """Similaridade de cosseno entre dois vetores."""
-    dot = sum(x * y for x, y in zip(a, b))
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
     na = math.sqrt(sum(x * x for x in a))
     nb = math.sqrt(sum(y * y for y in b))
     if na == 0 or nb == 0:
@@ -108,7 +108,7 @@ class MemoryEmbeddingStore:
             batch = to_embed[i : i + BATCH_SIZE]
             texts = [txt for _, txt in batch]
             vectors = embed_texts(texts)
-            for (mid, _), vec in zip(batch, vectors):
+            for (mid, _), vec in zip(batch, vectors, strict=True):
                 data[mid] = {"vector": vec, "dimension": len(vec)}
             self._save(data)
 

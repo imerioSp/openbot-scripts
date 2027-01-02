@@ -1,7 +1,7 @@
 ---
 name: Live site design review
-description: Periodic review of design and visual UX on a live site, with deduplication on Linear and detailed issues (where, criterion, evidence, impact, fix, verification). Use it for recurring reviews of Frugando or another site when the request is "design review" without changes or deploy.
-example-prompt: "Periodic design review of Frugando: search Linear for whether the problem already exists, otherwise open a detailed issue."
+description: Periodic review of design and visual UX on a live site, with deduplication on Linear and detailed issues (where, criterion, evidence, impact, fix, verification). Use it for recurring reviews of il progetto or another site when the request is "design review" without changes or deploy.
+example-prompt: "Periodic design review of il progetto: search Linear for whether the problem already exists, otherwise open a detailed issue."
 ---
 
 # Live site design review
@@ -23,7 +23,7 @@ Goal: find real design/visual UX issues on a published site and track them witho
    - visual hierarchy and colors: contrast, types using wrong semantic colors;
    - links and breadcrumbs: destination consistent with the label.
 3. Distinguish a design issue from a data/deploy issue: if the site shows stale data, verify whether it depends on the publication and refer to the existing issue instead of opening a new design one.
-4. Search Linear (the site's project, e.g., MercatinoVintage) for problem keywords, including synonyms; check titles and descriptions of recently opened and closed issues.
+4. Search Linear (the site's project, e.g., il progetto) for problem keywords, including synonyms; check titles and descriptions of recently opened and closed issues.
 5. For each new problem, open an issue with: where (page and spot), criterion, evidence (observed text/measurement), impact, suggested fix (tokens, values, layout, states), verification (how to check visually). One problem per issue.
 6. Close with a brief summary: opened issues with title and a number, other already-known findings, what you could not verify and why.
 

@@ -27,7 +27,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+
+try:
+    from defusedxml import ElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET  # noqa: S405
 from pathlib import Path
 
 ALL_SOURCES = ["hn", "github", "reddit", "rss"]
@@ -48,9 +52,15 @@ MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # limite di lettura per ogni risposta HTT
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.it.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.it.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text, csv_safe_row, write_output
 
@@ -309,7 +319,7 @@ def _text(el):
 
 def parse_feed(raw):
     """Ritorna lista (titolo, url, data, descrizione) da RSS 2.0 o Atom."""
-    root = ET.fromstring(raw)
+    root = ET.fromstring(raw)  # noqa: S314
     res = []
     tag = lambda e: e.tag.split("}")[-1]
     for node in root.iter():

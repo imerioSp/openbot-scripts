@@ -166,7 +166,7 @@ def read_prompt(args, stdin=None):
             with open(args.prompt_file, encoding="utf-8") as fh:
                 return fh.read()
         except OSError as exc:
-            raise LLMError(f"--prompt-file nicht lesbar: {exc.strerror}")
+            raise LLMError(f"--prompt-file nicht lesbar: {exc.strerror}") from exc
     if args.prompt is not None and args.prompt != "-":
         return args.prompt
     if args.prompt == "-" or not stdin.isatty():
@@ -273,7 +273,7 @@ def extract_text(provider, data):
             raise LLMError("leere Gemini-Antwort (finishReason={})".format(cands[0]["finishReason"]))
         return text
     except (KeyError, IndexError, TypeError, AttributeError):
-        raise LLMError("unerwartetes Antwortformat des Providers")
+        raise LLMError("unerwartetes Antwortformat des Providers") from None
 
 
 def call_api(provider, endpoint, payload, api_key, timeout=120):
@@ -312,15 +312,17 @@ def call_api(provider, endpoint, payload, api_key, timeout=120):
             hint = " (Anfragelimit/Kontingent erreicht: später erneut versuchen)"
         elif exc.code == 404:
             hint = " (Modell nicht gefunden: --model prüfen)"
-        raise LLMError(redact(f"HTTP {exc.code}{hint}: {detail}", [api_key] + env_secrets()).strip(), exc.code)
+        raise LLMError(
+            redact(f"HTTP {exc.code}{hint}: {detail}", [api_key] + env_secrets()).strip(), exc.code
+        ) from None
     except urllib.error.URLError as exc:
-        raise LLMError(redact(f"Netzwerkfehler: {exc.reason}", [api_key] + env_secrets()))
+        raise LLMError(redact(f"Netzwerkfehler: {exc.reason}", [api_key] + env_secrets())) from None
     except TimeoutError:
-        raise LLMError(f"Timeout nach {timeout} s")
+        raise LLMError(f"Timeout nach {timeout} s") from None
     try:
         return json.loads(raw)
     except ValueError:
-        raise LLMError("keine-JSON-Antwort vom Provider")
+        raise LLMError("keine-JSON-Antwort vom Provider") from None
 
 
 def get_api_key(provider):
@@ -359,7 +361,10 @@ def build_parser():
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument(
-        "--provider", choices=sorted(PROVIDERS), default="openrouter", help="zu verwendender Provider (Standard: openrouter)"
+        "--provider",
+        choices=sorted(PROVIDERS),
+        default="openrouter",
+        help="zu verwendender Provider (Standard: openrouter)",
     )
     p.add_argument("--model", help="alternatives Modell (Standard: das des Providers)")
     src = p.add_mutually_exclusive_group()
@@ -376,15 +381,15 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="gibt die rohe JSON-Antwort des Providers aus")
     p.add_argument("--output", help="schreibt das Ergebnis in eine Datei statt auf stdout")
     p.add_argument(
-        "--no-fallback", action="store_true", help="deaktiviert den automatischen Fallback bei HTTP 429/5xx oder leerer Antwort"
+        "--no-fallback",
+        action="store_true",
+        help="deaktiviert den automatischen Fallback bei HTTP 429/5xx oder leerer Antwort",
     )
     p.add_argument(
         "--fallback-models",
         help="kommagetrennte Liste von Fallback-Modellen, nach --model ausprobiert (ersetzt die Standardliste)",
     )
-    p.add_argument(
-        "--dry-run", action="store_true", help="zeigt Endpoint und Payload ohne API-Aufruf und ohne Secrets"
-    )
+    p.add_argument("--dry-run", action="store_true", help="zeigt Endpoint und Payload ohne API-Aufruf und ohne Secrets")
     return p
 
 

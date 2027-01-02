@@ -33,11 +33,21 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.fr.py")
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.fr.py"
+)
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
 _openbot_io_spec.loader.exec_module(openbot_io)
@@ -78,7 +88,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--format", "-f", choices=["table", "json", "csv"], default="table", help="format de sortie (défaut table)"
     )
     p.add_argument("--output", "-o", help="fichier de sortie (défaut stdout)")
-    p.add_argument("--dry-run", action="store_true", help="affiche la requête et les vues qui seraient créées sans les exécuter")
+    p.add_argument(
+        "--dry-run", action="store_true", help="affiche la requête et les vues qui seraient créées sans les exécuter"
+    )
     return p
 
 
@@ -115,7 +127,9 @@ def parse_inputs(items: list[str]) -> list[tuple[str, Path, str]]:
         path = require_file(path_text).resolve()
         reader = READERS.get(path.suffix.lower())
         if reader is None:
-            raise WrapperError(f"format non pris en charge pour {path.name} (utilisez .csv, .tsv, .json, .ndjson, .parquet)")
+            raise WrapperError(
+                f"format non pris en charge pour {path.name} (utilisez .csv, .tsv, .json, .ndjson, .parquet)"
+            )
         views.append((name, path, reader))
     return views
 
@@ -142,10 +156,10 @@ def format_table(columns: list[str], rows: list[tuple[Any, ...]]) -> str:
     widths = [len(c) for c in columns]
     text_rows = [[cell(v) for v in row] for row in rows]
     for row in text_rows:
-        widths = [max(w, len(v)) for w, v in zip(widths, row)]
+        widths = [max(w, len(v)) for w, v in zip(widths, row, strict=True)]
     sep = "+" + "+".join("-" * (w + 2) for w in widths) + "+"
-    lines = [sep, "| " + " | ".join(c.ljust(w) for c, w in zip(columns, widths)) + " |", sep]
-    lines += ["| " + " | ".join(v.ljust(w) for v, w in zip(row, widths)) + " |" for row in text_rows]
+    lines = [sep, "| " + " | ".join(c.ljust(w) for c, w in zip(columns, widths, strict=True)) + " |", sep]
+    lines += ["| " + " | ".join(v.ljust(w) for v, w in zip(row, widths, strict=True)) + " |" for row in text_rows]
     lines += [sep, f"{len(rows)} lignes"]
     return "\n".join(lines) + "\n"
 
@@ -153,7 +167,9 @@ def format_table(columns: list[str], rows: list[tuple[Any, ...]]) -> str:
 def format_result(columns: list[str], rows: list[tuple[Any, ...]], fmt: str) -> str:
     if fmt == "json":
         return json.dumps(
-            [dict(zip(columns, (to_jsonable(v) for v in row))) for row in rows], ensure_ascii=False, indent=2
+            [dict(zip(columns, (to_jsonable(v) for v in row), strict=True)) for row in rows],
+            ensure_ascii=False,
+            indent=2,
         )
     if fmt == "csv":
         buf = io.StringIO()
@@ -183,8 +199,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         try:
             import duckdb
-        except ImportError:
-            raise WrapperError("paquet 'duckdb' non installé : python3 -m pip install duckdb")
+        except ImportError as exc:
+            raise WrapperError("paquet 'duckdb' non installé : python3 -m pip install duckdb") from exc
         con = duckdb.connect(database=":memory:")
         try:
             for stmt in statements:

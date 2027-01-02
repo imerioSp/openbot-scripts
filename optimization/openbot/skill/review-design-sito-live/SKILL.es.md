@@ -1,7 +1,7 @@
 ---
 name: review-design-sito-live
-description: "Revisión periódica de diseño y UX visual de un sitio live, con deduplicación en Linear e issues detalladas (dónde, criterio, evidencia, impacto, fix, verificación). Úsala para las revisiones recurrentes de Frugando o de otro sitio cuando la petición es «review design» sin cambios ni deploy."
-example-prompt: "Revisión periódica de diseño de Frugando: busca en Linear si el problema ya existe, si no abre una issue detallada."
+description: "Revisión periódica de diseño y UX visual de un sitio live, con deduplicación en Linear e issues detalladas (dónde, criterio, evidencia, impacto, fix, verificación). Úsala para las revisiones recurrentes de il progetto o de otro sitio cuando la petición es «review design» sin cambios ni deploy."
+example-prompt: "Revisión periódica de diseño de il progetto: busca en Linear si el problema ya existe, si no abre una issue detallada."
 ---
 
 # Revisión de diseño de un sitio live
@@ -23,7 +23,7 @@ Objetivo: encontrar problemas reales de diseño/UX visual en un sitio publicado 
    - jerarquía visual y colores: contraste, tipos que usan colores semánticos equivocados;
    - enlaces y breadcrumb: destino coherente con la etiqueta.
 3. Distingue un problema de diseño de un problema de datos/deploy: si el sitio muestra datos viejos, verifica si depende de la publicación y remite a la issue existente en vez de abrir una nueva de diseño.
-4. Busca en Linear (proyecto del sitio, p. ej. MercatinoVintage) palabras clave del problema, también con sinónimos; comprueba títulos y descripciones de las issues abiertas y recientemente cerradas.
+4. Busca en Linear (proyecto del sitio, p. ej. il progetto) palabras clave del problema, también con sinónimos; comprueba títulos y descripciones de las issues abiertas y recientemente cerradas.
 5. Para cada problema nuevo abre una issue con: dónde (página y punto), criterio, evidencia (texto/medida observada), impacto, fix sugerido (tokens, valores, layout, estados), verificación (cómo comprobarlo a la vista). Un problema por issue.
 6. Cierra con un resumen breve: issues abiertas con título y un número, otras observaciones ya conocidas, lo que no has podido verificar y por qué.
 

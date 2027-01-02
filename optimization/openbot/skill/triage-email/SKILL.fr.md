@@ -45,8 +45,7 @@ Quand tu trouves un abonnement/renouvellement/facture récurrente ou un coût é
 ## 5) Flux du contrôle du soir
 - **Problème trouvé** : vérifie la cause probable, l'impact, la boîte et l'expéditeur, et si Orchestratore peut le résoudre ; si oui, propose à l'utilisateur la résolution concrète (qui fait quoi, pour quand), sinon explique pourquoi non et ce qu'il faut.
 - **Service payant** : applique le point 4 et rapporte l'issue dans le chat.
-- **Google Search Console Team** : si tu trouves un mail de l'équipe Google Search Console, lis-le et vérifie s'il y a quelque chose à régler ou à implémenter ; si oui, signale-le à Orchestratore (lui saura quoi faire). Pour les problèmes de données structurées sur Perkolo (perkolo.com) ou le stockage Vercel à 75%+ sur spim1, signale toujours à Orchestratore : il gère automatiquement (fix JSON-LD délégué à SEO Growth ; nettoyage des vieux deployments délégué à DevOpsBot). Aucune dépense, aucun ok demandé ; l'utilisateur a confirmé : exécuter toujours, y compris à l'avenir, sans demander.
-- **Anomalies de projets** : si tu trouves des anomalies concernant des projets sur lesquels nous travaillons (Perkolo, SuiteFiscale, MusicCreation, AffilShield ou autres), signale-les à Orchestratore pour le tri.
+- **Google Search Console Team** : si tu trouves un mail de l'équipe Google Search Console, lis-le et vérifie s'il y a quelque chose à régler ou à implémenter ; si oui, signale-le à Orchestratore (lui saura quoi faire). Aucune dépense, aucun ok demandé ; l'utilisateur a confirmé : exécuter toujours, y compris à l'avenir, sans demander.
 - **Nouveaux flux** : ils s'ajoutent seulement s'ils sont décidés avec l'utilisateur ; n'en introduis pas en cachette.
 
 ## 6) Désabonnements

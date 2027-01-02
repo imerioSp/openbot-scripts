@@ -51,7 +51,7 @@ def positive_int(value: str) -> int:
     try:
         n = int(value)
     except ValueError:
-        raise argparse.ArgumentTypeError(f"Ganzzahl erwartet: {value}")
+        raise argparse.ArgumentTypeError(f"Ganzzahl erwartet: {value}") from None
     if n <= 0:
         raise argparse.ArgumentTypeError("muss größer als null sein")
     return n
@@ -73,7 +73,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--output", "-o", help="Ausgabedatei (Standard: stdout)")
     p.add_argument("--timeout", type=float, default=30, help="HTTP-Timeout in Sekunden (Standard 30)")
     p.add_argument("--base-url", default=BASE_URL, help=argparse.SUPPRESS)
-    p.add_argument("--dry-run", action="store_true", help="die URLs anzeigen, die aufgerufen würden, ohne sie aufzurufen")
+    p.add_argument(
+        "--dry-run", action="store_true", help="die URLs anzeigen, die aufgerufen würden, ohne sie aufzurufen"
+    )
     return p
 
 
@@ -103,18 +105,18 @@ def http_get(url: str, timeout: float) -> str:
         hint = (
             " (Anfragelimit erreicht: später erneut versuchen oder CONTEXT7_API_KEY setzen)" if exc.code == 429 else ""
         )
-        raise Context7Error(f"HTTP {exc.code}{hint} von Context7")
+        raise Context7Error(f"HTTP {exc.code}{hint} von Context7") from None
     except urllib.error.URLError as exc:
-        raise Context7Error(f"Netzwerkfehler: {exc.reason}")
+        raise Context7Error(f"Netzwerkfehler: {exc.reason}") from None
     except TimeoutError:
-        raise Context7Error(f"Timeout nach {timeout:g} s")
+        raise Context7Error(f"Timeout nach {timeout:g} s") from None
 
 
 def parse_results(raw: str) -> list[dict]:
     try:
         data = json.loads(raw)
     except ValueError:
-        raise Context7Error("keine JSON-Antwort der Suche von Context7")
+        raise Context7Error("keine JSON-Antwort der Suche von Context7") from None
     results = data.get("results") if isinstance(data, dict) else data
     if not isinstance(results, list):
         raise Context7Error("unerwartetes Suchformat von Context7")

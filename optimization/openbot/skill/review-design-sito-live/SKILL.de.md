@@ -1,7 +1,7 @@
 ---
 name: review-design-sito-live
-description: "Regelmäßige Review von Design und visueller UX einer live-Website, mit Deduplizierung auf Linear und detaillierten Issues (Wo, Kriterium, Evidenz, Impact, Fix, Verifikation). Nutze sie für wiederkehrende Reviews von Frugando oder einer anderen Website, wenn die Anfrage «review design» ohne Änderungen und ohne Deploy lautet."
-example-prompt: "Regelmäßige Design-Review von Frugando: prüfe auf Linear, ob das Problem schon existiert, sonst eröffne ein detailliertes Issue."
+description: "Regelmäßige Review von Design und visueller UX einer live-Website, mit Deduplizierung auf Linear und detaillierten Issues (Wo, Kriterium, Evidenz, Impact, Fix, Verifikation). Nutze sie für wiederkehrende Reviews von il progetto oder einer anderen Website, wenn die Anfrage «review design» ohne Änderungen und ohne Deploy lautet."
+example-prompt: "Regelmäßige Design-Review von il progetto: prüfe auf Linear, ob das Problem schon existiert, sonst eröffne ein detailliertes Issue."
 ---
 
 # Design-Review einer live-Website
@@ -23,7 +23,7 @@ Ziel: echte Design-/UX-Visuell-Probleme auf einer veröffentlichten Website find
    - visuelle Hierarchie und Farben: Kontrast, Typen mit falschen semantischen Farben;
    - Links und Breadcrumb: Ziel konsistent mit dem Label.
 3. Unterscheide ein Design-Problem von einem Daten-/Deploy-Problem: zeigt die Website alte Daten, prüfe, ob es an der Veröffentlichung liegt, und verweise auf das bestehende Issue statt ein neues Design-Issue zu eröffnen.
-4. Suche auf Linear (Projekt der Website, z. B. MercatinoVintage) nach Schlüsselwörtern des Problems, auch mit Synonymen; prüfe Titel und Beschreibungen der offenen und kürzlich geschlossenen Issues.
+4. Suche auf Linear (Projekt der Website, z. B. il progetto) nach Schlüsselwörtern des Problems, auch mit Synonymen; prüfe Titel und Beschreibungen der offenen und kürzlich geschlossenen Issues.
 5. Eröffne für jedes neue Problem ein Issue mit: wo (Seite und Stelle), Kriterium, Evidenz (beobachteter Text/Messwert), Impact, vorgeschlagenem Fix (Tokens, Werte, Layout, Zustände), Verifikation (wie man es von Angesicht prüft). Ein Problem pro Issue.
 6. Schließe mit einer kurzen Zusammenfassung: offene Issues mit Titel und Nummer, andere bereits bekannte Hinweise, was du nicht prüfen konntest und warum.
 

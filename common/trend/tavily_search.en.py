@@ -36,6 +36,10 @@ class TavilyError(Exception):
     """Handled error: message already cleaned of the key."""
 
 
+class ConfigError(TavilyError):
+    """Usage/configuration error (exit 2)."""
+
+
 def redact(text, secret):
     text = str(text)
     return text.replace(secret, "[REDACTED]") if secret else text
@@ -44,9 +48,9 @@ def redact(text, secret):
 def build_payload(args):
     if args.mode == "search":
         if not args.query or not args.query.strip():
-            raise TavilyError("--query is required in search mode")
+            raise ConfigError("--query is required in search mode")
         if args.max_results is not None and not 0 <= args.max_results <= 20:
-            raise TavilyError("--max-results must be between 0 and 20")
+            raise ConfigError("--max-results must be between 0 and 20")
         payload = {
             "query": args.query.strip(),
             "search_depth": args.depth,
@@ -60,12 +64,12 @@ def build_payload(args):
     for item in args.urls or []:
         urls.extend(u.strip() for u in item.split(",") if u.strip())
     if not urls:
-        raise TavilyError("--urls is required in extract mode")
+        raise ConfigError("--urls is required in extract mode")
     if len(urls) > 20:
-        raise TavilyError("--urls accepts at most 20 URLs per request")
+        raise ConfigError("--urls accepts at most 20 URLs per request")
     bad = [u for u in urls if not u.startswith(("http://", "https://"))]
     if bad:
-        raise TavilyError("Invalid URLs (http:// or https:// required): " + ", ".join(bad))
+        raise ConfigError("Invalid URLs (http:// or https:// required): " + ", ".join(bad))
     return {"urls": urls, "extract_depth": args.depth}
 
 
@@ -143,9 +147,7 @@ def build_parser():
     p.add_argument("--urls", nargs="+", help="one or more URLs (extract mode), also comma-separated")
     p.add_argument("--depth", choices=["basic", "advanced"], default="basic", help="depth (default: basic)")
     p.add_argument("--max-results", type=int, help="maximum number of search results, 0-20 (default: 5)")
-    p.add_argument(
-        "--topic", choices=["general", "news"], default="general", help="search category (default: general)"
-    )
+    p.add_argument("--topic", choices=["general", "news"], default="general", help="search category (default: general)")
     p.add_argument("--include-answer", action="store_true", help="include Tavily's synthesized answer (search)")
     p.add_argument("--timeout", type=float, default=60, help="HTTP timeout in seconds (default: 60)")
     p.add_argument("--json", action="store_true", help="print the raw JSON response")
@@ -178,7 +180,7 @@ def main(argv=None, stdout=None, stderr=None):
             stdout.write(json.dumps(preview, ensure_ascii=False, indent=2) + "\n")
             return 0
         if not secret:
-            raise TavilyError(f"environment variable {ENV_KEY} is not set")
+            raise ConfigError(f"environment variable {ENV_KEY} is not set")
         data = call_api(endpoint, payload, secret, args.timeout)
         result = json.dumps(data, ensure_ascii=False, indent=2) + "\n" if args.json else format_text(args.mode, data)
         result = redact(result, secret)
@@ -190,6 +192,10 @@ def main(argv=None, stdout=None, stderr=None):
         else:
             stdout.write(result)
         return 0
+    except ConfigError as exc:
+        stderr.write(f"error: {redact(exc, secret)}\n")
+        return 2
+
     except TavilyError as exc:
         stderr.write(f"error: {redact(exc, secret)}\n")
         return 1

@@ -27,9 +27,15 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.en.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parent) + "/openbot_io.en.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text
 
@@ -646,8 +652,7 @@ def yt_schedule(ns: argparse.Namespace) -> list[dict]:
                 id=ns.video_id,
                 status="dry-run",
                 scheduled_at=at,
-                note="videos.update(part=status): the video must be private; "
-                "the other status fields are preserved",
+                note="videos.update(part=status): the video must be private; the other status fields are preserved",
             )
         ]
     service = yt_write_service()
@@ -1185,8 +1190,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--env-file", help="local KEY=VALUE file with the credentials (do not commit it)")
     parser.add_argument(
         "--queue-file",
-        help="path of the local queue (default: social_queue.json in the current folder, "
-        "or SOCIAL_QUEUE_FILE)",
+        help="path of the local queue (default: social_queue.json in the current folder, or SOCIAL_QUEUE_FILE)",
     )
     platforms = parser.add_subparsers(dest="platform", required=True)
 

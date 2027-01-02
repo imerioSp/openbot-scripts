@@ -243,7 +243,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--srt", help="escribe también los subtítulos SRT en este archivo")
     p.add_argument("--txt", help="escribe también el texto plano en este archivo")
     p.add_argument("--model", default="small", help="modelo whisper (tiny, base, small, medium, large-v3, ...)")
-    p.add_argument("--language", default=None, help="código de idioma (p. ej. it, en, es); predeterminado: detección automática")
+    p.add_argument(
+        "--language", default=None, help="código de idioma (p. ej. it, en, es); predeterminado: detección automática"
+    )
     p.add_argument("--lyrics-file", help="letra conocida de la pista, usada como sugerencia (initial prompt)")
     p.add_argument("--initial-prompt", help="sugerencia textual directa (alternativa a --lyrics-file)")
     p.add_argument("--device", default="cpu", choices=["cpu", "cuda", "auto"], help="dispositivo de cálculo")

@@ -25,15 +25,22 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "common"))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.de.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[3] / "common") + "/openbot_io.de.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import write_output
 
@@ -45,7 +52,7 @@ DEFAULT_WORKFLOWS_DIR = os.environ.get("AUDIT_WORKFLOWS_DIR") or os.path.join(_A
 DEFAULT_SETTINGS_FILE = os.environ.get("AUDIT_SETTINGS_FILE") or os.path.join(_AGENT_DATA, "settings.json")
 DEFAULT_WORKSPACE = os.environ.get("AUDIT_WORKSPACE") or os.getcwd()
 DEFAULT_CLIS = ["python3", "node", "npm", "git", "gh", "ffmpeg", "ffprobe", "opencode", "uv", "curl", "jq"]
-DEFAULT_CACHE_DIRS = ["/tmp", "~/.cache", "/var/tmp"]
+DEFAULT_CACHE_DIRS = [tempfile.gettempdir(), "~/.cache"]
 
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 SKILL_REF_RE = re.compile(r"skill\s+[`\u00ab\"']?([a-z0-9]+(?:-[a-z0-9]+)+)", re.IGNORECASE)
@@ -181,7 +188,11 @@ def audit_agents(agents_dir: Path, settings_file: Path, rules: dict, known_skill
         for ref in SKILL_REF_RE.findall(desc):
             if known_skills and ref.lower() not in known_skills:
                 out["issues"].append(
-                    {"level": "info", "bot": name, "msg": f"zitiert eine Skill, die nicht unter den Benutzerskills gefunden wurde: {ref}"}
+                    {
+                        "level": "info",
+                        "bot": name,
+                        "msg": f"zitiert eine Skill, die nicht unter den Benutzerskills gefunden wurde: {ref}",
+                    }
                 )
 
     for n, lst in names.items():
@@ -276,7 +287,7 @@ def audit_skills(workflows_dir: Path, managed_names: set):
         fm_match = FRONTMATTER_RE.match(text)
         body = text[fm_match.end() :] if fm is not None and fm_match is not None else text
         item["_body"] = body
-    for h, lst in seen.items():
+    for lst in seen.values():
         if len(lst) > 1:
             out["issues"].append({"level": "warn", "msg": f"doppelte Skills (gleicher Inhalt): {', '.join(lst)}"})
     all_known = names | managed_names
@@ -336,7 +347,10 @@ def audit_env(args, user_tz):
             )
         if user_tz and user_tz != args.expected_timezone:
             out["issues"].append(
-                {"level": "warn", "msg": f"Benutzer-Zeitzone eingestellt auf {user_tz}, erwartet {args.expected_timezone}"}
+                {
+                    "level": "warn",
+                    "msg": f"Benutzer-Zeitzone eingestellt auf {user_tz}, erwartet {args.expected_timezone}",
+                }
             )
 
     disks = []
@@ -412,9 +426,13 @@ def audit_repos(workspace: Path):
         }
         out["repos"].append(repo)
         if dirty:
-            out["issues"].append({"level": "warn", "msg": f"Repo {repo['repo']} mit {dirty} nicht gespeicherten Änderungen"})
+            out["issues"].append(
+                {"level": "warn", "msg": f"Repo {repo['repo']} mit {dirty} nicht gespeicherten Änderungen"}
+            )
         if ahead:
-            out["issues"].append({"level": "info", "msg": f"Repo {repo['repo']} mit {ahead} unveröffentlichten Commits"})
+            out["issues"].append(
+                {"level": "info", "msg": f"Repo {repo['repo']} mit {ahead} unveröffentlichten Commits"}
+            )
     out["repo_count"] = len(out["repos"])
     return out
 
@@ -435,7 +453,9 @@ def render_text(rep):
     if a.get("sidebar"):
         L.append(f"  Abschnitte: {a['sidebar'].get('sections')}  angeheftet: {a['sidebar'].get('pinned')}")
         if a["sidebar"].get("not_in_sections_or_pinned"):
-            L.append(f"  außerhalb von Abschnitten und nicht angeheftet: {', '.join(a['sidebar']['not_in_sections_or_pinned'])}")
+            L.append(
+                f"  außerhalb von Abschnitten und nicht angeheftet: {', '.join(a['sidebar']['not_in_sections_or_pinned'])}"
+            )
     s = rep["skills"]
     L.append(f"== Benutzerskills ({len(s['skills'])}) ==")
     for k in s["skills"]:
@@ -451,9 +471,7 @@ def render_text(rep):
         L.append(f"  Cache {c['path']}: {c['size']}")
     L.append(
         "  CLI: "
-        + ", ".join(
-            f"{c['cli']}={c.get('version') or 'OK'}" if c["found"] else f"{c['cli']}=FEHLT" for c in e["clis"]
-        )
+        + ", ".join(f"{c['cli']}={c.get('version') or 'OK'}" if c["found"] else f"{c['cli']}=FEHLT" for c in e["clis"])
     )
     if "gh_auth" in e:
         L.append(
@@ -491,16 +509,21 @@ def build_parser():
     p.add_argument("--language-availability", default="18:00", help="erwarteter Verfügbarkeitstext in Beschreibungen")
     p.add_argument("--min-description", type=int, default=80, help="mindestens nützliche Beschreibungslänge")
     p.add_argument(
-        "--obsolete-marker", action="append", default=None, help="Text, der einen veralteten/fusionierten Bot markiert (wiederholbar)"
+        "--obsolete-marker",
+        action="append",
+        default=None,
+        help="Text, der einen veralteten/fusionierten Bot markiert (wiederholbar)",
     )
-    p.add_argument("--disk-path", action="append", default=None, help="Pfad, dessen Festplatte gemessen wird (wiederholbar)")
-    p.add_argument("--disk-warn-pct", type=float, default=85.0)
     p.add_argument(
-        "--cache-dir", action="append", default=None, help="zu messender Cache-/temp-Ordner (wiederholbar)"
+        "--disk-path", action="append", default=None, help="Pfad, dessen Festplatte gemessen wird (wiederholbar)"
     )
+    p.add_argument("--disk-warn-pct", type=float, default=85.0)
+    p.add_argument("--cache-dir", action="append", default=None, help="zu messender Cache-/temp-Ordner (wiederholbar)")
     p.add_argument("--cache-warn-mb", type=float, default=1024.0)
     p.add_argument("--cli", action="append", default=None, help="zu prüfende CLI (wiederholbar)")
-    p.add_argument("--required-cli", action="append", default=None, help="CLI, deren Fehlen eine Warnung ist (wiederholbar)")
+    p.add_argument(
+        "--required-cli", action="append", default=None, help="CLI, deren Fehlen eine Warnung ist (wiederholbar)"
+    )
     p.add_argument("--skip-gh-auth", action="store_true", help="gh auth status nicht prüfen")
     p.add_argument("--skip-repos", action="store_true")
     p.add_argument("--json", action="store_true", help="JSON-Ausgabe")

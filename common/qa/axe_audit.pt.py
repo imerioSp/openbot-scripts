@@ -26,9 +26,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.pt.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.pt.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -124,7 +130,6 @@ def discover_chrome() -> str | None:
 def _chrome_is_container_safe() -> bool:
     """True em contenedores Linux sem Chrome/Chromium do sistema no PATH (--no-sandbox necessário)."""
     return os.name == "posix" and shutil.which("google-chrome") is None and shutil.which("chromium") is None
-
 
 
 def build_command(binary: str, args: argparse.Namespace, urls: list[str]) -> list[str]:

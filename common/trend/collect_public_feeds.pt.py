@@ -27,7 +27,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+
+try:
+    from defusedxml import ElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET  # noqa: S405
 from pathlib import Path
 
 ALL_SOURCES = ["hn", "github", "reddit", "rss"]
@@ -48,9 +52,15 @@ MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # limite de leitura por resposta HTTP (10
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.pt.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.pt.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text, csv_safe_row, write_output
 
@@ -309,7 +319,7 @@ def _text(el):
 
 def parse_feed(raw):
     """Devolve uma lista (título, url, data, descrição) de RSS 2.0 ou Atom."""
-    root = ET.fromstring(raw)
+    root = ET.fromstring(raw)  # noqa: S314
     res = []
     tag = lambda e: e.tag.split("}")[-1]
     for node in root.iter():
@@ -411,12 +421,16 @@ def build_parser():
     p.add_argument("--days", type=float, default=7, help="janela temporal em dias (predefinido 7)")
     p.add_argument("--query", action="append", default=[], help="palavra-chave (repetível) para HN e Reddit")
     p.add_argument("--queries-file", help="ficheiro com uma palavra-chave por linha")
-    p.add_argument("--github-query", action="append", default=[], help="consulta GitHub para novos repositórios (repetível)")
+    p.add_argument(
+        "--github-query", action="append", default=[], help="consulta GitHub para novos repositórios (repetível)"
+    )
     p.add_argument("--subreddit", action="append", default=[], help="subreddit a ler (repetível)")
     p.add_argument(
         "--feed", action="append", default=[], help="URL de feed RSS/Atom (repetível); substitui os feeds predefinidos"
     )
-    p.add_argument("--limit", type=int, default=25, help="máximo de resultados por pedido a cada fonte (predefinido 25)")
+    p.add_argument(
+        "--limit", type=int, default=25, help="máximo de resultados por pedido a cada fonte (predefinido 25)"
+    )
     p.add_argument("--max-items", type=int, default=200, help="número máximo de elementos na saída (predefinido 200)")
     p.add_argument("--min-score", type=int, default=0, help="pontuação mínima para HN/Reddit/GitHub (predefinido 0)")
     p.add_argument("--state-file", help="ficheiro JSON com os links já sinalizados (anti-duplicados)")
@@ -426,7 +440,9 @@ def build_parser():
     p.add_argument("--format", choices=["json", "md", "csv"], default="json")
     p.add_argument("--timeout", type=float, default=15, help="timeout HTTP em segundos (predefinido 15)")
     p.add_argument("--dry-run", action="store_true", help="não escreve o ficheiro de estado (só mostra o que faria)")
-    p.add_argument("--workers", type=int, default=4, help="fontes interrogadas em paralelo (predefinido 4; 1 = sequencial)")
+    p.add_argument(
+        "--workers", type=int, default=4, help="fontes interrogadas em paralelo (predefinido 4; 1 = sequencial)"
+    )
     p.add_argument(
         "--state-max",
         type=int,

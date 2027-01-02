@@ -26,9 +26,15 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib.util
-_cli_wrap_spec = importlib.util.spec_from_file_location("cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py")
+
+_cli_wrap_spec = importlib.util.spec_from_file_location(
+    "cli_wrap", str(Path(__file__).resolve().parents[1]) + "/cli_wrap.fr.py"
+)
+assert _cli_wrap_spec is not None
 cli_wrap = importlib.util.module_from_spec(_cli_wrap_spec)
 sys.modules["cli_wrap"] = cli_wrap
+assert _cli_wrap_spec is not None
+assert _cli_wrap_spec.loader is not None
 _cli_wrap_spec.loader.exec_module(cli_wrap)
 from cli_wrap import (
     EXIT_TOOL_ERROR,
@@ -127,7 +133,6 @@ def _chrome_is_container_safe() -> bool:
     return os.name == "posix" and shutil.which("google-chrome") is None and shutil.which("chromium") is None
 
 
-
 def build_command(binary: str, args: argparse.Namespace, urls: list[str]) -> list[str]:
     cmd = [binary, *urls, "--stdout", f"--timeout={args.axe_timeout}"]
     if args.rules:
@@ -215,7 +220,9 @@ def format_text(pages: list[dict[str, Any]]) -> str:
             target = f" ex. {shorten(v['targets'][0], 100)}" if v["targets"] else ""
             lines.append(f"- {v['impact']} {v['id']}{wcag} : {v['help']} ({v['nodes']} éléments){target}")
         if page["violations_omitted"]:
-            lines.append(f"... {page['violations_omitted']} autres violations (utilisez --max-violations ou --format raw)")
+            lines.append(
+                f"... {page['violations_omitted']} autres violations (utilisez --max-violations ou --format raw)"
+            )
     return "\n".join(lines)
 
 

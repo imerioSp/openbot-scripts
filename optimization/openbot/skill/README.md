@@ -28,7 +28,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | business-case-webapp | `business-case-webapp/SKILL.it.md` | Web app business case template: problem, market, ROI. | Use it to assess whether an idea is worth pursuing. |
 | canva-app-mockup | `canva-app-mockup/SKILL.it.md` | Mobile app mockups in Canva from a design brief. | Use it to generate visual mockups. |
 | caricamento-cartelle-agenti-su-github | `caricamento-cartelle-agenti-su-github/SKILL.it.md` | Uploads script folders to GitHub safely: checks secrets and tracking. | Use it before publishing scripts. |
-| catalogo-concorsi-perkolo | `catalogo-concorsi-perkolo/SKILL.it.md` | Public catalog of free contests: verification, quality gate, export. | Use it for the catalog routine. |
+| catalogo-concorsi-progetto | `catalogo-concorsi-progetto/SKILL.it.md` | Public catalog of free contests: verification, quality gate, export. | Use it for the catalog routine. |
 | check-performance-affidabilita | `check-performance-affidabilita/SKILL.it.md` | Web app performance and reliability checklist (Core Web Vitals, budgets). | Use it for speed and robustness requirements. |
 | checklist-code-review | `checklist-code-review/SKILL.it.md` | Code review checklist for PRs/diffs with a standard report. | Use it to review code or merges. |
 | checklist-compliance | `checklist-compliance/SKILL.it.md` | Italian regulatory compliance for web apps: privacy, cookies, disclaimers. | Use it for risks and compliance duties. |
@@ -84,6 +84,7 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | review-multi-agente-sequenziale | `review-multi-agente-sequenziale/SKILL.it.md` | Sequential multi-agent review with a single report. | Use it for linked reviews. |
 | review-design-sito-live | `review-design-sito-live/SKILL.it.md` | Periodic design and visual UX review on a live site. | Use it for reviews without changes. |
 | revisione-testi-legali | `revisione-testi-legali/SKILL.it.md` | Rereads legal drafts and pages and proposes corrected text. | Use it for privacy, cookies, terms. |
+| revisione-periodica-di-memorie-e-skill | `revisione-periodica-di-memorie-e-skill/SKILL.it.md` | Reviews and cleans memories and skills, fixing or removing stale items. | Use it for periodic memory/skill maintenance. |
 | riallineare-pr-con-conflitti | `riallineare-pr-con-conflitti/SKILL.it.md` | Realigns a PR in conflict with main and re-verifies it. | Use it with mergeable_state dirty. |
 | riassegnazione-modelli-agenti | `riassegnazione-modelli-agenti/SKILL.it.md` | Safely reassigns the agents' models and fallbacks. | Use it to change models. |
 | ricerca-e-iscrizione-concorsi | `ricerca-e-iscrizione-concorsi/SKILL.it.md` | Searches open contests and registers with the Vault data. | Use it for the daily search. |
@@ -103,18 +104,38 @@ Skills tied to a specific script (Python routines) live in `../scripts/<nome>/RE
 | steelman | `steelman/SKILL.it.md` | Builds the strongest version of an idea before refuting it. | Use it before important decisions. |
 | template-user-story | `template-user-story/SKILL.it.md` | User Story template for Linear, Jira or Notion. | Use it for backlog tickets. |
 | test-live-provider-e-modello | `test-live-provider-e-modello/SKILL.it.md` | Verifies that a provider or model actually responds. | Use it when changing model or provider. |
+| codex-cli | `codex-cli/SKILL.it.md` | Codex CLI usage: ChatGPT login, headless tasks, sessions. | Use for Codex tasks or login. |
+| freebuff-cli | `freebuff-cli/SKILL.it.md` | Freebuff CLI usage: login, pseudo-TTY tasks, sessions. | Use for Freebuff tasks or login. |
+| kiro-cli | `kiro-cli/SKILL.it.md` | Kiro CLI usage: Builder ID login, headless tasks, credits. | Use for Kiro tasks or login. |
+| audit-a11y-ux-writing | `audit-a11y-ux-writing/SKILL.it.md` | WCAG 2.2 AA accessibility audit and UX writing checklist. | Use for UI and copy review. |
+| decoder-paper | `decoder-paper/SKILL.it.md` | Scientific paper synthesis: question, method, results, limits. | Use to grasp a paper fast. |
+| flusso-canale-da-richiesta-singola | `flusso-canale-da-richiesta-singola/SKILL.it.md` | Channel change when the turn must start from one user message. | Use for channel requests. |
+| gestione-captcha-takeover | `gestione-captcha-takeover/SKILL.it.md` | CAPTCHA handled with human takeover, never bypassed. | Use when a CAPTCHA appears. |
+| giro-sicurezza-multiprogetto | `giro-sicurezza-multiprogetto/SKILL.it.md` | Security review across several projects, one at a time. | Use for multi-project security rounds. |
+| import-md-notion-subpages | `import-md-notion-subpages/SKILL.it.md` | Imports .md files as Notion subpages. | Use to import markdown into Notion. |
+| login-antigravity-cli | `login-antigravity-cli/SKILL.it.md` | Headless login/re-login for Antigravity CLI (agy). | Use when agy is unauthenticated. |
+| omi-login | `omi-login/SKILL.it.md` | Login to Omi CLI via device code flow. | Use to authenticate Omi. |
+| pause-repo-cron | `pause-repo-cron/SKILL.it.md` | Pause or resume GitHub Actions cron triggers on repos. | Use to pause repo crons. |
+| riformattazione-doc-md-notion | `riformattazione-doc-md-notion/SKILL.it.md` | Bulk reformatting of md/Notion docs with script+model. | Use to uniform many documents. |
+| adsense-slot | `adsense-slot/SKILL.it.md` | AdSense slots with reserved space, consent, anti-CLS. | Use to add or verify ad slots. |
 | triage-agente-bloccato-dal-modello | `triage-agente-bloccato-dal-modello/SKILL.it.md` | Diagnoses an agent that stalls or repeats. | Use it for blocked turns. |
 | triage-compito-generico | `triage-compito-generico/SKILL.it.md` | Handles generic requests one at a time. | Use it for mixed tasks. |
 | triage-email | `triage-email/SKILL.it.md` | Reads and classifies email: priority, action, reply. | Use it for the inbox check. |
+| ux-writing-prodotto | `ux-writing-prodotto/SKILL.it.md` | Writes or reviews product microcopy and UI messages with code-based checks. | Use it for UI/product copy, not marketing. |
 | triage-jira-myp-veloce | `../scripts/triage_jira/README.it.md` | Fast triage of MYP Jira issues. | `openbot.run_routine triage-jira-myp-veloce`. |
 | valida-pronuncia-con-suno | `valida-pronuncia-con-suno/SKILL.it.md` | A/B on Suno for guided sung pronunciation. | Use it to validate accents. |
 | verifica-e-configurazione-modal | `verifica-e-configurazione-modal/SKILL.it.md` | Verifies and configures Modal when the CLI is not compatible. | Use it for Modal endpoints. |
 | verifica-link-promozioni | `verifica-link-promozioni/SKILL.it.md` | Verification by actually opening the offers and freebies pages. | Use it before saving candidates. |
-| verifica-mercatini | `verifica-mercatini/SKILL.it.md` | Merges flea market listings into the MercatinoVintage database. | Use it to verify listings. |
+| verifica-mercatini | `verifica-mercatini/SKILL.it.md` | Merges flea market listings into the il progetto database. | Use it to verify listings. |
 | verifica-regressione-pr | `verifica-regressione-pr/SKILL.it.md` | Verifies a PR locally before the merge. | Use it to check for regressions. |
 | verifica-visiva-headless | `verifica-visiva-headless/SKILL.it.md` | Visual verification in automated runs without a headless browser. | Use it in routines without a user. |
 | verifica-pr-di-dipendenze | `verifica-pr-di-dipendenze/SKILL.it.md` | Checks dependency PRs before declaring them mergeable. | Use it for package updates. |
+| generazione-changelog-da-git-log | `generazione-changelog-da-git-log/SKILL.it.md` | Generates a changelog draft from git log between two refs, grouping commits by type. | Use it to prepare changelog or release notes. |
 | working-with-teammate-agents | `working-with-teammate-agents/SKILL.it.md` | How to communicate and delegate between OpenBot agents. | Use it for handoffs between agents. |
+| scouting-skill-da-importare | `scouting-skill-da-importare/SKILL.it.md` | Scouts reusable skills, MCP and tools on GitHub, HN, dev.to and Reddit and proposes only non-duplicate candidates. | Use it in the periodic skill scouting routine. |
+| openrouter-free-come-fallback | `openrouter-free-come-fallback/SKILL.it.md` | Configures OpenRouter `:free` models as fallback through a local proxy and a custom UI provider, tested before use. | Use it to add free OpenRouter fallbacks. |
+| fix-lint-e-permessi-su-repo | `fix-lint-e-permessi-su-repo/SKILL.it.md` | Fixes lint (ruff, EXE001, mypy) on repos cloned with `core.fileMode false` using minimal, separated commits. | Use it when CI reports non-executable scripts or mypy warnings. |
+| proposte-canali-copia-incolla | `proposte-canali-copia-incolla/SKILL.it.md` | Presents channel instructions or changes as ready-to-copy text blocks, one per channel. | Use it whenever proposing channel titles, instructions or members. |
 
 Skills already present in the repo under `optimization/grok/skills/` (not duplicated): `checklist-uscita-distrokid`, `produzione-brano-ai`, `governance-autonoma-e-proattiva`, `script-python-condivisi`, `ultra-human-mode`, `agent-instructions`.
 

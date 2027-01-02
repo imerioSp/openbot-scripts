@@ -165,7 +165,7 @@ def read_prompt(args, stdin=None):
             with open(args.prompt_file, encoding="utf-8") as fh:
                 return fh.read()
         except OSError as exc:
-            raise LLMError(f"no se puede leer --prompt-file: {exc.strerror}")
+            raise LLMError(f"no se puede leer --prompt-file: {exc.strerror}") from exc
     if args.prompt is not None and args.prompt != "-":
         return args.prompt
     if args.prompt == "-" or not stdin.isatty():
@@ -272,7 +272,7 @@ def extract_text(provider, data):
             raise LLMError("respuesta de Gemini vacía (finishReason={})".format(cands[0]["finishReason"]))
         return text
     except (KeyError, IndexError, TypeError, AttributeError):
-        raise LLMError("formato de respuesta inesperado del provider")
+        raise LLMError("formato de respuesta inesperado del provider") from None
 
 
 def call_api(provider, endpoint, payload, api_key, timeout=120):
@@ -311,15 +311,17 @@ def call_api(provider, endpoint, payload, api_key, timeout=120):
             hint = " (límite de solicitudes/cuota alcanzado: reintenta más tarde)"
         elif exc.code == 404:
             hint = " (modelo no encontrado: comprueba --model)"
-        raise LLMError(redact(f"HTTP {exc.code}{hint}: {detail}", [api_key] + env_secrets()).strip(), exc.code)
+        raise LLMError(
+            redact(f"HTTP {exc.code}{hint}: {detail}", [api_key] + env_secrets()).strip(), exc.code
+        ) from None
     except urllib.error.URLError as exc:
-        raise LLMError(redact(f"error de red: {exc.reason}", [api_key] + env_secrets()))
+        raise LLMError(redact(f"error de red: {exc.reason}", [api_key] + env_secrets())) from None
     except TimeoutError:
-        raise LLMError(f"timeout después de {timeout} s")
+        raise LLMError(f"timeout después de {timeout} s") from None
     try:
         return json.loads(raw)
     except ValueError:
-        raise LLMError("respuesta no JSON del provider")
+        raise LLMError("respuesta no JSON del provider") from None
 
 
 def get_api_key(provider):

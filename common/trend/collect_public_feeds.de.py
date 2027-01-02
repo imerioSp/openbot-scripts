@@ -27,7 +27,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
+
+try:
+    from defusedxml import ElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET  # noqa: S405
 from pathlib import Path
 
 ALL_SOURCES = ["hn", "github", "reddit", "rss"]
@@ -48,9 +52,15 @@ MAX_RESPONSE_BYTES = 10 * 1024 * 1024  # Leselimit pro HTTP-Antwort (10 MB)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.de.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import atomic_write_text, csv_safe_row, write_output
 
@@ -309,7 +319,7 @@ def _text(el):
 
 def parse_feed(raw):
     """Gibt eine Liste (Titel, URL, Datum, Beschreibung) aus RSS 2.0 oder Atom zurück."""
-    root = ET.fromstring(raw)
+    root = ET.fromstring(raw)  # noqa: S314
     res = []
     tag = lambda e: e.tag.split("}")[-1]
     for node in root.iter():
@@ -411,13 +421,17 @@ def build_parser():
     p.add_argument("--days", type=float, default=7, help="Zeitfenster in Tagen (Standard 7)")
     p.add_argument("--query", action="append", default=[], help="Schlüsselwort (wiederholbar) für HN und Reddit")
     p.add_argument("--queries-file", help="Datei mit einem Schlüsselwort pro Zeile")
-    p.add_argument("--github-query", action="append", default=[], help="GitHub-Abfrage für neue Repositories (wiederholbar)")
+    p.add_argument(
+        "--github-query", action="append", default=[], help="GitHub-Abfrage für neue Repositories (wiederholbar)"
+    )
     p.add_argument("--subreddit", action="append", default=[], help="zu lesendes Subreddit (wiederholbar)")
     p.add_argument(
         "--feed", action="append", default=[], help="RSS/Atom-Feed-URL (wiederholbar); ersetzt die Standard-Feeds"
     )
     p.add_argument("--limit", type=int, default=25, help="max. Ergebnisse pro Anfrage an jede Quelle (Standard 25)")
-    p.add_argument("--max-items", type=int, default=200, help="maximale Anzahl an Elementen in der Ausgabe (Standard 200)")
+    p.add_argument(
+        "--max-items", type=int, default=200, help="maximale Anzahl an Elementen in der Ausgabe (Standard 200)"
+    )
     p.add_argument("--min-score", type=int, default=0, help="Minimal-Score für HN/Reddit/GitHub (Standard 0)")
     p.add_argument("--state-file", help="JSON-Datei mit bereits gemeldeten Links (Deduplizierung)")
     p.add_argument("--update-state", action="store_true", help="fügt die zurückgegebenen Links dem Status hinzu")
@@ -425,7 +439,9 @@ def build_parser():
     p.add_argument("--output", "-o", help="Ausgabedatei (Standard: stdout)")
     p.add_argument("--format", choices=["json", "md", "csv"], default="json")
     p.add_argument("--timeout", type=float, default=15, help="HTTP-Timeout in Sekunden (Standard 15)")
-    p.add_argument("--dry-run", action="store_true", help="schreibt die Statusdatei nicht (zeigt nur, was es tun würde)")
+    p.add_argument(
+        "--dry-run", action="store_true", help="schreibt die Statusdatei nicht (zeigt nur, was es tun würde)"
+    )
     p.add_argument("--workers", type=int, default=4, help="parallel abgefragte Quellen (Standard 4; 1 = sequenziell)")
     p.add_argument(
         "--state-max",
@@ -469,7 +485,8 @@ def render(result, fmt):
     if result["errors"]:
         lines += [
             "",
-            "Übersprungene Quellen: " + "; ".join(f"{e['source']} ({e['query']}): {e['error']}" for e in result["errors"]),
+            "Übersprungene Quellen: "
+            + "; ".join(f"{e['source']} ({e['query']}): {e['error']}" for e in result["errors"]),
         ]
     return "\n".join(lines) + "\n"
 

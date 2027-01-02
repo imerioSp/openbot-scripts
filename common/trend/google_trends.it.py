@@ -29,9 +29,15 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import importlib.util
-_openbot_io_spec = importlib.util.spec_from_file_location("openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.it.py")
+
+_openbot_io_spec = importlib.util.spec_from_file_location(
+    "openbot_io", str(Path(__file__).resolve().parents[1]) + "/openbot_io.it.py"
+)
+assert _openbot_io_spec is not None
 openbot_io = importlib.util.module_from_spec(_openbot_io_spec)
 sys.modules["openbot_io"] = openbot_io
+assert _openbot_io_spec is not None
+assert _openbot_io_spec.loader is not None
 _openbot_io_spec.loader.exec_module(openbot_io)
 from openbot_io import csv_safe_mapping, write_output
 
@@ -117,10 +123,13 @@ def main(argv=None) -> int:
             raise TrendsError("pytrends non installato: pip install pytrends") from exc
         p = TrendReq(hl=args.language, tz=0, timeout=(10, 25))
         rows = []
+        groups_failed = 0
         groups = chunks(kws, kws[0])
         for i, g in enumerate(groups):
             df = fetch(p, g, args.timeframe, args.geo, args.property, args.retries)
-            if df is not None and not df.empty:
+            if df is None:
+                groups_failed += 1
+            elif not df.empty:
                 for kw in g:
                     if kw in df.columns and (kw != kws[0] or i == 0 or len(groups) == 1):
                         rows.append({"keyword": kw, "group": i + 1, **summarize(df, kw)})
@@ -133,6 +142,7 @@ def main(argv=None) -> int:
                     "geo": args.geo or "WW",
                     "property": args.property or "web",
                     "results": rows,
+                    "groups_failed": groups_failed,
                 },
                 indent=2,
                 ensure_ascii=False,
@@ -157,8 +167,15 @@ def main(argv=None) -> int:
                 raise TrendsError(f"impossibile scrivere {args.output}: {exc.strerror or exc}") from exc
             print(f"OK {args.output}: {len(rows)} keyword")
         else:
-            print(text)
-        return 0 if rows else 1
+            # Convenzione CLI (docs/cli-conventions.md): mai stdout vuoto,
+            # anche con zero risultati in formato table o csv.
+            print(text if text.strip() else "(nessun risultato)")
+        # Convenzione CLI (docs/cli-conventions.md): 0 = esecuzione riuscita, anche
+        # con risultato legittimamente vuoto (gruppi recuperati ma senza dati);
+        # 1 = tutti i gruppi non recuperati (fallimento rete/API); 2 = uso/config.
+        if rows or groups_failed < len(groups):
+            return 0
+        return 1
     except TrendsError as exc:
         print(f"errore: {exc}", file=sys.stderr)
         return 2

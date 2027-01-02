@@ -47,7 +47,9 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"padrão de nome de ficheiro a incluir (repetível; predefinição: {', '.join(DEFAULT_GLOBS)})",
     )
     p.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="limite de caracteres para um aviso")
-    p.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS, help="limite de tokens estimados para um aviso")
+    p.add_argument(
+        "--max-tokens", type=int, default=DEFAULT_MAX_TOKENS, help="limite de tokens estimados para um aviso"
+    )
     p.add_argument("--format", choices=["text", "json"], default="text", help="formato de saída (predefinição text)")
     p.add_argument("--output", "-o", help="ficheiro de saída (predefinição stdout)")
     p.add_argument("--fail-on-warn", action="store_true", help="sair com 1 se houver ficheiros acima do limite")

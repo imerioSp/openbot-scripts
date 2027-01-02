@@ -45,8 +45,7 @@ Quando encontrares uma subscrição/renovação/fatura recorrente ou um custo ev
 ## 5) Fluxos do controlo noturno
 - **Problema encontrado**: verifica causa provável, impacto, caixa e remetente, e se o Orchestratore pode resolver; se sim, propõe ao utilizador a resolução concreta (quem faz o quê, até quando), senão explica porquê não e o que é preciso.
 - **Serviço pago**: aplica o ponto 4 e reporta o resultado no chat.
-- **Google Search Console Team**: se encontrares um email da equipa do Google Search Console, lê-o e verifica se há algo a arranjar ou implementar; se sim, assinala ao Orchestratore (ele saberá o que fazer). Para problemas de dados estruturados no Perkolo (perkolo.com) ou armazenamento Vercel a 75%+ no spim1, assinala sempre ao Orchestratore: gere automaticamente (fix JSON-LD delegado ao SEO Growth; limpeza de deploys antigos delegada ao DevOpsBot). Sem despesa, sem ok pedido; o utilizador confirmou: executar sempre também no futuro, sem perguntar.
-- **Anomalias de projetos**: se encontrares anomalias relativas a projetos em que trabalhamos (Perkolo, SuiteFiscale, MusicCreation, AffilShield ou outros), assinala-as ao Orchestratore para triagem.
+- **Google Search Console Team**: se encontrares um email da equipa do Google Search Console, lê-o e verifica se há algo a arranjar ou implementar; se sim, assinala ao Orchestratore (ele saberá o que fazer). Sem despesa, sem ok pedido; o utilizador confirmou: executar sempre também no futuro, sem perguntar.
 - **Novos fluxos**: só se acrescentam se decididos com o utilizador; não introduzas nenhum às escondidas.
 
 ## 6) Cancelamentos

@@ -20,7 +20,7 @@ description: "Prüft Links zu Aktionen und Geschenken, indem die Seite wirklich 
 9. Ist die Promo vorhanden und gültig, den Datensatz Offer + CashbackDetails (`cashback_details` verschachtelt) nur mit den auf der Seite gelesenen Daten bauen.
 10. Nicht prüfbares Feld → `null` + `confidence` low; erfinde niemals Daten, Preise oder Links. Zulässige `notes_flags`: `price_to_verify`, `manual_review`, `shipping_risk_low`, `source_unverified`, `trial_renewal`.
 11. Vor dem Speichern in der gemeinsamen OpenBot-DB nach derselben `source_id`, der kanonischen URL oder Marke+Titel+Typ suchen; existiert etwas, überspringen oder nur mit besseren verifizierten Daten aktualisieren, damit ein zweiter Lauf keine Duplikate erzeugt.
-12. In der Perkolo-Kandidaten-Tabelle speichern, falls sie existiert, sonst nur `perkolo_candidates` mit den Feldern des Datensatz plus `candidate_id`, `source_id`, `run_id`, `saved_at` anlegen. Keine anderen Tabellen ändern oder löschen.
+12. In der il progetto-Kandidaten-Tabelle speichern, falls sie existiert, sonst nur `progetto_candidates` mit den Feldern des Datensatz plus `candidate_id`, `source_id`, `run_id`, `saved_at` anlegen. Keine anderen Tabellen ändern oder löschen.
 13. Die vom Batch vergebenen Felder nicht setzen: `id`, `slug`, `status`, `published_at`, `archived_at`, `created_at`, `updated_at`.
 14. Nicht in `data/offers.json` schreiben, nichts veröffentlichen und die Site nicht ändern.
 
